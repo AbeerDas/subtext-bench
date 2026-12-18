@@ -34,6 +34,8 @@ Two votes per answer screened for opposite answers to different questions. Three
 
 One Gemma reversal contained an invalid forecast. It counts as a failed pair above (19/45 among complete reversals). Human judgments were held back by vote position. The data cannot guarantee different people across rows. The challenge deliberately seeks shifts and cannot estimate their real-world frequency.
 
+![Accuracy by confirmed reversal and stable majority](../results/reversals.png)
+
 ### Emotion attribution
 
 300 constructed CEI scenarios, 60 each for passive aggression, strategic politeness, deflection, mixed signals and irony. Three readers chose an emotion per scenario. They disagreed three ways on 94 cases. Different trios judged each subtype.
@@ -45,7 +47,7 @@ One Gemma reversal contained an invalid forecast. It counts as a failed pair abo
 | DeepSeek V4.1 Flash | .961 | .946 | 299 | 40.0% | 15.9% |
 | Gemma 4 31B | 1.083 | 1.016 | 300 | 53.6% | 22.6% |
 
-**An equal 12.5% on each of eight emotions scores .875, better than every system here**, including on valid outputs only. Each system put more probability on its favorite emotion than the observed vote share supported. The last two columns use valid full forecasts only, averaging observed shares over tied favorites. The question asks which emotion readers would ascribe within the scenario. Detecting whether passive aggression occurred requires a different set of labels and negative controls.
+**An equal 12.5% on each of eight emotions scores .875, better than every system here**, including on valid outputs only. Each system put more probability on its favorite emotion than the observed vote share supported. The last two columns use valid full forecasts only, averaging observed shares over tied favorites. An independent recalculation on the 294 shared valid rows confirmed that equal probabilities beat every system. Across all 300 cases, every one of the 70 possible near-uniform integer forecasts (four entries at 12 and four at 13) also scored better, with losses from .872 to .879. The question asks which emotion readers would ascribe within the scenario. Detecting whether passive aggression occurred requires a different set of labels and negative controls.
 
 ### Perceived sarcasm
 

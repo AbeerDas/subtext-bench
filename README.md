@@ -10,6 +10,8 @@
 
 Four hosted models completed the public pilot on 956 cases with 3,524 human judgments. All four gained from seeing the question, yet each got both sides right on fewer than half the 46 confirmed yes/no reversals. On the emotion task, every model put too much probability on its top choice on average. Sarcasm and indirect answers have their own scores. [See what these results can support](docs/constructs.md).
 
+![Both readings correct on 13–19 of 46 yes/no reversals and 27–40 of 49 stable pairs.](results/reversals.png)
+
 Build the interactive report from the checked-in aggregates using only Python 3.11 or later. Open the resulting HTML file locally.
 
 ```sh

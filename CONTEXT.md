@@ -14,6 +14,8 @@ Does the model change its reading when people change theirs, and stay steady whe
 - All five original public-data commands matched archived output. Python 3.12.14 with Inspect 0.3.298 verified the fictional 0.445 example, a 100-row always-yes mock log scoring 1.064 and log export. Hosted version 2 used direct API requests. A second evaluation framework can import the same outputs without recontacting providers.
 - [Psychological design](docs/constructs.md), [writing guide](docs/writing.md), [figure guidance](docs/figures.md), [decision history](docs/decisions.md) and [generated source index](SOURCES.md) hold the research context. AI agents implemented and reviewed the pilot. A human scientific review is still needed before submission.
 
+**Verification checkpoint.** The clean package regenerated the offline report byte for byte. 68 tests passed with Inspect. Without it, 64 passed and four optional checks skipped. The six sections and the fictional chat controls were tested in a browser. The original branch on GitHub remains private. [Figure source](figure.py) recreates the [confirmed-pair plot](results/reversals.png) using Matplotlib. The figure counts every confirmed pair, including the invalid Gemma forecast as a miss.
+
 ## Anywhere, offline
 
 Check out this branch from the private repository. From its root, use Python 3.11 or newer. This rebuild uses the reviewed aggregates, with no private source data, dependencies or credentials.
