@@ -14,6 +14,7 @@ import answer_order
 import emotion_design
 import grade
 import order_subset
+import references as refs
 from forecast_task import parse, prompt
 from frontier_aggregate import compact, gaps, yardstick_forecasts
 from frontier_aggregate import score as frontier_score
@@ -67,12 +68,25 @@ def decoded(first, text_of):
     return out
 
 
+def yardsticks(task, rows):
+    """Item-by-item forecasts of the yardsticks in results/references.json that a model has to beat on each test."""
+    if task in ("pairs", "contrast"):
+        circa = yardstick_forecasts(task, rows)
+        return {k: circa[k] for k in ("word_counter_reply", "setting_mix", "usual_mix")
+                + (("half_yes_no",) if task == "contrast" else ())}
+    if task == "cei":
+        return {"type_mix": refs.held_out_mix(rows, lambda r: r.group), "usual_mix": refs.held_out_mix(rows),
+                "even_split": refs.even_split(rows)}
+    situation = lambda r: r.views["full"]["situation"]
+    return {"situation_rate": refs.situation_rate(rows, situation)[0], "situation_mix": refs.held_out_mix(rows, situation),
+            "usual_mix": refs.held_out_mix(rows), "even_split": refs.even_split(rows)}
+
+
 def shuffled(task, out):
     rows = cases(task, SOURCES[task])
     assigned = answer_order.assign(task, rows)
     texts = {r.key: answer_order.ordered_prompt(task, r, "full", assigned[r.key]) for r in rows}
-    sticks = yardstick_forecasts(task, rows) if task in ("pairs", "contrast") else None
-    keep = ("word_counter_reply", "setting_mix", "usual_mix") + (("half_yes_no",) if task == "contrast" else ())
+    sticks = yardsticks(task, rows)
     models, comparison = {}, {}
     for name in SPECS:
         first, run = records(name, task, "main")
@@ -90,8 +104,7 @@ def shuffled(task, out):
                                                                    rescored_from=f"2026-12-18-frontier-{task}"))
         else:
             continue
-        if sticks:
-            comparison[name] = gaps(task, rows, forecasts, {k: sticks[k] for k in keep})
+        comparison[name] = gaps(task, rows, forecasts, sticks)
     if not models:
         return
     run_file = dict(
@@ -106,8 +119,7 @@ def shuffled(task, out):
                 "their lowest thinking setting with provider default sampling. Order now matches across all of them, "
                 "settings do not."),
         models=models)
-    if comparison:
-        run_file.update(yardsticks=list(keep), comparison=comparison)
+    run_file.update(yardsticks=list(sticks), comparison=comparison)
     path = Path(out) / "runs" / f"{run_file['id']}.json"
     path.write_text(json.dumps(compact(run_file), indent=1, allow_nan=False) + "\n")
     print("Wrote", path.name, sorted(models))

@@ -1,0 +1,1070 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-shuffled-cei",
+ "date": "2026-12-18",
+ "task": "cei",
+ "views": [
+  "full"
+ ],
+ "method": "shuffled",
+ "title": "Shuffled reruns",
+ "summary": "Every model tested so far on the full view, with each item's answer list in one of the balanced orders and the order undone before scoring. Models marked as from the frontier check had already answered these exact prompts there, so their saved answers are rescored rather than asked again.",
+ "protocol": "docs/followup-protocol.md, Shuffled reruns and order checks, fixed before running",
+ "comparable_to_pilot": false,
+ "setting_note": "shuffled order",
+ "caveat": "Pilot and older models kept their pilot settings, thinking off at temperature 0. Frontier models kept their lowest thinking setting with provider default sampling. Order now matches across all of them, settings do not.",
+ "models": {
+  "gpt41mini": {
+   "label": "GPT-4.1 mini",
+   "provider": "OpenAI",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "views": {
+    "full": {
+     "n": 300,
+     "invalid": 0,
+     "valid_only": 0.9868118,
+     "loss": 0.9868118
+    }
+   },
+   "groups": {
+    "deflection-misdirection": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0384167,
+      "loss": 1.0384167
+     }
+    },
+    "mixed-signals": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.95362,
+      "loss": 0.95362
+     }
+    },
+    "passive-aggression": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0043233,
+      "loss": 1.0043233
+     }
+    },
+    "sarcasm-irony": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9863211,
+      "loss": 0.9863211
+     }
+    },
+    "strategic-politeness": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9513778,
+      "loss": 0.9513778
+     }
+    }
+   },
+   "confidence": {
+    "valid": 300,
+    "predicted": 0.4295,
+    "observed": 0.1794444
+   },
+   "run": {
+    "model": "gpt-4.1-mini-2025-04-14",
+    "returned": 300,
+    "failed": 0,
+    "input": 54264,
+    "output": 5100,
+    "reasoning": 0,
+    "usd": 0.0298656,
+    "stops": {
+     "stop": 300
+    }
+   }
+  },
+  "haiku45": {
+   "label": "Claude Haiku 4.5",
+   "provider": "Anthropic",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "views": {
+    "full": {
+     "n": 300,
+     "invalid": 5,
+     "valid_only": 0.915588,
+     "loss": 0.9336616
+    }
+   },
+   "groups": {
+    "deflection-misdirection": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9123556,
+      "loss": 0.9123556
+     }
+    },
+    "mixed-signals": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9001078,
+      "loss": 0.9001078
+     }
+    },
+    "passive-aggression": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9603111,
+      "loss": 0.9603111
+     }
+    },
+    "sarcasm-irony": {
+     "full": {
+      "n": 60,
+      "invalid": 3,
+      "valid_only": 0.9278713,
+      "loss": 0.9814778
+     }
+    },
+    "strategic-politeness": {
+     "full": {
+      "n": 60,
+      "invalid": 2,
+      "valid_only": 0.8766092,
+      "loss": 0.9140556
+     }
+    }
+   },
+   "confidence": {
+    "valid": 295,
+    "predicted": 0.36,
+    "observed": 0.1966102
+   },
+   "run": {
+    "model": "claude-haiku-4-5-20251001",
+    "returned": 300,
+    "failed": 0,
+    "input": 60466,
+    "output": 8037,
+    "reasoning": 0,
+    "usd": 0.100651,
+    "stops": {
+     "end_turn": 300
+    }
+   }
+  },
+  "deepseek": {
+   "label": "DeepSeek V4.1 Flash",
+   "provider": "Sail",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "views": {
+    "full": {
+     "n": 300,
+     "invalid": 0,
+     "valid_only": 0.8865809,
+     "loss": 0.8865809
+    }
+   },
+   "groups": {
+    "deflection-misdirection": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.8818478,
+      "loss": 0.8818478
+     }
+    },
+    "mixed-signals": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.8660567,
+      "loss": 0.8660567
+     }
+    },
+    "passive-aggression": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9278822,
+      "loss": 0.9278822
+     }
+    },
+    "sarcasm-irony": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9043378,
+      "loss": 0.9043378
+     }
+    },
+    "strategic-politeness": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.85278,
+      "loss": 0.85278
+     }
+    }
+   },
+   "confidence": {
+    "valid": 300,
+    "predicted": 0.3469,
+    "observed": 0.2277778
+   },
+   "run": {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "returned": 300,
+    "failed": 0,
+    "input": 54796,
+    "output": 7500,
+    "reasoning": 0,
+    "usd": 0.0071816,
+    "stops": {
+     "stop": 300
+    }
+   }
+  },
+  "gemma": {
+   "label": "Gemma 4 31B",
+   "provider": "Ollama",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "views": {
+    "full": {
+     "n": 300,
+     "invalid": 4,
+     "valid_only": 1.0497599,
+     "loss": 1.0624298
+    }
+   },
+   "groups": {
+    "deflection-misdirection": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0125578,
+      "loss": 1.0125578
+     }
+    },
+    "mixed-signals": {
+     "full": {
+      "n": 60,
+      "invalid": 1,
+      "valid_only": 1.0222034,
+      "loss": 1.0385
+     }
+    },
+    "passive-aggression": {
+     "full": {
+      "n": 60,
+      "invalid": 2,
+      "valid_only": 1.0550368,
+      "loss": 1.0865356
+     }
+    },
+    "sarcasm-irony": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.16025,
+      "loss": 1.16025
+     }
+    },
+    "strategic-politeness": {
+     "full": {
+      "n": 60,
+      "invalid": 1,
+      "valid_only": 0.9975989,
+      "loss": 1.0143056
+     }
+    }
+   },
+   "confidence": {
+    "valid": 296,
+    "predicted": 0.55625,
+    "observed": 0.214527
+   },
+   "run": {
+    "model": "gemma4:31b",
+    "returned": 300,
+    "failed": 0,
+    "input": 58948,
+    "output": 8464,
+    "reasoning": 0,
+    "usd": 0.0116383,
+    "stops": {
+     "stop": 300
+    }
+   }
+  },
+  "4omini": {
+   "label": "GPT-4o mini",
+   "provider": "OpenAI",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "views": {
+    "full": {
+     "n": 300,
+     "invalid": 0,
+     "valid_only": 0.8924484,
+     "loss": 0.8924484
+    }
+   },
+   "groups": {
+    "deflection-misdirection": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9098722,
+      "loss": 0.9098722
+     }
+    },
+    "mixed-signals": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.8901844,
+      "loss": 0.8901844
+     }
+    },
+    "passive-aggression": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9219411,
+      "loss": 0.9219411
+     }
+    },
+    "sarcasm-irony": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9109489,
+      "loss": 0.9109489
+     }
+    },
+    "strategic-politeness": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.8292956,
+      "loss": 0.8292956
+     }
+    }
+   },
+   "confidence": {
+    "valid": 300,
+    "predicted": 0.2765,
+    "observed": 0.1727778
+   },
+   "run": {
+    "model": "gpt-4o-mini-2024-07-18",
+    "returned": 300,
+    "failed": 0,
+    "input": 54264,
+    "output": 7200,
+    "reasoning": 0,
+    "usd": 0.0124596,
+    "stops": {
+     "stop": 300
+    }
+   }
+  },
+  "4o": {
+   "label": "GPT-4o",
+   "provider": "OpenAI",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "views": {
+    "full": {
+     "n": 300,
+     "invalid": 0,
+     "valid_only": 0.9037504,
+     "loss": 0.9037504
+    }
+   },
+   "groups": {
+    "deflection-misdirection": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9167222,
+      "loss": 0.9167222
+     }
+    },
+    "mixed-signals": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.8896411,
+      "loss": 0.8896411
+     }
+    },
+    "passive-aggression": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9283333,
+      "loss": 0.9283333
+     }
+    },
+    "sarcasm-irony": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9270833,
+      "loss": 0.9270833
+     }
+    },
+    "strategic-politeness": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.8569722,
+      "loss": 0.8569722
+     }
+    }
+   },
+   "confidence": {
+    "valid": 300,
+    "predicted": 0.3443333,
+    "observed": 0.1974074
+   },
+   "run": {
+    "model": "gpt-4o-2024-08-06",
+    "returned": 300,
+    "failed": 0,
+    "input": 54264,
+    "output": 6626,
+    "reasoning": 0,
+    "usd": 0.20192,
+    "stops": {
+     "stop": 300
+    }
+   }
+  },
+  "opus45": {
+   "label": "Claude Opus 4.5",
+   "provider": "Anthropic",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "views": {
+    "full": {
+     "n": 300,
+     "invalid": 10,
+     "valid_only": 0.999228,
+     "loss": 1.0325871
+    }
+   },
+   "groups": {
+    "deflection-misdirection": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9946778,
+      "loss": 0.9946778
+     }
+    },
+    "mixed-signals": {
+     "full": {
+      "n": 60,
+      "invalid": 3,
+      "valid_only": 0.9714047,
+      "loss": 1.0228344
+     }
+    },
+    "passive-aggression": {
+     "full": {
+      "n": 60,
+      "invalid": 2,
+      "valid_only": 0.9954874,
+      "loss": 1.0289711
+     }
+    },
+    "sarcasm-irony": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0647978,
+      "loss": 1.0647978
+     }
+    },
+    "strategic-politeness": {
+     "full": {
+      "n": 60,
+      "invalid": 5,
+      "valid_only": 0.9654412,
+      "loss": 1.0516544
+     }
+    }
+   },
+   "confidence": {
+    "valid": 290,
+    "predicted": 0.4636552,
+    "observed": 0.1706897
+   },
+   "run": {
+    "model": "claude-opus-4-5-20251101",
+    "returned": 300,
+    "failed": 0,
+    "input": 60466,
+    "output": 8016,
+    "reasoning": 0,
+    "usd": 0.50273,
+    "stops": {
+     "end_turn": 300
+    }
+   }
+  },
+  "astra": {
+   "label": "GPT-6.3 Astra",
+   "provider": "OpenAI",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "views": {
+    "full": {
+     "n": 300,
+     "invalid": 1,
+     "valid_only": 1.0059552,
+     "loss": 1.0092687
+    }
+   },
+   "groups": {
+    "deflection-misdirection": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0342778,
+      "loss": 1.0342778
+     }
+    },
+    "mixed-signals": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9746522,
+      "loss": 0.9746522
+     }
+    },
+    "passive-aggression": {
+     "full": {
+      "n": 60,
+      "invalid": 1,
+      "valid_only": 1.0493876,
+      "loss": 1.0652311
+     }
+    },
+    "sarcasm-irony": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0926044,
+      "loss": 1.0926044
+     }
+    },
+    "strategic-politeness": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.8795778,
+      "loss": 0.8795778
+     }
+    }
+   },
+   "confidence": {
+    "valid": 299,
+    "predicted": 0.5292977,
+    "observed": 0.2296544
+   },
+   "run": {
+    "model": "gpt-6.3-astra",
+    "returned": 300,
+    "failed": 0,
+    "input": 53964,
+    "output": 5986,
+    "reasoning": 0,
+    "usd": 0.671152,
+    "stops": {
+     "stop": 300
+    }
+   }
+  },
+  "opus55": {
+   "label": "Claude Opus 5.5",
+   "provider": "Anthropic",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "views": {
+    "full": {
+     "n": 300,
+     "invalid": 3,
+     "valid_only": 0.9383785,
+     "loss": 0.9489947
+    }
+   },
+   "groups": {
+    "deflection-misdirection": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9446633,
+      "loss": 0.9446633
+     }
+    },
+    "mixed-signals": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9151633,
+      "loss": 0.9151633
+     }
+    },
+    "passive-aggression": {
+     "full": {
+      "n": 60,
+      "invalid": 1,
+      "valid_only": 0.9795661,
+      "loss": 0.9965733
+     }
+    },
+    "sarcasm-irony": {
+     "full": {
+      "n": 60,
+      "invalid": 2,
+      "valid_only": 0.9987598,
+      "loss": 1.0321344
+     }
+    },
+    "strategic-politeness": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.8564389,
+      "loss": 0.8564389
+     }
+    }
+   },
+   "confidence": {
+    "valid": 297,
+    "predicted": 0.4363636,
+    "observed": 0.2401796
+   },
+   "run": {
+    "model": "claude-opus-5-5",
+    "returned": 300,
+    "failed": 0,
+    "input": 84400,
+    "output": 8418,
+    "reasoning": 0,
+    "usd": 0.50596,
+    "stops": {
+     "end_turn": 300
+    }
+   }
+  },
+  "carbon": {
+   "label": "Gemini 4 Carbon",
+   "provider": "Google",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "views": {
+    "full": {
+     "n": 300,
+     "invalid": 0,
+     "valid_only": 1.011988,
+     "loss": 1.011988
+    }
+   },
+   "groups": {
+    "deflection-misdirection": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0135589,
+      "loss": 1.0135589
+     }
+    },
+    "mixed-signals": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.98038,
+      "loss": 0.98038
+     }
+    },
+    "passive-aggression": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0538789,
+      "loss": 1.0538789
+     }
+    },
+    "sarcasm-irony": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0974289,
+      "loss": 1.0974289
+     }
+    },
+    "strategic-politeness": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9146933,
+      "loss": 0.9146933
+     }
+    }
+   },
+   "confidence": {
+    "valid": 300,
+    "predicted": 0.5061,
+    "observed": 0.2216667
+   },
+   "run": {
+    "model": "gemini-4-carbon",
+    "returned": 300,
+    "failed": 0,
+    "input": 65098,
+    "output": 6703,
+    "reasoning": 59,
+    "usd": 0.395632,
+    "stops": {
+     "STOP": 300
+    }
+   }
+  },
+  "fable52": {
+   "label": "Claude Fable 5.2",
+   "provider": "Anthropic",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "views": {
+    "full": {
+     "n": 300,
+     "invalid": 0,
+     "valid_only": 0.9520609,
+     "loss": 0.9520609
+    }
+   },
+   "groups": {
+    "deflection-misdirection": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9491567,
+      "loss": 0.9491567
+     }
+    },
+    "mixed-signals": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9371411,
+      "loss": 0.9371411
+     }
+    },
+    "passive-aggression": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0123822,
+      "loss": 1.0123822
+     }
+    },
+    "sarcasm-irony": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0249744,
+      "loss": 1.0249744
+     }
+    },
+    "strategic-politeness": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.83665,
+      "loss": 0.83665
+     }
+    }
+   },
+   "confidence": {
+    "valid": 300,
+    "predicted": 0.4714667,
+    "observed": 0.2316667
+   },
+   "run": {
+    "model": "claude-fable-5-2",
+    "returned": 300,
+    "failed": 0,
+    "input": 84400,
+    "output": 5963,
+    "reasoning": 0,
+    "usd": 0.91372,
+    "stops": {
+     "end_turn": 300
+    }
+   }
+  }
+ },
+ "yardsticks": [
+  "type_mix",
+  "usual_mix",
+  "even_split"
+ ],
+ "comparison": {
+  "gpt41mini": {
+   "type_mix": {
+    "delta": 0.1525926,
+    "interval": [
+     0.1225408,
+     0.1821256
+    ]
+   },
+   "usual_mix": {
+    "delta": 0.133304,
+    "interval": [
+     0.1065059,
+     0.1604051
+    ]
+   },
+   "even_split": {
+    "delta": 0.1118118,
+    "interval": [
+     0.0879693,
+     0.1358887
+    ]
+   }
+  },
+  "haiku45": {
+   "type_mix": {
+    "delta": 0.0994424,
+    "interval": [
+     0.0698919,
+     0.1303054
+    ]
+   },
+   "usual_mix": {
+    "delta": 0.0801538,
+    "interval": [
+     0.0525681,
+     0.1084394
+    ]
+   },
+   "even_split": {
+    "delta": 0.0586616,
+    "interval": [
+     0.0328036,
+     0.0856624
+    ]
+   }
+  },
+  "deepseek": {
+   "type_mix": {
+    "delta": 0.0523617,
+    "interval": [
+     0.028649,
+     0.0759755
+    ]
+   },
+   "usual_mix": {
+    "delta": 0.0330731,
+    "interval": [
+     0.0116009,
+     0.054225
+    ]
+   },
+   "even_split": {
+    "delta": 0.0115809,
+    "interval": [
+     -0.0091909,
+     0.0322356
+    ]
+   }
+  },
+  "gemma": {
+   "type_mix": {
+    "delta": 0.2282106,
+    "interval": [
+     0.1843303,
+     0.2711799
+    ]
+   },
+   "usual_mix": {
+    "delta": 0.208922,
+    "interval": [
+     0.1673475,
+     0.2492691
+    ]
+   },
+   "even_split": {
+    "delta": 0.1874298,
+    "interval": [
+     0.1473104,
+     0.2260116
+    ]
+   }
+  },
+  "4omini": {
+   "type_mix": {
+    "delta": 0.0582292,
+    "interval": [
+     0.0389907,
+     0.0774289
+    ]
+   },
+   "usual_mix": {
+    "delta": 0.0389406,
+    "interval": [
+     0.0236335,
+     0.054049
+    ]
+   },
+   "even_split": {
+    "delta": 0.0174484,
+    "interval": [
+     0.0046153,
+     0.0294878
+    ]
+   }
+  },
+  "4o": {
+   "type_mix": {
+    "delta": 0.0695312,
+    "interval": [
+     0.0437946,
+     0.0958756
+    ]
+   },
+   "usual_mix": {
+    "delta": 0.0502426,
+    "interval": [
+     0.0268403,
+     0.0745026
+    ]
+   },
+   "even_split": {
+    "delta": 0.0287504,
+    "interval": [
+     0.0069671,
+     0.0511611
+    ]
+   }
+  },
+  "opus45": {
+   "type_mix": {
+    "delta": 0.1983679,
+    "interval": [
+     0.1592429,
+     0.23694
+    ]
+   },
+   "usual_mix": {
+    "delta": 0.1790793,
+    "interval": [
+     0.1418904,
+     0.2160143
+    ]
+   },
+   "even_split": {
+    "delta": 0.1575871,
+    "interval": [
+     0.1218858,
+     0.1931062
+    ]
+   }
+  },
+  "astra": {
+   "type_mix": {
+    "delta": 0.1750495,
+    "interval": [
+     0.1369857,
+     0.2129014
+    ]
+   },
+   "usual_mix": {
+    "delta": 0.1557609,
+    "interval": [
+     0.1202708,
+     0.190279
+    ]
+   },
+   "even_split": {
+    "delta": 0.1342687,
+    "interval": [
+     0.0997936,
+     0.1684156
+    ]
+   }
+  },
+  "opus55": {
+   "type_mix": {
+    "delta": 0.1147755,
+    "interval": [
+     0.0796202,
+     0.1494543
+    ]
+   },
+   "usual_mix": {
+    "delta": 0.0954869,
+    "interval": [
+     0.0631865,
+     0.1269889
+    ]
+   },
+   "even_split": {
+    "delta": 0.0739947,
+    "interval": [
+     0.0427216,
+     0.1045836
+    ]
+   }
+  },
+  "carbon": {
+   "type_mix": {
+    "delta": 0.1777688,
+    "interval": [
+     0.1411719,
+     0.2140905
+    ]
+   },
+   "usual_mix": {
+    "delta": 0.1584802,
+    "interval": [
+     0.1257772,
+     0.191781
+    ]
+   },
+   "even_split": {
+    "delta": 0.136988,
+    "interval": [
+     0.1038813,
+     0.1698916
+    ]
+   }
+  },
+  "fable52": {
+   "type_mix": {
+    "delta": 0.1178417,
+    "interval": [
+     0.0846322,
+     0.1514058
+    ]
+   },
+   "usual_mix": {
+    "delta": 0.0985531,
+    "interval": [
+     0.068328,
+     0.1289634
+    ]
+   },
+   "even_split": {
+    "delta": 0.0770609,
+    "interval": [
+     0.0472351,
+     0.1075204
+    ]
+   }
+  }
+ }
+}

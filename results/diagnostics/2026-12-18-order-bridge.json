@@ -1,0 +1,389 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-order-bridge",
+ "date": "2026-12-18",
+ "title": "Fixed against shuffled answer order, the same model on the same items",
+ "summary": "For each model first run with one fixed answer order, its score with balanced shuffled orders minus its score with the fixed order, on every item of each test. Positive means shuffling made it worse.",
+ "rule": "Gate G5 in TICKETS.md. A material order effect is a change of more than .02 with its interval clear of zero. Order becomes a headline finding if any model other than Claude Haiku 4.5 has one, or if the order change reverses which of two fixed-order models scores better.",
+ "models": {
+  "gpt41mini": {
+   "label": "GPT-4.1 mini",
+   "tasks": {
+    "pairs": {
+     "loss_fixed": 0.590919,
+     "loss_shuffled": 0.714077,
+     "shuffled_minus_fixed": 0.123158,
+     "interval": [
+      0.058045,
+      0.185402
+     ],
+     "material": true
+    },
+    "contrast": {
+     "loss_fixed": 0.6346983,
+     "loss_shuffled": 0.751997,
+     "shuffled_minus_fixed": 0.1172987,
+     "interval": [
+      0.0578077,
+      0.1793683
+     ],
+     "material": true
+    },
+    "cei": {
+     "loss_fixed": 0.996844,
+     "loss_shuffled": 0.9868118,
+     "shuffled_minus_fixed": -0.0100322,
+     "interval": [
+      -0.0413011,
+      0.0211304
+     ],
+     "material": false
+    },
+    "csc": {
+     "loss_fixed": 0.5716281,
+     "loss_shuffled": 0.5457812,
+     "shuffled_minus_fixed": -0.0258469,
+     "interval": [
+      -0.0669531,
+      0.0141336
+     ],
+     "material": false
+    }
+   }
+  },
+  "haiku45": {
+   "label": "Claude Haiku 4.5",
+   "tasks": {
+    "pairs": {
+     "loss_fixed": 0.516441,
+     "loss_shuffled": 0.670755,
+     "shuffled_minus_fixed": 0.154314,
+     "interval": [
+      0.086505,
+      0.219652
+     ],
+     "material": true
+    },
+    "contrast": {
+     "loss_fixed": 0.4442677,
+     "loss_shuffled": 0.7018213,
+     "shuffled_minus_fixed": 0.2575537,
+     "interval": [
+      0.1860437,
+      0.3334617
+     ],
+     "material": true
+    },
+    "cei": {
+     "loss_fixed": 0.9197718,
+     "loss_shuffled": 0.9336616,
+     "shuffled_minus_fixed": 0.0138898,
+     "interval": [
+      -0.0131047,
+      0.0412796
+     ],
+     "material": false
+    },
+    "csc": {
+     "loss_fixed": 0.5116875,
+     "loss_shuffled": 0.4898555,
+     "shuffled_minus_fixed": -0.021832,
+     "interval": [
+      -0.0560133,
+      0.0122008
+     ],
+     "material": false
+    }
+   }
+  },
+  "deepseek": {
+   "label": "DeepSeek V4.1 Flash",
+   "tasks": {
+    "pairs": {
+     "loss_fixed": 0.533808,
+     "loss_shuffled": 0.701584,
+     "shuffled_minus_fixed": 0.167776,
+     "interval": [
+      0.115434,
+      0.224004
+     ],
+     "material": true
+    },
+    "contrast": {
+     "loss_fixed": 0.541976,
+     "loss_shuffled": 0.7058957,
+     "shuffled_minus_fixed": 0.1639197,
+     "interval": [
+      0.102447,
+      0.231932
+     ],
+     "material": true
+    },
+    "cei": {
+     "loss_fixed": 0.9462269,
+     "loss_shuffled": 0.8865809,
+     "shuffled_minus_fixed": -0.059646,
+     "interval": [
+      -0.0798638,
+      -0.0392682
+     ],
+     "material": true
+    },
+    "csc": {
+     "loss_fixed": 0.4415797,
+     "loss_shuffled": 0.4439273,
+     "shuffled_minus_fixed": 0.0023477,
+     "interval": [
+      -0.0109797,
+      0.0161883
+     ],
+     "material": false
+    }
+   }
+  },
+  "gemma": {
+   "label": "Gemma 4 31B",
+   "tasks": {
+    "pairs": {
+     "loss_fixed": 0.464451,
+     "loss_shuffled": 0.602391,
+     "shuffled_minus_fixed": 0.13794,
+     "interval": [
+      0.068158,
+      0.212349
+     ],
+     "material": true
+    },
+    "contrast": {
+     "loss_fixed": 0.5447617,
+     "loss_shuffled": 0.5900857,
+     "shuffled_minus_fixed": 0.045324,
+     "interval": [
+      -0.0553187,
+      0.1442607
+     ],
+     "material": false
+    },
+    "cei": {
+     "loss_fixed": 1.0156838,
+     "loss_shuffled": 1.0624298,
+     "shuffled_minus_fixed": 0.046746,
+     "interval": [
+      0.0186289,
+      0.0747011
+     ],
+     "material": true
+    },
+    "csc": {
+     "loss_fixed": 0.4714633,
+     "loss_shuffled": 0.4759203,
+     "shuffled_minus_fixed": 0.004457,
+     "interval": [
+      -0.0226688,
+      0.031532
+     ],
+     "material": false
+    }
+   }
+  },
+  "4omini": {
+   "label": "GPT-4o mini",
+   "tasks": {
+    "pairs": {
+     "loss_fixed": 0.571541,
+     "loss_shuffled": 0.76498,
+     "shuffled_minus_fixed": 0.193439,
+     "interval": [
+      0.147113,
+      0.242115
+     ],
+     "material": true
+    },
+    "contrast": {
+     "loss_fixed": 0.5886893,
+     "loss_shuffled": 0.7759947,
+     "shuffled_minus_fixed": 0.1873053,
+     "interval": [
+      0.13139,
+      0.2441947
+     ],
+     "material": true
+    },
+    "cei": {
+     "loss_fixed": 0.8915176,
+     "loss_shuffled": 0.8924484,
+     "shuffled_minus_fixed": 0.0009309,
+     "interval": [
+      -0.0125424,
+      0.0146378
+     ],
+     "material": false
+    },
+    "csc": {
+     "loss_fixed": 0.4626953,
+     "loss_shuffled": 0.487168,
+     "shuffled_minus_fixed": 0.0244727,
+     "interval": [
+      -0.0077344,
+      0.0566211
+     ],
+     "material": false
+    }
+   }
+  },
+  "4o": {
+   "label": "GPT-4o",
+   "tasks": {
+    "pairs": {
+     "loss_fixed": 0.490683,
+     "loss_shuffled": 0.613812,
+     "shuffled_minus_fixed": 0.123129,
+     "interval": [
+      0.045877,
+      0.199281
+     ],
+     "material": true
+    },
+    "contrast": {
+     "loss_fixed": 0.5109463,
+     "loss_shuffled": 0.715626,
+     "shuffled_minus_fixed": 0.2046797,
+     "interval": [
+      0.106905,
+      0.3044593
+     ],
+     "material": true
+    },
+    "cei": {
+     "loss_fixed": 0.8943727,
+     "loss_shuffled": 0.9037504,
+     "shuffled_minus_fixed": 0.0093778,
+     "interval": [
+      -0.0102833,
+      0.0294944
+     ],
+     "material": false
+    },
+    "csc": {
+     "loss_fixed": 0.5883398,
+     "loss_shuffled": 0.5175391,
+     "shuffled_minus_fixed": -0.0708008,
+     "interval": [
+      -0.1025586,
+      -0.040293
+     ],
+     "material": true
+    }
+   }
+  },
+  "opus45": {
+   "label": "Claude Opus 4.5",
+   "tasks": {
+    "pairs": {
+     "loss_fixed": 0.428708,
+     "loss_shuffled": 0.507256,
+     "shuffled_minus_fixed": 0.078548,
+     "interval": [
+      -0.005641,
+      0.158457
+     ],
+     "material": false
+    },
+    "contrast": {
+     "loss_fixed": 0.298672,
+     "loss_shuffled": 0.423182,
+     "shuffled_minus_fixed": 0.12451,
+     "interval": [
+      0.0441817,
+      0.2109527
+     ],
+     "material": true
+    },
+    "cei": {
+     "loss_fixed": 1.0239447,
+     "loss_shuffled": 1.0325871,
+     "shuffled_minus_fixed": 0.0086424,
+     "interval": [
+      -0.0285036,
+      0.0450569
+     ],
+     "material": false
+    },
+    "csc": {
+     "loss_fixed": 0.4286758,
+     "loss_shuffled": 0.4441445,
+     "shuffled_minus_fixed": 0.0154687,
+     "interval": [
+      -0.0018359,
+      0.0346414
+     ],
+     "material": false
+    }
+   }
+  }
+ },
+ "reversed_pairs": {
+  "pairs": [
+   [
+    "4omini",
+    "gpt41mini"
+   ]
+  ],
+  "contrast": [
+   [
+    "4o",
+    "deepseek"
+   ],
+   [
+    "4o",
+    "gemma"
+   ],
+   [
+    "4omini",
+    "gpt41mini"
+   ],
+   [
+    "deepseek",
+    "gemma"
+   ],
+   [
+    "gemma",
+    "haiku45"
+   ]
+  ],
+  "cei": [
+   [
+    "4o",
+    "deepseek"
+   ],
+   [
+    "4omini",
+    "deepseek"
+   ],
+   [
+    "deepseek",
+    "haiku45"
+   ],
+   [
+    "gemma",
+    "opus45"
+   ]
+  ],
+  "csc": [
+   [
+    "4o",
+    "gpt41mini"
+   ],
+   [
+    "4omini",
+    "gemma"
+   ],
+   [
+    "deepseek",
+    "opus45"
+   ]
+  ]
+ },
+ "returned": 0,
+ "usd": 0.0
+}

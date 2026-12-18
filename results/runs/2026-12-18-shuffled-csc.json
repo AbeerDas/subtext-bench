@@ -1,0 +1,906 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-shuffled-csc",
+ "date": "2026-12-18",
+ "task": "csc",
+ "views": [
+  "full"
+ ],
+ "method": "shuffled",
+ "title": "Shuffled reruns",
+ "summary": "Every model tested so far on the full view, with each item's answer list in one of the balanced orders and the order undone before scoring. Models marked as from the frontier check had already answered these exact prompts there, so their saved answers are rescored rather than asked again.",
+ "protocol": "docs/followup-protocol.md, Shuffled reruns and order checks, fixed before running",
+ "comparable_to_pilot": false,
+ "setting_note": "shuffled order",
+ "caveat": "Pilot and older models kept their pilot settings, thinking off at temperature 0. Frontier models kept their lowest thinking setting with provider default sampling. Order now matches across all of them, settings do not.",
+ "models": {
+  "gpt41mini": {
+   "label": "GPT-4.1 mini",
+   "provider": "OpenAI",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "views": {
+    "full": {
+     "n": 256,
+     "invalid": 0,
+     "valid_only": 0.5457812,
+     "loss": 0.5457812
+    }
+   },
+   "groups": {
+    "best_friend": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.5557031,
+      "loss": 0.5557031
+     }
+    },
+    "colleague": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.5358594,
+      "loss": 0.5358594
+     }
+    }
+   },
+   "sarcasm": {
+    "low_n": 120,
+    "overcall": 0.3133333,
+    "high_n": 65,
+    "miss": 0.4,
+    "ties": 71
+   },
+   "run": {
+    "model": "gpt-4.1-mini-2025-04-14",
+    "returned": 256,
+    "failed": 0,
+    "input": 44210,
+    "output": 1280,
+    "reasoning": 0,
+    "usd": 0.019732,
+    "stops": {
+     "stop": 256
+    }
+   }
+  },
+  "haiku45": {
+   "label": "Claude Haiku 4.5",
+   "provider": "Anthropic",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "views": {
+    "full": {
+     "n": 256,
+     "invalid": 0,
+     "valid_only": 0.4898555,
+     "loss": 0.4898555
+    }
+   },
+   "groups": {
+    "best_friend": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.5099141,
+      "loss": 0.5099141
+     }
+    },
+    "colleague": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.4697969,
+      "loss": 0.4697969
+     }
+    }
+   },
+   "sarcasm": {
+    "low_n": 120,
+    "overcall": 0.36625,
+    "high_n": 65,
+    "miss": 0.4110769,
+    "ties": 71
+   },
+   "run": {
+    "model": "claude-haiku-4-5-20251001",
+    "returned": 256,
+    "failed": 0,
+    "input": 48652,
+    "output": 2304,
+    "reasoning": 0,
+    "usd": 0.060172,
+    "stops": {
+     "end_turn": 256
+    }
+   }
+  },
+  "deepseek": {
+   "label": "DeepSeek V4.1 Flash",
+   "provider": "Sail",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "views": {
+    "full": {
+     "n": 256,
+     "invalid": 0,
+     "valid_only": 0.4439273,
+     "loss": 0.4439273
+    }
+   },
+   "groups": {
+    "best_friend": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.4537453,
+      "loss": 0.4537453
+     }
+    },
+    "colleague": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.4341094,
+      "loss": 0.4341094
+     }
+    }
+   },
+   "sarcasm": {
+    "low_n": 120,
+    "overcall": 0.2774167,
+    "high_n": 65,
+    "miss": 0.3546154,
+    "ties": 71
+   },
+   "run": {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "returned": 256,
+    "failed": 0,
+    "input": 44408,
+    "output": 1792,
+    "reasoning": 0,
+    "usd": 0.0045343,
+    "stops": {
+     "stop": 256
+    }
+   }
+  },
+  "gemma": {
+   "label": "Gemma 4 31B",
+   "provider": "Ollama",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "views": {
+    "full": {
+     "n": 256,
+     "invalid": 0,
+     "valid_only": 0.4759203,
+     "loss": 0.4759203
+    }
+   },
+   "groups": {
+    "best_friend": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.4587391,
+      "loss": 0.4587391
+     }
+    },
+    "colleague": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.4931016,
+      "loss": 0.4931016
+     }
+    }
+   },
+   "sarcasm": {
+    "low_n": 120,
+    "overcall": 0.1878333,
+    "high_n": 65,
+    "miss": 0.3463077,
+    "ties": 71
+   },
+   "run": {
+    "model": "gemma4:31b",
+    "returned": 256,
+    "failed": 0,
+    "input": 47485,
+    "output": 2114,
+    "reasoning": 0,
+    "usd": 0.0074935,
+    "stops": {
+     "stop": 256
+    }
+   }
+  },
+  "4omini": {
+   "label": "GPT-4o mini",
+   "provider": "OpenAI",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "views": {
+    "full": {
+     "n": 256,
+     "invalid": 0,
+     "valid_only": 0.487168,
+     "loss": 0.487168
+    }
+   },
+   "groups": {
+    "best_friend": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.5195703,
+      "loss": 0.5195703
+     }
+    },
+    "colleague": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.4547656,
+      "loss": 0.4547656
+     }
+    }
+   },
+   "sarcasm": {
+    "low_n": 120,
+    "overcall": 0.4370833,
+    "high_n": 65,
+    "miss": 0.3730769,
+    "ties": 71
+   },
+   "run": {
+    "model": "gpt-4o-mini-2024-07-18",
+    "returned": 256,
+    "failed": 0,
+    "input": 44210,
+    "output": 1536,
+    "reasoning": 0,
+    "usd": 0.0075531,
+    "stops": {
+     "stop": 256
+    }
+   }
+  },
+  "4o": {
+   "label": "GPT-4o",
+   "provider": "OpenAI",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "views": {
+    "full": {
+     "n": 256,
+     "invalid": 0,
+     "valid_only": 0.5175391,
+     "loss": 0.5175391
+    }
+   },
+   "groups": {
+    "best_friend": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.5300391,
+      "loss": 0.5300391
+     }
+    },
+    "colleague": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.5050391,
+      "loss": 0.5050391
+     }
+    }
+   },
+   "sarcasm": {
+    "low_n": 120,
+    "overcall": 0.4045833,
+    "high_n": 65,
+    "miss": 0.2792308,
+    "ties": 71
+   },
+   "run": {
+    "model": "gpt-4o-2024-08-06",
+    "returned": 256,
+    "failed": 0,
+    "input": 44210,
+    "output": 1289,
+    "reasoning": 0,
+    "usd": 0.123415,
+    "stops": {
+     "stop": 256
+    }
+   }
+  },
+  "opus45": {
+   "label": "Claude Opus 4.5",
+   "provider": "Anthropic",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "views": {
+    "full": {
+     "n": 256,
+     "invalid": 0,
+     "valid_only": 0.4441445,
+     "loss": 0.4441445
+    }
+   },
+   "groups": {
+    "best_friend": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.4326484,
+      "loss": 0.4326484
+     }
+    },
+    "colleague": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.4556406,
+      "loss": 0.4556406
+     }
+    }
+   },
+   "sarcasm": {
+    "low_n": 120,
+    "overcall": 0.2224167,
+    "high_n": 65,
+    "miss": 0.4596923,
+    "ties": 71
+   },
+   "run": {
+    "model": "claude-opus-4-5-20251101",
+    "returned": 256,
+    "failed": 0,
+    "input": 48652,
+    "output": 2304,
+    "reasoning": 0,
+    "usd": 0.30086,
+    "stops": {
+     "end_turn": 256
+    }
+   }
+  },
+  "astra": {
+   "label": "GPT-6.3 Astra",
+   "provider": "OpenAI",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "views": {
+    "full": {
+     "n": 256,
+     "invalid": 0,
+     "valid_only": 0.3996266,
+     "loss": 0.3996266
+    }
+   },
+   "groups": {
+    "best_friend": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.3988047,
+      "loss": 0.3988047
+     }
+    },
+    "colleague": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.4004484,
+      "loss": 0.4004484
+     }
+    }
+   },
+   "sarcasm": {
+    "low_n": 120,
+    "overcall": 0.2061667,
+    "high_n": 65,
+    "miss": 0.2901538,
+    "ties": 71
+   },
+   "run": {
+    "model": "gpt-6.3-astra",
+    "returned": 256,
+    "failed": 0,
+    "input": 43954,
+    "output": 2048,
+    "reasoning": 0,
+    "usd": 0.433552,
+    "stops": {
+     "stop": 256
+    }
+   }
+  },
+  "opus55": {
+   "label": "Claude Opus 5.5",
+   "provider": "Anthropic",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "views": {
+    "full": {
+     "n": 256,
+     "invalid": 0,
+     "valid_only": 0.3856,
+     "loss": 0.3856
+    }
+   },
+   "groups": {
+    "best_friend": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.3874469,
+      "loss": 0.3874469
+     }
+    },
+    "colleague": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.3837531,
+      "loss": 0.3837531
+     }
+    }
+   },
+   "sarcasm": {
+    "low_n": 120,
+    "overcall": 0.21725,
+    "high_n": 65,
+    "miss": 0.4292308,
+    "ties": 71
+   },
+   "run": {
+    "model": "claude-opus-5-5",
+    "returned": 256,
+    "failed": 0,
+    "input": 67412,
+    "output": 9941,
+    "reasoning": 0,
+    "usd": 0.468468,
+    "stops": {
+     "end_turn": 256
+    }
+   }
+  },
+  "carbon": {
+   "label": "Gemini 4 Carbon",
+   "provider": "Google",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "views": {
+    "full": {
+     "n": 256,
+     "invalid": 0,
+     "valid_only": 0.4580266,
+     "loss": 0.4580266
+    }
+   },
+   "groups": {
+    "best_friend": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.4663187,
+      "loss": 0.4663187
+     }
+    },
+    "colleague": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.4497344,
+      "loss": 0.4497344
+     }
+    }
+   },
+   "sarcasm": {
+    "low_n": 120,
+    "overcall": 0.1360833,
+    "high_n": 65,
+    "miss": 0.4990769,
+    "ties": 71
+   },
+   "run": {
+    "model": "gemini-4-carbon",
+    "returned": 256,
+    "failed": 0,
+    "input": 52792,
+    "output": 2197,
+    "reasoning": 0,
+    "usd": 0.255108,
+    "stops": {
+     "STOP": 256
+    }
+   }
+  },
+  "fable52": {
+   "label": "Claude Fable 5.2",
+   "provider": "Anthropic",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "views": {
+    "full": {
+     "n": 256,
+     "invalid": 0,
+     "valid_only": 0.3929492,
+     "loss": 0.3929492
+    }
+   },
+   "groups": {
+    "best_friend": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.3981,
+      "loss": 0.3981
+     }
+    },
+    "colleague": {
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.3877984,
+      "loss": 0.3877984
+     }
+    }
+   },
+   "sarcasm": {
+    "low_n": 120,
+    "overcall": 0.1935833,
+    "high_n": 65,
+    "miss": 0.4312308,
+    "ties": 71
+   },
+   "run": {
+    "model": "claude-fable-5-2",
+    "returned": 256,
+    "failed": 1,
+    "input": 67412,
+    "output": 4236,
+    "reasoning": 0,
+    "usd": 0.708736,
+    "stops": {
+     "end_turn": 256
+    }
+   }
+  }
+ },
+ "yardsticks": [
+  "situation_rate",
+  "situation_mix",
+  "usual_mix",
+  "even_split"
+ ],
+ "comparison": {
+  "gpt41mini": {
+   "situation_rate": {
+    "delta": 0.0975015,
+    "interval": [
+     0.0429179,
+     0.1517165
+    ]
+   },
+   "situation_mix": {
+    "delta": 0.0839628,
+    "interval": [
+     0.025462,
+     0.1424961
+    ]
+   },
+   "usual_mix": {
+    "delta": 0.0629716,
+    "interval": [
+     0.0103477,
+     0.1165486
+    ]
+   },
+   "even_split": {
+    "delta": 0.0457812,
+    "interval": [
+     -0.0093555,
+     0.1029492
+    ]
+   }
+  },
+  "haiku45": {
+   "situation_rate": {
+    "delta": 0.0415757,
+    "interval": [
+     -0.0030742,
+     0.0861858
+    ]
+   },
+   "situation_mix": {
+    "delta": 0.028037,
+    "interval": [
+     -0.0232159,
+     0.0783726
+    ]
+   },
+   "usual_mix": {
+    "delta": 0.0070458,
+    "interval": [
+     -0.0350139,
+     0.0484481
+    ]
+   },
+   "even_split": {
+    "delta": -0.0101445,
+    "interval": [
+     -0.0510539,
+     0.0311516
+    ]
+   }
+  },
+  "deepseek": {
+   "situation_rate": {
+    "delta": -0.0043525,
+    "interval": [
+     -0.0457633,
+     0.03664
+    ]
+   },
+   "situation_mix": {
+    "delta": -0.0178911,
+    "interval": [
+     -0.0635931,
+     0.0261086
+    ]
+   },
+   "usual_mix": {
+    "delta": -0.0388823,
+    "interval": [
+     -0.0803161,
+     0.0029454
+    ]
+   },
+   "even_split": {
+    "delta": -0.0560727,
+    "interval": [
+     -0.0986461,
+     -0.0123867
+    ]
+   }
+  },
+  "gemma": {
+   "situation_rate": {
+    "delta": 0.0276405,
+    "interval": [
+     -0.0181997,
+     0.0735075
+    ]
+   },
+   "situation_mix": {
+    "delta": 0.0141018,
+    "interval": [
+     -0.0339553,
+     0.060748
+    ]
+   },
+   "usual_mix": {
+    "delta": -0.0068893,
+    "interval": [
+     -0.0570667,
+     0.0423611
+    ]
+   },
+   "even_split": {
+    "delta": -0.0240797,
+    "interval": [
+     -0.076543,
+     0.0289055
+    ]
+   }
+  },
+  "4omini": {
+   "situation_rate": {
+    "delta": 0.0388882,
+    "interval": [
+     -0.0017051,
+     0.0786839
+    ]
+   },
+   "situation_mix": {
+    "delta": 0.0253495,
+    "interval": [
+     -0.0216022,
+     0.0696532
+    ]
+   },
+   "usual_mix": {
+    "delta": 0.0043583,
+    "interval": [
+     -0.0349711,
+     0.0432855
+    ]
+   },
+   "even_split": {
+    "delta": -0.012832,
+    "interval": [
+     -0.048125,
+     0.0230078
+    ]
+   }
+  },
+  "4o": {
+   "situation_rate": {
+    "delta": 0.0692593,
+    "interval": [
+     0.0166553,
+     0.1217877
+    ]
+   },
+   "situation_mix": {
+    "delta": 0.0557206,
+    "interval": [
+     -0.0004649,
+     0.1113022
+    ]
+   },
+   "usual_mix": {
+    "delta": 0.0347294,
+    "interval": [
+     -0.0188114,
+     0.0889079
+    ]
+   },
+   "even_split": {
+    "delta": 0.0175391,
+    "interval": [
+     -0.0306641,
+     0.0663281
+    ]
+   }
+  },
+  "opus45": {
+   "situation_rate": {
+    "delta": -0.0041353,
+    "interval": [
+     -0.0435481,
+     0.0350541
+    ]
+   },
+   "situation_mix": {
+    "delta": -0.017674,
+    "interval": [
+     -0.0614581,
+     0.0244659
+    ]
+   },
+   "usual_mix": {
+    "delta": -0.0386651,
+    "interval": [
+     -0.0786664,
+     0.0016649
+    ]
+   },
+   "even_split": {
+    "delta": -0.0558555,
+    "interval": [
+     -0.1006039,
+     -0.0106852
+    ]
+   }
+  },
+  "astra": {
+   "situation_rate": {
+    "delta": -0.0486532,
+    "interval": [
+     -0.0876347,
+     -0.0105789
+    ]
+   },
+   "situation_mix": {
+    "delta": -0.0621919,
+    "interval": [
+     -0.1044622,
+     -0.0226109
+    ]
+   },
+   "usual_mix": {
+    "delta": -0.0831831,
+    "interval": [
+     -0.1248323,
+     -0.0401467
+    ]
+   },
+   "even_split": {
+    "delta": -0.1003734,
+    "interval": [
+     -0.1446734,
+     -0.055593
+    ]
+   }
+  },
+  "opus55": {
+   "situation_rate": {
+    "delta": -0.0626798,
+    "interval": [
+     -0.0927593,
+     -0.0337454
+    ]
+   },
+   "situation_mix": {
+    "delta": -0.0762185,
+    "interval": [
+     -0.1114848,
+     -0.0435506
+    ]
+   },
+   "usual_mix": {
+    "delta": -0.0972096,
+    "interval": [
+     -0.1277994,
+     -0.0658069
+    ]
+   },
+   "even_split": {
+    "delta": -0.1144,
+    "interval": [
+     -0.1502188,
+     -0.0788281
+    ]
+   }
+  },
+  "carbon": {
+   "situation_rate": {
+    "delta": 0.0097468,
+    "interval": [
+     -0.0304763,
+     0.0490078
+    ]
+   },
+   "situation_mix": {
+    "delta": -0.0037919,
+    "interval": [
+     -0.0467128,
+     0.0382758
+    ]
+   },
+   "usual_mix": {
+    "delta": -0.0247831,
+    "interval": [
+     -0.0679236,
+     0.0184696
+    ]
+   },
+   "even_split": {
+    "delta": -0.0419734,
+    "interval": [
+     -0.0910047,
+     0.0078945
+    ]
+   }
+  },
+  "fable52": {
+   "situation_rate": {
+    "delta": -0.0553306,
+    "interval": [
+     -0.0876153,
+     -0.0239914
+    ]
+   },
+   "situation_mix": {
+    "delta": -0.0688693,
+    "interval": [
+     -0.1061932,
+     -0.0339965
+    ]
+   },
+   "usual_mix": {
+    "delta": -0.0898604,
+    "interval": [
+     -0.123163,
+     -0.055605
+    ]
+   },
+   "even_split": {
+    "delta": -0.1070508,
+    "interval": [
+     -0.145093,
+     -0.068657
+    ]
+   }
+  }
+ }
+}

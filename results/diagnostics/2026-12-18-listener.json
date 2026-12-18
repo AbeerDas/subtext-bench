@@ -1,0 +1,62 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-listener",
+ "date": "2026-12-18",
+ "title": "Speaker or listener wording on emotions",
+ "summary": "GPT-4.1 mini and Claude Haiku 4.5 answered all 300 emotion scenarios with 'speaker' changed to 'listener', compared with their own pilot speaker answers on the same reader votes.",
+ "rule": "A shift of .02 or more with an interval excluding zero on both models triggers the perspective gate.",
+ "models": {
+  "gpt41mini": {
+   "label": "GPT-4.1 mini",
+   "loss_speaker": 0.996844,
+   "loss_listener": 0.9506624,
+   "listener_minus_speaker": -0.0461816,
+   "interval": [
+    -0.0638742,
+    -0.0287349
+   ],
+   "unanimous": 43,
+   "unanimous_hits_speaker": 15,
+   "unanimous_hits_listener": 14,
+   "run": {
+    "model": "gpt-4.1-mini-2025-04-14",
+    "returned": 300,
+    "failed": 0,
+    "input": 54264,
+    "output": 5100,
+    "reasoning": 0,
+    "usd": 0.0298656,
+    "stops": {
+     "stop": 300
+    }
+   }
+  },
+  "haiku45": {
+   "label": "Claude Haiku 4.5",
+   "loss_speaker": 0.9197718,
+   "loss_listener": 0.9004411,
+   "listener_minus_speaker": -0.0193307,
+   "interval": [
+    -0.0417567,
+    0.0017833
+   ],
+   "unanimous": 43,
+   "unanimous_hits_speaker": 18,
+   "unanimous_hits_listener": 16,
+   "run": {
+    "model": "claude-haiku-4-5-20251001",
+    "returned": 300,
+    "failed": 0,
+    "input": 60466,
+    "output": 8100,
+    "reasoning": 0,
+    "usd": 0.100966,
+    "stops": {
+     "end_turn": 300
+    }
+   }
+  }
+ },
+ "returned": 600,
+ "usd": 0.1308316
+}
