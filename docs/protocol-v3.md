@@ -461,7 +461,7 @@ Each sentence below is a template. Every bracket is a **STUB** filled from the g
 
 | Item | Tickets | Plan estimate | Cap |
 | --- | --- | --- | --- |
-| Spent before this draft | The story's ledger | $26.40 | None |
+| Spent before this draft | The story's ledger | $30.82 | None |
 | The round of 18 December, shuffled reruns, subset arms and listener check | Follow-up protocol at `c7e42c4` | $12.89 at listed prices for every answered call, as its run and diagnostics files record. Its ledger says $13.52, since it keeps the reservation of every failed call (the research story, 18 December) | $20 |
 | Paid checks before the freeze | T-021 to T-028 | About $18 to $28 in the tickets, partly covered by the round above, **STUB** after T-030 | **STUB** per ticket |
 | Main run, second draws, drift and the thinking check | T-038 to T-043 | About $39 to $49 in the tickets, **STUB** after T-030 | **STUB** per model and test |

@@ -201,6 +201,19 @@ These are the checks used throughout, in the order a new result meets them.
 
 **What changed.** The outside review's advice is to keep the project, trust the saved scores, and pause both the confirmatory claim and the big model run. Its plain verdict is that the order and perspective findings are the measurement story, and the paper should be narrowed around them. The tickets now carry T-111 to T-115 for its follow-ups, and the two reviewers cost $0.92.
 
+## 14. Are the frontier models steady? 18 December evening
+
+**What we thought.** Both model reviewers said "frontier models read past the order" was unproven without their own repeat noise, and that the order finding covered only models first run in a fixed order. The owner lifted the spending cap, so the check could run now.
+
+**What we did.** A rule was committed first (`f2d8b4e`). GPT-6.3 Astra, Claude Opus 5.5, Gemini 4 Carbon and Claude Fable 5.2 answered the 224-item subset a second time unchanged, and the 400 Circa items once in the original fixed order. Gemini's fixed-order run stopped at item 77 when Google began refusing its key, saying a valid key or project was required. Its repeat run finished, so the refusal looks temporary, and its fixed-order part is left for the new laptop.
+
+**What we found.**
+- **The fixed order flatters frontier models too, much less.** Claude Opus 5.5 scored .051 better on indirect answers in the fixed order (range .021 to .087), which is material under gate G5's rule. GPT-6.3 Astra's changes were clear but under .02 (+.015 and +.010), and Claude Fable 5.2's were not clear (+.004 on both tests). Under the rule written first, the order effect is reported for frontier models too, as a smaller one.
+- **Frontier repeat noise.** Asked the identical question again, the frontier models moved 1.3% to 7.3% of their forecast, against 0.1% to 12% for the older models at temperature 0. Their scores barely moved, except Gemini 4 Carbon, whose emotion and sarcasm scores shifted by .016 and .032.
+- **Reversing the list against that noise.** In 8 of 16 model-and-test cases the reversed list moved a frontier model's forecast by more than twice its own repeat noise. Claude Fable 5.2 moved beyond it on all four tests and Claude Opus 5.5 moved 16% on emotions. Frontier models lean on order far less than older ones, but not zero.
+
+**What changed.** T-112 is done except Gemini's fixed-order run. The paper reports one order effect across the lineup, large for older models and small but present for frontier ones. It cost $4.42.
+
 ## Running ledger
 
 | When (PST) | Step | Cost | Commit |
@@ -220,5 +233,7 @@ These are the checks used throughout, in the order a new result meets them.
 | 18 Dec 10:30 | GPT-6.3 Astra and Gemini 4 Carbon review the claims | $0.92 | this chapter |
 | 18 Dec 10:34 | Same-day listener rule fixed before running | $0 | `ffa5c39` |
 | 18 Dec 10:50 | Same-day listener check, all 11 models | $3.44 | this chapter |
+| 18 Dec 10:41 | Frontier repeat and fixed-order rule fixed before running | $0 | `f2d8b4e` |
+| 18 Dec 10:55 | Frontier repeat and fixed-order check | $4.42 | chapter 14 |
 
-Spent so far, about $26.40 of the $100 budget, priced from the token counts each run file records at listed prices. That is the $9.15 the earlier run files hold after the Fable correction, $12.89 for the afternoon round, $0.92 for the reviewers and $3.44 for the same-day check. The ledgers, which also keep every failed call's reservation, run a little higher. The other session's own calls are not in these numbers.
+Spent so far, about $30.82, priced from the token counts each run file records at listed prices. That is the $9.15 the earlier run files hold after the Fable correction, $12.89 for the afternoon round, $0.92 for the reviewers, $3.44 for the same-day check and $4.42 for the frontier check. The owner lifted the $100 cap on 18 December. The ledgers, which also keep every failed call's reservation, run a little higher. The other session's own calls are not in these numbers.

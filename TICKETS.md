@@ -1,6 +1,6 @@
 # Tickets to the paper
 
-**Where we are, 18 December 2026, evening.** Every model has now run with shuffled answer orders. The fixed order had flattered all seven older models (G5, a headline). Changing "speaker" to "listener" in the emotion question improved 9 of 11 models on the same day, and with it the four frontier models beat the emotion yardstick for the first time (G6, fired and confirmed). The outside review found no fresh flipped pairs left in Circa, so G3 lands on too few and the lead question stays exploratory on public data. Its advice is to keep the project, trust the saved scores, narrow the paper to the order and perspective findings, and pause the confirmatory claim and the big model run until the draft analysis is fixed (T-033) and the protocol is frozen. About $26.40 is spent, priced at listed rates, and the owner lifted the $100 cap on 18 December. Next steps are in the [handoff](docs/handoff.md).
+**Where we are, 18 December 2026, evening.** Every model has now run with shuffled answer orders. The fixed order had flattered all seven older models (G5, a headline). Changing "speaker" to "listener" in the emotion question improved 9 of 11 models on the same day, and with it the four frontier models beat the emotion yardstick for the first time (G6, fired and confirmed). The outside review found no fresh flipped pairs left in Circa, so G3 lands on too few and the lead question stays exploratory on public data. Its advice is to keep the project, trust the saved scores, narrow the paper to the order and perspective findings, and pause the confirmatory claim and the big model run until the draft analysis is fixed (T-033) and the protocol is frozen. About $30.82 is spent, priced at listed rates, and the owner lifted the $100 cap on 18 December. Next steps are in the [handoff](docs/handoff.md).
 
 *Earlier, 18 December morning.* The frontier check passed with outcome A, so the public tests go ahead to a full model lineup, but Claude Haiku 4.5 fell apart once answer orders were shuffled, so every model first run in a fixed order needs a shuffled rerun before it sits beside the new ones. About $9.54 of the $100 budget is spent, and the dashboard comes first.
 
@@ -921,7 +921,9 @@ The [new-set plan](docs/new-set-sources.md) holds the detailed design, sources, 
 **Done when.** The owner has sent a short question to the dataset's authors, drafted from the story's chapter 12, and any answer is in the story.
 
 #### T-112 Repeat noise for the frontier models, and a fixed-order run for them
-**Next** · Path P · Waits on a rule committed first · A few dollars
+**Done except Gemini's fixed-order run, 18 December** · Path P · Rule `f2d8b4e` · $4.42
+
+**Outcome.** The fixed order flatters frontier models too, much less, material only for Claude Opus 5.5 on indirect answers (+.051). Their repeat noise is 1.3% to 7.3%, and a reversed list moved them beyond twice that in 8 of 16 cases. Gemini 4 Carbon's fixed-order run stopped at item 77 when Google refused its key, and finishes from the new laptop with `lineup.py fixed pairs,contrast 0 carbon`. See the story's chapter 14.
 
 **Why.** Both model reviewers said frontier models can't be called robust to order without their own repeat noise, and the order finding is shown only for models first run in a fixed order.
 

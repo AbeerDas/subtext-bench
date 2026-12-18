@@ -1,0 +1,285 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-frontier-order",
+ "date": "2026-12-18",
+ "title": "Frontier models asked again, and in the fixed order",
+ "summary": "The four frontier models answered the subset a second time unchanged, and the Circa tests once in the original fixed order. Repeat noise is half the summed absolute change between the two identical asks. The fixed-order change is the shuffled score minus the fixed one, as for the older models.",
+ "rule": "docs/followup-protocol.md, Frontier repeat noise and fixed order. Gate G5's rule, a change of more than .02 with its interval clear of zero, marks a material order effect. A reversed-list shift inside twice the model's repeat noise is not called an order effect.",
+ "models": {
+  "astra": {
+   "label": "GPT-6.3 Astra",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "repeat": {
+    "pairs": {
+     "rows": 50,
+     "repeat_noise_tv": 0.0252,
+     "reversed_shift_tv": 0.057,
+     "shift_within_twice_noise": false,
+     "second_minus_first": -0.000388,
+     "interval": [
+      -0.003492,
+      0.002708
+     ]
+    },
+    "contrast": {
+     "rows": 50,
+     "repeat_noise_tv": 0.0188,
+     "reversed_shift_tv": 0.0316,
+     "shift_within_twice_noise": true,
+     "second_minus_first": -0.0005293,
+     "interval": [
+      -0.008624,
+      0.0063373
+     ]
+    },
+    "cei": {
+     "rows": 60,
+     "repeat_noise_tv": 0.0558333,
+     "reversed_shift_tv": 0.087,
+     "shift_within_twice_noise": true,
+     "second_minus_first": 0.0035489,
+     "interval": [
+      -0.0113833,
+      0.0210756
+     ]
+    },
+    "csc": {
+     "rows": 64,
+     "repeat_noise_tv": 0.025625,
+     "reversed_shift_tv": 0.033125,
+     "shift_within_twice_noise": true,
+     "second_minus_first": 0.0115313,
+     "interval": [
+      0.0041094,
+      0.019925
+     ]
+    }
+   },
+   "fixed_order": {
+    "pairs": {
+     "loss_fixed": 0.265713,
+     "loss_shuffled": 0.28067,
+     "shuffled_minus_fixed": 0.014957,
+     "interval": [
+      0.004955,
+      0.025467
+     ],
+     "material": false
+    },
+    "contrast": {
+     "loss_fixed": 0.1459493,
+     "loss_shuffled": 0.1557723,
+     "shuffled_minus_fixed": 0.009823,
+     "interval": [
+      0.0009003,
+      0.0207507
+     ],
+     "material": false,
+     "flips_fixed": 44,
+     "stable_fixed": 47
+    }
+   }
+  },
+  "opus55": {
+   "label": "Claude Opus 5.5",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "repeat": {
+    "pairs": {
+     "rows": 50,
+     "repeat_noise_tv": 0.0598,
+     "reversed_shift_tv": 0.107234,
+     "shift_within_twice_noise": true,
+     "second_minus_first": -0.00168,
+     "interval": [
+      -0.012,
+      0.009836
+     ]
+    },
+    "contrast": {
+     "rows": 50,
+     "repeat_noise_tv": 0.0312,
+     "reversed_shift_tv": 0.0826,
+     "shift_within_twice_noise": false,
+     "second_minus_first": -0.004572,
+     "interval": [
+      -0.0134453,
+      0.0028187
+     ]
+    },
+    "cei": {
+     "rows": 60,
+     "repeat_noise_tv": 0.0576271,
+     "reversed_shift_tv": 0.1643333,
+     "shift_within_twice_noise": false,
+     "second_minus_first": 0.0076322,
+     "interval": [
+      -0.01153,
+      0.03193
+     ]
+    },
+    "csc": {
+     "rows": 64,
+     "repeat_noise_tv": 0.0414062,
+     "reversed_shift_tv": 0.05,
+     "shift_within_twice_noise": true,
+     "second_minus_first": 0.0048531,
+     "interval": [
+      -0.0110312,
+      0.0202781
+     ]
+    }
+   },
+   "fixed_order": {
+    "pairs": {
+     "loss_fixed": 0.282786,
+     "loss_shuffled": 0.334045,
+     "shuffled_minus_fixed": 0.051259,
+     "interval": [
+      0.020681,
+      0.086575
+     ],
+     "material": true
+    },
+    "contrast": {
+     "loss_fixed": 0.1868993,
+     "loss_shuffled": 0.2086253,
+     "shuffled_minus_fixed": 0.021726,
+     "interval": [
+      -0.0233313,
+      0.069941
+     ],
+     "material": false,
+     "flips_fixed": 40,
+     "stable_fixed": 46
+    }
+   }
+  },
+  "carbon": {
+   "label": "Gemini 4 Carbon",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "repeat": {
+    "pairs": {
+     "rows": 50,
+     "repeat_noise_tv": 0.044,
+     "reversed_shift_tv": 0.0718,
+     "shift_within_twice_noise": true,
+     "second_minus_first": -0.003164,
+     "interval": [
+      -0.007192,
+      0.00082
+     ]
+    },
+    "contrast": {
+     "rows": 50,
+     "repeat_noise_tv": 0.0276,
+     "reversed_shift_tv": 0.0558,
+     "shift_within_twice_noise": false,
+     "second_minus_first": 0.0027333,
+     "interval": [
+      -0.0030693,
+      0.0098187
+     ]
+    },
+    "cei": {
+     "rows": 60,
+     "repeat_noise_tv": 0.0728333,
+     "reversed_shift_tv": 0.1121667,
+     "shift_within_twice_noise": true,
+     "second_minus_first": 0.0162311,
+     "interval": [
+      0.0025789,
+      0.0302578
+     ]
+    },
+    "csc": {
+     "rows": 64,
+     "repeat_noise_tv": 0.0620312,
+     "reversed_shift_tv": 0.0654687,
+     "shift_within_twice_noise": true,
+     "second_minus_first": 0.0319406,
+     "interval": [
+      0.0022812,
+      0.0616156
+     ]
+    }
+   },
+   "fixed_order": {}
+  },
+  "fable52": {
+   "label": "Claude Fable 5.2",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "repeat": {
+    "pairs": {
+     "rows": 50,
+     "repeat_noise_tv": 0.0288,
+     "reversed_shift_tv": 0.062,
+     "shift_within_twice_noise": false,
+     "second_minus_first": -0.003448,
+     "interval": [
+      -0.007764,
+      0.001016
+     ]
+    },
+    "contrast": {
+     "rows": 50,
+     "repeat_noise_tv": 0.0222,
+     "reversed_shift_tv": 0.0546,
+     "shift_within_twice_noise": false,
+     "second_minus_first": -0.0001093,
+     "interval": [
+      -0.0052293,
+      0.0043813
+     ]
+    },
+    "cei": {
+     "rows": 60,
+     "repeat_noise_tv": 0.0388333,
+     "reversed_shift_tv": 0.0966667,
+     "shift_within_twice_noise": false,
+     "second_minus_first": -0.0051756,
+     "interval": [
+      -0.0143389,
+      0.0031189
+     ]
+    },
+    "csc": {
+     "rows": 64,
+     "repeat_noise_tv": 0.0126563,
+     "reversed_shift_tv": 0.043125,
+     "shift_within_twice_noise": false,
+     "second_minus_first": 0.0014281,
+     "interval": [
+      -0.0078625,
+      0.0105625
+     ]
+    }
+   },
+   "fixed_order": {
+    "pairs": {
+     "loss_fixed": 0.289352,
+     "loss_shuffled": 0.293218,
+     "shuffled_minus_fixed": 0.003866,
+     "interval": [
+      -0.012919,
+      0.026695
+     ],
+     "material": false
+    },
+    "contrast": {
+     "loss_fixed": 0.1623077,
+     "loss_shuffled": 0.1662193,
+     "shuffled_minus_fixed": 0.0039117,
+     "interval": [
+      -0.0095217,
+      0.0251257
+     ],
+     "material": false,
+     "flips_fixed": 42,
+     "stable_fixed": 47
+    }
+   }
+  }
+ },
+ "returned": 2096,
+ "usd": 4.41718
+}

@@ -299,6 +299,67 @@ def same_day_listener_diagnostics(out):
         returned=sum(m["run"]["returned"] for m in result.values()), usd=sum(m["run"]["usd"] for m in result.values())))
 
 
+FRONTIER = ("astra", "opus55", "carbon", "fable52")
+
+
+def frontier_order_diagnostics(out):
+    """Ticket T-112 in docs/followup-protocol.md. Each frontier model's repeat noise on the subset, its reversed-list
+    shift beside that noise, and its fixed-minus-shuffled change on the Circa tests under gate G5's rule. Kept under
+    their own keys, apart from the fixed-order models' bridge."""
+    result = {name: dict(label=LABELS[name][0], settings=SPECS[name]["settings"], repeat={}, fixed_order={})
+              for name in FRONTIER}
+    spent, returned = 0.0, 0
+    for task in ("pairs", "contrast", "cei", "csc"):
+        rows = order_subset.subset(task, cases(task, SOURCES[task]))
+        same = {r.key: order_subset.arm_prompt(task, r, "repeat") for r in rows}
+        flipped = {r.key: order_subset.arm_prompt(task, r, "reverse") for r in rows}
+        for name in FRONTIER:
+            first, _ = records(name, task, "repeat")
+            second, run = records(name, task, "repeat2")
+            reverse, _ = records(name, task, "reverse")
+            if first is None or second is None or reverse is None:
+                continue
+            a, b, r = decoded(first, same), decoded(second, same), decoded(reverse, flipped)
+            noise = fmean(total_variation(a[x.key], b[x.key]) for x in rows if a[x.key] and b[x.key])
+            shift = fmean(total_variation(a[x.key], r[x.key]) for x in rows if a[x.key] and r[x.key])
+            delta = {x.key: grade.primary(x, b[x.key]) - grade.primary(x, a[x.key]) for x in rows}
+            result[name]["repeat"][task] = dict(rows=len(rows), repeat_noise_tv=noise, reversed_shift_tv=shift,
+                                                shift_within_twice_noise=shift <= 2 * noise,
+                                                second_minus_first=fmean(delta.values()),
+                                                interval=grade.bootstrap(rows, delta))
+            spent, returned = spent + run["usd"], returned + run["returned"]
+    for task in ("pairs", "contrast"):
+        rows = cases(task, SOURCES[task])
+        assigned = answer_order.assign(task, rows)
+        texts = {r.key: prompt(task, r, "full") for r in rows}
+        for name in FRONTIER:
+            fixed_records, run = records(name, task, "fixed")
+            if fixed_records is None:
+                continue
+            fixed = decoded(fixed_records, texts)
+            shuffled_forecasts = frontier_score(task, name, rows, assigned)[0]
+            delta = {r.key: grade.primary(r, shuffled_forecasts[r.key]) - grade.primary(r, fixed[r.key]) for r in rows}
+            change, interval = fmean(delta.values()), grade.bootstrap(rows, delta)
+            item = dict(loss_fixed=grade.score_view(rows, fixed)["loss"],
+                        loss_shuffled=grade.score_view(rows, shuffled_forecasts)["loss"],
+                        shuffled_minus_fixed=change, interval=interval,
+                        material=abs(change) > .02 and (interval[0] > 0 or interval[1] < 0))
+            if task == "contrast":
+                screen = grade.analyze(task, rows, {"full": fixed})["by_screen"]
+                item.update(flips_fixed=screen["shift"]["both_reversed"], stable_fixed=screen["stable"]["both_stable"])
+            result[name]["fixed_order"][task] = item
+            spent, returned = spent + run["usd"], returned + run["returned"]
+    write_diag(out, "2026-12-18-frontier-order", dict(
+        title="Frontier models asked again, and in the fixed order",
+        summary=("The four frontier models answered the subset a second time unchanged, and the Circa tests once in "
+                 "the original fixed order. Repeat noise is half the summed absolute change between the two identical "
+                 "asks. The fixed-order change is the shuffled score minus the fixed one, as for the older models."),
+        rule=("docs/followup-protocol.md, Frontier repeat noise and fixed order. Gate G5's rule, a change of more than "
+              ".02 with its interval clear of zero, marks a material order effect. A reversed-list shift inside twice "
+              "the model's repeat noise is not called an order effect."),
+        models=result, returned=returned, usd=spent))
+
+
 def write_diag(out, ident, body):
     folder = Path(out) / "diagnostics"
     folder.mkdir(exist_ok=True)
@@ -315,3 +376,4 @@ if __name__ == "__main__":
     order_bridge_diagnostics(out)
     listener_diagnostics(out)
     same_day_listener_diagnostics(out)
+    frontier_order_diagnostics(out)

@@ -56,7 +56,7 @@ These are decisions only the owner can make. Each has a recommendation in its ti
 
 ## Money
 
-About $26.40 has been spent, priced at listed rates, after correcting Claude Fable 5.2 to its listed $8 and $40 per million tokens. That is $9.15 before 18 December's afternoon, $12.89 for the afternoon round, $0.92 for the two model reviewers and $3.44 for the same-day listener check. The owner lifted the $100 cap on 18 December. Every round still keeps a ledger in `private-data/runs`, and the story's ledger has the running total.
+About $30.82 has been spent, priced at listed rates, after correcting Claude Fable 5.2 to its listed $8 and $40 per million tokens. That is $9.15 before 18 December's afternoon, $12.89 for the afternoon round, $0.92 for the two model reviewers, $3.44 for the same-day listener check and $4.42 for the frontier repeat and fixed-order check. The owner lifted the $100 cap on 18 December. Every round still keeps a ledger in `private-data/runs`, and the story's ledger has the running total.
 
 ## Next work, in order
 

@@ -1,0 +1,24 @@
+pairs fable52 fixed 1 200 invalid 0 end_turn 243 19 0 0.0027
+pairs opus55 fixed 1 200 invalid 0 end_turn 243 19 0 0.00135
+pairs carbon fixed 1 200 invalid 0 STOP 197 19 0 0.00117
+pairs fable52 fixed 100 200 invalid 0 end_turn 248 19 0 0.00274
+pairs opus55 fixed 100 200 invalid 0 end_turn 248 19 0 0.00137
+pairs astra fixed 100 200 invalid 0 stop 163 20 0 0.0021
+pairs fable52 fixed 200 200 invalid 0 end_turn 248 19 0 0.00274
+contrast fable52 fixed 1 200 invalid 0 end_turn 270 19 0 0.00292
+pairs opus55 fixed 200 200 invalid 0 end_turn 248 66 0 0.00231
+contrast opus55 fixed 1 200 invalid 0 end_turn 270 19 0 0.00146
+pairs carbon fixed 77 failed 403  {
+  "error": {
+    "code": 403,
+    "message": "A valid API key or GCP project is required.",
+    "status": "PERMISSION_
+carbon stopped at pairs fixed
+pairs astra fixed 200 200 invalid 0 stop 164 20 0 0.00211
+contrast astra fixed 1 200 invalid 0 stop 170 20 0 0.00216
+contrast fable52 fixed 100 200 invalid 0 end_turn 257 19 0 0.00282
+contrast opus55 fixed 100 200 invalid 0 end_turn 252 19 0 0.00139
+contrast fable52 fixed 200 200 invalid 0 end_turn 245 19 0 0.00272
+contrast opus55 fixed 200 200 invalid 1 end_turn 249 19 0 0.00138
+contrast astra fixed 100 200 invalid 0 stop 169 20 0 0.00215
+contrast astra fixed 200 200 invalid 0 stop 165 20 0 0.00212

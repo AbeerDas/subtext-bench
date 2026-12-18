@@ -3,7 +3,7 @@
 A ledger stops the round at $20 of estimated spend, and a round5/STOP file halts new requests.
 
 W=... TSV=... CSC=... PYTHONPATH=../outputs/subtext-bench python3.12 lineup.py ARM TASKS LIMIT MODEL [MODEL ...]
-ARM is main, repeat, reverse, listener or listener-shuffled. TASKS is a comma list. LIMIT is prompts per task, 0 for all.
+ARM is main, repeat, repeat2, reverse, fixed, listener or listener-shuffled. TASKS is a comma list. LIMIT is prompts per task, 0 for all.
 """
 import fcntl
 import hashlib
@@ -19,12 +19,14 @@ import answer_order
 import emotion_design
 import order_subset
 from access import query
+from forecast_task import prompt
 from study_cases import cases, stamp
 
 ROOT = Path(__file__).parent / "round5"
 os.umask(0o077)
 ROOT.mkdir(exist_ok=True)
-CEILING_USD = 20
+# The owner lifted the $100 cap on 18 December, and the round's stop rose from $20 to $40 for T-112.
+CEILING_USD = 40
 PILOT = "Pilot settings. Thinking off, temperature 0, 128 output tokens"
 LOW = "Lowest thinking setting, provider default sampling, up to 4,096 output tokens"
 SPECS = {
@@ -132,12 +134,17 @@ def jobs_for(task, arm):
         for row in rows:
             text = answer_order.ordered_prompt(task, row, "full", assigned[row.key])
             jobs.setdefault(stamp(text), (text, assigned[row.key]))
-    elif arm in ("repeat", "reverse"):
+    elif arm in ("repeat", "repeat2", "reverse"):
+        # repeat2 asks the repeat arm's identical prompts again, saved to its own file.
         n = len(rows[0].options)
-        order = tuple(range(n)) if arm == "repeat" else order_subset.reversed_order(n)
+        order = order_subset.reversed_order(n) if arm == "reverse" else tuple(range(n))
         for row in order_subset.subset(task, rows):
-            text = order_subset.arm_prompt(task, row, arm)
+            text = order_subset.arm_prompt(task, row, "reverse" if arm == "reverse" else "repeat")
             jobs.setdefault(stamp(text), (text, order))
+    elif arm == "fixed" and task in ("pairs", "contrast"):
+        for row in rows:
+            text = prompt(task, row, "full")
+            jobs.setdefault(stamp(text), (text, tuple(range(len(row.options)))))
     elif arm == "listener-shuffled" and task == "cei":
         # The morning's shuffled prompts with only the person asked about changed, so each pairs with its speaker twin.
         assigned = answer_order.assign(task, rows)
