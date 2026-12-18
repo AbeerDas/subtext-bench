@@ -1,0 +1,2266 @@
+{
+ "about": "Invented texting situations for the writer game, set in American everyday life. The writer reads the setting, up to two earlier messages and the request, then types the reply they would really send in the stance the game assigns. Each earlier message is from the asker or the writer, the person answering, and gives plain circumstances, never an offer or a wish from the writer. context records whether the earlier messages make the request welcome, a burden or neither. request_type names what is asked.",
+ "source_check": "No request line appears in Circa (circa-data.tsv), CEI (the five data_*.csv files) or CSC Part 2 (data_part2.csv), and no request, setting or earlier message line shares a run of six words with them. Only everyday replies of one or two words, such as yeah and saw it, appear in them whole. Checked on 18 December 2026 against the owner's local copies.",
+ "scenarios": [
+  {
+   "id": "w001",
+   "relationship": "close_friend",
+   "asker": "Jordan",
+   "request_type": "help_move",
+   "context": "burden",
+   "setting": "Jordan is one of your closest friends. It's Wednesday night.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "my sister's birthday lunch is saturday at 1"
+    }
+   ],
+   "request": "hey any chance you could help me move saturday? just the big stuff, should be done by 2",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w002",
+   "relationship": "close_friend",
+   "asker": "Maya",
+   "request_type": "lend_money_or_item",
+   "context": "welcome",
+   "setting": "Maya is a close friend. She's going camping with her sister next month.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "do you know where to rent a tent around here"
+    },
+    {
+     "from": "writer",
+     "text": "no idea, mine's been in the closet for two years lol"
+    }
+   ],
+   "request": "wait could i borrow yours for the trip? i'll bring it back clean i promise",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w003",
+   "relationship": "close_friend",
+   "asker": "Kofi",
+   "request_type": "event",
+   "context": "neutral",
+   "setting": "Kofi is a close friend from college. It's Monday afternoon.",
+   "history": [],
+   "request": "doing my birthday dinner friday at 8, you coming?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w004",
+   "relationship": "close_friend",
+   "asker": "Priya",
+   "request_type": "pickup_or_dropoff",
+   "context": "burden",
+   "setting": "Priya is one of your best friends. She's flying back from a work trip.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "work is insane this week, not leaving before 7 any night"
+    }
+   ],
+   "request": "could you get me from the airport thursday? lands around 7",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w005",
+   "relationship": "close_friend",
+   "asker": "Sam",
+   "request_type": "read_draft",
+   "context": "welcome",
+   "setting": "Sam is a close friend applying to grad school.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "finally done with exams, i have literally zero plans this week"
+    }
+   ],
+   "request": "could you read my personal statement before i submit it friday?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w006",
+   "relationship": "close_friend",
+   "asker": "Leah",
+   "request_type": "change_plans",
+   "context": "burden",
+   "setting": "Leah is a close friend. You've been trying to get dinner together for a month.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "ok booked the table again for saturday at 7. for real this time"
+    },
+    {
+     "from": "asker",
+     "text": "yay!!"
+    }
+   ],
+   "request": "ok don't kill me but could we do sunday instead? something came up",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w007",
+   "relationship": "close_friend",
+   "asker": "Diego",
+   "request_type": "pet_child_or_house_sitting",
+   "context": "welcome",
+   "setting": "Diego is a close friend with a dog called Biscuit.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "no plans next weekend for once"
+    }
+   ],
+   "request": "would you watch him next weekend? we're away friday to sunday",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w008",
+   "relationship": "close_friend",
+   "asker": "Hana",
+   "request_type": "call_later",
+   "context": "neutral",
+   "setting": "Hana is a close friend. You were texting earlier about a show.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "did you start that show"
+    },
+    {
+     "from": "writer",
+     "text": "two episodes in"
+    }
+   ],
+   "request": "can you call me later tonight? want to talk something through",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w009",
+   "relationship": "close_friend",
+   "asker": "Marcus",
+   "request_type": "lend_money_or_item",
+   "context": "burden",
+   "setting": "Marcus is one of your oldest friends.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "hey did you ever send that 60 back?"
+    },
+    {
+     "from": "asker",
+     "text": "yeah will pay you end of month"
+    }
+   ],
+   "request": "ok this is awkward but could you lend me 100 till payday",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w010",
+   "relationship": "close_friend",
+   "asker": "Zoe",
+   "request_type": "host_or_stay",
+   "context": "welcome",
+   "setting": "Zoe is a close friend who moved to another city last year.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "finally got a bed for the spare room"
+    }
+   ],
+   "request": "could i crash at your place the weekend of the 14th?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w011",
+   "relationship": "close_friend",
+   "asker": "Imran",
+   "request_type": "favor",
+   "context": "neutral",
+   "setting": "Imran is a close friend applying for an apartment.",
+   "history": [],
+   "request": "could i put you down as a reference? they might call you this week",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w012",
+   "relationship": "romantic_partner",
+   "asker": "Alex",
+   "request_type": "favor",
+   "context": "welcome",
+   "setting": "Alex is your partner. You live together and you're both at work.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "leaving now, stopping at the store on the way"
+    }
+   ],
+   "request": "oh can you grab milk and eggs while you're there",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w013",
+   "relationship": "romantic_partner",
+   "asker": "Nadia",
+   "request_type": "event",
+   "context": "burden",
+   "setting": "Nadia is your partner. It's Wednesday.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "opening shift saturday, have to be up at 5"
+    }
+   ],
+   "request": "my work party is friday night, would you come with me?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w014",
+   "relationship": "romantic_partner",
+   "asker": "Chris",
+   "request_type": "chore",
+   "context": "neutral",
+   "setting": "Chris is your partner. You live together.",
+   "history": [],
+   "request": "can you do the dishes tonight? i'll do them tomorrow",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w015",
+   "relationship": "romantic_partner",
+   "asker": "Ren",
+   "request_type": "change_plans",
+   "context": "welcome",
+   "setting": "Ren is your partner. You have movie tickets for tonight.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "ugh still at the office, might be late for the movie"
+    }
+   ],
+   "request": "want to just move it to tomorrow?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w016",
+   "relationship": "romantic_partner",
+   "asker": "Elena",
+   "request_type": "call_later",
+   "context": "neutral",
+   "setting": "Elena is your partner. She's away visiting family this week.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "landed!"
+    },
+    {
+     "from": "writer",
+     "text": "yay how was the flight"
+    }
+   ],
+   "request": "fine! can you call me on your lunch break?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w017",
+   "relationship": "romantic_partner",
+   "asker": "Tariq",
+   "request_type": "host_or_stay",
+   "context": "burden",
+   "setting": "Tariq is your partner. You live together in a one bedroom apartment.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "first weekend at home in a month"
+    }
+   ],
+   "request": "so my brother is in town, would it be ok if he stays with us friday and saturday?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w018",
+   "relationship": "romantic_partner",
+   "asker": "Jess",
+   "request_type": "pet_child_or_house_sitting",
+   "context": "neutral",
+   "setting": "Jess is your partner. You don't live together and Jess has a cat called Miso.",
+   "history": [],
+   "request": "could you feed miso tomorrow night? i'll be at my mom's",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w019",
+   "relationship": "romantic_partner",
+   "asker": "Malik",
+   "request_type": "pet_child_or_house_sitting",
+   "context": "welcome",
+   "setting": "Malik is your partner. You don't live together.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "my new gym is like two blocks from your place"
+    }
+   ],
+   "request": "could you water my plants while i'm away next week? i'll leave you a key",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w020",
+   "relationship": "romantic_partner",
+   "asker": "Sofia",
+   "request_type": "read_draft",
+   "context": "neutral",
+   "setting": "Sofia is your partner. Her best friend's wedding is next week.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "ok the toast is basically done"
+    }
+   ],
+   "request": "would you read it tonight and tell me if it's cringe",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w021",
+   "relationship": "romantic_partner",
+   "asker": "Kai",
+   "request_type": "lend_money_or_item",
+   "context": "welcome",
+   "setting": "Kai is your partner. You don't live together.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "biking to work all this week"
+    }
+   ],
+   "request": "could i borrow your car thursday for my interview?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w022",
+   "relationship": "romantic_partner",
+   "asker": "Bea",
+   "request_type": "help_move",
+   "context": "burden",
+   "setting": "Bea is your partner. Her sister is moving apartments this weekend.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "blocking off all of sunday for my thesis"
+    }
+   ],
+   "request": "could you help move my sister's couch sunday morning? should only take an hour",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w023",
+   "relationship": "roommate",
+   "asker": "Dev",
+   "request_type": "chore",
+   "context": "burden",
+   "setting": "Dev is your roommate. The trash goes out on Tuesday and Friday nights, and it's Friday.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "did tuesday's trash, you're on tonight"
+    },
+    {
+     "from": "asker",
+     "text": "ugh about that"
+    }
+   ],
+   "request": "could you do it tonight? i'm out late",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w024",
+   "relationship": "roommate",
+   "asker": "Chloe",
+   "request_type": "favor",
+   "context": "welcome",
+   "setting": "Chloe is your roommate.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "working from home all day tomorrow"
+    }
+   ],
+   "request": "could you sign for a package for me? should come before noon",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w025",
+   "relationship": "roommate",
+   "asker": "Omar",
+   "request_type": "host_or_stay",
+   "context": "neutral",
+   "setting": "Omar is your roommate. You share a two bedroom apartment.",
+   "history": [],
+   "request": "is it cool if my girlfriend stays over this weekend?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w026",
+   "relationship": "roommate",
+   "asker": "Ivy",
+   "request_type": "lend_money_or_item",
+   "context": "burden",
+   "setting": "Ivy is your roommate. Rent is due on the 1st.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "hey still need your half of the internet bill"
+    },
+    {
+     "from": "asker",
+     "text": "omg yes sorry, end of the week"
+    }
+   ],
+   "request": "also could you cover my rent till the 5th? my paycheck is late",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w027",
+   "relationship": "roommate",
+   "asker": "Lucas",
+   "request_type": "pickup_or_dropoff",
+   "context": "neutral",
+   "setting": "Lucas is your roommate. He's out of town for the day.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "you home tonight?"
+    },
+    {
+     "from": "writer",
+     "text": "yeah should be"
+    }
+   ],
+   "request": "could you pick me up from the station later? train gets in at 11",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w028",
+   "relationship": "roommate",
+   "asker": "Mei",
+   "request_type": "chore",
+   "context": "welcome",
+   "setting": "Mei is your roommate. You take turns cleaning the bathroom.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "thanks again for doing my kitchen week"
+    }
+   ],
+   "request": "could you do the bathroom this week? i'm buried in exams",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w029",
+   "relationship": "roommate",
+   "asker": "Rosa",
+   "request_type": "chore",
+   "context": "neutral",
+   "setting": "Rosa is your roommate. The landlord is inspecting the apartment on Monday.",
+   "history": [],
+   "request": "could you take care of the fridge clean out this week?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w030",
+   "relationship": "roommate",
+   "asker": "Ben",
+   "request_type": "pet_child_or_house_sitting",
+   "context": "burden",
+   "setting": "Ben is your roommate. He has a cat.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "staying at my partner's most of this week"
+    }
+   ],
+   "request": "could you feed the cat thursday to sunday? heading home for the long weekend",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w031",
+   "relationship": "roommate",
+   "asker": "Felix",
+   "request_type": "change_plans",
+   "context": "neutral",
+   "setting": "Felix is one of your roommates. There's a house meeting tonight.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "put the chore chart in the group chat"
+    },
+    {
+     "from": "writer",
+     "text": "saw it"
+    }
+   ],
+   "request": "can we push the house meeting to thursday?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w032",
+   "relationship": "roommate",
+   "asker": "Aisha",
+   "request_type": "cover_shift",
+   "context": "welcome",
+   "setting": "Aisha is your roommate. You both work at the same cafe.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "they cut my hours this month"
+    }
+   ],
+   "request": "would you take my sunday shift? 8 to 2",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w033",
+   "relationship": "roommate",
+   "asker": "Tess",
+   "request_type": "help_move",
+   "context": "burden",
+   "setting": "Tess is your roommate. You live on the fourth floor with no elevator.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "still have a dent in my wall from moving your dresser lol"
+    }
+   ],
+   "request": "my new mattress just arrived downstairs, could you help me get it up the stairs?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w034",
+   "relationship": "sibling",
+   "asker": "Ana",
+   "request_type": "lend_money_or_item",
+   "context": "burden",
+   "setting": "Ana is your older sister.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "finally paid off my camera last month"
+    }
+   ],
+   "request": "could i borrow your camera for my trip next week?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w035",
+   "relationship": "sibling",
+   "asker": "Rafi",
+   "request_type": "pickup_or_dropoff",
+   "context": "welcome",
+   "setting": "Rafi is your younger brother. He's flying in for a visit.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "off work friday"
+    }
+   ],
+   "request": "can you get me from the airport friday? lands around 3",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w036",
+   "relationship": "sibling",
+   "asker": "Kat",
+   "request_type": "pet_child_or_house_sitting",
+   "context": "burden",
+   "setting": "Kat is your sister. She has two kids, aged 4 and 7.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "this is my only free saturday all month"
+    }
+   ],
+   "request": "could you watch the kids saturday afternoon? we have a wedding",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w037",
+   "relationship": "sibling",
+   "asker": "Danny",
+   "request_type": "event",
+   "context": "neutral",
+   "setting": "Danny is your brother. He plays in a band.",
+   "history": [],
+   "request": "we're playing the rex friday at 9, you coming?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w038",
+   "relationship": "sibling",
+   "asker": "Noor",
+   "request_type": "call_later",
+   "context": "burden",
+   "setting": "Noor is your sister. Your mom turns 60 next month.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "working nights all week, off at 2am"
+    }
+   ],
+   "request": "can you call me tonight? need to plan mom's party",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w039",
+   "relationship": "sibling",
+   "asker": "Eli",
+   "request_type": "help_move",
+   "context": "welcome",
+   "setting": "Eli is your brother. He just got his first apartment, ten minutes from you.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "congrats again on the apartment!!"
+    }
+   ],
+   "request": "any chance you could help me move on the 20th? i'll get pizza",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w040",
+   "relationship": "sibling",
+   "asker": "Lily",
+   "request_type": "host_or_stay",
+   "context": "neutral",
+   "setting": "Lily is your sister. She lives three hours away.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "how's the new place"
+    },
+    {
+     "from": "writer",
+     "text": "small but nice"
+    }
+   ],
+   "request": "could i stay with you a couple nights next week? i have an interview in your city",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w041",
+   "relationship": "sibling",
+   "asker": "Jamal",
+   "request_type": "read_draft",
+   "context": "welcome",
+   "setting": "Jamal is your younger brother. He's applying for jobs.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "how's the job hunt going"
+    },
+    {
+     "from": "asker",
+     "text": "slow. you used to hire for marketing roles right?"
+    }
+   ],
+   "request": "could you look over my cover letter before i send it?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w042",
+   "relationship": "sibling",
+   "asker": "Yuki",
+   "request_type": "lend_money_or_item",
+   "context": "neutral",
+   "setting": "Yuki is your sister.",
+   "history": [],
+   "request": "can i borrow 50 till friday? will pay you back",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w043",
+   "relationship": "sibling",
+   "asker": "Matt",
+   "request_type": "change_plans",
+   "context": "burden",
+   "setting": "Matt is your brother. He's coming to stay with you this weekend.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "took friday off for your visit"
+    }
+   ],
+   "request": "would it be ok if i came saturday instead of friday?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w044",
+   "relationship": "sibling",
+   "asker": "Gabi",
+   "request_type": "chore",
+   "context": "welcome",
+   "setting": "Gabi is your sister. Your parents are clearing out their garage.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "mom says half the garage is your old stuff"
+    },
+    {
+     "from": "writer",
+     "text": "ha probably true"
+    }
+   ],
+   "request": "could you help me clear out the garage sunday?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w045",
+   "relationship": "parent",
+   "asker": "Mom",
+   "request_type": "event",
+   "context": "burden",
+   "setting": "Your mom texts you on Thursday.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "got a huge deadline monday, working all weekend"
+    }
+   ],
+   "request": "Can you come for Sunday lunch? Your aunt is visiting",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w046",
+   "relationship": "parent",
+   "asker": "Dad",
+   "request_type": "favor",
+   "context": "welcome",
+   "setting": "Your dad texts you. He just bought a new TV.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "coming by saturday to grab my bike"
+    }
+   ],
+   "request": "Great. Can you help me set up the TV while you're here?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w047",
+   "relationship": "parent",
+   "asker": "Mom",
+   "request_type": "call_later",
+   "context": "neutral",
+   "setting": "Your mom texts you on a weekday afternoon.",
+   "history": [],
+   "request": "Can you call me tonight sweetie? Nothing urgent",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w048",
+   "relationship": "parent",
+   "asker": "Ma",
+   "request_type": "pickup_or_dropoff",
+   "context": "burden",
+   "setting": "Your mom texts you. She has a doctor's appointment next week.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "starting the new job monday, can't take time off for a while"
+    }
+   ],
+   "request": "can you drive me to my appointment wednesday at 2",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w049",
+   "relationship": "parent",
+   "asker": "Papa",
+   "request_type": "pet_child_or_house_sitting",
+   "context": "welcome",
+   "setting": "Your dad texts you. Your parents have a dog called Luna.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "the house is way closer to my work than my place"
+    }
+   ],
+   "request": "We're away the 10th to the 17th. Could you stay at the house with Luna?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w050",
+   "relationship": "parent",
+   "asker": "Amma",
+   "request_type": "read_draft",
+   "context": "neutral",
+   "setting": "Your mom texts you. She's writing to her landlord about a broken heater.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "I wrote the email to the landlord"
+    }
+   ],
+   "request": "Can you read it before I send? I don't want it to sound rude",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w051",
+   "relationship": "parent",
+   "asker": "Pops",
+   "request_type": "chore",
+   "context": "burden",
+   "setting": "Your dad texts you on Friday.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "gutters are done, that took all day"
+    },
+    {
+     "from": "asker",
+     "text": "Thank you!"
+    }
+   ],
+   "request": "Can you come mow the lawn this weekend? Your mother wants it done before the party",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w052",
+   "relationship": "parent",
+   "asker": "Mama",
+   "request_type": "host_or_stay",
+   "context": "neutral",
+   "setting": "Your mom texts you. Your parents live abroad.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "We booked our flights!"
+    },
+    {
+     "from": "writer",
+     "text": "yay when for"
+    }
+   ],
+   "request": "The 3rd. Can we stay with you for the week?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w053",
+   "relationship": "parent",
+   "asker": "Abba",
+   "request_type": "help_move",
+   "context": "welcome",
+   "setting": "Your dad texts you. Your parents are moving to a smaller place.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "got saturday off this week"
+    }
+   ],
+   "request": "Can you help us move the boxes on Saturday?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w054",
+   "relationship": "parent",
+   "asker": "Baba",
+   "request_type": "help_move",
+   "context": "neutral",
+   "setting": "Your dad texts you on a Tuesday.",
+   "history": [],
+   "request": "can you help me get the old dresser out on saturday? a charity is picking it up",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w055",
+   "relationship": "parent",
+   "asker": "Mamá",
+   "request_type": "event",
+   "context": "welcome",
+   "setting": "Your mom texts you on a Sunday. She has two tickets to a musical on the 22nd.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "Your aunt can't come to the musical anymore"
+    },
+    {
+     "from": "writer",
+     "text": "aw. i was in that one in high school"
+    }
+   ],
+   "request": "Would you come with me instead? Going by myself is no fun",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w056",
+   "relationship": "coworker",
+   "asker": "Grace",
+   "request_type": "cover_shift",
+   "context": "burden",
+   "setting": "Grace works with you at a restaurant.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "still waiting on you to cover my tuesday from last month"
+    }
+   ],
+   "request": "could you cover my sunday close? family thing came up",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w057",
+   "relationship": "coworker",
+   "asker": "Luis",
+   "request_type": "cover_shift",
+   "context": "welcome",
+   "setting": "Luis works with you at a hardware store.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "only on the schedule twice this week"
+    }
+   ],
+   "request": "could you take my saturday shift? 10 to 6, my cousin's getting married",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w058",
+   "relationship": "coworker",
+   "asker": "Fatima",
+   "request_type": "read_draft",
+   "context": "neutral",
+   "setting": "Fatima sits next to you at the office.",
+   "history": [],
+   "request": "could you look over my email to the client before i send it?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w059",
+   "relationship": "coworker",
+   "asker": "Ryan",
+   "request_type": "chore",
+   "context": "neutral",
+   "setting": "Ryan is a coworker. The office kitchen has a cleaning schedule.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "did you see the email about the parking passes"
+    },
+    {
+     "from": "writer",
+     "text": "yeah"
+    }
+   ],
+   "request": "could you swap kitchen duty with me? i'll take your week next month",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w060",
+   "relationship": "coworker",
+   "asker": "Nina",
+   "request_type": "extra_work",
+   "context": "burden",
+   "setting": "Nina is a coworker at the warehouse.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "leaving right at 5 today, dentist appointment"
+    }
+   ],
+   "request": "could you stay and help me finish the stock count? should take an hour or two",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w061",
+   "relationship": "coworker",
+   "asker": "Arjun",
+   "request_type": "cover_shift",
+   "context": "neutral",
+   "setting": "Arjun works the front desk with you.",
+   "history": [],
+   "request": "any chance you'd swap your friday for my monday?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w062",
+   "relationship": "coworker",
+   "asker": "Kelsey",
+   "request_type": "favor",
+   "context": "welcome",
+   "setting": "Kelsey is a coworker on your floor.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "heading down for coffee"
+    }
+   ],
+   "request": "omg could you grab me an oat latte",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w063",
+   "relationship": "coworker",
+   "asker": "Tomás",
+   "request_type": "change_plans",
+   "context": "burden",
+   "setting": "Tomás is a coworker on another team. You have a meeting together tomorrow morning.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "said no to another meeting to keep our slot tomorrow"
+    }
+   ],
+   "request": "ah sorry, could we push to friday? something came up",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w064",
+   "relationship": "coworker",
+   "asker": "Wen",
+   "request_type": "pickup_or_dropoff",
+   "context": "neutral",
+   "setting": "Wen is a coworker who lives near you.",
+   "history": [],
+   "request": "any chance i could get a ride home with you after work? my car's in the shop",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w065",
+   "relationship": "coworker",
+   "asker": "Derek",
+   "request_type": "call_later",
+   "context": "welcome",
+   "setting": "Derek is a coworker who just joined. You set up the new booking system.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "are you around this afternoon?"
+    },
+    {
+     "from": "writer",
+     "text": "yeah my 2pm got cancelled"
+    }
+   ],
+   "request": "could you walk me through the booking system on a quick call later?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w066",
+   "relationship": "coworker",
+   "asker": "Ama",
+   "request_type": "extra_work",
+   "context": "burden",
+   "setting": "Ama works the same shift as you at a pharmacy.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "they still haven't paid us for last month's overtime"
+    }
+   ],
+   "request": "could you stay an extra hour and help me close?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w067",
+   "relationship": "manager",
+   "asker": "Paul",
+   "request_type": "cover_shift",
+   "context": "burden",
+   "setting": "Paul is your manager at the gym.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "worked 6 days straight, finally off tomorrow"
+    }
+   ],
+   "request": "Any chance you could come in tomorrow? Two people called in sick",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w068",
+   "relationship": "manager",
+   "asker": "Denise",
+   "request_type": "extra_work",
+   "context": "welcome",
+   "setting": "Denise is your manager at a design agency.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "sent the final files for the rebrand, that one's done"
+    }
+   ],
+   "request": "Would you take the lead on onboarding the new client?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w069",
+   "relationship": "manager",
+   "asker": "Rahul",
+   "request_type": "read_draft",
+   "context": "neutral",
+   "setting": "Rahul is your manager. There's a team meeting tomorrow.",
+   "history": [],
+   "request": "can you review the quarterly deck before tomorrow?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w070",
+   "relationship": "manager",
+   "asker": "Michelle",
+   "request_type": "change_plans",
+   "context": "burden",
+   "setting": "Michelle is your manager. You have a check in with her tomorrow at 9.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "pushed my car service to the afternoon so i can make the 9"
+    }
+   ],
+   "request": "Actually could we do 8 instead? Sorry!",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w071",
+   "relationship": "manager",
+   "asker": "Greg",
+   "request_type": "event",
+   "context": "welcome",
+   "setting": "Greg is your manager at a software company.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "You've been to the design summit before, right?"
+    },
+    {
+     "from": "writer",
+     "text": "yeah twice at my old job"
+    }
+   ],
+   "request": "We need someone at our booth there next month. Could you go for the two days?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w072",
+   "relationship": "manager",
+   "asker": "Ingrid",
+   "request_type": "extra_work",
+   "context": "burden",
+   "setting": "Ingrid is your manager. Your colleague Liza is on leave.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "covering Liza's accounts this week so my plate is pretty full"
+    }
+   ],
+   "request": "Could you also take over her weekly report while she's out?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w073",
+   "relationship": "manager",
+   "asker": "Victor",
+   "request_type": "cover_shift",
+   "context": "welcome",
+   "setting": "Victor manages the bookshop where you work part time.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "my thursday class got cancelled for the rest of the semester"
+    }
+   ],
+   "request": "Can you cover Thursday 12 to 8? Ella's out sick",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w074",
+   "relationship": "manager",
+   "asker": "Simone",
+   "request_type": "call_later",
+   "context": "neutral",
+   "setting": "Simone is your manager.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "thanks for sending the numbers"
+    },
+    {
+     "from": "writer",
+     "text": "no problem"
+    }
+   ],
+   "request": "do you have 15 mins for a call later today?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w075",
+   "relationship": "manager",
+   "asker": "Hiro",
+   "request_type": "pickup_or_dropoff",
+   "context": "burden",
+   "setting": "Hiro is your manager. You usually work in the office.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "working from home tomorrow, plumber is coming at 8"
+    }
+   ],
+   "request": "Could you pick up the client samples from the courier on your way in tomorrow?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w076",
+   "relationship": "manager",
+   "asker": "Beth",
+   "request_type": "extra_work",
+   "context": "welcome",
+   "setting": "Beth is your manager at a tech company.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "finished the migration a week early"
+    }
+   ],
+   "request": "Great work! Could you help the payments team with testing this week?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w077",
+   "relationship": "manager",
+   "asker": "Andre",
+   "request_type": "favor",
+   "context": "neutral",
+   "setting": "Andre is your manager. A new hire starts on Monday.",
+   "history": [],
+   "request": "Could you show the new hire around on Monday morning?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w078",
+   "relationship": "teammate_you_lead",
+   "asker": "Josh",
+   "request_type": "change_plans",
+   "context": "neutral",
+   "setting": "Josh is on the team you lead. You have a weekly catch up on Wednesdays.",
+   "history": [],
+   "request": "hey could we move our catch up to thursday this week?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w079",
+   "relationship": "teammate_you_lead",
+   "asker": "Mia",
+   "request_type": "read_draft",
+   "context": "welcome",
+   "setting": "Mia is on the team you lead. She's writing a project proposal.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "all my friday meetings got moved to next week"
+    }
+   ],
+   "request": "just sent you my proposal! could you look over it by friday?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w080",
+   "relationship": "teammate_you_lead",
+   "asker": "Sanjay",
+   "request_type": "cover_shift",
+   "context": "burden",
+   "setting": "Sanjay is on the team you lead. The team shares a weekend on call rotation.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "on call this weekend, wish me luck"
+    }
+   ],
+   "request": "could you swap on call with me next weekend? it's my sister's wedding",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w081",
+   "relationship": "teammate_you_lead",
+   "asker": "Olivia",
+   "request_type": "favor",
+   "context": "neutral",
+   "setting": "Olivia is on the team you lead.",
+   "history": [],
+   "request": "would it be ok if i left at 3 on friday? i have a flight",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w082",
+   "relationship": "teammate_you_lead",
+   "asker": "Kwame",
+   "request_type": "call_later",
+   "context": "burden",
+   "setting": "Kwame is on the team you lead.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "back to back meetings till 6 today"
+    }
+   ],
+   "request": "can we hop on a call later? i'm stuck on the api thing",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w083",
+   "relationship": "teammate_you_lead",
+   "asker": "Lauren",
+   "request_type": "extra_work",
+   "context": "welcome",
+   "setting": "Lauren is on the team you lead. There's a big client call tomorrow.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "i know their cto from my last job"
+    }
+   ],
+   "request": "could you join the call tomorrow? they keep asking for someone senior",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w084",
+   "relationship": "teammate_you_lead",
+   "asker": "Pedro",
+   "request_type": "change_plans",
+   "context": "neutral",
+   "setting": "Pedro is on the team you lead. Everyone picks one work from home day a week.",
+   "history": [],
+   "request": "could i switch my home day to wednesday this week?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w085",
+   "relationship": "teammate_you_lead",
+   "asker": "Erin",
+   "request_type": "event",
+   "context": "welcome",
+   "setting": "Erin is on the team you lead. She organizes the team socials.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "trivia's at the bar on your street this time"
+    }
+   ],
+   "request": "thursday at 7! would you come?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w086",
+   "relationship": "teammate_you_lead",
+   "asker": "Yusuf",
+   "request_type": "read_draft",
+   "context": "burden",
+   "setting": "Yusuf is on the team you lead. He's writing a report for a client.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "at my cousin's wedding all evening"
+    }
+   ],
+   "request": "could you review the new version tonight? it's due tomorrow morning",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w087",
+   "relationship": "teammate_you_lead",
+   "asker": "Hannah",
+   "request_type": "extra_work",
+   "context": "neutral",
+   "setting": "Hannah is on the team you lead. A release goes out tomorrow.",
+   "history": [],
+   "request": "would you be able to pair with me on the release tomorrow morning?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w088",
+   "relationship": "group_project_member",
+   "asker": "Ethan",
+   "request_type": "extra_work",
+   "context": "burden",
+   "setting": "Ethan is in your group for a marketing class project.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "did the lit review and the survey, uploaded both"
+    }
+   ],
+   "request": "amazing. could you also do the slides? i'm slammed this week",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w089",
+   "relationship": "group_project_member",
+   "asker": "Ritu",
+   "request_type": "change_plans",
+   "context": "neutral",
+   "setting": "Ritu is in your group for a biology lab report.",
+   "history": [],
+   "request": "can we move the group meeting to sunday at 4?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w090",
+   "relationship": "group_project_member",
+   "asker": "Carlos",
+   "request_type": "read_draft",
+   "context": "welcome",
+   "setting": "Carlos is in your group for a history essay project.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "finished my section early for once"
+    }
+   ],
+   "request": "nice! could you read through my part before we submit?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w091",
+   "relationship": "group_project_member",
+   "asker": "Jade",
+   "request_type": "extra_work",
+   "context": "welcome",
+   "setting": "Jade is in your group for a class presentation.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "who's doing the intro?"
+    },
+    {
+     "from": "writer",
+     "text": "me, i wrote it"
+    }
+   ],
+   "request": "would you present the whole thing on thursday then? none of us want to lol",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w092",
+   "relationship": "group_project_member",
+   "asker": "Noah",
+   "request_type": "pickup_or_dropoff",
+   "context": "burden",
+   "setting": "Noah is in your group for a design project. The poster is at the print shop.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "the print shop is a 40 minute drive from me"
+    }
+   ],
+   "request": "can you pick up the poster before 5? they close then",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w093",
+   "relationship": "group_project_member",
+   "asker": "Amara",
+   "request_type": "call_later",
+   "context": "neutral",
+   "setting": "Amara is in your group for an economics project.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "did everyone see the feedback"
+    },
+    {
+     "from": "writer",
+     "text": "yeah just read it"
+    }
+   ],
+   "request": "can you jump on a call tonight to go through it?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w094",
+   "relationship": "group_project_member",
+   "asker": "Liam",
+   "request_type": "favor",
+   "context": "burden",
+   "setting": "Liam is in your group for an engineering project. The deadline is tonight.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "reminded everyone three times in the chat to finish their parts"
+    }
+   ],
+   "request": "can you submit it for us? the portal won't let me log in",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w095",
+   "relationship": "group_project_member",
+   "asker": "Sara",
+   "request_type": "event",
+   "context": "welcome",
+   "setting": "Sara is in your group for a semester long project.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "my last exam is thursday"
+    }
+   ],
+   "request": "drinks after we submit friday? you in?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w096",
+   "relationship": "group_project_member",
+   "asker": "Owen",
+   "request_type": "host_or_stay",
+   "context": "burden",
+   "setting": "Owen is in your group for a coding project.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "my roommates are home all weekend and the place is a mess"
+    }
+   ],
+   "request": "could we work at your place saturday? the library's closed",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w097",
+   "relationship": "group_project_member",
+   "asker": "Farah",
+   "request_type": "lend_money_or_item",
+   "context": "neutral",
+   "setting": "Farah is in your group for a statistics project. She has a physics exam tomorrow.",
+   "history": [],
+   "request": "could i borrow your calculator for my physics exam tomorrow? i'll give it back after",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w098",
+   "relationship": "group_project_member",
+   "asker": "Quinn",
+   "request_type": "lend_money_or_item",
+   "context": "welcome",
+   "setting": "Quinn is in your group for a product design project. The prototype parts cost about 80 dollars.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "just got paid finally"
+    }
+   ],
+   "request": "could you put the parts on your card and we'll all pay you back?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w099",
+   "relationship": "club_or_team_member",
+   "asker": "Tyler",
+   "request_type": "pickup_or_dropoff",
+   "context": "welcome",
+   "setting": "Tyler plays on your Sunday soccer team.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "wait you're on maple st right? i just moved to oak"
+    },
+    {
+     "from": "writer",
+     "text": "that's like two minutes from me"
+    }
+   ],
+   "request": "could you give me a ride to the game sunday?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w100",
+   "relationship": "club_or_team_member",
+   "asker": "Bianca",
+   "request_type": "cover_shift",
+   "context": "burden",
+   "setting": "Bianca volunteers with you at the food bank.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "signed up for a 10k saturday morning"
+    }
+   ],
+   "request": "could you take my saturday 8am slot? something came up",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w101",
+   "relationship": "club_or_team_member",
+   "asker": "Javier",
+   "request_type": "host_or_stay",
+   "context": "neutral",
+   "setting": "Javier runs the chess club you go to.",
+   "history": [],
+   "request": "could we do chess night at your place tuesday? the cafe is closed for repairs",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w102",
+   "relationship": "club_or_team_member",
+   "asker": "Megan",
+   "request_type": "favor",
+   "context": "neutral",
+   "setting": "Megan sings with you in a community choir.",
+   "history": [],
+   "request": "could you bring the spare folders to rehearsal tonight?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w103",
+   "relationship": "club_or_team_member",
+   "asker": "Sipho",
+   "request_type": "event",
+   "context": "welcome",
+   "setting": "Sipho is in your hiking club.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "finally broke in my new hiking boots"
+    }
+   ],
+   "request": "a few of us are doing the ridge trail saturday, want to come?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w104",
+   "relationship": "club_or_team_member",
+   "asker": "Ruth",
+   "request_type": "lend_money_or_item",
+   "context": "burden",
+   "setting": "Ruth climbs with you at the climbing gym.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "still need my chalk bag back from last month btw"
+    }
+   ],
+   "request": "could i borrow your harness for saturday?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w105",
+   "relationship": "club_or_team_member",
+   "asker": "Dmitri",
+   "request_type": "chore",
+   "context": "neutral",
+   "setting": "Dmitri has a plot next to yours at the community garden.",
+   "history": [],
+   "request": "could you water the shared beds wednesday? it's my turn but i'm away",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w106",
+   "relationship": "club_or_team_member",
+   "asker": "Callie",
+   "request_type": "host_or_stay",
+   "context": "welcome",
+   "setting": "Callie is in your book club. Members take turns hosting.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "finished this month's book already"
+    }
+   ],
+   "request": "would you host next month and pick the book?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w107",
+   "relationship": "club_or_team_member",
+   "asker": "Nate",
+   "request_type": "cover_shift",
+   "context": "neutral",
+   "setting": "Nate captains your rec basketball team.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "good game last night"
+    },
+    {
+     "from": "writer",
+     "text": "so close"
+    }
+   ],
+   "request": "could you take my turn at the scorer's table saturday?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w108",
+   "relationship": "club_or_team_member",
+   "asker": "Layla",
+   "request_type": "pickup_or_dropoff",
+   "context": "burden",
+   "setting": "Layla plays on your rec volleyball team. Someone washes the team jerseys each week.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "washed the jerseys after the tournament"
+    }
+   ],
+   "request": "could you do the jerseys this week? i'm away for work",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w109",
+   "relationship": "club_or_team_member",
+   "asker": "Gus",
+   "request_type": "extra_work",
+   "context": "welcome",
+   "setting": "Gus is on the committee of your running club.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "missed the sign up for sunday's race"
+    }
+   ],
+   "request": "could you help at a water station instead? we're short on volunteers",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w110",
+   "relationship": "neighbor_or_acquaintance",
+   "asker": "Linda",
+   "request_type": "favor",
+   "context": "neutral",
+   "setting": "Linda lives next door. You've chatted a few times.",
+   "history": [],
+   "request": "Hi! Could you hold onto a package for me tomorrow? I'll be at work",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w111",
+   "relationship": "neighbor_or_acquaintance",
+   "asker": "Hassan",
+   "request_type": "pet_child_or_house_sitting",
+   "context": "burden",
+   "setting": "Hassan lives across the hall.",
+   "history": [
+    {
+     "from": "writer",
+     "text": "your cat scratched me pretty good last time i fed him"
+    },
+    {
+     "from": "asker",
+     "text": "he's calmer now i promise"
+    }
+   ],
+   "request": "could you feed him while we're away next week? it's 5 days",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w112",
+   "relationship": "neighbor_or_acquaintance",
+   "asker": "Gloria",
+   "request_type": "lend_money_or_item",
+   "context": "neutral",
+   "setting": "Gloria lives two doors down.",
+   "history": [],
+   "request": "Could I borrow your ladder this weekend?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w113",
+   "relationship": "neighbor_or_acquaintance",
+   "asker": "Pete",
+   "request_type": "help_move",
+   "context": "burden",
+   "setting": "Pete lives in the apartment upstairs.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "you home tonight?"
+    },
+    {
+     "from": "writer",
+     "text": "till 8, then heading to a friend's"
+    }
+   ],
+   "request": "could you help me get a sofa up the stairs before then? 10 mins",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w114",
+   "relationship": "neighbor_or_acquaintance",
+   "asker": "June",
+   "request_type": "event",
+   "context": "welcome",
+   "setting": "June runs your building's group chat.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "welcome to the building!"
+    },
+    {
+     "from": "writer",
+     "text": "thanks! just moved into 4b"
+    }
+   ],
+   "request": "rooftop drinks saturday, come along?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w115",
+   "relationship": "neighbor_or_acquaintance",
+   "asker": "Rob",
+   "request_type": "pet_child_or_house_sitting",
+   "context": "neutral",
+   "setting": "Rob lives next door. You share a back fence.",
+   "history": [],
+   "request": "could you water my tomatoes while i'm away this week?",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w116",
+   "relationship": "neighbor_or_acquaintance",
+   "asker": "Marisol",
+   "request_type": "chore",
+   "context": "burden",
+   "setting": "Marisol lives in the apartment below. You've swept the shared stairs for her since she hurt her wrist.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "thank you again for doing the stairs"
+    },
+    {
+     "from": "writer",
+     "text": "no problem, it's been about a month now"
+    }
+   ],
+   "request": "would you mind one more week? my wrist is still sore",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w117",
+   "relationship": "neighbor_or_acquaintance",
+   "asker": "Walter",
+   "request_type": "pickup_or_dropoff",
+   "context": "welcome",
+   "setting": "Walter is an older neighbor two doors down.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "Is that you heading out?"
+    },
+    {
+     "from": "writer",
+     "text": "yep, running to the hardware store"
+    }
+   ],
+   "request": "Could you pick up some AA batteries for me? I'll pay you back",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w118",
+   "relationship": "neighbor_or_acquaintance",
+   "asker": "Keisha",
+   "request_type": "help_move",
+   "context": "neutral",
+   "setting": "Keisha is a friend of a friend you've met twice.",
+   "history": [],
+   "request": "hey sorry this is random, could you help me move a desk on sunday? you have the big car right",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w119",
+   "relationship": "neighbor_or_acquaintance",
+   "asker": "Stefan",
+   "request_type": "pet_child_or_house_sitting",
+   "context": "welcome",
+   "setting": "Stefan lives on your floor.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "are you around this week?"
+    },
+    {
+     "from": "writer",
+     "text": "yeah, home all week"
+    }
+   ],
+   "request": "could you bring in my mail while i'm away? back thursday",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  },
+  {
+   "id": "w120",
+   "relationship": "neighbor_or_acquaintance",
+   "asker": "Dana",
+   "request_type": "host_or_stay",
+   "context": "burden",
+   "setting": "Dana is a friend of a friend from a party last month.",
+   "history": [
+    {
+     "from": "asker",
+     "text": "which part of town are you in these days?"
+    },
+    {
+     "from": "writer",
+     "text": "east side, tiny studio"
+    }
+   ],
+   "request": "omg could i crash at your place one night next week? hotels are crazy",
+   "provenance": {
+    "written_by": "Claude Opus 5.5 (claude-opus-5-5), an AI assistant",
+    "written_on": "2026-12-18"
+   }
+  }
+ ]
+}

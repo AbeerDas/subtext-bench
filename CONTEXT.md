@@ -8,6 +8,7 @@
 - **Answer order matters for small models.** Claude Haiku 4.5 fell from .516 to .671 on pairs under shuffled orders. Every fixed-order model needs a shuffled rerun before it is compared with the frontier rows.
 - **Older and local controls ran.** GPT-4o mini, GPT-4o and Claude Opus 4.5 on pilot settings, and GPT-2 and Mistral 7B by answer letter, in `results/runs/2026-12-18-older-*` and `-letters-*`.
 - **Plan of record.** [The tickets](TICKETS.md), with [the research story](docs/research-story.md), [the precedent map](docs/precedents.md), [both audits](docs/methods-audit.md) and [the reluctant-yes set plan](docs/new-set-sources.md). GPT-4.1 mini, GPT-4o and GPT-4o mini shut down on 14 January 2027 and Claude Opus 4.5 on 22 January.
+- **Writer game.** `python3.12 writer_game.py` serves a private game where the owner writes replies in assigned stances and labels them, saved only to `../../work/human/writer.jsonl`. Protocol in [the writer game doc](docs/writer-game.md).
 - **Dashboard.** `python3.12 dashboard.py` serves a ten-chapter explainer at http://127.0.0.1:8765. Spent about $9.54 of the $100 budget.
 - **Rebuild yardsticks.** `python3.12 references.py ~/Downloads/circa-data.tsv ../../work/cei ~/Downloads/data_part2.csv --write`.
 

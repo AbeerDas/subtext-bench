@@ -39,3 +39,7 @@ For the two pilot systems above, separately add the speaker guidance, including 
 - **Outcome B, it cannot.** No frontier model passes either. Then the next investment is a new human-rated set built around the original question, and the public results are written up as a measurement study.
 - **Outcome C, mixed.** Anything else. Report it as it is, and decide with the owner before more spending.
 - **Descriptive only.** Both-right counts on confirmed flips and stable pairs, and Haiku 4.5's shift between the fixed and shuffled orders. No winner is named among the four.
+
+## Writer game, fixed before the first reply
+
+**Written 18 December 2026 before the owner wrote any reply.** The owner writes replies to invented texting situations in an assigned stance and labels what each reply meant. Those self-labels are the answer key. The model test, its scores, the pair score and the four yardsticks (even split, usual mix, a fixed hedge-word list and a leave-one-situation-out word counter) are fixed in [the writer game protocol](writer-game.md), section "The planned model test", and apply unchanged to any model run on these replies. The hedge-word list does not change after replies are read. Results describe how well models read this one writer, not readers in general.

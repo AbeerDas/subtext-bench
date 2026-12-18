@@ -886,6 +886,21 @@ The [new-set plan](docs/new-set-sources.md) holds the detailed design, sources, 
 
 **Done when.** GPT-6.3 Astra or Gemini 4 Carbon reads the research story, the frontier rule and its results, with model names hidden where possible, and tries to refute each claim. Every point gets a verdict in the story, and the spend is in the ledger.
 
+#### T-108 Writer game pilot, 40 replies by the owner
+**Now** · Path H · Waits on nothing · Free, about 20 to 25 minutes
+
+**Done when.** 40 replies with self-labels sit in the private writer file, the owner notes anything that felt unnatural, and the share of replies whose labels fit their assigned stance is counted.
+
+#### T-109 First model test on the owner's replies
+**Next** · Path H · Waits on T-108 and the owner's go-ahead · A few dollars
+
+**Done when.** The rules in docs/writer-game.md run unchanged on the frontier models and the yardsticks, results are reported as how well models read this writer, and the spend is in the ledger.
+
+#### T-110 Grow the writer set, or add writers
+**Later** · Path H · Waits on T-109 · Free for the owner, more for other writers
+
+**Gate.** If models already read the owner well above the hedge-word rule, the owner continues to 240 and friends join as writers. If not, the stance cards and situations are revised first.
+
 ## How this plan was built
 
 It merges two plans written on 18 December, one with two paths and full gates and one held under $100 with measured costs, and applies every fix from a red-team review that checked out against the repo. One fix needed no work, since Mistral 7B's missing rows were already committed (T-004). The precedent map was drafted from the precedent search at the same time. Each finished ticket closes through [the journal workflow](.agents/skills/subtext-journal/SKILL.md), with a story entry, a ledger row, updated tickets and status, and a pushed commit that records which way any gate went.

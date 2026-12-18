@@ -1,6 +1,6 @@
 # Source directory
 
-444 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
+447 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
 
 Follow a section heading for context, limitations and reuse notes. Entries are grouped by the first detailed note that cites the address. The script checks local file targets and regenerates this list offline. It does not download content or check HTTP status.
 
@@ -23,7 +23,7 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [ConvoKit page](https://convokit.cornell.edu/documentation/persuasionforgood.html) | — |
 | [dataset card](https://huggingface.co/datasets/kchawla123/casino) | — |
 | [download page](https://groups.inf.ed.ac.uk/ami/icsi/) | — |
-| [Louis, Roth and Radlinski 2020](https://aclanthology.org/2020.emnlp-main.601) | [precedents](docs/precedents.md) |
+| [Louis, Roth and Radlinski 2020](https://aclanthology.org/2020.emnlp-main.601) | [precedents](docs/precedents.md), [writer-game](docs/writer-game.md) |
 | [Michigan tip sheet](https://hrpp.umich.edu/wp-content/uploads/sites/4/2024/10/exemption_2_-_tips_and_examples.pdf) | — |
 | [Oregon template](https://research.uoregon.edu/sites/default/files/2024-11/HRP-502b%20-%20Exempt%20Consent%20Template%20and%20Guidance.pdf) | — |
 | [overview](https://groups.inf.ed.ac.uk/ami/corpus/overview.shtml) | — |
@@ -85,7 +85,7 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 
 | Source | Also cited in |
 | --- | --- |
-| [iSarcasmEval](https://aclanthology.org/2022.semeval-1.111/) | — |
+| [iSarcasmEval](https://aclanthology.org/2022.semeval-1.111/) | [writer-game](docs/writer-game.md) |
 
 ## [Can a stronger model predict the split among readers?](docs/followup-protocol.md)
 
@@ -123,7 +123,7 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | Source | Also cited in |
 | --- | --- |
 | [archived README](https://github.com/google-research-datasets/circa#license) | [relationships](docs/relationships.md) |
-| [Conversational Sarcasm Corpus](https://github.com/CoPsyN/CSC) | [evidence-pragmatics](docs/evidence-pragmatics.md), [related-work](docs/related-work.md) |
+| [Conversational Sarcasm Corpus](https://github.com/CoPsyN/CSC) | [evidence-pragmatics](docs/evidence-pragmatics.md), [related-work](docs/related-work.md), [writer-game](docs/writer-game.md) |
 | [non-demographic Part 2 CSV at the revision analyzed](https://github.com/CoPsyN/CSC/blob/3a57046acc10ddc82d9992f7f858b72e8f266ced/data_part2.csv) | [README](README.md), [public-csc](docs/public-csc.md) |
 | [repository license](https://github.com/CoPsyN/CSC/blob/main/LICENSE) | — |
 | [source file](https://github.com/google-research-datasets/circa/blob/eaeeea4bcfbe38d1a66aa4028b31e06a8c366c7f/circa-data.tsv) | [README](README.md) |
@@ -219,8 +219,10 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Chiang and colleagues 2024](https://arxiv.org/abs/2403.04132) | — |
 | [Claesen and colleagues 2021](https://doi.org/10.1098/rsos.211037) | — |
 | [Cox 1975](https://doi.org/10.1093/biomet/62.2.441) | — |
+| [crowd-enVENT, Troiano, Oberländer and Klinger 2023](https://aclanthology.org/2023.cl-1.1/) | [writer-game](docs/writer-game.md) |
 | [Das, Zhang and Tramer 2025](https://arxiv.org/abs/2406.16201) | — |
 | [de Haan, van der Putten and van Duijn 2026](https://arxiv.org/abs/2601.16853) | — |
+| [deISEAR, Troiano, Padó and Klinger 2019](https://aclanthology.org/P19-1391/) | [writer-game](docs/writer-game.md) |
 | [Dekoninck, Mueller and Vechev 2024](https://arxiv.org/abs/2405.16281) | — |
 | [Deng and colleagues 2024](https://aclanthology.org/2024.naacl-long.482) | — |
 | [Dimitriadis, Gneiting and Jordan 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC7923594) | — |
@@ -253,6 +255,7 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Holtzman and colleagues 2021](https://aclanthology.org/2021.emnlp-main.564) | — |
 | [Huang and colleagues 2024](https://arxiv.org/abs/2310.01798) | — |
 | [Huang and colleagues 2026](https://arxiv.org/abs/2508.11847) | — |
+| [iSarcasm, Oprea and Magdy 2020](https://aclanthology.org/2020.acl-main.118/) | [writer-game](docs/writer-game.md) |
 | [Joshi and He 2022](https://aclanthology.org/2022.acl-long.256) | — |
 | [Kapoor and colleagues 2024](https://arxiv.org/abs/2407.01502) | — |
 | [Kaushik and Lipton 2018](https://aclanthology.org/D18-1546/) | — |

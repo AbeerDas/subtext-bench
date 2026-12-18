@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writer Game</title>
+<style>
+:root{color-scheme:light;--page:#f4f3ef;--surface:#fcfcfb;--sunk:#eeede8;--ink:#0b0b0b;--ink2:#52514e;--ink3:#66655f;--line:#d6d5cf;--grid:#e4e3de;--series:#2a78d6;--wash:#e8f0fb;--bubble:#1f66c2;--on-bubble:#fcfcfb;--link:#1f5fae;--critical:#b3302f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#121211;--surface:#1a1a19;--sunk:#232322;--ink:#f0efec;--ink2:#c3c2b7;--ink3:#a3a298;--line:#3a3a37;--grid:#2e2e2c;--series:#3987e5;--wash:#1d2a3a;--bubble:#2560ad;--on-bubble:#f0efec;--link:#7fb0ef;--critical:#ef7b7b}}
+:root[data-theme="dark"]{color-scheme:dark;--page:#121211;--surface:#1a1a19;--sunk:#232322;--ink:#f0efec;--ink2:#c3c2b7;--ink3:#a3a298;--line:#3a3a37;--grid:#2e2e2c;--series:#3987e5;--wash:#1d2a3a;--bubble:#2560ad;--on-bubble:#f0efec;--link:#7fb0ef;--critical:#ef7b7b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--series);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.btn,.opt,.eye,.bar span{transition:background .12s,color .12s,border-color .12s,width .25s}}
+.top{max-width:1080px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px}
+.top h1{font-size:26px;line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01em}
+.tagline{margin:4px 0 0;color:var(--ink2);max-width:60ch}
+.ghost{font-size:13px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+#banner{max-width:1080px;margin:0 auto;padding:0 16px}
+.banner{font-size:15px;border:1px solid var(--critical);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--surface)}
+.banner p{margin:0 0 6px;color:var(--critical)}
+.banner blockquote{margin:6px 0 8px;padding:8px 12px;background:var(--sunk);border-radius:8px;white-space:pre-wrap;user-select:all}
+main{max-width:1080px;margin:0 auto;padding:4px 16px 64px}
+main:focus,h2:focus{outline:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+@media (max-width:560px){.card{padding:14px}.top h1{font-size:23px}}
+.hero .title{font-size:28px;line-height:1.2;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+.lede{font-size:18px;line-height:1.5;color:var(--ink2);max-width:62ch;margin:0 0 14px}
+h2{font-size:22px;line-height:1.25;margin:2px 0 4px;font-weight:700}
+h3{font-size:18px;margin:0 0 6px;font-weight:650;line-height:1.3}
+h4{font-size:15px;margin:16px 0 6px;font-weight:650}
+p{margin:6px 0 10px;max-width:68ch}
+.muted{color:var(--ink2)}.small{font-size:13px}.faint{color:var(--ink3)}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--sunk);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.eyebrow{font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.fact{background:var(--sunk);border-radius:12px;padding:12px 14px}
+.fact .k{font-size:13px;font-weight:650;color:var(--ink2)}
+.fact p{margin:4px 0 0;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:12px 0 4px}
+.btn{font-size:15px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--page);border-color:var(--ink);font-weight:650}
+.btn.big{font-size:17px;padding:11px 22px}
+.linkbtn{font-size:14px;color:var(--link);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.eye{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-left:2px;vertical-align:middle;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--ink3);cursor:pointer;padding:0}
+.eye:hover,.eye[aria-expanded="true"]{color:var(--ink);border-color:var(--line);background:var(--surface)}
+.explain{display:block;font-size:14px;font-weight:400;line-height:1.5;color:var(--ink2);background:var(--page);border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin:6px 0;max-width:62ch;text-transform:none;letter-spacing:0}
+.explain[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink2)}
+.chip .k{font-weight:400;color:var(--ink3)}
+.progress .prog-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.big-n{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{position:relative;height:12px;border-radius:6px;background:var(--sunk);border:1px solid var(--line);margin:10px 0 6px}
+.bar span{display:block;height:100%;background:var(--series);border-radius:6px}
+.bar i{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:1px}
+.bar-key{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px}
+.mini .bar{height:8px;margin:6px 0 2px}
+.mini .bar i{top:-3px;bottom:-3px}
+.counts{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px 20px}
+.counts li{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;padding:3px 0;border-bottom:1px solid var(--grid)}
+.counts li>span{display:contents}
+.counts li>b{order:1;margin-left:auto;font-variant-numeric:tabular-nums}
+.counts .explain{order:2;flex-basis:100%}
+.stances{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0 0}
+.stance-item{background:var(--sunk);border-radius:12px;padding:12px 14px}
+.stance-item h4{margin:0 0 2px}
+.stance-item p{font-size:14px;margin:2px 0 4px}
+.item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 16px;margin:10px 0 0}
+.item-top>div{flex:1;min-width:0;max-width:520px}
+.item-grid{display:grid;gap:0 20px}
+@media (min-width:900px){.item-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.scene-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.setting{font-size:17px;margin:6px 0 4px}
+.phone{background:var(--sunk);border-radius:20px;padding:14px 12px;margin:12px 0 8px;display:flex;flex-direction:column;gap:4px}
+.line{display:flex;flex-direction:column}
+.line.me{align-items:flex-end}
+.line.them{align-items:flex-start}
+.sender{font-size:12px;color:var(--ink3);margin:6px 10px 1px}
+.msg{max-width:85%;padding:8px 13px;border-radius:18px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.them{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:6px}
+.msg.me{background:var(--bubble);color:var(--on-bubble);border-bottom-right-radius:6px}
+.under{font-size:12px;color:var(--ink3);margin:2px 10px 4px}
+.stance{background:var(--wash);border-color:transparent}
+.stance p{margin:4px 0 6px}
+.stance .chip{background:var(--surface)}
+.field-label{display:block;font-weight:650;margin:0 0 6px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--page);padding:10px 12px;line-height:1.45}
+textarea{resize:vertical;min-height:84px}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;margin:10px 0 0}
+.hint{font-size:13px;color:var(--ink2)}
+.form-error{color:var(--critical);font-size:14px;margin:8px 0 0}
+.form-error:empty{display:none}
+fieldset.q{border:0;margin:0 0 14px;padding:0;min-width:0}
+fieldset.q legend{font-weight:650;padding:0;margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts.stack{flex-direction:column;align-items:flex-start}
+.opt{position:relative;display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:15px}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.opt:hover{border-color:var(--ink3)}
+.opt:has(input:checked){background:var(--ink);color:var(--page);border-color:var(--ink);font-weight:650}
+.opt:has(input:focus-visible){outline:2px solid var(--series);outline-offset:2px}
+.scale-ends{display:flex;justify-content:space-between;max-width:270px;margin:4px 2px 0}
+details{margin:6px 0}
+summary{cursor:pointer;color:var(--ink2);font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="top">
+<div>
+<h1>Writer game</h1>
+<p class="tagline">Answer everyday texts in a stance you're given, then say what your reply means.</p>
+</div>
+<button type="button" class="ghost" id="theme" data-theme-toggle>Theme, automatic</button>
+</header>
+<div id="banner"></div>
+<main id="view" tabindex="-1"><p class="muted">Loading the game…</p></main>
+<div id="announce" class="sr" aria-live="polite"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const EYE = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+const MEANING_PARTS = ['agreement', 'willingness', 'annoyance'];
+const PART_NAMES = {agreement: 'Agreement', willingness: 'Willingness', annoyance: 'Annoyance'};
+// The key from the address writer_game.py printed. The game answers only requests that carry it.
+const KEY = decodeURIComponent(location.hash.slice(1));
+// Explanations stay open across redraws.
+const open = new Set();
+let S = null;           // the game state the server last sent
+let screen = 'start';   // start, item, paused or done
+let stage = 'write';    // write, label, skip or undo, the panel shown for the current situation
+let backTo = 'write';   // the panel Cancel returns to
+let draft = null;       // the unsaved reply for the current situation
+let stancesOpen = false;
+let busy = false;
+
+function eye(id, text) {
+  const key = 'x-' + id, shown = open.has(key);
+  return '<button class="eye" type="button" aria-label="What does this mean?" title="What does this mean?" aria-expanded="' + shown + '" aria-controls="' + esc(key) + '" data-x="' + esc(key) + '">' + EYE + '</button>'
+    + '<span class="explain" id="' + esc(key) + '"' + (shown ? '' : ' hidden') + '>' + esc(text) + '</span>';
+}
+const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
+const replies = n => n + (n === 1 ? ' reply' : ' replies');
+const stanceOf = key => S.stances.find(s => s.key === key);
+const questionOf = key => S.questions.find(q => q.key === key);
+const either = words => words.length < 2 ? words.join('') : words.slice(0, -1).join(', ') + ' or ' + words[words.length - 1];
+// A stance's expected answers, in the same words as the answer buttons.
+const meaningWords = (s, part) => either(s.meaning[part].map(v => questionOf(part).options.find(o => o[0] === v)[1]));
+const stanceText = s => s.description + ' The answers that fit it are ' + MEANING_PARTS.map(p => '“' + questionOf(p).question + '” ' + meaningWords(s, p)).join(', ') + '. The wording is up to you.';
+const itemKey = item => JSON.stringify([item.scenario.id, item.stance]);
+const sameItem = (item, record) => !!item && item.scenario.id === record.scenario_id && item.stance === record.stance && item.scenario_sha256 === record.scenario_sha256;
+const now = () => new Date().toISOString();
+const PILOT_TEXT = 'Five blocks of 8. Enough to check the game works, the questions feel answerable and how long a reply really takes, before going further.';
+const FIRST_TEXT = 'Thirty replies in each of the 8 stances. With that many, a share measured over all replies is known to within about 6 points either way, and one stance\'s share to within about 18.';
+
+function newDraft(item) {
+  return {key: itemKey(item), reply: '', labels: {}, shownAt: now(), firstKeyAt: null, sentAt: null, typingMs: 0, since: null, skipReason: null, skipNote: ''};
+}
+// Typing time runs from a keystroke to Send, Pause or leaving the tab, so thinking before the first key and time away don't count.
+function closeTyping() {
+  if (draft && draft.since != null) { draft.typingMs += performance.now() - draft.since; draft.since = null; }
+}
+
+async function call(path, body) {
+  let res;
+  try {
+    res = await fetch(path, body === undefined ? {cache: 'no-store', headers: {'X-Game-Key': KEY}} : {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Game-Key': KEY}, body: JSON.stringify(body)});
+  } catch (err) {
+    return {status: 0, data: {error: 'Couldn\'t reach the game. Check that writer_game.py is still running in Terminal, then try again.'}};
+  }
+  try {
+    return {status: res.status, data: await res.json()};
+  } catch (err) {
+    return {status: res.status, data: {error: 'The game sent back something unreadable, status ' + res.status + '.'}};
+  }
+}
+
+async function load(focus) {
+  const r = await call('/api/state');
+  if (r.status !== 200) { showBanner(r.data.error, '', true); return false; }
+  S = r.data;
+  render(focus);
+  return true;
+}
+
+function showBanner(message, lostReply, retry) {
+  $('banner').innerHTML = '<div class="banner" role="alert"><p>' + esc(message) + '</p>'
+    + (lostReply ? '<p>Your unsaved reply was</p><blockquote>' + esc(lostReply) + '</blockquote>' : '')
+    + '<div class="actions">' + (retry ? '<button type="button" class="btn" data-action="retry">Try again</button>' : '') + '<button type="button" class="linkbtn" data-action="dismiss">Dismiss</button></div></div>';
+}
+const clearBanner = () => { $('banner').innerHTML = ''; };
+const announce = text => { $('announce').textContent = ''; setTimeout(() => { $('announce').textContent = text; }, 30); };
+function formError(form, text) {
+  const box = document.querySelector('[data-form="' + form + '"] .form-error');
+  if (box) box.textContent = text;
+}
+
+function render(focus) {
+  if (!S) return;
+  if (screen === 'item' && !S.next) screen = 'done';
+  if (screen === 'item' && (!draft || draft.key !== itemKey(S.next))) draft = newDraft(S.next);
+  $('view').innerHTML = {start: startHTML, item: itemHTML, paused: pausedHTML, done: doneHTML}[screen]();
+  if (focus) focusOn(focus);
+}
+
+// A new situation opens at the top of the page so the messages show first, with the reply box ready to type in.
+function focusOn(target) {
+  if (target === 'reply' || target === 'new') {
+    const t = $('reply');
+    if (target === 'new') window.scrollTo(0, 0);
+    if (t) { t.focus({preventScroll: target === 'new'}); t.setSelectionRange(t.value.length, t.value.length); }
+  } else if (target === 'labels' || target === 'skip') {
+    const first = document.querySelector('[data-form="' + (target === 'labels' ? 'save' : 'skip') + '"] input');
+    if (first) first.focus();
+  } else if (target === 'undo') {
+    const b = document.querySelector('[data-action="undo-confirm"]');
+    if (b) b.focus();
+  } else {
+    const h = $('title');
+    (h || $('view')).focus();
+  }
+}
+
+function progressHTML(where) {
+  const c = S.counts, g = S.goals, n = c.replies, top = g.first_result;
+  const togo = n < g.pilot ? (g.pilot - n) + ' to the pilot goal' : n < top ? (top - n) + ' to the first result' : 'First result goal reached';
+  return '<section class="card progress" aria-label="Progress"><div class="prog-top"><div><span class="big-n">' + n + '</span> ' + (n === 1 ? 'reply' : 'replies') + ' saved'
+    + (c.skips ? ' <span class="faint">· ' + c.skips + ' skipped</span>' : '') + '</div><div class="small muted">' + togo + '</div></div>'
+    + bar() + '<div class="bar-key small muted"><span>Pilot goal, ' + g.pilot + ' ' + eye('pilot-' + where, PILOT_TEXT) + '</span><span>First result, ' + top + ' ' + eye('first-' + where, FIRST_TEXT) + '</span></div>'
+    + '<h4>Replies per stance</h4>' + countsHTML(where) + '</section>';
+}
+function bar() {
+  const n = S.counts.replies, g = S.goals, top = g.first_result, pct = x => Math.min(100, 100 * x / top).toFixed(1);
+  return '<div class="bar" role="img" aria-label="' + esc(replies(n) + ' of ' + top + '. The pilot goal is ' + g.pilot + '.') + '"><span style="width:' + pct(n) + '%"></span><i style="left:' + pct(g.pilot) + '%"></i></div>';
+}
+function countsHTML(where) {
+  return '<ul class="counts">' + S.stances.map(s => '<li><span>' + esc(s.name) + ' ' + eye('count-' + s.key + '-' + where, stanceText(s)) + '</span><b>' + S.counts.per_stance[s.key] + '</b></li>').join('') + '</ul>';
+}
+function meaningHTML(s) {
+  return '<div class="chips">' + MEANING_PARTS.map(p => '<span class="chip"><span class="k">' + PART_NAMES[p] + '</span>' + esc(meaningWords(s, p)) + '</span>').join('') + '</div>';
+}
+
+function startHTML() {
+  const n = S.counts.replies;
+  return '<section class="card hero"><h2 class="title" id="title" tabindex="-1">' + (n ? 'Welcome back' : 'Be the writer') + '</h2>'
+    + '<p class="lede">You\'ll see a short text exchange and a way to answer it, such as a reluctant yes or a soft no. Type the reply you\'d really send in that stance, in your own words and style. Then say what your reply means.</p>'
+    + '<p>Picture yourself in the role the setting gives you, whether that\'s a student, a team lead or a roommate, even when it isn\'t your life right now.</p>'
+    + '<div class="facts">'
+    + '<div class="fact"><div class="k">Why</div><p>Your own answers become the answer key. Later, AI models read the same exchange and your reply and guess what you meant, and they\'re scored against what you said here.</p></div>'
+    + '<div class="fact"><div class="k">How long</div><p>A first guess is about a minute a reply, so a block of 8 takes about 10 minutes. The pilot goal of ' + S.goals.pilot + ' is roughly 40 minutes, and the first result needs ' + S.goals.first_result + ', about 4 hours over several sittings.</p></div>'
+    + '<div class="fact"><div class="k">Stays on this Mac</div><p>Replies are saved only to <code>' + esc(S.data_file) + '</code>, which only your account can read. While it runs, the game answers only a page opened from the address it printed, which carries a key. The page loads nothing from the internet and sends nothing anywhere.</p></div>'
+    + '</div>'
+    + '<p class="small muted">Enter sends and Shift+Enter adds a new line. You can skip a situation that doesn\'t ring true or a stance that doesn\'t fit it, undo your last save and pause any time. Closing the tab is fine too, and the game picks up where you stopped.</p>'
+    + '<div class="actions">' + (S.next ? '<button type="button" class="btn primary big" data-action="start">' + (n ? 'Continue with reply ' + (n + 1) : 'Start') + '</button>' : '<p>Every situation has had every stance it can take.</p>') + '</div></section>'
+    + progressHTML('start')
+    + '<section class="card"><h3>The eight stances</h3><p class="small muted">Each block of 8 uses every stance once, in a shuffled order. No example wording is given, so the words stay yours.</p><div class="stances">'
+    + S.stances.map(s => '<div class="stance-item"><h4>' + esc(s.name) + ' ' + eye('list-' + s.key, stanceText(s)) + '</h4><p>' + esc(s.description) + '</p>' + meaningHTML(s) + '</div>').join('')
+    + '</div></section>';
+}
+
+function pausedHTML() {
+  return '<section class="card hero"><h2 class="title" id="title" tabindex="-1">Paused</h2><p>'
+    + (draft && draft.reply.trim() ? 'Your unsaved reply stays on this page while the tab is open. ' : '')
+    + 'Saved replies are safe. You can close the tab and come back later, and the game picks up where you stopped.</p>'
+    + '<div class="actions"><button type="button" class="btn primary big" data-action="resume">Resume</button></div></section>' + progressHTML('paused');
+}
+
+function doneHTML() {
+  return '<section class="card hero"><h2 class="title" id="title" tabindex="-1">Nothing left to answer</h2>'
+    + '<p>No situation is left for the stances this block still needs. Each one has been answered in those stances already or was skipped. Adding situations to the bank opens more.</p>'
+    + (stage === 'undo' ? undoHTML() : S.last ? '<div class="actions"><button type="button" class="linkbtn" data-action="undo">Undo last save</button></div>' : '')
+    + '</section>' + progressHTML('done');
+}
+
+// While the owner labels the reply, the stance and its expected answers stay hidden, so the labels say what came out.
+function itemHTML() {
+  const it = S.next, st = stanceOf(it.stance), labelling = stage === 'label';
+  return '<div class="item-top"><div class="mini"><div class="eyebrow">Reply ' + (S.counts.replies + 1) + ' · block ' + it.block + ', ' + it.position + ' of ' + S.stances.length + '</div>' + bar() + '</div>'
+    + '<button type="button" class="btn" data-action="pause">Pause</button></div>'
+    + '<div class="item-grid">' + sceneHTML(it.scenario)
+    + '<div>' + (labelling ? '' : '<section class="card stance" aria-labelledby="stance-title"><div class="eyebrow">Answer as</div><h2 id="stance-title">' + esc(st.name) + ' ' + eye('stance-card', stanceText(st)) + '</h2><p>' + esc(st.description) + '</p>' + meaningHTML(st) + '</section>')
+    + ({write: writeHTML, label: labelHTML, skip: skipHTML, undo: undoHTML}[stage])()
+    + '<div class="actions">' + (stage === 'skip' || stage === 'undo' ? '' : '<button type="button" class="linkbtn" data-action="skip">Skip</button>' + (S.last ? '<button type="button" class="linkbtn" data-action="undo">Undo last save</button>' : '')) + '</div>'
+    + (labelling ? '' : '<details data-stances' + (stancesOpen ? ' open' : '') + '><summary>Replies per stance, ' + replies(S.counts.replies) + ' saved</summary>' + countsHTML('item') + '</details>')
+    + '</div></div>';
+}
+
+function sceneHTML(sc) {
+  const lines = sc.history.map(m => m.from === 'writer' ? {side: 'me', name: 'You', text: m.text} : {side: 'them', name: sc.asker, text: m.text});
+  lines.push({side: 'them', name: sc.asker, text: sc.request, under: 'The request'});
+  if (stage === 'label' && draft.reply.trim()) lines.push({side: 'me', name: 'You', text: draft.reply.trim(), under: 'Your reply, kept on this Mac'});
+  let last = null;
+  const bubbles = lines.map(m => {
+    const head = m.side === 'them' && m.name !== last ? '<div class="sender" aria-hidden="true">' + esc(m.name) + '</div>' : '';
+    last = m.side === 'them' ? m.name : null;
+    return '<div class="line ' + m.side + '" role="listitem">' + head + '<div class="msg ' + m.side + '"><span class="sr">' + esc(m.name) + ' wrote, </span>' + esc(m.text) + '</div>' + (m.under ? '<div class="under">' + m.under + '</div>' : '') + '</div>';
+  }).join('');
+  return '<section class="card scene" aria-labelledby="title"><div class="scene-head"><h2 id="title" tabindex="-1">' + esc(sc.asker) + '</h2><span class="chip">' + esc(sc.relationship.replace(/_/g, ' ')) + '</span></div>'
+    + '<p class="setting">' + esc(sc.setting) + '</p>'
+    + '<div class="phone" role="list" aria-label="Messages">' + bubbles + '</div>'
+    + '<p class="small faint">Invented situation written by ' + esc(sc.provenance.written_by) + '.</p></section>';
+}
+
+function writeHTML() {
+  return '<form class="card" data-form="send" novalidate><label class="field-label" for="reply">Your reply</label>'
+    + '<textarea id="reply" rows="3" maxlength="' + S.limits.reply + '" aria-describedby="reply-hint" placeholder="Type it the way you\'d really text it">' + esc(draft.reply) + '</textarea>'
+    + '<div class="form-error" role="alert"></div>'
+    + '<div class="row"><span class="hint" id="reply-hint">Enter sends · Shift+Enter adds a new line</span><button type="submit" class="btn primary">Send</button></div></form>';
+}
+
+function labelHTML() {
+  return '<form class="card" data-form="save" novalidate aria-labelledby="labels-title"><h3 id="labels-title">About what you wrote</h3>'
+    + '<p class="small muted">Answer for the reply you actually wrote, not the stance you were given. If it came out differently, say so.</p>'
+    + S.questions.map(q => '<fieldset class="q" id="q-' + q.key + '"><legend>' + esc(q.question) + ' ' + eye('q-' + q.key, q.explain) + '</legend><div class="opts">'
+      + q.options.map(([value, label]) => '<label class="opt"><input type="radio" name="' + q.key + '" value="' + esc(value) + '"' + (draft.labels[q.key] === value ? ' checked' : '') + '><span>' + esc(label) + '</span></label>').join('')
+      + '</div>' + (q.key === 'realistic' ? '<div class="scale-ends small faint" aria-hidden="true"><span>Not at all</span><span>Very</span></div>' : '') + '</fieldset>').join('')
+    + '<div class="form-error" role="alert"></div>'
+    + '<div class="row"><button type="button" class="linkbtn" data-action="edit">Change the reply</button><button type="submit" class="btn primary">Save</button></div></form>';
+}
+
+function skipHTML() {
+  const st = stanceOf(S.next.stance);
+  return '<form class="card" data-form="skip" novalidate aria-labelledby="skip-title"><h3 id="skip-title">Skip</h3>'
+    + '<fieldset class="q"><legend>Why skip it?</legend><div class="opts stack">'
+    + S.skip_reasons.map(([value, label]) => '<label class="opt"><input type="radio" name="skip-reason" value="' + esc(value) + '"' + (draft.skipReason === value ? ' checked' : '') + '><span>' + esc(label) + '</span></label>').join('')
+    + '</div></fieldset><label class="field-label" for="skip-note">Anything to add, optional</label><input id="skip-note" type="text" maxlength="' + S.limits.note + '" autocomplete="off" value="' + esc(draft.skipNote) + '">'
+    + '<p class="small muted">If the stance doesn\'t fit, only this pairing is skipped and the situation comes back later in another stance. Any other reason drops the situation for good. Either way the ' + esc(lower(st.name)) + ' stance moves to the next situation.' + (draft.reply.trim() ? ' What you typed here is cleared.' : '') + '</p>'
+    + '<div class="form-error" role="alert"></div>'
+    + '<div class="row"><button type="button" class="btn" data-action="cancel">Cancel</button><button type="submit" class="btn primary">Skip it</button></div></form>';
+}
+
+function undoHTML() {
+  const last = S.last, st = stanceOf(last.stance), what = last.kind === 'reply' ? 'Your ' + lower(st.name) + ' reply' : 'Your skip';
+  const to = last.asker ? ' to ' + esc(last.asker) + (last.request ? ', “' + esc(last.request) + '”,' : '') : '';
+  return '<section class="card" aria-labelledby="undo-title"><h3 id="undo-title">Undo your last save?</h3><p>' + what + to + ' comes back on screen so you can change it or save it again.'
+    + (screen === 'item' && draft && draft.reply.trim() ? ' What you typed for this situation is cleared.' : '') + '</p>'
+    + '<p class="small muted">A copy of anything you undo is kept in <code>' + esc(S.undone_file) + '</code>, beside your replies.</p>'
+    + '<div class="row"><button type="button" class="btn" data-action="cancel">Keep it</button><button type="button" class="btn primary" data-action="undo-confirm">Undo it</button></div></section>';
+}
+
+function sendReply() {
+  draft.reply = $('reply').value;
+  if (!draft.reply.trim()) { formError('send', 'Type a reply first.'); $('reply').focus(); return; }
+  closeTyping();
+  draft.sentAt = now();
+  stage = 'label';
+  render('labels');
+}
+
+async function save() {
+  const missing = S.questions.find(q => draft.labels[q.key] === undefined);
+  if (missing) {
+    formError('save', 'Answer every question to save, starting with “' + missing.question + '”');
+    document.querySelector('#q-' + missing.key + ' input').focus();
+    return;
+  }
+  if (busy) return;
+  busy = true;
+  const it = S.next;
+  const r = await call('/api/reply', {scenario_id: it.scenario.id, scenario_sha256: it.scenario_sha256, stance: it.stance, reply: draft.reply, ...draft.labels,
+    shown_at: draft.shownAt, first_key_at: draft.firstKeyAt || draft.sentAt, sent_at: draft.sentAt, typing_seconds: Math.round(draft.typingMs / 100) / 10});
+  busy = false;
+  if (r.status === 200) { S = r.data; draft = null; stage = 'write'; clearBanner(); render('new'); announce('Saved. ' + replies(S.counts.replies) + ' so far.'); }
+  else if (r.status === 409) await moved(r.data.error);
+  else showBanner(r.data.error);
+}
+
+async function skip() {
+  if (!draft.skipReason) { formError('skip', 'Choose a reason for skipping.'); document.querySelector('[data-form="skip"] input').focus(); return; }
+  if (busy) return;
+  busy = true;
+  const it = S.next;
+  const r = await call('/api/skip', {scenario_id: it.scenario.id, scenario_sha256: it.scenario_sha256, stance: it.stance, reason: draft.skipReason, note: draft.skipNote, shown_at: draft.shownAt});
+  busy = false;
+  const misfit = draft.skipReason === 'stance_misfit';
+  if (r.status === 200) { S = r.data; draft = null; stage = 'write'; clearBanner(); render('new'); announce(misfit ? 'Skipped. That situation comes back later in another stance.' : 'Skipped. That situation won\'t come back.'); }
+  else if (r.status === 409) await moved(r.data.error);
+  else showBanner(r.data.error);
+}
+
+async function undo() {
+  if (busy) return;
+  busy = true;
+  const r = await call('/api/undo', {last_id: S.last.id});
+  busy = false;
+  if (r.status !== 200) {
+    stage = 'write';
+    if (r.status === 409) await load(); else render();
+    showBanner(r.data.error);
+    return;
+  }
+  const u = r.data.undone, back = sameItem(r.data.next, u);
+  S = r.data;
+  screen = 'item';
+  stage = 'write';
+  draft = null;
+  if (back) {
+    draft = newDraft(S.next);
+    if (u.kind === 'reply') Object.assign(draft, {reply: u.reply, shownAt: u.shown_at, firstKeyAt: u.first_key_at, typingMs: 1000 * u.typing_seconds, labels: Object.fromEntries(S.questions.map(q => [q.key, u[q.key]]))});
+  }
+  clearBanner();
+  render('new');
+  // The server undoes only when the same situation and stance come back, so this banner is a last guard.
+  if (!back && u.kind === 'reply') showBanner('Undone, but a different situation came up, so your reply couldn\'t go back in the box. A copy is kept in ' + S.undone_file + '.', u.reply);
+  else announce(u.kind === 'reply' ? 'Undone. Your reply is back so you can change it.' : 'Undone. The skipped situation is back.');
+}
+
+// The server refused because the current situation changed, perhaps after a save in another tab or an edit to the bank.
+async function moved(message) {
+  const before = draft;
+  stage = 'write';
+  if (!(await load('new'))) return;
+  if (before && S.next && itemKey(S.next) === before.key) {
+    draft = before;
+    render('new');
+    showBanner(message + ' Your reply is still here. Check the situation and save again.');
+  } else showBanner(message, before && before.reply.trim());
+}
+
+let theme = 'auto';
+try { theme = localStorage.getItem('writer-game-theme') || 'auto'; } catch (err) { theme = 'auto'; }
+function applyTheme() {
+  if (theme === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = theme;
+  $('theme').textContent = 'Theme, ' + ({auto: 'automatic', light: 'light', dark: 'dark'}[theme] || 'automatic');
+}
+applyTheme();
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.x) {
+    const panel = $(d.x), shown = panel.hidden;
+    shown ? open.add(d.x) : open.delete(d.x);
+    panel.hidden = !shown;
+    b.setAttribute('aria-expanded', shown);
+    return;
+  }
+  if ('themeToggle' in d) {
+    theme = {auto: 'light', light: 'dark', dark: 'auto'}[theme] || 'auto';
+    try { localStorage.setItem('writer-game-theme', theme); } catch (err) { /* private windows can refuse storage */ }
+    applyTheme();
+    return;
+  }
+  const action = d.action;
+  if (action === 'start' || action === 'resume') { screen = 'item'; render('new'); }
+  else if (action === 'pause') { closeTyping(); screen = 'paused'; render('title'); announce('Paused.'); }
+  else if (action === 'edit') { stage = 'write'; render('reply'); }
+  else if (action === 'skip' || action === 'undo') { closeTyping(); backTo = stage; stage = action; render(action); }
+  else if (action === 'cancel') { stage = backTo; render(stage === 'label' ? 'labels' : stage === 'write' ? 'reply' : 'title'); }
+  else if (action === 'undo-confirm') undo();
+  else if (action === 'retry') { clearBanner(); load('title'); }
+  else if (action === 'dismiss') clearBanner();
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const form = e.target.dataset.form;
+  if (form === 'send') sendReply(); else if (form === 'save') save(); else if (form === 'skip') skip();
+});
+document.addEventListener('keydown', e => {
+  if (e.target.id === 'reply' && e.key === 'Enter' && !e.shiftKey && !e.isComposing && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); sendReply(); }
+  else if (e.key === 'Escape' && (stage === 'skip' || stage === 'undo')) { stage = backTo; render(stage === 'label' ? 'labels' : 'reply'); }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'reply') {
+    draft.reply = t.value;
+    if (!draft.firstKeyAt) draft.firstKeyAt = now();
+    if (draft.since == null) draft.since = performance.now();
+    formError('send', '');
+  } else if (t.id === 'skip-note') draft.skipNote = t.value;
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.type !== 'radio' || !draft) return;
+  if (t.name === 'skip-reason') { draft.skipReason = t.value; formError('skip', ''); }
+  else { draft.labels[t.name] = t.name === 'realistic' ? Number(t.value) : t.value; formError('save', ''); }
+});
+document.addEventListener('toggle', e => { if (e.target.dataset && 'stances' in e.target.dataset) stancesOpen = e.target.open; }, true);
+document.addEventListener('visibilitychange', () => { if (document.hidden) closeTyping(); });
+load();
+</script>
+</body>
+</html>

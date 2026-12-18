@@ -458,6 +458,23 @@
 4. When the second audit reports, count how many of its findings the first audit already had (T-013).
 5. Log every finding with its verdict, disclose the agents' role, and have a person check every claim that reaches the paper (T-062, T-065).
 
+## P16. The owner as writer, with self-labels as the answer key
+
+**Verdict. Strong precedent.**
+
+**What the bench does.** The owner answers invented texting situations in an assigned stance, then labels what the reply actually meant. Models are scored against the writer's own labels.
+
+**Supports.**
+- [iSarcasm, Oprea and Magdy 2020](https://aclanthology.org/2020.acl-main.118/). Writers labelled their own tweets, so the label is the writer's intent, and models found intended sarcasm harder than perceived sarcasm.
+- [deISEAR, Troiano, Padó and Klinger 2019](https://aclanthology.org/P19-1391/). People wrote event descriptions for an assigned emotion, then readers judged them.
+- [crowd-enVENT, Troiano, Oberländer and Klinger 2023](https://aclanthology.org/2023.cl-1.1/). Writers described events for assigned emotions and reported their own appraisals.
+
+**Cuts against.**
+- Assigned replies are performed rather than spontaneous, and one writer's style can't stand for everyone.
+- [Panickssery, Bowman and Feng 2024](https://arxiv.org/abs/2404.13076). The situations are written by a model, which could make them easier for models.
+
+**What it means for the bench.** Report results as how well models read this writer. Keep the label, not the assigned stance, as the answer key. Record who wrote every text and check model-written situations against person-written ones (T-106). Add more writers before any general claim.
+
 ## Choices with no linked precedent yet
 
 The search hasn't recorded a source with a link for these. Each stays only with the reason given and a sensitivity row, and [T-011](../TICKETS.md) looks for a sourced precedent before the freeze.

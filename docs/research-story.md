@@ -148,6 +148,16 @@ These are the checks used throughout, in the order a new result meets them.
 
 **What changed.** Three tickets. T-107 has a model from another family, GPT or Gemini, try to refute the claims now rather than at the end. T-106 records who wrote every text in the new set, person or model, and checks whether models score better on model-written texts. T-105 lets the owner and friends write a free starter set from their own experience. The paper will disclose that a model ran the analysis and is one of the models evaluated, and a person reviews every claim before it is published.
 
+## 11. The owner becomes the data, 18 December
+
+**What we thought.** The reluctant-yes question needs real people's texts and ratings, which takes weeks and thousands of dollars.
+
+**What changed.** The owner suggested becoming the data source. A local writer game shows an invented texting situation, assigns one of eight stances (happy yes, reluctant yes, irritated yes, maybe, dodge, soft no, direct no, irritated no), and the owner types the reply they would really send, then labels what it meant on agreement, willingness and annoyance. This is the writer-intent design behind iSarcasm and deISEAR. The owner's own labels are the answer key, so no model decides what a reply meant.
+
+**Guardrails.** Replies stay in an owner-only folder outside git and are never sent anywhere until a model test the owner approves. The game answers only a page that holds a key made at startup. The 120 situations were written by Claude Opus 5.5, recorded as such on every one, and checked against Circa, CEI and CSC for copying. The model test and its four yardsticks were written into the protocol before the first reply. Three reviewers checked usability, data safety and design, and a practice round saved one reply correctly before the test data was deleted.
+
+**How many.** A 40-reply pilot, about 20 to 25 minutes, then 240 replies, 30 per stance, for a first result. Pairs of replies to the same situation in two stances start after reply 120. More writers are needed before any general claim.
+
 ## Running ledger
 
 | When (PST) | Step | Cost | Commit |

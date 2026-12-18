@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-18",
- "stage": "Frontier check passed. Planning the full lineup",
+ "stage": "Writer game ready for your pilot",
  "budget_usd": 100,
  "findings": [
   {
@@ -67,9 +67,15 @@
   },
   {
    "step": "Second audit, dashboard explainer and sources for a new set",
-   "status": "now",
+   "status": "done",
    "cost": "Free",
    "detail": "An independent audit of what is still missing, a walkthrough of the whole test, and a search for consented conversation data."
+  },
+  {
+   "step": "Writer game, you as the data",
+   "status": "now",
+   "cost": "Free, your time",
+   "detail": "Answer invented texting situations in an assigned stance and label what you meant. 40 replies for a pilot, 240 for a first result."
   },
   {
    "step": "Checks before the freeze",
