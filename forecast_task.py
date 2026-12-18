@@ -10,7 +10,7 @@ FORMAT = (" Begin with [ and end with ]. Use numbers only inside the array, sepa
 
 
 def prompt(task, row, view):
-    if task in ct.SPLITS:
+    if task in ct.SPLITS or task == "contrast":
         instruction = ct.INSTRUCTION
     else:
         instruction = (row.question + " Predict how 100 independent readers would vote. "

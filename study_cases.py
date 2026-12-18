@@ -19,7 +19,7 @@ CEI_SHA = {
     "strategic-politeness": "76c270f9556e1b933394a5db48ec53f8ca87d538f24718cf12e789b86e13974b",
 }
 EMOTIONS = ("anger", "anticipation", "disgust", "fear", "joy", "sadness", "surprise", "trust")
-TASKS = ("smoke", "pairs", "cei", "csc")
+TASKS = ("smoke", "pairs", "cei", "csc", "contrast")
 
 
 def check(path, expected):
@@ -107,13 +107,16 @@ def csc_cases(path):
 def cases(task, path):
     if task in ct.SPLITS:
         result = list(circa_cases(path, task))
+    elif task == "contrast":
+        from contrast import contrast_cases
+        result = contrast_cases(path)
     elif task == "cei":
         result = list(cei_cases(path))
     elif task == "csc":
         result = list(csc_cases(path))
     else:
         raise ValueError("Unknown task")
-    expected = dict(smoke=100, pairs=200, cei=300, csc=256)[task]
+    expected = dict(smoke=100, pairs=200, cei=300, csc=256, contrast=200)[task]
     if len(result) != expected or len({r.key for r in result}) != expected:
         raise ValueError("Unexpected coverage or duplicate case key")
     return result

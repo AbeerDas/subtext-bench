@@ -32,3 +32,9 @@ python3.12 circa_task.py "$HOME/Downloads/circa-data.tsv" --split pairs --ids | 
 ```
 
 The last command should yield `5aa02d8ed0540240b7ce882f8040de07d09c91c2a811267c3ed777b49ce318c3`. The original Inspect task still uses version 1 prompt text by default. Its reduced views are available via `-T split=pairs -T view=answer`. Keep Inspect and direct-run prompt versions separate.
+
+## Exploratory contrast challenge
+
+Added after discovering the scarcity of reversals in the unfiltered design and before running the challenge. The [selector](../contrast.py) excludes development and primary question components and normalized replies. For each five-vote row sort the zero-based vote positions by the digest of the tuple (contrast-v1, stripped ID, position). Require the first two votes to agree on Yes or No. Within the same setting and exact reply, form candidates with opposite screening decisions and distinct question components. In digest order of the version and lexically sorted IDs, reserve each available candidate without reusing a normalized reply or question component. Match each to a same-setting, same-decision control using the closest reply token count and digest for ties. The digest uses the same compact UTF-8 JSON representation as the main study.
+
+Evaluate all 50 candidate shifts and 50 controls against the **other three votes** per row, including cases where those votes disagree with screening. Use the same full version 2 prompt. Compare matched, swapped and pooled forecasts by screening group. As a descriptive check, count when both model choices follow a confirmed yes/no reversal. A tie for the top choice does not count as success. No view-removal results are inferred for this challenge. The sample is deliberately enriched and cannot estimate prevalence. It reuses the release and possibly readers. It supplies no new test of reluctance or true feelings.

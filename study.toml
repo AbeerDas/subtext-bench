@@ -57,3 +57,13 @@ purpose = "Sensitivity to implied sarcasm, including overcalling and missed cues
 method = "Separate diagnostic. Normalize single-token A..H logits within options. Undo reversal before averaging."
 runner = "local_probe.py"
 models = ["mlx-community/Qwen3-0.6B-4bit@73e3e38d981303bc594367cd910ea6eb48349da8", "mlx-community/Qwen3-4B-Instruct-2507-4bit@50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b"]
+
+[tasks.contrast]
+source = "https://github.com/google-research-datasets/circa/tree/eaeeea4bcfbe38d1a66aa4028b31e06a8c366c7f"
+input = "circa-data.tsv"
+cases = 200
+unit = "50 screened shifts paired to 50 potentially stable controls"
+target = "Eight-way answer interpretation, three held-back votes per case"
+id_digest = "7706da5f6531aa114d7cabaf3af0f4c01eb3487732c8cfe06c4e13272e792afa"
+views = ["full"]
+purpose = "Exploratory challenge only. Selection uses two other votes per case."

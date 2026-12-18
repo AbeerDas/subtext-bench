@@ -31,3 +31,5 @@ For another machine, obtain the exact sources in [study.toml](study.toml), check
 ## Remaining work at this checkpoint
 
 Verify coverage and costs, grade all complete runs, compare answer-only and full forecasts within each outcome, include matched uncertainty and format sensitivity, and create the visual report. Update this file, the top of README and the source index. Avoid force pushes, new user studies or visibility changes. For a new paid experiment obtain an explicit scope and limit. The current pilot uses small models and public research text only.
+
+**Collection checkpoint.** All hosted main sets returned, 6,832 unique-prompt responses across four systems plus four original format checks. Nine failed transport attempts were retried. A separate [contrast challenge](docs/pilot-protocol.md#exploratory-contrast-challenge) is frozen for 200 more full prompts per service. Its two screening votes must never enter scoring. The run records are private. Keep the original and enriched samples separate.
