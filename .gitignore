@@ -26,6 +26,7 @@ __pycache__/
 # Only reviewed aggregate results are tracked.
 !/results/pilot.json
 !/results/status.json
+!/results/references.json
 !/results/runs/
 /results/runs/*
 !/results/runs/*.json

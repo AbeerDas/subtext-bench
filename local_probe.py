@@ -18,21 +18,26 @@ def unpermute(prob, order):
     return [prob[order.index(i)] for i in range(len(prob))]
 
 
-def predictor(folder):
+def predictor(folder, plain=False):
+    """plain is for base models with no chat template, such as GPT-2. The prompt ends in
+    "Answer:" and the letters are scored with their leading space, as the text would continue."""
     if not folder.is_dir() or not (folder / "model.safetensors").is_file():
         raise ValueError("Use a local, verified MLX model directory")
     os.environ["HF_HUB_OFFLINE"] = "1"
     import mlx.core as mx
     from mlx_lm import load
     model, tokenizer = load(str(folder.resolve()), tokenizer_config={"trust_remote_code": False})
-    letters = [tokenizer.encode(chr(65 + i), add_special_tokens=False) for i in range(8)]
+    letters = [tokenizer.encode((" " if plain else "") + chr(65 + i), add_special_tokens=False) for i in range(8)]
     if any(len(ids) != 1 for ids in letters) or len({ids[0] for ids in letters}) != 8:
         raise ValueError("Each letter must be a distinct single token")
 
     def predict(prompt, n):
-        tokens = tokenizer.apply_chat_template(
-            [{"role": "user", "content": prompt}], add_generation_prompt=True,
-            tokenize=True, enable_thinking=False, return_dict=False)
+        if plain:
+            tokens = tokenizer.encode(prompt + "\nAnswer:", add_special_tokens=False)
+        else:
+            tokens = tokenizer.apply_chat_template(
+                [{"role": "user", "content": prompt}], add_generation_prompt=True,
+                tokenize=True, enable_thinking=False, return_dict=False)
         logits = model(mx.array([tokens]))[0, -1, :].astype(mx.float32)
         idx = mx.array([v[0] for v in letters[:n]])
         allowed = logits[idx]
@@ -69,9 +74,10 @@ if __name__ == "__main__":
     cli.add_argument("model", type=Path)
     cli.add_argument("output", type=Path)
     cli.add_argument("--first", action="store_true", help="Check a single row only")
+    cli.add_argument("--plain", action="store_true", help="Base model without a chat template")
     args = cli.parse_args()
     rows = cases(args.task, args.source)
-    predict = predictor(args.model)
+    predict = predictor(args.model, args.plain)
     os.umask(0o077)
     with args.output.open("x", encoding="utf-8") as f:
         run(rows[:1] if args.first else rows, predict, f)

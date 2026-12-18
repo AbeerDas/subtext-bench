@@ -3,7 +3,8 @@
 python3 dashboard.py                    serve at http://127.0.0.1:8765, picking up new results within seconds
 python3 dashboard.py --build out.html   write one offline file with today's results inside
 
-It reads results/pilot.json, every results/runs/*.json and results/status.json.
+It reads results/pilot.json, every results/runs/*.json, results/status.json and, when present,
+results/references.json, the free forecasts each chart compares models with.
 """
 import argparse
 import http.server
@@ -25,6 +26,9 @@ TASK_FIELDS = {
     "csc": {"sarcasm"},
 }
 TASK_VIEWS = {"smoke": {"full"}, "pairs": {"answer", "qa", "full"}, "contrast": {"full"}, "cei": {"full"}, "csc": {"answer", "full"}}
+REFERENCE_FIELDS = {"key", "label", "description", "loss"}
+# What the dashboard reads from each reference, per test, beyond its loss.
+REFERENCE_TASK_FIELDS = {"pairs": set(), "contrast": {"by_screen"}, "cei": {"favorite_vote_share"}, "csc": set()}
 
 
 def read(path):
@@ -42,12 +46,32 @@ def check_run(path, run):
         raise ValueError(f"{path.name} is missing {sorted(missing)}")
     if run["task"] not in TASK_FIELDS or run["id"] != path.stem:
         raise ValueError(f"{path.name} names an unknown test or a different id")
+    # A run lists its views when it asked fewer than the pilot did, as the frontier check asked only the full view.
+    views = set(run.get("views") or TASK_VIEWS[run["task"]])
+    fields = TASK_FIELDS[run["task"]] if "answer" in views or run["task"] != "pairs" else set()
     for key, model in run["models"].items():
-        lacking = (MODEL_FIELDS | TASK_FIELDS[run["task"]]) - set(model)
+        lacking = (MODEL_FIELDS | fields) - set(model)
         lacking |= {"run." + f for f in ("model", "returned", "usd") if f not in model.get("run", {})}
-        lacking |= {"views." + v for v in TASK_VIEWS[run["task"]] if v not in model.get("views", {})}
+        lacking |= {"views." + v for v in views if v not in model.get("views", {})}
         if lacking:
             raise ValueError(f"{path.name} model {key} is missing {sorted(lacking)}")
+
+
+def check_references(path, references):
+    if not isinstance(references, dict) or references.get("schema") != 1 or not isinstance(references.get("tests"), dict):
+        raise ValueError(f"{path.name} must hold one JSON object with schema 1 and its tests")
+    for task, test in references["tests"].items():
+        if task not in REFERENCE_TASK_FIELDS:
+            raise ValueError(f"{path.name} names an unknown test {task}")
+        missing = {"rows", "references"} - set(test)
+        if missing:
+            raise ValueError(f"{path.name} test {task} is missing {sorted(missing)}")
+        if not test["references"]:
+            raise ValueError(f"{path.name} test {task} lists no references")
+        for reference in test["references"]:
+            lacking = (REFERENCE_FIELDS | REFERENCE_TASK_FIELDS[task]) - set(reference)
+            if lacking:
+                raise ValueError(f"{path.name} {task} reference {reference.get('key')} is missing {sorted(lacking)}")
 
 
 def load():
@@ -58,7 +82,12 @@ def load():
         check_run(path, run)
         runs.append(run)
     status = read(RESULTS / "status.json")
-    return {"pilot": pilot, "runs": runs, "status": status}
+    references = None
+    path = RESULTS / "references.json"
+    if path.exists():
+        references = read(path)
+        check_references(path, references)
+    return {"pilot": pilot, "runs": runs, "status": status, "references": references}
 
 
 def build(data):

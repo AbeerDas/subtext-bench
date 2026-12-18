@@ -5,7 +5,7 @@
  "task": "cei",
  "view": "full",
  "title": "Two newer models on the emotion test",
- "summary": "GPT-6.3 Astra and Claude Opus 5.5 forecast how three readers split across eight emotions in 300 constructed scenarios. Both lost to an even 12.5% split, like the four pilot models. Pulling every model's forecasts toward the even split by one shared amount, learned on the other scenario types, put all six ahead of the even split and within about 0.01 of each other, but none beat always forecasting the usual mix of emotions.",
+ "summary": "GPT-6.3 Astra and Claude Opus 5.5 forecast how three readers split across eight emotions in 300 constructed scenarios. Both lost to an even 12.5% split, like the four pilot models. Pulling every model's forecasts toward the even split by one shared amount, learned on the other scenario types, put all six ahead of the even split and within about 0.01 of each other. Softened toward the usual mix of emotions instead, four of six still beat that mix by a small but real amount.",
  "softening": {
   "method": "One weight for all six systems, fitted on four scenario types and scored on the fifth",
   "kept_share_of_lean": {
