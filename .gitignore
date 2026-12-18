@@ -43,3 +43,4 @@ subtext-dashboard.html
 # The owner's own replies and raw model answers, saved so nothing lives only on one laptop. Remove before any public release.
 !/private-data/
 !/private-data/**
+/private-data/**/__pycache__/

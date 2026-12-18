@@ -10,16 +10,9 @@ This page lists every file and folder in Subtext Bench, says in one line what ea
 - **History** means kept for the record after a newer page or plan replaced it.
 - **On hold** means part of the first reader-study design from 17 December, deferred while the study uses public data only.
 
-## Still being written on 18 December
+## Updated on the evening of 18 December
 
-Another workflow was still editing these files when this map was written, so pull again before reading them, and expect their contents to differ from what is described here.
-
-- [stats.py](../stats.py), [analysis_v3.py](../analysis_v3.py) and `test_analysis_v3.py`, which was not yet committed.
-- `paper/`, the paper draft that `analysis_v3.py` and `paper/render.py` fill. Its first files had appeared but were not yet committed.
-- [docs/protocol-v3.md](protocol-v3.md), [exposure.py](../exposure.py), [writer_eval.py](../writer_eval.py), the [study kit](../study/README.md), the [test workflow](../.github/workflows/tests.yml) and [the setup guide](setup-new-machine.md).
-- [docs/benchmark-landscape.md](benchmark-landscape.md), which was in the checkout but not yet committed, and the outside review at `docs/reviews/2026-12-18-outside-review.md`, which [the review prompt](review-prompt.md) asks for and which was not in the checkout yet.
-- The repeat and reversed-order check. [runners/lineup_aggregate.py](../runners/lineup_aggregate.py) writes it as `results/diagnostics/2026-12-18-order-subset.json`, which was not yet in the checkout. The shuffled reruns on all four tests, the order bridge and the listener wording check from the same script landed at 10:19 and are listed under the results files below.
-- The outside skeptic check by [runners/skeptic.py](../runners/skeptic.py). It had not run yet, and its spending ledger held no entry for it.
+Everything the first version of this map listed as still being written has since been committed. That covers the draft analysis and paper, which were then repaired with every test running, the outside review in [docs/reviews](reviews/2026-12-18-outside-review.md), the repeat and reversed-order check, and the outside skeptic check. The results and private data tables below list the files added since.
 
 ## How data flows
 
@@ -163,7 +156,11 @@ Everything here is aggregate scores only, never a dataset row, a prompt or a sin
 | [shuffled-pairs](../results/runs/2026-12-18-shuffled-pairs.json), [shuffled-contrast](../results/runs/2026-12-18-shuffled-contrast.json), [shuffled-cei](../results/runs/2026-12-18-shuffled-cei.json), [shuffled-csc](../results/runs/2026-12-18-shuffled-csc.json) | All 11 models with balanced shuffled answer orders on each public test, each beside the yardsticks it has to beat | Real | `runners/lineup_aggregate.py` |
 | [2026-12-18-position-lean.json](../results/diagnostics/2026-12-18-position-lean.json) | How much probability each of 11 models puts on each listed slot, against the readers | Real | `runners/position_lean.py` |
 | [2026-12-18-order-bridge.json](../results/diagnostics/2026-12-18-order-bridge.json) | Each of the seven models first run in a fixed order, its shuffled score minus its fixed-order score on the same items, under gate G5 | Real | `runners/lineup_aggregate.py` |
-| [2026-12-18-listener.json](../results/diagnostics/2026-12-18-listener.json) | GPT-4.1 mini and Claude Haiku 4.5 on all 300 emotion scenarios with "speaker" changed to "listener" | Real | `runners/lineup_aggregate.py` |
+| [2026-12-18-listener.json](../results/diagnostics/2026-12-18-listener.json) | GPT-4.1 mini, Claude Haiku 4.5, GPT-6.3 Astra and Claude Opus 5.5 on all 300 emotion scenarios with "speaker" changed to "listener", in the fixed order, against their speaker answers from a day earlier, under gate G6 | Real | `runners/lineup_aggregate.py` |
+| [2026-12-18-listener-same-day.json](../results/diagnostics/2026-12-18-listener-same-day.json) | All 11 models with the listener wording in the morning's shuffled orders, against their own shuffled speaker answers from the same day | Real | `runners/lineup_aggregate.py` |
+| [2026-12-18-order-subset.json](../results/diagnostics/2026-12-18-order-subset.json) | All 11 models on the 224-item subset asked again in the fixed order and with the list reversed | Real | `runners/lineup_aggregate.py` |
+| [2026-12-18-frontier-order.json](../results/diagnostics/2026-12-18-frontier-order.json) | The four frontier models asked the subset a second time, and the Circa tests in the fixed order (T-112) | Real | `runners/lineup_aggregate.py` |
+| `2026-12-18-settings-bridge.json` | Claude Opus 4.5 and Claude Haiku 4.5 with thinking off at two settings and with thinking on, under gate G8 (T-026). Lands when that run finishes | Real | `runners/lineup_aggregate.py` |
 
 ## Dashboard and report
 
@@ -316,11 +313,13 @@ The kit for the human-rated reluctant-yes study, tickets T-074 to T-091. Nothing
 | --- | --- | --- |
 | `private-data/writer/` | The owner's writer-game replies and self-labels | `writer_sync.py save` |
 | `private-data/runs/hosted`, `normalized` | The first pilot's raw answers and their hash-and-text copies | The first pilot's runners |
-| `private-data/runs/round2` to `round5` | Raw answers from the newer emotion models, the older models, the frontier check and the shuffled reruns, with spending ledgers. `round3/local` holds the GPT-2 and Mistral letter scores behind the `letters` runs. On 18 December the saved `round5` lacked the repeat and reversed subset's answers, which sat only in the private workspace | `runners/second.py`, `older.py`, `frontier.py`, `lineup.py`, and `local_probe.py` for `round3/local` |
+| `private-data/runs/round2` to `round5` | Raw answers from the newer emotion models, the older models, the frontier check and the shuffled reruns, with spending ledgers. `round3/local` holds the GPT-2 and Mistral letter scores behind the `letters` runs. Every file was checked against GitHub on 18 December | `runners/second.py`, `older.py`, `frontier.py`, `lineup.py`, and `local_probe.py` for `round3/local` |
 | `private-data/runs/local-letters` | Letter scores from the local models' earlier trials | `local_probe.py` |
 | `private-data/audit/` | The methods audit's scripts and verified result | The audit sessions |
-| `private-data/validity/` | The second audit's scripts and reports. A compiled Python file in its `__pycache__` is tracked by mistake | The audit sessions |
-| `private-data/scripts/` | The private workspace's scripts, including the early Codex ones such as `pack.py`, which built `results/pilot.json`. On 18 December only `skeptic_brief.py` was not yet copied | Copied from the private workspace |
+| `private-data/validity/` | The second audit's scripts and reports | The audit sessions |
+| `private-data/audit2/` | The second audit's full scripts and its verified result, `audit2_result.json`, which the paper's lead-number intervals come from | The audit sessions |
+| `private-data/scratch-2026-12-18/` | Working notes from 18 December's checks, without copies of published papers or web pages | Copied from the session's scratch folder |
+| `private-data/scripts/` | The private workspace's scripts, including the early Codex ones such as `pack.py`, which built `results/pilot.json`. | Copied from the private workspace |
 
 ## CI, checks and housekeeping
 
