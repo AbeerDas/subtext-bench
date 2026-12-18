@@ -78,3 +78,13 @@ For the two pilot systems above, separately add the speaker guidance, including 
 - **Repeat noise.** How much each forecast moves between the two identical asks, as half the summed absolute change in probability, and the change in mean loss with its clustered interval.
 - **Fixed order.** Each model's fixed-order score minus its shuffled score from the frontier check, on the same items, with the clustered interval. Gate G5's rule applies unchanged. A change of more than .02 with its interval clear of zero is material.
 - **Reading.** If any frontier model has a material fixed-minus-shuffled change, the order effect is reported for frontier models too. If none does, the paper says it was not detected for them on Circa, never that they are immune. A reversed-list shift is compared with the same model's repeat noise, and a shift inside twice the repeat noise is not called an order effect.
+
+## Settings bridge for the retiring Claude models, fixed before running (T-026, gate G8)
+
+**Written 18 December 2026 before any request in this bridge.** Claude Opus 4.5 retires on 22 January 2027 and is the comparison model for the lead story, so its settings bridge runs now while the provider keys are on hand. Claude Haiku 4.5, the planned anchor, runs the same arms. GPT-5.4, which T-026 also names, waits for the new laptop.
+
+- **Arms.** *Pilot*, thinking off, temperature 0, 128 output tokens, which is the shuffled rerun of 18 December. *Policy*, thinking off, provider default sampling, up to 4,096 output tokens. *Thinking*, extended thinking on with a budget of 1,024 thinking tokens, provider default sampling, up to 4,096 output tokens.
+- **Items.** All 300 emotion scenarios with the speaker wording and all 200 flipped-meaning rows, in the balanced shuffled orders of 18 December, so each arm pairs row by row with the pilot arm. The policy and thinking arms each run twice, the second draw in its own file.
+- **Rule, gate G8 as the tickets wrote it.** A paired loss change from the pilot arm of more than .03 on either test, with the interval excluding zero, on either model, puts the lineup in setting panels. Below it on both models, one table with a settings column. Each arm's repeat noise is reported from its two draws, and the thinking arm's tokens and cost are recorded.
+- **Also in this run.** Gemini 4 Carbon finishes its fixed-order Circa run under the frontier rule above, after Google refused its key at item 77.
+- **Budget.** The owner lifted the cap. The round's stop rises to $100 as a guard against a runaway loop.
