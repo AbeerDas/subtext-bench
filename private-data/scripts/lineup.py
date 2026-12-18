@@ -3,7 +3,7 @@
 A ledger stops the round at $20 of estimated spend, and a round5/STOP file halts new requests.
 
 W=... TSV=... CSC=... PYTHONPATH=../outputs/subtext-bench python3.12 lineup.py ARM TASKS LIMIT MODEL [MODEL ...]
-ARM is main, repeat, reverse or listener. TASKS is a comma list. LIMIT is prompts per task, 0 for all.
+ARM is main, repeat, reverse, listener or listener-shuffled. TASKS is a comma list. LIMIT is prompts per task, 0 for all.
 """
 import fcntl
 import hashlib
@@ -138,6 +138,15 @@ def jobs_for(task, arm):
         for row in order_subset.subset(task, rows):
             text = order_subset.arm_prompt(task, row, arm)
             jobs.setdefault(stamp(text), (text, order))
+    elif arm == "listener-shuffled" and task == "cei":
+        # The morning's shuffled prompts with only the person asked about changed, so each pairs with its speaker twin.
+        assigned = answer_order.assign(task, rows)
+        for row in rows:
+            base = answer_order.ordered_prompt(task, row, "full", assigned[row.key])
+            if base.count("to the speaker?") != 1:
+                raise ValueError("Expected the speaker named once in the instruction")
+            text = base.replace("to the speaker?", "to the listener?")
+            jobs.setdefault(stamp(text), (text, assigned[row.key]))
     elif arm == "listener" and task == "cei":
         for row in rows:
             text = emotion_design.control_prompt(row, "listener")

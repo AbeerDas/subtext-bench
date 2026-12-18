@@ -252,6 +252,53 @@ def listener_diagnostics(out):
         usd=sum(m["run"]["usd"] for m in result.values())))
 
 
+def same_day_listener_diagnostics(out):
+    """The same-day listener check in docs/followup-protocol.md. Each model's shuffled listener answers against its
+    shuffled speaker answers from the morning, on the same scenarios in the same orders, and each wording's gap to
+    the within-type mix."""
+    rows = cases("cei", SOURCES["cei"])
+    assigned = answer_order.assign("cei", rows)
+    speaker_texts = {r.key: answer_order.ordered_prompt("cei", r, "full", assigned[r.key]) for r in rows}
+    listener_texts = {k: v.replace("to the speaker?", "to the listener?") for k, v in speaker_texts.items()}
+    type_mix = refs.held_out_mix(rows, lambda r: r.group)
+    unanimous = [r for r in rows if max(r.counts) == sum(r.counts)]
+    result = {}
+    for name in SPECS:
+        speaker_first, _ = records(name, "cei", "main")
+        listener_first, run = records(name, "cei", "listener-shuffled")
+        if speaker_first is None or listener_first is None:
+            continue
+        speaker, listener = decoded(speaker_first, speaker_texts), decoded(listener_first, listener_texts)
+
+        def gap(a, b):
+            delta = {r.key: grade.primary(r, a[r.key]) - grade.primary(r, b[r.key]) for r in rows}
+            return dict(delta=fmean(delta.values()), interval=grade.bootstrap(rows, delta))
+
+        def hits(f):
+            return sum(f[r.key] is not None and grade.top(f[r.key]) == r.counts.index(max(r.counts)) for r in unanimous)
+        change = gap(listener, speaker)
+        result[name] = dict(label=LABELS[name][0], settings=SPECS[name]["settings"],
+                            loss_speaker=grade.score_view(rows, speaker)["loss"],
+                            loss_listener=grade.score_view(rows, listener)["loss"],
+                            unusable_speaker=sum(v is None for v in speaker.values()),
+                            unusable_listener=sum(v is None for v in listener.values()),
+                            same_day_change=change["delta"], same_day_interval=change["interval"],
+                            speaker_vs_type_mix=gap(speaker, type_mix), listener_vs_type_mix=gap(listener, type_mix),
+                            unanimous=len(unanimous), unanimous_hits_speaker=hits(speaker),
+                            unanimous_hits_listener=hits(listener), run=run)
+    g6 = [m for k, m in result.items() if k in ("gpt41mini", "haiku45", "astra", "opus55")]
+    moved = [m for m in g6 if m["same_day_change"] < -.02 and m["same_day_interval"][1] < 0]
+    write_diag(out, "2026-12-18-listener-same-day", dict(
+        title="Speaker or listener on emotions, same day and shuffled orders, every model",
+        summary=("Each model answered all 300 emotion scenarios about the listener in the balanced shuffled order each "
+                 "scenario had in the morning's reruns, compared with its own speaker answers from those reruns. "
+                 "Negative changes favour the listener wording. Morning and afternoon blocks still differ in time."),
+        rule=("docs/followup-protocol.md, Same-day listener check. The finding is confirmed when at least two of the four "
+              "gate G6 models move by more than .02 with an interval excluding zero in the same direction as before."),
+        g6_models_moved=len(moved), confirmed=len(moved) >= 2, models=result,
+        returned=sum(m["run"]["returned"] for m in result.values()), usd=sum(m["run"]["usd"] for m in result.values())))
+
+
 def write_diag(out, ident, body):
     folder = Path(out) / "diagnostics"
     folder.mkdir(exist_ok=True)
@@ -267,3 +314,4 @@ if __name__ == "__main__":
     order_subset_diagnostics(out)
     order_bridge_diagnostics(out)
     listener_diagnostics(out)
+    same_day_listener_diagnostics(out)

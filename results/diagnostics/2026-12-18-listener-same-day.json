@@ -1,0 +1,476 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-listener-same-day",
+ "date": "2026-12-18",
+ "title": "Speaker or listener on emotions, same day and shuffled orders, every model",
+ "summary": "Each model answered all 300 emotion scenarios about the listener in the balanced shuffled order each scenario had in the morning's reruns, compared with its own speaker answers from those reruns. Negative changes favour the listener wording. Morning and afternoon blocks still differ in time.",
+ "rule": "docs/followup-protocol.md, Same-day listener check. The finding is confirmed when at least two of the four gate G6 models move by more than .02 with an interval excluding zero in the same direction as before.",
+ "g6_models_moved": 4,
+ "confirmed": true,
+ "models": {
+  "gpt41mini": {
+   "label": "GPT-4.1 mini",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "loss_speaker": 0.9868118,
+   "loss_listener": 0.9366471,
+   "unusable_speaker": 0,
+   "unusable_listener": 0,
+   "same_day_change": -0.0501647,
+   "same_day_interval": [
+    -0.0664913,
+    -0.0348438
+   ],
+   "speaker_vs_type_mix": {
+    "delta": 0.1525926,
+    "interval": [
+     0.1225408,
+     0.1821256
+    ]
+   },
+   "listener_vs_type_mix": {
+    "delta": 0.1024279,
+    "interval": [
+     0.0764971,
+     0.1277822
+    ]
+   },
+   "unanimous": 43,
+   "unanimous_hits_speaker": 6,
+   "unanimous_hits_listener": 6,
+   "run": {
+    "model": "gpt-4.1-mini-2025-04-14",
+    "returned": 300,
+    "failed": 0,
+    "input": 54264,
+    "output": 5100,
+    "reasoning": 0,
+    "usd": 0.0298656,
+    "stops": {
+     "stop": 300
+    }
+   }
+  },
+  "haiku45": {
+   "label": "Claude Haiku 4.5",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "loss_speaker": 0.9336616,
+   "loss_listener": 0.8995504,
+   "unusable_speaker": 5,
+   "unusable_listener": 3,
+   "same_day_change": -0.0341111,
+   "same_day_interval": [
+    -0.0603158,
+    -0.0081478
+   ],
+   "speaker_vs_type_mix": {
+    "delta": 0.0994424,
+    "interval": [
+     0.0698919,
+     0.1303054
+    ]
+   },
+   "listener_vs_type_mix": {
+    "delta": 0.0653312,
+    "interval": [
+     0.0416279,
+     0.089825
+    ]
+   },
+   "unanimous": 43,
+   "unanimous_hits_speaker": 9,
+   "unanimous_hits_listener": 14,
+   "run": {
+    "model": "claude-haiku-4-5-20251001",
+    "returned": 300,
+    "failed": 0,
+    "input": 60466,
+    "output": 8072,
+    "reasoning": 0,
+    "usd": 0.100826,
+    "stops": {
+     "end_turn": 300
+    }
+   }
+  },
+  "deepseek": {
+   "label": "DeepSeek V4.1 Flash",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "loss_speaker": 0.8865809,
+   "loss_listener": 0.8614878,
+   "unusable_speaker": 0,
+   "unusable_listener": 0,
+   "same_day_change": -0.0250931,
+   "same_day_interval": [
+    -0.0386462,
+    -0.0116784
+   ],
+   "speaker_vs_type_mix": {
+    "delta": 0.0523617,
+    "interval": [
+     0.028649,
+     0.0759755
+    ]
+   },
+   "listener_vs_type_mix": {
+    "delta": 0.0272686,
+    "interval": [
+     0.0061343,
+     0.0475792
+    ]
+   },
+   "unanimous": 43,
+   "unanimous_hits_speaker": 16,
+   "unanimous_hits_listener": 17,
+   "run": {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "returned": 300,
+    "failed": 0,
+    "input": 54796,
+    "output": 7500,
+    "reasoning": 0,
+    "usd": 0.0071816,
+    "stops": {
+     "stop": 300
+    }
+   }
+  },
+  "gemma": {
+   "label": "Gemma 4 31B",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "loss_speaker": 1.0624298,
+   "loss_listener": 0.9407322,
+   "unusable_speaker": 4,
+   "unusable_listener": 1,
+   "same_day_change": -0.1216976,
+   "same_day_interval": [
+    -0.1617722,
+    -0.0825809
+   ],
+   "speaker_vs_type_mix": {
+    "delta": 0.2282106,
+    "interval": [
+     0.1843303,
+     0.2711799
+    ]
+   },
+   "listener_vs_type_mix": {
+    "delta": 0.106513,
+    "interval": [
+     0.070187,
+     0.1432964
+    ]
+   },
+   "unanimous": 43,
+   "unanimous_hits_speaker": 9,
+   "unanimous_hits_listener": 16,
+   "run": {
+    "model": "gemma4:31b",
+    "returned": 300,
+    "failed": 0,
+    "input": 58948,
+    "output": 8649,
+    "reasoning": 0,
+    "usd": 0.0117123,
+    "stops": {
+     "stop": 300
+    }
+   }
+  },
+  "4omini": {
+   "label": "GPT-4o mini",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "loss_speaker": 0.8924484,
+   "loss_listener": 0.8937307,
+   "unusable_speaker": 0,
+   "unusable_listener": 0,
+   "same_day_change": 0.0012822,
+   "same_day_interval": [
+    -0.0062673,
+    0.0089447
+   ],
+   "speaker_vs_type_mix": {
+    "delta": 0.0582292,
+    "interval": [
+     0.0389907,
+     0.0774289
+    ]
+   },
+   "listener_vs_type_mix": {
+    "delta": 0.0595115,
+    "interval": [
+     0.0409035,
+     0.0777723
+    ]
+   },
+   "unanimous": 43,
+   "unanimous_hits_speaker": 8,
+   "unanimous_hits_listener": 5,
+   "run": {
+    "model": "gpt-4o-mini-2024-07-18",
+    "returned": 300,
+    "failed": 0,
+    "input": 54264,
+    "output": 7200,
+    "reasoning": 0,
+    "usd": 0.0124596,
+    "stops": {
+     "stop": 300
+    }
+   }
+  },
+  "4o": {
+   "label": "GPT-4o",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "loss_speaker": 0.9037504,
+   "loss_listener": 0.8939929,
+   "unusable_speaker": 0,
+   "unusable_listener": 0,
+   "same_day_change": -0.0097576,
+   "same_day_interval": [
+    -0.0247369,
+    0.0065482
+   ],
+   "speaker_vs_type_mix": {
+    "delta": 0.0695312,
+    "interval": [
+     0.0437946,
+     0.0958756
+    ]
+   },
+   "listener_vs_type_mix": {
+    "delta": 0.0597737,
+    "interval": [
+     0.0347672,
+     0.0851239
+    ]
+   },
+   "unanimous": 43,
+   "unanimous_hits_speaker": 10,
+   "unanimous_hits_listener": 12,
+   "run": {
+    "model": "gpt-4o-2024-08-06",
+    "returned": 300,
+    "failed": 0,
+    "input": 54264,
+    "output": 6808,
+    "reasoning": 0,
+    "usd": 0.20374,
+    "stops": {
+     "stop": 300
+    }
+   }
+  },
+  "opus45": {
+   "label": "Claude Opus 4.5",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "loss_speaker": 1.0325871,
+   "loss_listener": 0.8739904,
+   "unusable_speaker": 10,
+   "unusable_listener": 0,
+   "same_day_change": -0.1585967,
+   "same_day_interval": [
+    -0.1897851,
+    -0.1286338
+   ],
+   "speaker_vs_type_mix": {
+    "delta": 0.1983679,
+    "interval": [
+     0.1592429,
+     0.23694
+    ]
+   },
+   "listener_vs_type_mix": {
+    "delta": 0.0397712,
+    "interval": [
+     0.0132802,
+     0.0663742
+    ]
+   },
+   "unanimous": 43,
+   "unanimous_hits_speaker": 11,
+   "unanimous_hits_listener": 24,
+   "run": {
+    "model": "claude-opus-4-5-20251101",
+    "returned": 300,
+    "failed": 0,
+    "input": 60466,
+    "output": 7925,
+    "reasoning": 0,
+    "usd": 0.500455,
+    "stops": {
+     "end_turn": 300
+    }
+   }
+  },
+  "astra": {
+   "label": "GPT-6.3 Astra",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "loss_speaker": 1.0092687,
+   "loss_listener": 0.7605113,
+   "unusable_speaker": 1,
+   "unusable_listener": 0,
+   "same_day_change": -0.2487573,
+   "same_day_interval": [
+    -0.2856302,
+    -0.2130333
+   ],
+   "speaker_vs_type_mix": {
+    "delta": 0.1750495,
+    "interval": [
+     0.1369857,
+     0.2129014
+    ]
+   },
+   "listener_vs_type_mix": {
+    "delta": -0.0737079,
+    "interval": [
+     -0.1000933,
+     -0.0477867
+    ]
+   },
+   "unanimous": 43,
+   "unanimous_hits_speaker": 13,
+   "unanimous_hits_listener": 34,
+   "run": {
+    "model": "gpt-6.3-astra",
+    "returned": 300,
+    "failed": 0,
+    "input": 53964,
+    "output": 6030,
+    "reasoning": 86,
+    "usd": 0.676352,
+    "stops": {
+     "stop": 300
+    }
+   }
+  },
+  "opus55": {
+   "label": "Claude Opus 5.5",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "loss_speaker": 0.9489947,
+   "loss_listener": 0.7903509,
+   "unusable_speaker": 3,
+   "unusable_listener": 3,
+   "same_day_change": -0.1586438,
+   "same_day_interval": [
+    -0.1943602,
+    -0.1229193
+   ],
+   "speaker_vs_type_mix": {
+    "delta": 0.1147755,
+    "interval": [
+     0.0796202,
+     0.1494543
+    ]
+   },
+   "listener_vs_type_mix": {
+    "delta": -0.0438683,
+    "interval": [
+     -0.070647,
+     -0.0166752
+    ]
+   },
+   "unanimous": 43,
+   "unanimous_hits_speaker": 13,
+   "unanimous_hits_listener": 26,
+   "run": {
+    "model": "claude-opus-5-5",
+    "returned": 300,
+    "failed": 0,
+    "input": 84100,
+    "output": 12643,
+    "reasoning": 0,
+    "usd": 0.58926,
+    "stops": {
+     "end_turn": 300
+    }
+   }
+  },
+  "carbon": {
+   "label": "Gemini 4 Carbon",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "loss_speaker": 1.011988,
+   "loss_listener": 0.7799249,
+   "unusable_speaker": 0,
+   "unusable_listener": 0,
+   "same_day_change": -0.2320631,
+   "same_day_interval": [
+    -0.2707629,
+    -0.1937947
+   ],
+   "speaker_vs_type_mix": {
+    "delta": 0.1777688,
+    "interval": [
+     0.1411719,
+     0.2140905
+    ]
+   },
+   "listener_vs_type_mix": {
+    "delta": -0.0542943,
+    "interval": [
+     -0.079972,
+     -0.0293371
+    ]
+   },
+   "unanimous": 43,
+   "unanimous_hits_speaker": 9,
+   "unanimous_hits_listener": 30,
+   "run": {
+    "model": "gemini-4-carbon",
+    "returned": 300,
+    "failed": 0,
+    "input": 65098,
+    "output": 6730,
+    "reasoning": 0,
+    "usd": 0.394992,
+    "stops": {
+     "STOP": 300
+    }
+   }
+  },
+  "fable52": {
+   "label": "Claude Fable 5.2",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "loss_speaker": 0.9520609,
+   "loss_listener": 0.7606,
+   "unusable_speaker": 0,
+   "unusable_listener": 1,
+   "same_day_change": -0.1914609,
+   "same_day_interval": [
+    -0.2238273,
+    -0.1596462
+   ],
+   "speaker_vs_type_mix": {
+    "delta": 0.1178417,
+    "interval": [
+     0.0846322,
+     0.1514058
+    ]
+   },
+   "listener_vs_type_mix": {
+    "delta": -0.0736192,
+    "interval": [
+     -0.0978781,
+     -0.04885
+    ]
+   },
+   "unanimous": 43,
+   "unanimous_hits_speaker": 11,
+   "unanimous_hits_listener": 28,
+   "run": {
+    "model": "claude-fable-5-2",
+    "returned": 300,
+    "failed": 0,
+    "input": 84100,
+    "output": 6117,
+    "reasoning": 0,
+    "usd": 0.91748,
+    "stops": {
+     "end_turn": 300
+    }
+   }
+  }
+ },
+ "returned": 3300,
+ "usd": 3.4443242
+}

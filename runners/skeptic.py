@@ -16,10 +16,11 @@ OUT = ROOT / "skeptic"
 CAP = 16000
 SKEPTICS = {
     "astra": dict(route="openai", model="gpt-6.3-astra", rates=(8, 40)),
-    "carbon": dict(route="google", model="gemini-4-carbon", rates=(4, 20)),
+    # Gemini's first try at high thinking spent all 16,000 tokens thinking and wrote nothing.
+    "carbon": dict(route="google", model="gemini-4-carbon", rates=(4, 20), cap=32000, thinking="medium"),
 }
 ASK = """You are an independent methods reviewer from outside the model family that ran this analysis. A Claude model
-designed the benchmark, ran it and wrote the claims below, and two Claude models are among those evaluated, so look
+designed the benchmark, ran it and wrote the claims below, and four Claude models are among those evaluated, so look
 hard for self-serving framing as well as ordinary errors. For every numbered claim, try to refute it from the methods
 and numbers given. Say whether it stands, is weakened or is refuted, why, and the cheapest concrete check that would
 settle it. Then list anything important the study has not measured or has framed too strongly. Be specific and brief.
@@ -34,7 +35,7 @@ def body(spec, text):
     if spec["route"] == "google":
         return f"/v1beta/models/{spec['model']}:generateContent", dict(
             contents=[dict(role="user", parts=[dict(text=text)])],
-            generationConfig=dict(maxOutputTokens=CAP, thinkingConfig=dict(thinkingLevel="high")))
+            generationConfig=dict(maxOutputTokens=spec.get("cap", CAP), thinkingConfig=dict(thinkingLevel=spec.get("thinking", "high"))))
     return "/v1/chat/completions", dict(model=spec["model"], messages=[dict(role="user", content=text)],
                                         max_completion_tokens=CAP, reasoning_effort="high", store=False)
 
@@ -58,7 +59,7 @@ def main(brief_path):
             print(name, "already answered")
             continue
         rate, out_rate = spec["rates"]
-        ceiling = (len(text.encode()) * rate + CAP * out_rate) * 1e-6
+        ceiling = (len(text.encode()) * rate + spec.get("cap", CAP) * out_rate) * 1e-6
         reserve(f"skeptic-{name}", ceiling)
         start = time.time()
         addr, payload = body(spec, text)

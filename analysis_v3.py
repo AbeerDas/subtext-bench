@@ -172,7 +172,7 @@ QUOTED = (
     ("story.i_guess", 12, "12", "docs/research-story.md", "chapter 2"),
     ("story.whatever", 24, "24", "docs/research-story.md", "chapter 2"),
     ("story.audit_agents", 45, "45", "docs/research-story.md", "chapter 5"),
-    ("story.ledger_usd", 9.54, "$9.54", "docs/research-story.md", "Running ledger"),
+    ("story.ledger_usd", 26.40, "$26.40", "docs/research-story.md", "Running ledger"),
     ("story.situations", 120, "120", "docs/research-story.md", "chapter 11"),
 )
 QUOTED_VALUES = {key: value for key, value, *_ in QUOTED}
