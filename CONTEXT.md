@@ -1,12 +1,16 @@
 # Resume Subtext Bench here
 
-**Completed exploratory pilot · 17 December 2026 · private branch `study/circa-context`.** Update this file at each meaningful checkpoint. Start here regardless of coding tool. The [earlier handoff](HANDOFF.md) is historical. No generation, subscription purchase, recruiting or publishing is pending. Keep credentials, prompts with source text, participant identifiers, per-item votes and raw results outside Git.
+**Emotion audit and stronger-model follow-up · 17 December 2026 · private branch `study/circa-context`.** Update this file at each meaningful checkpoint. Start here regardless of coding tool. The [earlier handoff](HANDOFF.md) is historical. The original pilot is complete. The user authorized stronger models on the same public material. See the [follow-up protocol](docs/followup-protocol.md) before interpreting changes. Keep credentials, prompts with source text, participant identifiers, per-item votes and raw results outside Git.
 
 ## What question are we answering?
 
 Does the model change its reading when people change theirs, and stay steady when the words are sufficient? “I guess” and “whatever” were starting examples. The [scope](docs/scope.md) includes refusal, pressure, credit, teasing, understatement, sarcasm and relationship cues. Current evidence covers three particular judgments. No general EQ score. New claims about willingness, irritation and the quality of the next text still need independent ratings.
 
-## Current state
+## Follow-up in progress
+
+The initial score audit reproduced the loss from the saved responses. The follow-up separates answer formatting, panel instructions, confidence and scenario-specific information. Preserve the original [pilot data](results/pilot.json). New attempts and completions live in the separate local directory `../../work/round2`. Check the files before resuming and never duplicate a completed request. Save aggregate checkpoints and refresh this file while working. The next deliverable is a plain-language dashboard with versioned results.
+
+## Original pilot
 
 - [Results](docs/results.md) and [aggregate snapshot](results/pilot.json) cover four hosted systems, 956 scored texts and 3,524 judgments. Practice examples are separate. All systems benefited from seeing the question. Two also benefited from the extra setting. In 46 confirmed yes/no reversals, top choices got both questions right only 13–19 times. All four overestimated support for their most probable emotion on CEI. No declaration of a winner.
 - [Run history](docs/run-history.md) accounts for 7,776 successful hosted responses and nine failed transport attempts, roughly $0.81 at measured token counts and listed rates. Provider calls are finished. Two separate local MLX letter diagnostics are unsuitable for the generated-forecast table. No new human judgments were solicited.
