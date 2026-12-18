@@ -1,0 +1,334 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-older-smoke",
+ "date": "2026-12-18",
+ "task": "smoke",
+ "title": "Older hosted models",
+ "summary": "GPT-4o mini and GPT-4o from 2024 and Claude Opus 4.5 from November 2025, the oldest models the providers still serve, on the pilot's exact prompts and settings.",
+ "protocol": "docs/followup-protocol.md, older models, fixed before their runs",
+ "comparable_to_pilot": true,
+ "caveat": "Same prompts, settings and fixed answer order as the first pilot.",
+ "models": {
+  "4omini": {
+   "label": "GPT-4o mini",
+   "provider": "OpenAI",
+   "settings": "Pilot settings. Prompt version 2, thinking off, temperature 0, 128 output tokens, fixed answer order",
+   "views": {
+    "full": {
+     "n": 100,
+     "invalid": 0,
+     "valid_only": 0.62474,
+     "loss": 0.62474
+    }
+   },
+   "groups": {
+    "Old neighbors": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.675,
+      "loss": 0.675
+     }
+    },
+    "Coworkers": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.35476,
+      "loss": 0.35476
+     }
+    },
+    "Food preferences": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.6801,
+      "loss": 0.6801
+     }
+    },
+    "Music": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.65358,
+      "loss": 0.65358
+     }
+    },
+    "Weekend plans": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.76026,
+      "loss": 0.76026
+     }
+    },
+    "Reading": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.92732,
+      "loss": 0.92732
+     }
+    },
+    "New neighbors": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.65172,
+      "loss": 0.65172
+     }
+    },
+    "Job change": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.42614,
+      "loss": 0.42614
+     }
+    },
+    "Buying a home": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.733,
+      "loss": 0.733
+     }
+    },
+    "Visiting": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.38552,
+      "loss": 0.38552
+     }
+    }
+   },
+   "run": {
+    "model": "gpt-4o-mini-2024-07-18",
+    "returned": 98,
+    "failed": 0,
+    "input": 16368,
+    "output": 2352,
+    "usd": 0.0038664,
+    "cut": 0,
+    "stops": {
+     "stop": 98
+    }
+   }
+  },
+  "4o": {
+   "label": "GPT-4o",
+   "provider": "OpenAI",
+   "settings": "Pilot settings. Prompt version 2, thinking off, temperature 0, 128 output tokens, fixed answer order",
+   "views": {
+    "full": {
+     "n": 100,
+     "invalid": 0,
+     "valid_only": 0.555616,
+     "loss": 0.555616
+    }
+   },
+   "groups": {
+    "Old neighbors": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.6255,
+      "loss": 0.6255
+     }
+    },
+    "Coworkers": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.21418,
+      "loss": 0.21418
+     }
+    },
+    "Food preferences": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.535,
+      "loss": 0.535
+     }
+    },
+    "Music": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.58004,
+      "loss": 0.58004
+     }
+    },
+    "Weekend plans": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.492,
+      "loss": 0.492
+     }
+    },
+    "Reading": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.25406,
+      "loss": 1.25406
+     }
+    },
+    "New neighbors": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.59924,
+      "loss": 0.59924
+     }
+    },
+    "Job change": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.39338,
+      "loss": 0.39338
+     }
+    },
+    "Buying a home": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.528,
+      "loss": 0.528
+     }
+    },
+    "Visiting": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.33476,
+      "loss": 0.33476
+     }
+    }
+   },
+   "run": {
+    "model": "gpt-4o-2024-08-06",
+    "returned": 98,
+    "failed": 0,
+    "input": 16368,
+    "output": 2331,
+    "usd": 0.06423,
+    "cut": 0,
+    "stops": {
+     "stop": 98
+    }
+   }
+  },
+  "opus45": {
+   "label": "Claude Opus 4.5",
+   "provider": "Anthropic",
+   "settings": "Pilot settings. Prompt version 2, thinking off, temperature 0, 128 output tokens, fixed answer order",
+   "views": {
+    "full": {
+     "n": 100,
+     "invalid": 0,
+     "valid_only": 0.532764,
+     "loss": 0.532764
+    }
+   },
+   "groups": {
+    "Old neighbors": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.45502,
+      "loss": 0.45502
+     }
+    },
+    "Coworkers": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.14326,
+      "loss": 0.14326
+     }
+    },
+    "Food preferences": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.50808,
+      "loss": 0.50808
+     }
+    },
+    "Music": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.68348,
+      "loss": 0.68348
+     }
+    },
+    "Weekend plans": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.56598,
+      "loss": 0.56598
+     }
+    },
+    "Reading": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.1931,
+      "loss": 1.1931
+     }
+    },
+    "New neighbors": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.60148,
+      "loss": 0.60148
+     }
+    },
+    "Job change": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.2378,
+      "loss": 0.2378
+     }
+    },
+    "Buying a home": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.54754,
+      "loss": 0.54754
+     }
+    },
+    "Visiting": {
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.3919,
+      "loss": 0.3919
+     }
+    }
+   },
+   "run": {
+    "model": "claude-opus-4-5-20251101",
+    "returned": 98,
+    "failed": 0,
+    "input": 17807,
+    "output": 2338,
+    "usd": 0.147485,
+    "cut": 0,
+    "stops": {
+     "end_turn": 98
+    }
+   }
+  }
+ }
+}

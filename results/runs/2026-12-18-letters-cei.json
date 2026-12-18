@@ -1,0 +1,126 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-letters-cei",
+ "date": "2026-12-18",
+ "task": "cei",
+ "method": "letters",
+ "title": "Old open models scored by answer letter",
+ "summary": "GPT-2 from 2019 and Mistral 7B Instruct from 2023 ran on this Mac. They can't follow the answer format, so their lean toward each answer letter stands in for a forecast.",
+ "protocol": "docs/followup-protocol.md, letter-scored local models",
+ "comparable_to_pilot": false,
+ "setting_note": "letter scores",
+ "caveat": "Averaging the listed and reversed letter orders flattens these forecasts, which can make them look better than they are. Never rank them with the hosted models.",
+ "models": {
+  "gpt2": {
+   "label": "GPT-2 (2019)",
+   "provider": "Local, OpenAI's released weights",
+   "settings": "Letter scores on this Mac. The answer letters are read from the next-word probabilities, once in the listed order and once reversed, and the two are averaged",
+   "views": {
+    "answer": {
+     "n": 300,
+     "invalid": 0,
+     "valid_only": 1.078128,
+     "loss": 1.078128
+    },
+    "full": {
+     "n": 300,
+     "invalid": 0,
+     "valid_only": 1.0842253,
+     "loss": 1.0842253
+    }
+   },
+   "groups": {
+    "deflection-misdirection": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0792656,
+      "loss": 1.0792656
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0800995,
+      "loss": 1.0800995
+     }
+    },
+    "mixed-signals": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0673523,
+      "loss": 1.0673523
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0737897,
+      "loss": 1.0737897
+     }
+    },
+    "passive-aggression": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0467316,
+      "loss": 1.0467316
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0540181,
+      "loss": 1.0540181
+     }
+    },
+    "sarcasm-irony": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.1429329,
+      "loss": 1.1429329
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.1450653,
+      "loss": 1.1450653
+     }
+    },
+    "strategic-politeness": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0543578,
+      "loss": 1.0543578
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0681537,
+      "loss": 1.0681537
+     }
+    }
+   },
+   "delta": 0.0060972,
+   "valid_delta": 0.0060972,
+   "common_valid": 300,
+   "interval": [
+    0.0037,
+    0.0084525
+   ],
+   "confidence": {
+    "valid": 300,
+    "predicted": 0.4271828,
+    "observed": 0.1044444
+   },
+   "order_tv": 0.8176503,
+   "letter_mass": 0.0271593,
+   "run": {
+    "model": "mlx-community/gpt2-base-mlx@f0846987cd",
+    "returned": 300,
+    "failed": 0,
+    "usd": 0.0
+   }
+  }
+ }
+}

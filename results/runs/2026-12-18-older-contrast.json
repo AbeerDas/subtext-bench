@@ -1,0 +1,256 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-older-contrast",
+ "date": "2026-12-18",
+ "task": "contrast",
+ "title": "Older hosted models",
+ "summary": "GPT-4o mini and GPT-4o from 2024 and Claude Opus 4.5 from November 2025, the oldest models the providers still serve, on the pilot's exact prompts and settings.",
+ "protocol": "docs/followup-protocol.md, older models, fixed before their runs",
+ "comparable_to_pilot": true,
+ "caveat": "Same prompts, settings and fixed answer order as the first pilot.",
+ "models": {
+  "4omini": {
+   "label": "GPT-4o mini",
+   "provider": "OpenAI",
+   "settings": "Pilot settings. Prompt version 2, thinking off, temperature 0, 128 output tokens, fixed answer order",
+   "views": {
+    "full": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 0.5886893,
+     "loss": 0.5886893
+    }
+   },
+   "groups": {
+    "shift": {
+     "full": {
+      "n": 100,
+      "invalid": 0,
+      "valid_only": 0.645884,
+      "loss": 0.645884
+     }
+    },
+    "stable": {
+     "full": {
+      "n": 100,
+      "invalid": 0,
+      "valid_only": 0.5314947,
+      "loss": 0.5314947
+     }
+    }
+   },
+   "paired": {
+    "complete": 100,
+    "excluded": 0,
+    "swap": 0.1281667,
+    "pool": 0.0431958,
+    "reversals": 46,
+    "both_reversed": 14,
+    "same_majority": 51,
+    "both_stable": 35,
+    "identical_panels": 39,
+    "same_vote_tv": 0.0741026
+   },
+   "by_screen": {
+    "shift": {
+     "complete": 50,
+     "excluded": 0,
+     "swap": 0.2586667,
+     "pool": 0.0926603,
+     "reversals": 46,
+     "both_reversed": 14,
+     "same_majority": 2,
+     "both_stable": 1,
+     "identical_panels": 0,
+     "same_vote_tv": null
+    },
+    "stable": {
+     "complete": 50,
+     "excluded": 0,
+     "swap": -0.0023333,
+     "pool": -0.0062687,
+     "reversals": 0,
+     "both_reversed": 0,
+     "same_majority": 49,
+     "both_stable": 34,
+     "identical_panels": 39,
+     "same_vote_tv": 0.0741026
+    }
+   },
+   "run": {
+    "model": "gpt-4o-mini-2024-07-18",
+    "returned": 200,
+    "failed": 0,
+    "input": 33212,
+    "output": 4800,
+    "usd": 0.0078618,
+    "cut": 0,
+    "stops": {
+     "stop": 200
+    }
+   }
+  },
+  "4o": {
+   "label": "GPT-4o",
+   "provider": "OpenAI",
+   "settings": "Pilot settings. Prompt version 2, thinking off, temperature 0, 128 output tokens, fixed answer order",
+   "views": {
+    "full": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 0.5109463,
+     "loss": 0.5109463
+    }
+   },
+   "groups": {
+    "shift": {
+     "full": {
+      "n": 100,
+      "invalid": 0,
+      "valid_only": 0.566852,
+      "loss": 0.566852
+     }
+    },
+    "stable": {
+     "full": {
+      "n": 100,
+      "invalid": 0,
+      "valid_only": 0.4550407,
+      "loss": 0.4550407
+     }
+    }
+   },
+   "paired": {
+    "complete": 100,
+    "excluded": 0,
+    "swap": 0.3017,
+    "pool": 0.063568,
+    "reversals": 46,
+    "both_reversed": 19,
+    "same_majority": 51,
+    "both_stable": 32,
+    "identical_panels": 39,
+    "same_vote_tv": 0.1428205
+   },
+   "by_screen": {
+    "shift": {
+     "complete": 50,
+     "excluded": 0,
+     "swap": 0.6090667,
+     "pool": 0.1575313,
+     "reversals": 46,
+     "both_reversed": 19,
+     "same_majority": 2,
+     "both_stable": 2,
+     "identical_panels": 0,
+     "same_vote_tv": null
+    },
+    "stable": {
+     "complete": 50,
+     "excluded": 0,
+     "swap": -0.0056667,
+     "pool": -0.0303953,
+     "reversals": 0,
+     "both_reversed": 0,
+     "same_majority": 49,
+     "both_stable": 30,
+     "identical_panels": 39,
+     "same_vote_tv": 0.1428205
+    }
+   },
+   "run": {
+    "model": "gpt-4o-2024-08-06",
+    "returned": 200,
+    "failed": 0,
+    "input": 33212,
+    "output": 4730,
+    "usd": 0.13033,
+    "cut": 0,
+    "stops": {
+     "stop": 200
+    }
+   }
+  },
+  "opus45": {
+   "label": "Claude Opus 4.5",
+   "provider": "Anthropic",
+   "settings": "Pilot settings. Prompt version 2, thinking off, temperature 0, 128 output tokens, fixed answer order",
+   "views": {
+    "full": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 0.298672,
+     "loss": 0.298672
+    }
+   },
+   "groups": {
+    "shift": {
+     "full": {
+      "n": 100,
+      "invalid": 0,
+      "valid_only": 0.36554,
+      "loss": 0.36554
+     }
+    },
+    "stable": {
+     "full": {
+      "n": 100,
+      "invalid": 0,
+      "valid_only": 0.231804,
+      "loss": 0.231804
+     }
+    }
+   },
+   "paired": {
+    "complete": 100,
+    "excluded": 0,
+    "swap": 0.5160333,
+    "pool": 0.1183947,
+    "reversals": 46,
+    "both_reversed": 32,
+    "same_majority": 51,
+    "both_stable": 43,
+    "identical_panels": 39,
+    "same_vote_tv": 0.1433333
+   },
+   "by_screen": {
+    "shift": {
+     "complete": 50,
+     "excluded": 0,
+     "swap": 1.0369333,
+     "pool": 0.2728917,
+     "reversals": 46,
+     "both_reversed": 32,
+     "same_majority": 2,
+     "both_stable": 1,
+     "identical_panels": 0,
+     "same_vote_tv": null
+    },
+    "stable": {
+     "complete": 50,
+     "excluded": 0,
+     "swap": -0.0048667,
+     "pool": -0.0361023,
+     "reversals": 0,
+     "both_reversed": 0,
+     "same_majority": 49,
+     "both_stable": 42,
+     "identical_panels": 39,
+     "same_vote_tv": 0.1433333
+    }
+   },
+   "run": {
+    "model": "claude-opus-4-5-20251101",
+    "returned": 200,
+    "failed": 0,
+    "input": 36121,
+    "output": 4910,
+    "usd": 0.303355,
+    "cut": 0,
+    "stops": {
+     "end_turn": 200
+    }
+   }
+  }
+ }
+}

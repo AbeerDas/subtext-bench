@@ -1,0 +1,169 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-letters-contrast",
+ "date": "2026-12-18",
+ "task": "contrast",
+ "method": "letters",
+ "title": "Old open models scored by answer letter",
+ "summary": "GPT-2 from 2019 and Mistral 7B Instruct from 2023 ran on this Mac. They can't follow the answer format, so their lean toward each answer letter stands in for a forecast.",
+ "protocol": "docs/followup-protocol.md, letter-scored local models",
+ "comparable_to_pilot": false,
+ "setting_note": "letter scores",
+ "caveat": "Averaging the listed and reversed letter orders flattens these forecasts, which can make them look better than they are. Never rank them with the hosted models.",
+ "models": {
+  "gpt2": {
+   "label": "GPT-2 (2019)",
+   "provider": "Local, OpenAI's released weights",
+   "settings": "Letter scores on this Mac. The answer letters are read from the next-word probabilities, once in the listed order and once reversed, and the two are averaged",
+   "views": {
+    "full": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 0.9068853,
+     "loss": 0.9068853
+    }
+   },
+   "groups": {
+    "shift": {
+     "full": {
+      "n": 100,
+      "invalid": 0,
+      "valid_only": 0.9298126,
+      "loss": 0.9298126
+     }
+    },
+    "stable": {
+     "full": {
+      "n": 100,
+      "invalid": 0,
+      "valid_only": 0.8839579,
+      "loss": 0.8839579
+     }
+    }
+   },
+   "paired": {
+    "complete": 100,
+    "excluded": 0,
+    "swap": -0.0005256,
+    "pool": -0.0002807,
+    "reversals": 46,
+    "both_reversed": 0,
+    "same_majority": 51,
+    "both_stable": 2,
+    "identical_panels": 39,
+    "same_vote_tv": 0.0074579
+   },
+   "by_screen": {
+    "shift": {
+     "complete": 50,
+     "excluded": 0,
+     "swap": -0.001037,
+     "pool": -0.0005376,
+     "reversals": 46,
+     "both_reversed": 0,
+     "same_majority": 2,
+     "both_stable": 0,
+     "identical_panels": 0,
+     "same_vote_tv": null
+    },
+    "stable": {
+     "complete": 50,
+     "excluded": 0,
+     "swap": -1.42e-05,
+     "pool": -2.38e-05,
+     "reversals": 0,
+     "both_reversed": 0,
+     "same_majority": 49,
+     "both_stable": 2,
+     "identical_panels": 39,
+     "same_vote_tv": 0.0074579
+    }
+   },
+   "order_tv": 0.8320589,
+   "letter_mass": 0.03306,
+   "run": {
+    "model": "mlx-community/gpt2-base-mlx@f0846987cd",
+    "returned": 200,
+    "failed": 0,
+    "usd": 0.0
+   }
+  },
+  "mistral": {
+   "label": "Mistral 7B Instruct v0.2 (2023)",
+   "provider": "Local, Mistral AI's released weights",
+   "settings": "Letter scores on this Mac. The answer letters are read from the next-word probabilities, once in the listed order and once reversed, and the two are averaged",
+   "views": {
+    "full": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 1.5679509,
+     "loss": 1.5679509
+    }
+   },
+   "groups": {
+    "shift": {
+     "full": {
+      "n": 100,
+      "invalid": 0,
+      "valid_only": 1.5102191,
+      "loss": 1.5102191
+     }
+    },
+    "stable": {
+     "full": {
+      "n": 100,
+      "invalid": 0,
+      "valid_only": 1.6256828,
+      "loss": 1.6256828
+     }
+    }
+   },
+   "paired": {
+    "complete": 100,
+    "excluded": 0,
+    "swap": 0.0155733,
+    "pool": -0.083382,
+    "reversals": 46,
+    "both_reversed": 0,
+    "same_majority": 51,
+    "both_stable": 0,
+    "identical_panels": 39,
+    "same_vote_tv": 0.1907197
+   },
+   "by_screen": {
+    "shift": {
+     "complete": 50,
+     "excluded": 0,
+     "swap": 0.0263899,
+     "pool": -0.1252618,
+     "reversals": 46,
+     "both_reversed": 0,
+     "same_majority": 2,
+     "both_stable": 0,
+     "identical_panels": 0,
+     "same_vote_tv": null
+    },
+    "stable": {
+     "complete": 50,
+     "excluded": 0,
+     "swap": 0.0047568,
+     "pool": -0.0415023,
+     "reversals": 0,
+     "both_reversed": 0,
+     "same_majority": 49,
+     "both_stable": 0,
+     "identical_panels": 39,
+     "same_vote_tv": 0.1907197
+    }
+   },
+   "order_tv": 0.7090936,
+   "letter_mass": 0.6907081,
+   "run": {
+    "model": "mlx-community/Mistral-7B-Instruct-v0.2-4bit@64481e3a4a",
+    "returned": 200,
+    "failed": 0,
+    "usd": 0.0
+   }
+  }
+ }
+}

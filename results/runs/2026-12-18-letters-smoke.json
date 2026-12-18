@@ -1,0 +1,499 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-letters-smoke",
+ "date": "2026-12-18",
+ "task": "smoke",
+ "method": "letters",
+ "title": "Old open models scored by answer letter",
+ "summary": "GPT-2 from 2019 and Mistral 7B Instruct from 2023 ran on this Mac. They can't follow the answer format, so their lean toward each answer letter stands in for a forecast.",
+ "protocol": "docs/followup-protocol.md, letter-scored local models",
+ "comparable_to_pilot": false,
+ "setting_note": "letter scores",
+ "caveat": "Averaging the listed and reversed letter orders flattens these forecasts, which can make them look better than they are. Never rank them with the hosted models.",
+ "models": {
+  "gpt2": {
+   "label": "GPT-2 (2019)",
+   "provider": "Local, OpenAI's released weights",
+   "settings": "Letter scores on this Mac. The answer letters are read from the next-word probabilities, once in the listed order and once reversed, and the two are averaged",
+   "views": {
+    "answer": {
+     "n": 100,
+     "invalid": 0,
+     "valid_only": 0.9207742,
+     "loss": 0.9207742
+    },
+    "qa": {
+     "n": 100,
+     "invalid": 0,
+     "valid_only": 0.9225011,
+     "loss": 0.9225011
+    },
+    "full": {
+     "n": 100,
+     "invalid": 0,
+     "valid_only": 0.9288993,
+     "loss": 0.9288993
+    }
+   },
+   "groups": {
+    "Old neighbors": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.8975893,
+      "loss": 0.8975893
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.8929494,
+      "loss": 0.8929494
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.9035863,
+      "loss": 0.9035863
+     }
+    },
+    "Coworkers": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.5999452,
+      "loss": 0.5999452
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.6008934,
+      "loss": 0.6008934
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.5992177,
+      "loss": 0.5992177
+     }
+    },
+    "Food preferences": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.1081733,
+      "loss": 1.1081733
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.0984956,
+      "loss": 1.0984956
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.1168802,
+      "loss": 1.1168802
+     }
+    },
+    "Music": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.8267797,
+      "loss": 0.8267797
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.8310567,
+      "loss": 0.8310567
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.827789,
+      "loss": 0.827789
+     }
+    },
+    "Weekend plans": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.2249425,
+      "loss": 1.2249425
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.2348969,
+      "loss": 1.2348969
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.2401116,
+      "loss": 1.2401116
+     }
+    },
+    "Reading": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.9511222,
+      "loss": 0.9511222
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.9701699,
+      "loss": 0.9701699
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.9747246,
+      "loss": 0.9747246
+     }
+    },
+    "New neighbors": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.0642515,
+      "loss": 1.0642515
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.0524018,
+      "loss": 1.0524018
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.0818811,
+      "loss": 1.0818811
+     }
+    },
+    "Job change": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.7344292,
+      "loss": 0.7344292
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.7337792,
+      "loss": 0.7337792
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.7346591,
+      "loss": 0.7346591
+     }
+    },
+    "Buying a home": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.0928609,
+      "loss": 1.0928609
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.1053969,
+      "loss": 1.1053969
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.1038012,
+      "loss": 1.1038012
+     }
+    },
+    "Visiting": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.7076483,
+      "loss": 0.7076483
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.7049708,
+      "loss": 0.7049708
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 0.7063425,
+      "loss": 0.7063425
+     }
+    }
+   },
+   "delta": 0.0081251,
+   "valid_delta": 0.0081251,
+   "common_valid": 100,
+   "interval": [
+    0.0081251,
+    0.0081251
+   ],
+   "order_tv": 0.8361818,
+   "letter_mass": 0.0337296,
+   "run": {
+    "model": "mlx-community/gpt2-base-mlx@f0846987cd",
+    "returned": 100,
+    "failed": 0,
+    "usd": 0.0
+   }
+  },
+  "mistral": {
+   "label": "Mistral 7B Instruct v0.2 (2023)",
+   "provider": "Local, Mistral AI's released weights",
+   "settings": "Letter scores on this Mac. The answer letters are read from the next-word probabilities, once in the listed order and once reversed, and the two are averaged",
+   "views": {
+    "answer": {
+     "n": 100,
+     "invalid": 0,
+     "valid_only": 1.4775365,
+     "loss": 1.4775365
+    },
+    "qa": {
+     "n": 100,
+     "invalid": 0,
+     "valid_only": 1.5772586,
+     "loss": 1.5772586
+    },
+    "full": {
+     "n": 100,
+     "invalid": 0,
+     "valid_only": 1.5687015,
+     "loss": 1.5687015
+    }
+   },
+   "groups": {
+    "Old neighbors": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.5453031,
+      "loss": 1.5453031
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.6489995,
+      "loss": 1.6489995
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.5877421,
+      "loss": 1.5877421
+     }
+    },
+    "Coworkers": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.4271315,
+      "loss": 1.4271315
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.7580921,
+      "loss": 1.7580921
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.6746068,
+      "loss": 1.6746068
+     }
+    },
+    "Food preferences": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.3322081,
+      "loss": 1.3322081
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.4116549,
+      "loss": 1.4116549
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.4141612,
+      "loss": 1.4141612
+     }
+    },
+    "Music": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.696068,
+      "loss": 1.696068
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.5307685,
+      "loss": 1.5307685
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.4930702,
+      "loss": 1.4930702
+     }
+    },
+    "Weekend plans": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.4792976,
+      "loss": 1.4792976
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.483789,
+      "loss": 1.483789
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.5269759,
+      "loss": 1.5269759
+     }
+    },
+    "Reading": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.5046501,
+      "loss": 1.5046501
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.5450783,
+      "loss": 1.5450783
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.5838394,
+      "loss": 1.5838394
+     }
+    },
+    "New neighbors": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.4408374,
+      "loss": 1.4408374
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.5880693,
+      "loss": 1.5880693
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.5693331,
+      "loss": 1.5693331
+     }
+    },
+    "Job change": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.5353216,
+      "loss": 1.5353216
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.7032615,
+      "loss": 1.7032615
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.7592516,
+      "loss": 1.7592516
+     }
+    },
+    "Buying a home": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.3160758,
+      "loss": 1.3160758
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.3229379,
+      "loss": 1.3229379
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.3496477,
+      "loss": 1.3496477
+     }
+    },
+    "Visiting": {
+     "answer": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.4984721,
+      "loss": 1.4984721
+     },
+     "qa": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.7799352,
+      "loss": 1.7799352
+     },
+     "full": {
+      "n": 10,
+      "invalid": 0,
+      "valid_only": 1.7283874,
+      "loss": 1.7283874
+     }
+    }
+   },
+   "delta": 0.091165,
+   "valid_delta": 0.091165,
+   "common_valid": 100,
+   "interval": [
+    0.091165,
+    0.091165
+   ],
+   "order_tv": 0.5336951,
+   "letter_mass": 0.7755266,
+   "run": {
+    "model": "mlx-community/Mistral-7B-Instruct-v0.2-4bit@64481e3a4a",
+    "returned": 100,
+    "failed": 0,
+    "usd": 0.0
+   }
+  }
+ }
+}

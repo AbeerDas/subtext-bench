@@ -1,26 +1,36 @@
 {
  "updated": "2026-12-18",
- "stage": "Saving results and building the dashboard",
+ "stage": "Frontier check passed. Planning the full lineup",
  "budget_usd": 100,
  "findings": [
   {
-   "headline": "Seeing the question helps every model read an indirect answer.",
-   "detail": "All four pilot models forecast readers better with the question and setting than with the reply alone.",
+   "headline": "The newest models read indirect answers far better than the simple yardsticks.",
+   "detail": "GPT-6.3 Astra, Claude Opus 5.5, Gemini 4 Carbon and Claude Fable 5.2 beat the reply-only word counter on indirect answers by .11 to .16, with intervals well clear of zero, under shuffled answer orders.",
    "test": "pairs"
   },
   {
-   "headline": "When the same reply flips meaning, models rarely get both sides right.",
-   "detail": "Readers flipped between yes and no on 46 pairs. The four pilot models got both sides right on only 13 to 19 of them.",
+   "headline": "The newest models follow flipped meanings almost every time.",
+   "detail": "They got both sides right on 40 to 43 of the 45 or 46 confirmed flips and held steady on 45 to 47 of the stable pairs. The four pilot models managed 13 to 19 flips.",
    "test": "contrast"
   },
   {
-   "headline": "On emotions, guessing evenly beats every model tested, including the two newer ones.",
-   "detail": "Models bet too heavily on their favourite emotion. Pulled toward the even split by one shared amount, all six beat it, but they land within about 0.01 of each other and none beats always guessing the usual mix of emotions.",
+   "headline": "Smaller models lean on the order the answers are listed in.",
+   "detail": "Claude Haiku 4.5 scored .516 on indirect answers with the pilot's fixed order and .671 with shuffled orders, worse than the word counter. Its flipped pairs fell from 15 to 7. The pilot table has to be rerun with shuffled orders.",
+   "test": "pairs"
+  },
+  {
+   "headline": "On the pilot's fixed order, a reply-only word counter beats three of four pilot models.",
+   "detail": "It scores .441 on indirect answers. The pilot models scored .464 to .591 with the question and setting in view.",
+   "test": "pairs"
+  },
+  {
+   "headline": "On emotions, a label mix that never reads the scenario beats every model, so this test can't rank them.",
+   "detail": "Three students labelled each scenario type, each with strong habits. Their type's usual mix scores .834. Models add a small real amount beyond the overall mix, too small to rank them.",
    "test": "cei"
   },
   {
-   "headline": "Sarcasm errors go both ways.",
-   "detail": "Models put 23% to 38% on sarcasm where at most one of four readers saw it, and 27% to 39% on no sarcasm where most readers saw it.",
+   "headline": "Sarcasm errors go both ways, and no pilot model reliably beats a forecast from the situation alone.",
+   "detail": "Models gave 23% to 38% to sarcasm where at most one of four readers saw it. The situation's own rate, pulled toward the usual mix, scores .448.",
    "test": "csc"
   }
  ],
@@ -29,93 +39,223 @@
    "step": "First pilot",
    "status": "done",
    "cost": "$0.81",
-   "detail": "Four inexpensive models on indirect answers, flipped meanings, emotions and sarcasm from public human-rated datasets."
+   "detail": "Four inexpensive models on indirect answers, flipped meanings, emotions and sarcasm."
   },
   {
    "step": "Two newer models on the emotion test",
    "status": "done",
    "cost": "$1.18",
-   "detail": "GPT-6.3 Astra and Claude Opus 5.5. Both still lost to guessing evenly."
+   "detail": "GPT-6.3 Astra and Claude Opus 5.5. Both lost to guessing evenly."
   },
   {
-   "step": "Save results and build this dashboard",
+   "step": "Methods audit and free yardsticks",
+   "status": "done",
+   "cost": "Free",
+   "detail": "45 reviewers found the cracks. Simple forecasts that never use a language model now sit beside every score."
+  },
+  {
+   "step": "Older models as controls",
+   "status": "done",
+   "cost": "$3.75",
+   "detail": "GPT-4o mini and GPT-4o from 2024 and Claude Opus 4.5 on the pilot's exact settings. GPT-2 and Mistral 7B ran locally by answer letter."
+  },
+  {
+   "step": "Frontier check",
+   "status": "done",
+   "cost": "$3.80",
+   "detail": "Four frontier models with shuffled answer orders. All four beat the yardsticks on both tests, so public data can separate strong readers from weak ones."
+  },
+  {
+   "step": "Second audit, dashboard explainer and sources for a new set",
    "status": "now",
    "cost": "Free",
-   "detail": "Every run gets its own results file in the repo so changes stay visible over time."
+   "detail": "An independent audit of what is still missing, a walkthrough of the whole test, and a search for consented conversation data."
   },
   {
-   "step": "Fix the tests before the big run",
+   "step": "Checks before the freeze",
    "status": "next",
-   "cost": "About $5",
-   "detail": "Shuffle answer order, check speaker versus listener wording, try naming each emotion beside its number, and add a score for picking what readers picked."
+   "cost": "About $15",
+   "detail": "Rerun the pilot models with shuffled orders, the speaker or listener wording, emotion order, and how much thinking settings alone move scores."
   },
   {
    "step": "Freeze the next version of the tests",
    "status": "next",
    "cost": "Free",
-   "detail": "Write the rules and the comparisons down before seeing new results."
+   "detail": "Write every rule and comparison down before the main run."
   },
   {
    "step": "Full model lineup",
-   "status": "next",
-   "cost": "About $30 to $60",
-   "detail": "Around 15 of the most popular and newest models, including Gemini once its key is saved."
+   "status": "later",
+   "cost": "About $60",
+   "detail": "About 18 current models from 9 companies, reported as groups and ranges, not a sorted list."
   },
   {
-   "step": "Write the paper",
+   "step": "New reader study for the original question",
+   "status": "later",
+   "cost": "About $400 to $750, your call",
+   "detail": "Real messages as seeds, several earlier histories each, rated by people for agreement, reluctance and irritation."
+  },
+  {
+   "step": "Write and push the paper",
    "status": "later",
    "cost": "Free",
-   "detail": "Draft in the repo with every number traced to a saved results file."
-  },
-  {
-   "step": "The original texting question",
-   "status": "on-hold",
-   "cost": "Needs people",
-   "detail": "We found no public dataset that rates agreement, reluctance and irritation separately, so this needs new human ratings."
+   "detail": "Every number traced to a saved results file, then a preprint."
   }
  ],
  "checks": [
   {
-   "name": "Answer order",
-   "status": "open",
+   "name": "Missing yardsticks",
+   "status": "fixed",
    "severity": "major",
-   "what": "Reversing the order of the choices moved a model's forecast by 20 to 30 percentage points, far more than asking twice.",
-   "next": "Shuffle choice order across questions and undo it before scoring."
+   "what": "Forecasts that never read the item match or beat most models. A word counter that sees only the reply beats three of four models on indirect answers. No chart shows these.",
+   "next": "Done. references.py computes them on each chart's own rows and the dashboard draws them."
   },
   {
-   "name": "Emotion test rewards hedging",
+   "name": "Emotion test can't rank models",
    "status": "open",
    "severity": "critical",
-   "what": "The score mostly tracks how much a model bets on one answer. After softening, models differ by about 0.01 and none beats the usual mix of emotions.",
-   "next": "Report a separate score for picking what readers picked, and the softened score, beside the raw one."
+   "what": "The raw emotion score mostly tracks how boldly a model bets. A label mix that never reads the scenario beats every model. Models add a small real signal, too small to rank them.",
+   "next": "Report emotions as a diagnostic beside the subtype label mix, not a ranking, and replace 'none beats the usual mix' with the like-for-like result."
+  },
+  {
+   "name": "Answer order",
+   "status": "running",
+   "severity": "major",
+   "what": "Reversing or shuffling the answer list moves small models a lot. Claude Haiku 4.5 went from .516 to .671 on indirect answers once orders were shuffled.",
+   "next": "The frontier check already shuffles and undoes the order. Rerun the pilot and older models the same way, about $5."
+  },
+  {
+   "name": "Emotions at the end of the list",
+   "status": "open",
+   "severity": "major",
+   "what": "Four models pile probability on anger or trust, the first and last emotions listed. DeepSeek puts 36% on trust where readers put 10%. The order check only covers the two models that do this least.",
+   "next": "Run the rotate arm on every model and report probability by listed position."
   },
   {
    "name": "Speaker or listener",
    "status": "open",
    "severity": "major",
    "what": "The emotion dataset's written instructions say speaker, but its sample screen says listener.",
-   "next": "Run the same scenarios with the one word changed and compare."
+   "next": "Run the frozen listener and guidance arms, about $1.5, and check whether unanimous matches rise above the 35% from always saying sadness."
   },
   {
-   "name": "Thinking on or off",
+   "name": "Too many models to rank",
    "status": "open",
    "severity": "major",
-   "what": "The pilot ran with thinking off. The two newer models ran with a little thinking on.",
-   "next": "Run every model at its lowest thinking setting, then a second pass with thinking on for the top few."
+   "what": "Among 20 models, two must differ by about .07 on emotions and .14 on indirect answers before the gap is reliable. A sorted table would suggest an order the data can't support.",
+   "next": "Freeze a minimum meaningful difference per test, test each model against references and one anchor, and show rank ranges instead of a sorted list."
+  },
+  {
+   "name": "Call settings",
+   "status": "open",
+   "severity": "major",
+   "what": "Nothing written fixes temperature, thinking level, token cap or timeout for a new model. The pilot ran with thinking off at temperature 0, and about half the new models can't.",
+   "next": "Write per-model settings into the study file, make the runner refuse anything else, and run a settings bridge with a thinking-on arm on Opus 4.5 and GPT-5.4."
+  },
+  {
+   "name": "Cut-off and slow replies",
+   "status": "open",
+   "severity": "major",
+   "what": "A reply cut off by the token cap would score as the worst possible answer. The 40-second timeout already fired five times in the pilot.",
+   "next": "Treat cut-offs and timeouts as harness failures to rerun, raise the cap for always-thinking models, and save reasoning tokens for every reply."
+  },
+  {
+   "name": "Hedge labels on indirect answers",
+   "status": "open",
+   "severity": "major",
+   "what": "Counting 'probably yes' as yes lifts flipped-meaning scores from 13 to 19 of 46 up to 17 to 24. GPT-4.1 mini gains 10 and passes half.",
+   "next": "Report a yes-or-no direction count and a relaxed-label score beside the strict ones, with intervals."
+  },
+  {
+   "name": "Context gain is partly calibration",
+   "status": "open",
+   "severity": "major",
+   "what": "Without the question, models put a quarter to two thirds of their forecast on 'in the middle' or 'unsure'. Corrected for that, the gain from seeing the question roughly halves for three models.",
+   "next": "Report the gain raw, against a recalibrated reply-only forecast, and against the usual mix."
+  },
+  {
+   "name": "Gemma declines without the question",
+   "status": "open",
+   "severity": "major",
+   "what": "Gemma declined 65 of 100 reply-only prompts. Its large context gain comes from those. On rows where it answered, the question made it slightly worse.",
+   "next": "Add one sentence naming the hidden parts as prompt version 2.1, count declines separately, and rerun reply-only for a few cents."
+  },
+  {
+   "name": "Letter-score old models",
+   "status": "fixed",
+   "severity": "major",
+   "what": "GPT-2 can only be scored by letter probabilities. Its answers flip with letter order, and its sarcasm score of .502 would look better than Haiku and GPT-4.1 mini by accident.",
+   "next": "GPT-2 and Mistral 7B sit in their own table, never ranked with the hosted models."
+  },
+  {
+   "name": "Older hosted models",
+   "status": "fixed",
+   "severity": "minor",
+   "what": "GPT-4o mini, GPT-4o and Claude Opus 4.5 ran on the pilot's exact settings for $3.75.",
+   "next": "Rerun them with shuffled orders alongside the pilot models."
+  },
+  {
+   "name": "GPT-4.1 mini shutdown",
+   "status": "open",
+   "severity": "major",
+   "what": "The pilot anchor GPT-4.1 mini shuts down on 14 January 2027, so any rerun it needs must finish before then.",
+   "next": "Run its repeat, reversed-order and drift checks in the same batch as the older models."
   },
   {
    "name": "Models may have seen the datasets",
    "status": "open",
    "severity": "major",
-   "what": "All three datasets are public, from 2020 to 2026, so newer models could have trained on them. CEI, from 2026, is the newest.",
-   "next": "Add a contamination check and note it as a limit."
+   "what": "No hosted model predates Circa. The older models can't have seen the emotion votes. A free check finds no lean toward the released emotion labels, which rules out only a large leak.",
+   "next": "Write the older-against-newer contrast down first, then try three cheap probes on two old and two new models."
+  },
+  {
+   "name": "Run-to-run noise",
+   "status": "open",
+   "severity": "minor",
+   "what": "One answer per item charges each model its own wobble. At temperature 0 DeepSeek's was about .012, as big as some raw gaps. About half the new models can't use temperature 0.",
+   "next": "Draw a second answer on a fixed subset for every model and report the noise beside the score."
+  },
+  {
+   "name": "Model version records",
+   "status": "open",
+   "severity": "minor",
+   "what": "Saved records only echo the requested model name, so they can't reveal a silent model change. Google already routes retired Gemini names to newer models.",
+   "next": "Save OpenAI's fingerprint, response ids and Gemini's model version, and rerun Haiku and GPT-4.1 mini at the start and end of the lineup."
+  },
+  {
+   "name": "Arithmetic slips",
+   "status": "open",
+   "severity": "minor",
+   "what": "Twelve of 24 invalid answers were arrays adding to 85 or 105 instead of 100. Each counts as the worst score, and rescaling would flip two close results.",
+   "next": "Rescale right-length arrays, report slips and refusals as a separate compliance rate, and keep the strict score as a check."
   },
   {
    "name": "Small reversal sample",
    "status": "open",
    "severity": "minor",
-   "what": "The flipped-meaning test has 46 flips and 49 stable controls, so close results can't be ranked.",
-   "next": "Report intervals and consider building a larger flipped set from the same dataset."
+   "what": "The flipped-meaning test uses 46 flips picked in one hash order. Other orders keep only 31 to 45 of its 50 pairs, and close results can't be ranked.",
+   "next": "Label it exploratory, report the spread across orders, and optionally score all 98 candidate pairs for about $1.50."
+  },
+  {
+   "name": "Sarcasm error labels",
+   "status": "open",
+   "severity": "minor",
+   "what": "The dashboard says models see sarcasm that isn't there. The writer meant sarcasm in 14% of those replies and didn't in 45% of the 'missed' ones.",
+   "next": "Rename them 'more sarcasm than observers heard' and 'less than observers heard', and add a reference to both bars."
+  },
+  {
+   "name": "Results files in git",
+   "status": "fixed",
+   "severity": "critical",
+   "what": "The results history and status files used to be silently left out of commits. They're no longer ignored.",
+   "next": "Check that each new run file is tracked before every commit."
+  },
+  {
+   "name": "Anonymous review copy",
+   "status": "open",
+   "severity": "minor",
+   "what": "Every commit names the author, the handoff file links the private repo, and the repo has no license of its own. Not yet rechecked.",
+   "next": "Before submission, build a review copy from a fresh history with a neutral author and add a license naming each source's terms."
   }
  ],
  "lineup": [
@@ -142,22 +282,113 @@
   {
    "label": "GPT-6.3 Astra",
    "provider": "OpenAI",
-   "status": "emotion test only"
+   "status": "emotion test and frontier check"
   },
   {
    "label": "Claude Opus 5.5",
    "provider": "Anthropic",
-   "status": "emotion test only"
+   "status": "emotion test and frontier check"
   },
   {
-   "label": "Gemini",
+   "label": "Gemini 4 Carbon",
    "provider": "Google",
-   "status": "waiting for key"
+   "status": "frontier check"
+  },
+  {
+   "label": "Claude Fable 5.2",
+   "provider": "Anthropic",
+   "status": "frontier check"
+  },
+  {
+   "label": "Gemini 4 Neon, Hydrogen and 3.8 Flash",
+   "provider": "Google",
+   "status": "reachable, not tested"
+  },
+  {
+   "label": "GPT-4o mini",
+   "provider": "OpenAI",
+   "status": "tested, pilot settings"
+  },
+  {
+   "label": "GPT-4o",
+   "provider": "OpenAI",
+   "status": "tested, pilot settings"
+  },
+  {
+   "label": "Claude Opus 4.5",
+   "provider": "Anthropic",
+   "status": "tested, pilot settings"
+  },
+  {
+   "label": "GPT-2",
+   "provider": "OpenAI weights",
+   "status": "tested locally, letter scores in a separate table"
+  },
+  {
+   "label": "Mistral 7B Instruct",
+   "provider": "Mistral AI weights",
+   "status": "tested locally, letter scores in a separate table"
   },
   {
    "label": "Grok",
    "provider": "xAI",
    "status": "no key"
+  }
+ ],
+ "paper": [
+  {
+   "title": "Working title",
+   "text": "Do Language Models Follow the Readers? Forecasting How People Read Indirect Answers, Emotion and Sarcasm"
+  },
+  {
+   "title": "The question",
+   "text": "When readers change how they read the same reply, does the model change too, and does it hold steady when they hold?"
+  },
+  {
+   "title": "Every score sits beside a yardstick",
+   "text": "A word counter that sees only the reply already beats three of four pilot models on indirect answers, so each claim is made against forecasts that never read the text."
+  },
+  {
+   "title": "Emotion shows leans, not a winner",
+   "text": "A label mix that never reads the scenario beats every model on emotions, so the paper uses that test to show how models lean rather than to rank them."
+  },
+  {
+   "title": "Rank ranges, not a leaderboard",
+   "text": "Among 15 to 20 models, two must differ by about .07 on emotions and .14 on indirect answers before the gap is reliable, so models appear with ranges of plausible ranks."
+  }
+ ],
+ "decisions": [
+  {
+   "question": "Should every lineup model run under one shared setting?",
+   "text": "Recommended. Each model runs at the lowest thinking it allows with default sampling, values are written per model into study.toml, and a settings bridge measures what that costs. Two separate panels cost nothing extra but give two tables that can't be compared."
+  },
+  {
+   "question": "How should the flipped-meaning test grow?",
+   "text": "Adding 54 fresh screened pairs gives about 90 confirmed flips, about $9.80 across 18 models against $4.70 for the existing rows alone. Scoring the audit's pool of 98 candidate pairs costs about $1.50 for 15 models. Keeping the 46 leaves it exploratory. Per-model results stay rough either way."
+  },
+  {
+   "question": "What gives way if spending nears the $95 stop?",
+   "text": "The audit's checks raise the expected total to about $88 to $91. Adding Claude Fable 5.2, about $13, would pass the stop unless the thinking-effort check or the second draw shrinks, or the $100 ceiling rises."
+  },
+  {
+   "question": "Is the Gemini key on a Google project with billing on?",
+   "text": "With billing on, Gemini costs about $26 across the plan and Google doesn't use the prompts to improve its products. A free-tier key costs nothing, but Gemini 4 Carbon has no free tier and rate limits could stall the run."
+  },
+  {
+   "question": "Should the runner code be committed to this private repo?",
+   "text": "Recommended, with no keys, data or raw records and a test that proves it. A reviewer will ask exactly what was sent to each model."
+  },
+  {
+   "question": "Where does the paper go first, and how is the PDF made?",
+   "text": "Recommended is a PDF in the repo by the end of January, then an arXiv preprint once you approve it. This Mac has no LaTeX, so the PDF needs the tectonic download, which needs your OK, or an HTML print that matches no venue."
+  },
+  {
+   "question": "May the LeWiDi sarcasm split files be downloaded, and should emails to the Circa and Sarcasm-Friends authors be drafted?",
+   "text": "The download allows an offline check of which sarcasm replies were in a public test set. The emails ask which Circa license applies and for permission to use Sarcasm-Friends."
+  },
+  {
+   "question": "Should a fresh human-rated set be pursued later?",
+   "text": "It is the only way to test the reluctant-yes question, at roughly $400 to $750 in rater time, and needs an ethics review. It doesn't fix ordering, settings, uncertainty or baselines."
   }
  ]
 }

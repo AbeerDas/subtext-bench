@@ -1,0 +1,523 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-letters-pairs",
+ "date": "2026-12-18",
+ "task": "pairs",
+ "method": "letters",
+ "title": "Old open models scored by answer letter",
+ "summary": "GPT-2 from 2019 and Mistral 7B Instruct from 2023 ran on this Mac. They can't follow the answer format, so their lean toward each answer letter stands in for a forecast.",
+ "protocol": "docs/followup-protocol.md, letter-scored local models",
+ "comparable_to_pilot": false,
+ "setting_note": "letter scores",
+ "caveat": "Averaging the listed and reversed letter orders flattens these forecasts, which can make them look better than they are. Never rank them with the hosted models.",
+ "models": {
+  "gpt2": {
+   "label": "GPT-2 (2019)",
+   "provider": "Local, OpenAI's released weights",
+   "settings": "Letter scores on this Mac. The answer letters are read from the next-word probabilities, once in the listed order and once reversed, and the two are averaged",
+   "views": {
+    "answer": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 1.0252746,
+     "loss": 1.0252746
+    },
+    "qa": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 1.0178749,
+     "loss": 1.0178749
+    },
+    "full": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 1.0297007,
+     "loss": 1.0297007
+    }
+   },
+   "groups": {
+    "Old neighbors": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.139383,
+      "loss": 1.139383
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.1265841,
+      "loss": 1.1265841
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.1434956,
+      "loss": 1.1434956
+     }
+    },
+    "Coworkers": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.9543916,
+      "loss": 0.9543916
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.9521413,
+      "loss": 0.9521413
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.9570338,
+      "loss": 0.9570338
+     }
+    },
+    "Food preferences": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.0176093,
+      "loss": 1.0176093
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.9998364,
+      "loss": 0.9998364
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.011987,
+      "loss": 1.011987
+     }
+    },
+    "Music": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.0351974,
+      "loss": 1.0351974
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.0145902,
+      "loss": 1.0145902
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.0395916,
+      "loss": 1.0395916
+     }
+    },
+    "Weekend plans": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.1806165,
+      "loss": 1.1806165
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.1635472,
+      "loss": 1.1635472
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.1782171,
+      "loss": 1.1782171
+     }
+    },
+    "Reading": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.2834225,
+      "loss": 1.2834225
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.2794276,
+      "loss": 1.2794276
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.3032512,
+      "loss": 1.3032512
+     }
+    },
+    "New neighbors": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.9086092,
+      "loss": 0.9086092
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.9105877,
+      "loss": 0.9105877
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.9194436,
+      "loss": 0.9194436
+     }
+    },
+    "Job change": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.0157878,
+      "loss": 1.0157878
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.0063983,
+      "loss": 1.0063983
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.0123144,
+      "loss": 1.0123144
+     }
+    },
+    "Buying a home": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.0215195,
+      "loss": 1.0215195
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.0274127,
+      "loss": 1.0274127
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.0343915,
+      "loss": 1.0343915
+     }
+    },
+    "Visiting": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.6962094,
+      "loss": 0.6962094
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.6982238,
+      "loss": 0.6982238
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.6972816,
+      "loss": 0.6972816
+     }
+    }
+   },
+   "delta": 0.0044261,
+   "valid_delta": 0.0044261,
+   "common_valid": 200,
+   "interval": [
+    0.0014834,
+    0.0073394
+   ],
+   "paired": {
+    "complete": 100,
+    "excluded": 0,
+    "swap": 4.3e-05,
+    "pool": 4.3e-06,
+    "reversals": 3,
+    "both_reversed": 0,
+    "same_majority": 81,
+    "both_stable": 2,
+    "identical_panels": 46,
+    "same_vote_tv": 0.0068513
+   },
+   "order_tv": 0.833416,
+   "letter_mass": 0.0333301,
+   "run": {
+    "model": "mlx-community/gpt2-base-mlx@f0846987cd",
+    "returned": 200,
+    "failed": 0,
+    "usd": 0.0
+   }
+  },
+  "mistral": {
+   "label": "Mistral 7B Instruct v0.2 (2023)",
+   "provider": "Local, Mistral AI's released weights",
+   "settings": "Letter scores on this Mac. The answer letters are read from the next-word probabilities, once in the listed order and once reversed, and the two are averaged",
+   "views": {
+    "answer": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 1.4556429,
+     "loss": 1.4556429
+    },
+    "qa": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 1.4613358,
+     "loss": 1.4613358
+    },
+    "full": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 1.4984459,
+     "loss": 1.4984459
+    }
+   },
+   "groups": {
+    "Old neighbors": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.4725213,
+      "loss": 1.4725213
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.5457479,
+      "loss": 1.5457479
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.5157311,
+      "loss": 1.5157311
+     }
+    },
+    "Coworkers": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.4587257,
+      "loss": 1.4587257
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.5073516,
+      "loss": 1.5073516
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.6291147,
+      "loss": 1.6291147
+     }
+    },
+    "Food preferences": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.521372,
+      "loss": 1.521372
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.5862164,
+      "loss": 1.5862164
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.5975642,
+      "loss": 1.5975642
+     }
+    },
+    "Music": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.465815,
+      "loss": 1.465815
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.5306487,
+      "loss": 1.5306487
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.5008685,
+      "loss": 1.5008685
+     }
+    },
+    "Weekend plans": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.6600672,
+      "loss": 1.6600672
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.4966141,
+      "loss": 1.4966141
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.4691556,
+      "loss": 1.4691556
+     }
+    },
+    "Reading": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.402108,
+      "loss": 1.402108
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.3997914,
+      "loss": 1.3997914
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.4265401,
+      "loss": 1.4265401
+     }
+    },
+    "New neighbors": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.5061341,
+      "loss": 1.5061341
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.5172046,
+      "loss": 1.5172046
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.5330164,
+      "loss": 1.5330164
+     }
+    },
+    "Job change": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.1137581,
+      "loss": 1.1137581
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.0916762,
+      "loss": 1.0916762
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.2246864,
+      "loss": 1.2246864
+     }
+    },
+    "Buying a home": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.4543741,
+      "loss": 1.4543741
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.3603853,
+      "loss": 1.3603853
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.4998581,
+      "loss": 1.4998581
+     }
+    },
+    "Visiting": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.5015539,
+      "loss": 1.5015539
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.5777217,
+      "loss": 1.5777217
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 1.5879239,
+      "loss": 1.5879239
+     }
+    }
+   },
+   "delta": 0.042803,
+   "valid_delta": 0.042803,
+   "common_valid": 200,
+   "interval": [
+    -0.0091042,
+    0.0943834
+   ],
+   "paired": {
+    "complete": 100,
+    "excluded": 0,
+    "swap": -0.008685,
+    "pool": -0.0572082,
+    "reversals": 3,
+    "both_reversed": 0,
+    "same_majority": 81,
+    "both_stable": 2,
+    "identical_panels": 46,
+    "same_vote_tv": 0.2150227
+   },
+   "order_tv": 0.6672467,
+   "letter_mass": 0.7334502,
+   "run": {
+    "model": "mlx-community/Mistral-7B-Instruct-v0.2-4bit@64481e3a4a",
+    "returned": 200,
+    "failed": 0,
+    "usd": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-letters-csc",
+ "date": "2026-12-18",
+ "task": "csc",
+ "method": "letters",
+ "title": "Old open models scored by answer letter",
+ "summary": "GPT-2 from 2019 and Mistral 7B Instruct from 2023 ran on this Mac. They can't follow the answer format, so their lean toward each answer letter stands in for a forecast.",
+ "protocol": "docs/followup-protocol.md, letter-scored local models",
+ "comparable_to_pilot": false,
+ "setting_note": "letter scores",
+ "caveat": "Averaging the listed and reversed letter orders flattens these forecasts, which can make them look better than they are. Never rank them with the hosted models.",
+ "models": {
+  "gpt2": {
+   "label": "GPT-2 (2019)",
+   "provider": "Local, OpenAI's released weights",
+   "settings": "Letter scores on this Mac. The answer letters are read from the next-word probabilities, once in the listed order and once reversed, and the two are averaged",
+   "views": {
+    "answer": {
+     "n": 256,
+     "invalid": 0,
+     "valid_only": 0.5014832,
+     "loss": 0.5014832
+    },
+    "full": {
+     "n": 256,
+     "invalid": 0,
+     "valid_only": 0.5017995,
+     "loss": 0.5017995
+    }
+   },
+   "groups": {
+    "best_friend": {
+     "answer": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.5015545,
+      "loss": 0.5015545
+     },
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.5016515,
+      "loss": 0.5016515
+     }
+    },
+    "colleague": {
+     "answer": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.5014119,
+      "loss": 0.5014119
+     },
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.5019475,
+      "loss": 0.5019475
+     }
+    }
+   },
+   "delta": 0.0003163,
+   "valid_delta": 0.0003163,
+   "common_valid": 256,
+   "interval": [
+    2.66e-05,
+    0.0006008
+   ],
+   "sarcasm": {
+    "low_n": 120,
+    "overcall": 0.5043699,
+    "high_n": 65,
+    "miss": 0.4956689,
+    "ties": 71
+   },
+   "order_tv": 0.7877387,
+   "letter_mass": 0.0119838,
+   "run": {
+    "model": "mlx-community/gpt2-base-mlx@f0846987cd",
+    "returned": 256,
+    "failed": 0,
+    "usd": 0.0
+   }
+  }
+ }
+}
