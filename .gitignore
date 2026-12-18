@@ -1,0 +1,24 @@
+# Raw conversations, response exports, consent records and keys belong outside Git.
+private/
+logs/
+runs/
+data/
+*.eval
+*.jsonl
+*.csv
+*.tsv
+*.parquet
+*.json
+*.ndjson
+*.jsonl.gz
+.env*
+*.pem
+*.key
+credentials*
+secrets*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
