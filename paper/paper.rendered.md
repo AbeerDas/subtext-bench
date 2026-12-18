@@ -121,7 +121,7 @@ Rules were committed to the repository before the results they govern were score
 
 ### 5.1 Coverage, compliance and cost
 
-The run and diagnostics files record $29.89 of model spend against a $100 budget. The research story's ledger, last updated before the shuffled reruns, stood at $30.82 and also counts trials and format checks the files leave out. The first pilot returned 7,776 hosted responses from 4 models for $0.81. In the main run, **[PENDING]** models clear the 95% usable floor on every test, with **[PENDING]** arithmetic slips and **[PENDING]** cut-off replies before retries. The final spend is **[PENDING]**.
+The run and diagnostics files record $48.87 of model spend against a $100 budget. The research story's ledger, last updated before the shuffled reruns, stood at $49.79 and also counts trials and format checks the files leave out. The first pilot returned 7,776 hosted responses from 4 models for $0.81. In the main run, **[PENDING]** models clear the 95% usable floor on every test, with **[PENDING]** arithmetic slips and **[PENDING]** cut-off replies before retries. The final spend is **[PENDING]**.
 
 ### 5.2 Following the readers (RQ1)
 

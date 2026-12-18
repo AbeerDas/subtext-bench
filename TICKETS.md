@@ -1,6 +1,6 @@
 # Tickets to the paper
 
-**Where we are, 18 December 2026, evening.** Every model has now run with shuffled answer orders. The fixed order had flattered all seven older models (G5, a headline). Changing "speaker" to "listener" in the emotion question improved 9 of 11 models on the same day, and with it the four frontier models beat the emotion yardstick for the first time (G6, fired and confirmed). The outside review found no fresh flipped pairs left in Circa, so G3 lands on too few and the lead question stays exploratory on public data. Its advice is to keep the project, trust the saved scores, narrow the paper to the order and perspective findings, and pause the confirmatory claim and the big model run until the draft analysis is fixed (T-033) and the protocol is frozen. About $30.82 is spent, priced at listed rates, and the owner lifted the $100 cap on 18 December. Next steps are in the [handoff](docs/handoff.md).
+**Where we are, 18 December 2026, evening.** Every model has now run with shuffled answer orders. The fixed order had flattered all seven older models (G5, a headline). Changing "speaker" to "listener" in the emotion question improved 9 of 11 models on the same day, and with it the four frontier models beat the emotion yardstick for the first time (G6, fired and confirmed). The outside review found no fresh flipped pairs left in Circa, so G3 lands on too few and the lead question stays exploratory on public data. Its advice is to keep the project, trust the saved scores, narrow the paper to the order and perspective findings, and pause the confirmatory claim and the big model run until the draft analysis is fixed (T-033) and the protocol is frozen. The settings bridge then showed that thinking, not the model's age, carries most of the flipped-meaning gap, so gate G8 fires and results are reported by setting. About $49.79 is spent, priced at listed rates, and the owner lifted the $100 cap on 18 December. Next steps are in the [handoff](docs/handoff.md).
 
 *Earlier, 18 December morning.* The frontier check passed with outcome A, so the public tests go ahead to a full model lineup, but Claude Haiku 4.5 fell apart once answer orders were shuffled, so every model first run in a fixed order needs a shuffled rerun before it sits beside the new ones. About $9.54 of the $100 budget is spent, and the dashboard comes first.
 
@@ -58,7 +58,7 @@ Each gate below has a rule written before its result, and says what each outcome
 - *Probability follows the listed slot.* The pile-up on the first and last emotions is order bias. Balanced orders fix it, and emotion leans are reported after the fix.
 - *Probability follows the label wherever it sits.* It is a lean toward that label, shown in the leans figure.
 
-**G8. Settings bridge, T-026.**
+**G8. Settings bridge, T-026. Fired on 18 December.** Thinking on moved Claude Opus 4.5 by −.082 on emotions and −.195 on flipped meaning, and Claude Haiku 4.5 by −.309 on flipped meaning, all with intervals clear of zero, in `results/diagnostics/2026-12-18-settings-bridge.json`. GPT-5.4's arms wait for the new laptop.
 - *Rule, written in T-016 before the bridge runs.* Proposed as a paired loss change of more than .03 on either test, interval excluding zero.
 - *Above it on either model.* The lineup is reported in setting panels, gaps across panels are only described, the thinking check grows to the emotion subset (T-096), and the paper never says "generation".
 - *Below it on both.* One table with a settings column, and the bridge's size in its caption.
@@ -419,7 +419,7 @@ Every paid ticket starts with a small trial, has its own dollar cap and stop fil
 **Done when.** Each of the two models has its probability by listed position with intervals, split into the share that moves with position and the share that stays with the label, and G7's outcome is in the story.
 
 #### T-026 Settings bridge with a thinking-on arm
-**Next** · Path P · Waits on T-016, T-018 and T-019 · About $4.4 for two arms, plus the thinking arm, expected at $5 to $15 from a 20-item trial and capped at $20 · Gate G8
+**Done for Claude Opus 4.5 and Claude Haiku 4.5, 18 December** · Path P · Rule `8b30f36` · $18.46 · Gate G8, fired. GPT-5.4's arms are still open.
 
 **Why.** Every pilot anchor ran with thinking off, so a bridge that varies only temperature and cap can't show what thinking does. Claude Opus 4.5 and GPT-5.4 run three arms, the pilot settings, the one-policy settings and thinking on at low effort, each twice on 300 emotion and 200 flipped-meaning prompts under shuffled orders. Published work points both ways on thinking and social reading, so no direction is predicted (precedent P14).
 
@@ -921,9 +921,9 @@ The [new-set plan](docs/new-set-sources.md) holds the detailed design, sources, 
 **Done when.** The owner has sent a short question to the dataset's authors, drafted from the story's chapter 12, and any answer is in the story.
 
 #### T-112 Repeat noise for the frontier models, and a fixed-order run for them
-**Done except Gemini's fixed-order run, 18 December** · Path P · Rule `f2d8b4e` · $4.42
+**Done, 18 December** · Path P · Rule `f2d8b4e` · $4.93
 
-**Outcome.** The fixed order flatters frontier models too, much less, material only for Claude Opus 5.5 on indirect answers (+.051). Their repeat noise is 1.3% to 7.3%, and a reversed list moved them beyond twice that in 8 of 16 cases. Gemini 4 Carbon's fixed-order run stopped at item 77 when Google refused its key, and finishes from the new laptop with `lineup.py fixed pairs,contrast 0 carbon`. See the story's chapter 14.
+**Outcome.** The fixed order flatters frontier models too, much less, material only for Claude Opus 5.5 on indirect answers (+.051). Their repeat noise is 1.3% to 7.3%, and a reversed list moved them beyond twice that in 8 of 16 cases. Gemini 4 Carbon's fixed-order run finished later the same day, with changes of +.006 and +.014, under the .02 rule. See the story's chapters 14 and 15.
 
 **Why.** Both model reviewers said frontier models can't be called robust to order without their own repeat noise, and the order finding is shown only for models first run in a fixed order.
 

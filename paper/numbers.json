@@ -3,7 +3,7 @@
   "inputs": {
     "2026-12-17-strong-emotion.json": "f204a9208b46832be71a5ee048b22cb6bedd1a7b4a11d13981b8d6654cbaa3a7",
     "2026-12-18-frontier-contrast.json": "2395a3720fa600c1dbb62bdb5952a6d7043422af8eeb1d1b537a01ed5a403dae",
-    "2026-12-18-frontier-order.json": "d0d5eb0c17a9312f6c432a37d23fcc9396e9651fc9d85a2230d0b5db03b27aca",
+    "2026-12-18-frontier-order.json": "a26d1730325c84ac31b27c49640c1ac9eab705eb0caac33afdf060a6994ae30d",
     "2026-12-18-frontier-pairs.json": "5d4b07abc3f16e9c93fc94d7d9fb1abf65181e253fd3c0a042b04d5b004177cc",
     "2026-12-18-letters-cei.json": "07f6070aa41768f4a58e65f3247a5c1b28c6fe4d93eaed82a828e184e30eb535",
     "2026-12-18-letters-contrast.json": "984be8d9c7cb2a9179a17bb378747de9d3eb2ac8d72022cdcd423fc98f7155ac",
@@ -20,14 +20,15 @@
     "2026-12-18-order-bridge.json": "1e1f6d193a2e302d528b290c61577b5170c0ba85172f93fa7f006cdfcd5abcdc",
     "2026-12-18-order-subset.json": "0ee186a1f57fab2f783895ac757770f828ff8499c6c0bdfdf20ba5453baea322",
     "2026-12-18-position-lean.json": "4b14aa8825789fea5dabea7d26edc727acd93ce668df9adf90aee3265249fdce",
+    "2026-12-18-settings-bridge.json": "0438f7a7b602f89f67f2ecef27592ad108b1bbf086c79e4f25cd03d5ce1f44df",
     "2026-12-18-shuffled-cei.json": "ba96e437311b1bebb1cf28ef99dc1b2c866e5228a94de7e20e87c45c7de61aa1",
     "2026-12-18-shuffled-contrast.json": "0b9607314a69ec75d625839fb05a5c527185561d702dc639b03ed6dda469db79",
     "2026-12-18-shuffled-csc.json": "b596c3bcc1bfc469316fe454edcc84746c7bc01928a3fff05606232b6b7d22c0",
     "2026-12-18-shuffled-pairs.json": "610f386556164fd5a65efd7d041538cdb063a135830f9b949729c4fca88fae48",
     "pilot.json": "7c5959dea45ceda507b3023db998c4650d82fe21145ce0a0f685a103117e5acf",
-    "protocol-v3.md": "2ebce32f60f84497f361a6446642b567a81594f64b13691e7605dd5a3e56732f",
+    "protocol-v3.md": "a155189d955f240ed8b0ef10009eec70d54a037405ce6bdb8a1f62843ad88643",
     "references.json": "6c2299e6ee94950e32bcb08b72d2ba6adfd62c2e2f3b10c1085dd43450687a5a",
-    "status.json": "58693cd5f25b883d8e6ea868727e097bb533b9364ce4590067a8a2d997d9bf9f"
+    "status.json": "6a81a00ea293c8490cb8822099ea81bb052b153a3f9aea538bbf459555353862"
   },
   "lineup": "docs/protocol-v3.md",
   "numbers": {
@@ -15439,13 +15440,13 @@
       "waits_on": "T-070"
     },
     "spend.in_run_files_usd": {
-      "display": "$29.89",
+      "display": "$48.87",
       "field": "totals.*.cost plus models.*.run.usd plus usd",
       "kind": "computed",
       "note": "Excludes trial and format calls kept only in the ledger",
       "source": "results/pilot.json, results/runs and results/diagnostics",
       "stub": false,
-      "value": 29.89416578
+      "value": 48.872609780000005
     },
     "story.audit_agents": {
       "display": "45",
@@ -15475,13 +15476,13 @@
       "value": 12
     },
     "story.ledger_usd": {
-      "display": "$30.82",
+      "display": "$49.79",
       "field": "Running ledger",
       "kind": "quoted",
       "note": "",
       "source": "docs/research-story.md",
       "stub": false,
-      "value": 30.82
+      "value": 49.79
     },
     "story.situations": {
       "display": "120",

@@ -3,7 +3,7 @@
 A ledger stops the round at $20 of estimated spend, and a round5/STOP file halts new requests.
 
 W=... TSV=... CSC=... PYTHONPATH=../outputs/subtext-bench python3.12 lineup.py ARM TASKS LIMIT MODEL [MODEL ...]
-ARM is main, repeat, repeat2, reverse, fixed, listener or listener-shuffled. TASKS is a comma list. LIMIT is prompts per task, 0 for all.
+ARM is main, main2, repeat, repeat2, reverse, fixed, listener or listener-shuffled. main2 is a second draw of main. TASKS is a comma list. LIMIT is prompts per task, 0 for all.
 """
 import fcntl
 import hashlib
@@ -25,10 +25,12 @@ from study_cases import cases, stamp
 ROOT = Path(__file__).parent / "round5"
 os.umask(0o077)
 ROOT.mkdir(exist_ok=True)
-# The owner lifted the $100 cap on 18 December, and the round's stop rose from $20 to $40 for T-112.
-CEILING_USD = 40
+# The owner lifted the $100 cap on 18 December. The stop rose to $40 for T-112 and to $100 for the settings bridge.
+CEILING_USD = 100
 PILOT = "Pilot settings. Thinking off, temperature 0, 128 output tokens"
 LOW = "Lowest thinking setting, provider default sampling, up to 4,096 output tokens"
+POLICY = "Thinking off, provider default sampling, up to 4,096 output tokens"
+THINK = "Extended thinking with a 1,024-token budget, provider default sampling, up to 4,096 output tokens"
 SPECS = {
     "gpt41mini": dict(route="openai", model="gpt-4.1-mini-2025-04-14", rates=(.40, 1.60), cap=128, timeout=40, mode="pilot", settings=PILOT),
     "haiku45": dict(route="anthropic", model="claude-haiku-4-5-20251001", rates=(1, 5), cap=128, timeout=40, mode="pilot", settings=PILOT),
@@ -42,6 +44,15 @@ SPECS = {
     "carbon": dict(route="google", model="gemini-4-carbon", rates=(4, 20), cap=4096, timeout=180, mode="low", settings=LOW),
     "fable52": dict(route="anthropic", model="claude-fable-5-2", rates=(8, 40), cap=4096, timeout=240, mode="low",
                     settings=LOW),
+    # The settings bridge, gate G8. Policy is thinking off at default sampling, thinking is a 1,024-token budget.
+    "opus45-policy": dict(route="anthropic", model="claude-opus-4-5-20251101", rates=(5, 25), cap=4096, timeout=120,
+                          mode="policy", settings=POLICY),
+    "opus45-think": dict(route="anthropic", model="claude-opus-4-5-20251101", rates=(5, 25), cap=4096, timeout=240,
+                         mode="think", settings=THINK),
+    "haiku45-policy": dict(route="anthropic", model="claude-haiku-4-5-20251001", rates=(1, 5), cap=4096, timeout=120,
+                           mode="policy", settings=POLICY),
+    "haiku45-think": dict(route="anthropic", model="claude-haiku-4-5-20251001", rates=(1, 5), cap=4096, timeout=240,
+                          mode="think", settings=THINK),
 }
 SOURCES = dict(pairs=os.environ["TSV"], contrast=os.environ["TSV"], cei=os.environ["W"] + "/cei", csc=os.environ["CSC"])
 
@@ -68,7 +79,12 @@ def request(name, text):
                                  options=dict(temperature=0, num_predict=s["cap"]))
     if s["route"] == "anthropic":
         body = dict(model=s["model"], messages=msgs, max_tokens=s["cap"])
-        body.update(temperature=0) if s["mode"] == "pilot" else body.update(output_config={"effort": "low"})
+        if s["mode"] == "pilot":
+            body.update(temperature=0)
+        elif s["mode"] == "think":
+            body.update(thinking={"type": "enabled", "budget_tokens": 1024})
+        elif s["mode"] == "low":
+            body.update(output_config={"effort": "low"})
         return "/v1/messages", body
     body = dict(model=s["model"], messages=msgs)
     if s["mode"] == "low":
@@ -129,7 +145,7 @@ def jobs_for(task, arm):
     """Prompt fingerprint to (prompt, order) for one task and arm."""
     rows = cases(task, SOURCES[task])
     jobs = {}
-    if arm == "main":
+    if arm in ("main", "main2"):
         assigned = answer_order.assign(task, rows)
         for row in rows:
             text = answer_order.ordered_prompt(task, row, "full", assigned[row.key])

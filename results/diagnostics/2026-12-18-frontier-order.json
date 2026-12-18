@@ -203,7 +203,30 @@
      ]
     }
    },
-   "fixed_order": {}
+   "fixed_order": {
+    "pairs": {
+     "loss_fixed": 0.276758,
+     "loss_shuffled": 0.282999,
+     "shuffled_minus_fixed": 0.006241,
+     "interval": [
+      -0.003437,
+      0.016117
+     ],
+     "material": false
+    },
+    "contrast": {
+     "loss_fixed": 0.1533113,
+     "loss_shuffled": 0.16766,
+     "shuffled_minus_fixed": 0.0143487,
+     "interval": [
+      0.0064707,
+      0.0229863
+     ],
+     "material": false,
+     "flips_fixed": 44,
+     "stable_fixed": 46
+    }
+   }
   },
   "fable52": {
    "label": "Claude Fable 5.2",
@@ -280,6 +303,6 @@
    }
   }
  },
- "returned": 2096,
- "usd": 4.41718
+ "returned": 2496,
+ "usd": 4.932136
 }

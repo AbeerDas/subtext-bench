@@ -10,7 +10,7 @@
 - **The listener finding.** Changing "speaker" to "listener" in the emotion question improved 9 of 11 models on the same day, and the four frontier models then beat the within-type mix (G6, fired and confirmed). T-111 asks CEI's authors which person readers judged.
 - **Three outside reviews.** GPT-6.3 Astra and Gemini 4 Carbon rated every claim (T-107), and a second agent wrote [a full audit](docs/reviews/2026-12-18-outside-review.md). The story's chapter 13 lists every correction. No fresh flipped pairs remain in Circa, so G3 is too few and the lead question stays exploratory on public data.
 - **Draft analysis and paper.** `analysis_v3.py`, `paper/`, `stats.py`, `docs/protocol-v3.md` (DRAFT), `writer_eval.py`, `exposure.py` and `study/` exist. The analysis code was finished on 18 December after a usage limit had stopped it, with the outside review's three bugs fixed and every test running (T-033).
-- **Plan of record.** [The tickets](TICKETS.md), now with T-111 to T-115. The owner lifted the $100 cap. About $30.82 spent at listed prices. Frontier models' repeat noise and fixed-order run are in the story's chapter 14.
+- **Plan of record.** [The tickets](TICKETS.md), now with T-111 to T-115. The owner lifted the $100 cap. About $49.79 spent at listed prices. Frontier models' repeat noise and fixed-order run are in the story's chapter 14, and the settings bridge, where thinking turned out to carry most of the flipped-meaning gap (G8 fired), in chapter 15.
 - **Not merged into main,** on purpose, because the branch carries `private-data/`.
 
 ## Checkpoint, 18 December 2026 about 01:40 PST

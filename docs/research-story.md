@@ -214,6 +214,22 @@ These are the checks used throughout, in the order a new result meets them.
 
 **What changed.** T-112 is done except Gemini's fixed-order run. The paper reports one order effect across the lineup, large for older models and small but present for frontier ones. It cost $4.42.
 
+## 15. Is it the model or the thinking? 18 December evening
+
+**What we thought.** The frontier models ran with a little thinking and the older ones with none, so a gap between them mixes the model with its setting. Gate G8 was written to measure that, and Claude Opus 4.5, the comparison model for the lead story, retires on 22 January. The owner asked to use the models while the keys were on hand and lifted the cap.
+
+**What we did.** A rule was committed first (`8b30f36`). Claude Opus 4.5 and Claude Haiku 4.5 answered all 300 emotion scenarios and all 200 flipped-meaning rows in the shuffled orders under two new settings, each twice. One kept thinking off with default sampling and a longer reply limit. The other switched on extended thinking with a budget of 1,024 thinking tokens. Gemini 4 Carbon also finished its fixed-order run.
+
+**What we found.**
+- **Thinking, not the model's age, carries most of the flipped-meaning gap.** With thinking on, Claude Opus 4.5 went from .423 to .228 on flipped meaning (range of the change −.279 to −.119) and from 24 to 41 of 46 flips with both sides right. That sits beside the frontier models' .156 to .209 and 40 to 43. Claude Haiku 4.5 went from .702 to .393 and from 7 to 25 flips. Both used about 500 output tokens per answer, against about 27 without thinking.
+- **On emotions thinking helped Opus 4.5 and not Haiku 4.5.** Opus improved by .082 (range −.113 to −.053). Haiku's change of +.019 was not clear.
+- **Default sampling and a longer limit change nothing.** Thinking off at default sampling moved neither model by more than .01 on either test.
+- **Thinking adds noise.** Asked twice, Haiku with thinking moved about 25% of its forecast, against 12% without.
+- **Gemini 4 Carbon in the fixed order.** Its changes were +.006 and +.014, under the .02 rule, like GPT-6.3 Astra's.
+- **Gate G8 fires.** Opus 4.5 with thinking moved past .03 on both tests and Haiku 4.5 on flipped meaning. Under the rule, the lineup is reported in setting panels, gaps across panels are only described, the thinking check grows to the emotion subset (T-096), and the paper never says "generation".
+
+**What changed.** The headline "frontier models follow flipped meanings and older ones don't" becomes "models that think follow flipped meanings far better". Story B of the lead, frontier against Claude Opus 4.5, can't be picked while settings differ (G8). The bridge cost $18.46.
+
 ## Running ledger
 
 | When (PST) | Step | Cost | Commit |
@@ -235,5 +251,7 @@ These are the checks used throughout, in the order a new result meets them.
 | 18 Dec 10:50 | Same-day listener check, all 11 models | $3.44 | this chapter |
 | 18 Dec 10:41 | Frontier repeat and fixed-order rule fixed before running | $0 | `f2d8b4e` |
 | 18 Dec 10:55 | Frontier repeat and fixed-order check | $4.42 | chapter 14 |
+| 18 Dec 11:00 | Settings bridge rule fixed before running | $0 | `8b30f36` |
+| 18 Dec 11:31 | Settings bridge, and Gemini's fixed-order run | $18.97 | chapter 15 |
 
-Spent so far, about $30.82, priced from the token counts each run file records at listed prices. That is the $9.15 the earlier run files hold after the Fable correction, $12.89 for the afternoon round, $0.92 for the reviewers, $3.44 for the same-day check and $4.42 for the frontier check. The owner lifted the $100 cap on 18 December. The ledgers, which also keep every failed call's reservation, run a little higher. The other session's own calls are not in these numbers.
+Spent so far, about $49.79, priced from the token counts each run file records at listed prices. That is the $9.15 the earlier run files hold after the Fable correction, $12.89 for the afternoon round, $0.92 for the reviewers, $3.44 for the same-day check, $4.93 for the frontier check with Gemini's fixed-order run, and $18.46 for the settings bridge. The owner lifted the $100 cap on 18 December. The ledgers, which also keep every failed call's reservation, run a little higher. The other session's own calls are not in these numbers.

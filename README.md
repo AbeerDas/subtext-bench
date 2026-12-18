@@ -10,9 +10,10 @@ Every model below forecasts how 100 human readers would split across the possibl
 
 - **The newest models clearly beat the yardsticks on indirect answers.** GPT-6.3 Astra, Gemini 4 Carbon, Claude Fable 5.2 and Claude Opus 5.5 beat a word counter that reads only the reply by .107 to .161. All seven older models score worse than it once answer orders are shuffled, six of them clearly.
 - **The order the answers are listed in matters.** A fixed order flattered every older model on the two Circa tests, clearly in 12 of 14 cases, by .12 to .26, and flattered frontier models a little too.
+- **Thinking explains most of the flipped-meaning gap.** With thinking switched on, Claude Opus 4.5 went from 24 to 41 of 46 flips right, level with the frontier models, so results are reported by setting and never credited to a model's generation.
 - **One word changes the emotion test.** Asked how the speaker felt, every model loses to an even guess. Asked how the listener felt, 9 of 11 models do clearly better on the same day, and the four frontier models beat the emotion yardstick.
 - **The flipped-meaning result stays exploratory.** Frontier models follow 40 to 43 of 46 cases where readers flip between yes and no, but Circa has no unused flipped pairs left to confirm it, so confirmation needs new human-rated pairs.
-- **Three outside reviews** agree the saved scores are right and the order finding holds, and their corrections are in [the research story](docs/research-story.md), chapters 12 to 14, and [the outside review](docs/reviews/2026-12-18-outside-review.md).
+- **Three outside reviews** agree the saved scores are right and the order finding holds, and their corrections are in [the research story](docs/research-story.md), chapters 12 to 15, and [the outside review](docs/reviews/2026-12-18-outside-review.md).
 
 [The handoff](docs/handoff.md) · [Current context](CONTEXT.md) · [Tickets to the paper](TICKETS.md) · [Research story](docs/research-story.md) · [Map of the repo](docs/repo-map.md) · [How other benchmarks do it](docs/benchmark-landscape.md)
 
@@ -23,7 +24,7 @@ Follow [the setup guide](docs/setup-new-machine.md) from the top. It clones this
 ```text
 Hey. You're picking up my research project, Subtext Bench, on a new laptop. The old laptop and every session that built this are gone, so everything you need is in this repo, on the branch study/circa-context.
 
-First read AGENTS.md and follow its working rhythm. Then read CONTEXT.md, docs/handoff.md, TICKETS.md and docs/research-story.md, especially chapters 12 to 14, and docs/reviews/2026-12-18-outside-review.md.
+First read AGENTS.md and follow its working rhythm. Then read CONTEXT.md, docs/handoff.md, TICKETS.md and docs/research-story.md, especially chapters 12 to 15, and docs/reviews/2026-12-18-outside-review.md.
 
 Then check the rebuild. Make sure the checkout matches GitHub and nothing is unpushed. Run python3.12 check_project.py and python3.12 -B -m unittest. Confirm the three public datasets match the hashes in docs/setup-new-machine.md, that the yardsticks rebuild to match results/references.json, that my writer replies are restored with python3.12 writer_sync.py restore, and that the raw runs are back in ../../work as step 9 of the setup guide says. Tell me plainly what's missing before starting any ticket.
 

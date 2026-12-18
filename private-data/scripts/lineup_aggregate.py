@@ -90,7 +90,7 @@ def shuffled(task, out):
     texts = {r.key: answer_order.ordered_prompt(task, r, "full", assigned[r.key]) for r in rows}
     sticks = yardsticks(task, rows)
     models, comparison = {}, {}
-    for name in SPECS:
+    for name in LABELS:
         first, run = records(name, task, "main")
         if first is not None:
             forecasts = decoded(first, texts)
@@ -150,7 +150,7 @@ def order_subset_diagnostics(out):
         rows_all = cases(task, SOURCES[task])
         rows = order_subset.subset(task, rows_all)
         texts = {arm: {r.key: order_subset.arm_prompt(task, r, arm) for r in rows} for arm in ("repeat", "reverse")}
-        for name in SPECS:
+        for name in LABELS:
             rep, run_rep = records(name, task, "repeat")
             rev, run_rev = records(name, task, "reverse")
             if rep is None or rev is None:
@@ -263,7 +263,7 @@ def same_day_listener_diagnostics(out):
     type_mix = refs.held_out_mix(rows, lambda r: r.group)
     unanimous = [r for r in rows if max(r.counts) == sum(r.counts)]
     result = {}
-    for name in SPECS:
+    for name in LABELS:
         speaker_first, _ = records(name, "cei", "main")
         listener_first, run = records(name, "cei", "listener-shuffled")
         if speaker_first is None or listener_first is None:
@@ -360,6 +360,52 @@ def frontier_order_diagnostics(out):
         models=result, returned=returned, usd=spent))
 
 
+def settings_bridge_diagnostics(out):
+    """Gate G8 in TICKETS.md, settings bridge rule in docs/followup-protocol.md. For Claude Opus 4.5 and Claude
+    Haiku 4.5, the policy and thinking arms against the pilot arm on the same shuffled rows, each arm's repeat noise
+    from its two draws, and the thinking arm's measured output tokens and cost."""
+    result, spent, returned, above = {}, 0.0, 0, []
+    for base in ("opus45", "haiku45"):
+        entry = result.setdefault(base, dict(label=LABELS[base][0], arms={}))
+        for task in ("cei", "contrast"):
+            rows = cases(task, SOURCES[task])
+            assigned = answer_order.assign(task, rows)
+            texts = {r.key: answer_order.ordered_prompt(task, r, "full", assigned[r.key]) for r in rows}
+            first, _ = records(base, task, "main")
+            pilot = decoded(first, texts) if first else frontier_score(task, base, rows, assigned)[0]
+            for arm in ("policy", "think"):
+                one, run_one = records(f"{base}-{arm}", task, "main")
+                two, run_two = records(f"{base}-{arm}", task, "main2")
+                if one is None or two is None:
+                    continue
+                a, b = decoded(one, texts), decoded(two, texts)
+                change = {r.key: grade.primary(r, a[r.key]) - grade.primary(r, pilot[r.key]) for r in rows}
+                again = {r.key: grade.primary(r, b[r.key]) - grade.primary(r, a[r.key]) for r in rows}
+                item = dict(loss_pilot=grade.score_view(rows, pilot)["loss"], loss=grade.score_view(rows, a)["loss"],
+                            loss_second=grade.score_view(rows, b)["loss"], unusable=sum(v is None for v in a.values()),
+                            minus_pilot=fmean(change.values()), interval=grade.bootstrap(rows, change),
+                            repeat_noise_tv=fmean(total_variation(a[r.key], b[r.key]) for r in rows if a[r.key] and b[r.key]),
+                            second_minus_first=fmean(again.values()), second_interval=grade.bootstrap(rows, again),
+                            mean_output_tokens=(run_one["output"] + run_two["output"]) / (run_one["returned"] + run_two["returned"]),
+                            usd=run_one["usd"] + run_two["usd"])
+                if task == "contrast":
+                    item["flips_both_right"] = grade.analyze(task, rows, {"full": a})["by_screen"]["shift"]["both_reversed"]
+                item["past_g8"] = abs(item["minus_pilot"]) > .03 and (item["interval"][0] > 0 or item["interval"][1] < 0)
+                if item["past_g8"]:
+                    above.append(f"{base} {arm} {task}")
+                entry["arms"].setdefault(arm, {})[task] = item
+                spent, returned = spent + item["usd"], returned + run_one["returned"] + run_two["returned"]
+    write_diag(out, "2026-12-18-settings-bridge", dict(
+        title="Settings bridge for Claude Opus 4.5 and Claude Haiku 4.5",
+        summary=("Each model ran the emotion and flipped-meaning tests in the shuffled orders under three settings. "
+                 "Pilot is thinking off at temperature 0 with 128 output tokens. Policy is thinking off at default "
+                 "sampling with 4,096. Thinking adds a 1,024-token thinking budget. Policy and thinking ran twice. "
+                 "Changes are each arm's score minus the pilot arm's on the same rows."),
+        rule=("Gate G8 in TICKETS.md. A change from the pilot arm of more than .03 on either test, with the interval "
+              "excluding zero, on either model, puts the lineup in setting panels."),
+        past_g8=above, g8_fires=bool(above), models=result, returned=returned, usd=spent))
+
+
 def write_diag(out, ident, body):
     folder = Path(out) / "diagnostics"
     folder.mkdir(exist_ok=True)
@@ -377,3 +423,4 @@ if __name__ == "__main__":
     listener_diagnostics(out)
     same_day_listener_diagnostics(out)
     frontier_order_diagnostics(out)
+    settings_bridge_diagnostics(out)

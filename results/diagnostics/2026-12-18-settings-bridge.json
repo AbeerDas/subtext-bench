@@ -1,0 +1,200 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-settings-bridge",
+ "date": "2026-12-18",
+ "title": "Settings bridge for Claude Opus 4.5 and Claude Haiku 4.5",
+ "summary": "Each model ran the emotion and flipped-meaning tests in the shuffled orders under three settings. Pilot is thinking off at temperature 0 with 128 output tokens. Policy is thinking off at default sampling with 4,096. Thinking adds a 1,024-token thinking budget. Policy and thinking ran twice. Changes are each arm's score minus the pilot arm's on the same rows.",
+ "rule": "Gate G8 in TICKETS.md. A change from the pilot arm of more than .03 on either test, with the interval excluding zero, on either model, puts the lineup in setting panels.",
+ "past_g8": [
+  "opus45 think cei",
+  "opus45 think contrast",
+  "haiku45 think contrast"
+ ],
+ "g8_fires": true,
+ "models": {
+  "opus45": {
+   "label": "Claude Opus 4.5",
+   "arms": {
+    "policy": {
+     "cei": {
+      "loss_pilot": 1.0325871,
+      "loss": 1.0238058,
+      "loss_second": 1.0233784,
+      "unusable": 6,
+      "minus_pilot": -0.0087813,
+      "interval": [
+       -0.0294349,
+       0.0105529
+      ],
+      "repeat_noise_tv": 0.0493127,
+      "second_minus_first": -0.0004273,
+      "second_interval": [
+       -0.0195024,
+       0.0180382
+      ],
+      "mean_output_tokens": 26.72,
+      "usd": 1.00546,
+      "past_g8": false
+     },
+     "contrast": {
+      "loss_pilot": 0.423182,
+      "loss": 0.416058,
+      "loss_second": 0.4268027,
+      "unusable": 0,
+      "minus_pilot": -0.007124,
+      "interval": [
+       -0.042657,
+       0.0277603
+      ],
+      "repeat_noise_tv": 0.05445,
+      "second_minus_first": 0.0107447,
+      "second_interval": [
+       -0.013041,
+       0.0371793
+      ],
+      "mean_output_tokens": 25.635,
+      "usd": 0.61756,
+      "flips_both_right": 24,
+      "past_g8": false
+     }
+    },
+    "think": {
+     "cei": {
+      "loss_pilot": 1.0325871,
+      "loss": 0.9501451,
+      "loss_second": 0.9494569,
+      "unusable": 0,
+      "minus_pilot": -0.082442,
+      "interval": [
+       -0.1126162,
+       -0.0529522
+      ],
+      "repeat_noise_tv": 0.1088667,
+      "second_minus_first": -0.0006882,
+      "second_interval": [
+       -0.0093836,
+       0.0082156
+      ],
+      "mean_output_tokens": 512.9633333,
+      "usd": 8.38611,
+      "past_g8": true
+     },
+     "contrast": {
+      "loss_pilot": 0.423182,
+      "loss": 0.2279853,
+      "loss_second": 0.228312,
+      "unusable": 0,
+      "minus_pilot": -0.1951967,
+      "interval": [
+       -0.2793967,
+       -0.1187367
+      ],
+      "repeat_noise_tv": 0.08075,
+      "second_minus_first": 0.0003267,
+      "second_interval": [
+       -0.0107263,
+       0.0112557
+      ],
+      "mean_output_tokens": 467.7675,
+      "usd": 5.096885,
+      "flips_both_right": 41,
+      "past_g8": true
+     }
+    }
+   }
+  },
+  "haiku45": {
+   "label": "Claude Haiku 4.5",
+   "arms": {
+    "policy": {
+     "cei": {
+      "loss_pilot": 0.9336616,
+      "loss": 0.9362584,
+      "loss_second": 0.9310878,
+      "unusable": 5,
+      "minus_pilot": 0.0025969,
+      "interval": [
+       -0.0174422,
+       0.022654
+      ],
+      "repeat_noise_tv": 0.120411,
+      "second_minus_first": -0.0051707,
+      "second_interval": [
+       -0.0264336,
+       0.0163616
+      ],
+      "mean_output_tokens": 26.2416667,
+      "usd": 0.199657,
+      "past_g8": false
+     },
+     "contrast": {
+      "loss_pilot": 0.7018213,
+      "loss": 0.7072967,
+      "loss_second": 0.713126,
+      "unusable": 2,
+      "minus_pilot": 0.0054753,
+      "interval": [
+       -0.021995,
+       0.034955
+      ],
+      "repeat_noise_tv": 0.1179592,
+      "second_minus_first": 0.0058293,
+      "second_interval": [
+       -0.0256447,
+       0.0378083
+      ],
+      "mean_output_tokens": 26.6325,
+      "usd": 0.125507,
+      "flips_both_right": 7,
+      "past_g8": false
+     }
+    },
+    "think": {
+     "cei": {
+      "loss_pilot": 0.9336616,
+      "loss": 0.9527169,
+      "loss_second": 0.9492078,
+      "unusable": 8,
+      "minus_pilot": 0.0190553,
+      "interval": [
+       -0.0137529,
+       0.0522718
+      ],
+      "repeat_noise_tv": 0.2571875,
+      "second_minus_first": -0.0035091,
+      "second_interval": [
+       -0.0317258,
+       0.0244776
+      ],
+      "mean_output_tokens": 582.755,
+      "usd": 1.886597,
+      "past_g8": false
+     },
+     "contrast": {
+      "loss_pilot": 0.7018213,
+      "loss": 0.3925877,
+      "loss_second": 0.34978,
+      "unusable": 0,
+      "minus_pilot": -0.3092337,
+      "interval": [
+       -0.4099287,
+       -0.207044
+      ],
+      "repeat_noise_tv": 0.2428788,
+      "second_minus_first": -0.0428077,
+      "second_interval": [
+       -0.1159373,
+       0.031588
+      ],
+      "mean_output_tokens": 530.935,
+      "usd": 1.145712,
+      "flips_both_right": 25,
+      "past_g8": true
+     }
+    }
+   }
+  }
+ },
+ "returned": 4000,
+ "usd": 18.463488
+}

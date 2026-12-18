@@ -1,0 +1,5 @@
+pairs carbon fixed 100 200 invalid 0 STOP 204 19 0 0.0012
+pairs carbon fixed 200 200 invalid 0 STOP 204 22 0 0.00126
+contrast carbon fixed 1 200 invalid 0 STOP 208 19 0 0.00121
+contrast carbon fixed 100 200 invalid 0 STOP 204 30 0 0.00142
+contrast carbon fixed 200 200 invalid 0 STOP 202 27 0 0.00135

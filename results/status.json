@@ -9,6 +9,11 @@
    "test": "pairs"
   },
   {
+   "test": "contrast",
+   "headline": "Thinking, not the model's age, carries most of the flipped-meaning gap.",
+   "detail": "With thinking switched on, Claude Opus 4.5 went from 24 to 41 of 46 flips right and from .423 to .228, beside the frontier models' .156 to .209. Claude Haiku 4.5 went from 7 to 25. Default sampling and a longer reply limit changed nothing, so results are reported by setting."
+  },
+  {
    "headline": "The newest models follow flipped meanings almost every time.",
    "detail": "They got both sides right on 40 to 43 of the 46 confirmed flips (Claude Opus 5.5 left one pair unanswered) and held steady on 45 to 47 of the 49 steady pairs. The four pilot models managed 13 to 19 flips, with a fixed answer order and thinking off. These 46 flips are the only ones Circa offers, so this result stays exploratory, and confirmation needs new human-rated pairs.",
    "test": "contrast"
@@ -159,10 +164,10 @@
   },
   {
    "name": "Call settings",
-   "status": "open",
+   "status": "fixed",
    "severity": "major",
-   "what": "Nothing written fixes temperature, thinking level, token cap or timeout for a new model. The pilot ran with thinking off at temperature 0, and about half the new models can't.",
-   "next": "Write each model's settings down before the main run, make the code refuse anything else, and measure how much thinking alone changes scores on two models."
+   "what": "Thinking on moved Claude Opus 4.5 and Claude Haiku 4.5 far more than any other setting, so a gap between frontier and older models mixes the model with its thinking.",
+   "next": "Gate G8 fired. Results are reported in setting panels and the paper never says generation. GPT-5.4's arms and the emotion thinking check (T-096) come next."
   },
   {
    "name": "Cut-off and slow replies",
