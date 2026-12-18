@@ -28,3 +28,14 @@ For the two pilot systems above, separately add the speaker guidance, including 
 - **Exposure contrast.** The CEI votes went public in February 2026, after every older model's snapshot. The contrast is the newer-minus-older gain on CEI minus the same gain on the Circa pairs, using a score that resists confidence differences, the cross-fitted softened loss, with paired intervals and a training-cutoff column. A CEI gain clearly larger than the Circa gain would fit exposure. Equal gains do not rule it out, since every model may have seen Circa, and settings differ between thinking and non-thinking models. It needs newer models on the Circa sets, which the lineup run supplies.
 - **Letter-scored local models.** GPT-2 and Mistral 7B Instruct v0.2 run on this Mac through the letter-probability diagnostic in `local_probe.py`. Averaging two letter orders flattens their forecasts, which alone puts a two-option sarcasm forecast at the even split. They go in a separate table with their letter share and order shift, never ranked with direct forecasts.
 - **Reading the rows.** Older models are controls, not a history of language models. Every row is read against the free reference rows, which include forecasts that never read the item.
+
+## Frontier check, decision rule fixed before scoring
+
+**Written 18 December 2026 while the runs were in progress and before any frontier answer was scored.** GPT-6.3 Astra, Claude Opus 5.5, Gemini 4 Carbon and Claude Fable 5.2, each at its lowest thinking setting with provider default sampling, plus Claude Haiku 4.5 at the pilot's settings as a bridge, answer the 200 Circa pair rows and the 200 challenge rows in the full view only. Each pair is shown one of 16 balanced answer orders from `answer_order.py`, undone before scoring.
+
+- **Yardsticks.** The reply-only word counter, the usual mix in the same setting and, on the challenge, half yes and half no, all from `references.py` on the same rows.
+- **Passing a yardstick.** A model passes when its loss minus the yardstick's, row by row with the pilot's unit bootstrap (10,000 draws, seed 42), has a 95% interval entirely below zero. Invalid answers count 2.
+- **Outcome A, public data can separate strong readers.** At least two of the four frontier models pass the reply-only word counter on the pairs and pass half yes and half no on the challenge. Then the full lineup runs on the public tests.
+- **Outcome B, it cannot.** No frontier model passes either. Then the next investment is a new human-rated set built around the original question, and the public results are written up as a measurement study.
+- **Outcome C, mixed.** Anything else. Report it as it is, and decide with the owner before more spending.
+- **Descriptive only.** Both-right counts on confirmed flips and stable pairs, and Haiku 4.5's shift between the fixed and shuffled orders. No winner is named among the four.
