@@ -88,3 +88,13 @@ For the two pilot systems above, separately add the speaker guidance, including 
 - **Rule, gate G8 as the tickets wrote it.** A paired loss change from the pilot arm of more than .03 on either test, with the interval excluding zero, on either model, puts the lineup in setting panels. Below it on both models, one table with a settings column. Each arm's repeat noise is reported from its two draws, and the thinking arm's tokens and cost are recorded.
 - **Also in this run.** Gemini 4 Carbon finishes its fixed-order Circa run under the frontier rule above, after Google refused its key at item 77.
 - **Budget.** The owner lifted the cap. The round's stop rises to $100 as a guard against a runaway loop.
+
+## The rest of the planned lineup, before the freeze, fixed before running
+
+**Written 18 December 2026 before any request in this round.** The owner asked for every untested model in the draft version 3 lineup to run now, while the keys are on hand, and left the timing to this session. These runs come before the freeze, so every result from them is labelled exploratory and collected before the freeze, and none of them can confirm the lead question. The confirmatory run still follows the frozen protocol on fresh items.
+
+- **Models and settings, from the draft protocol's lineup, section 5.** GPT-6.2 Sol at reasoning effort low, the lowest it accepts. GPT-6 Luna at reasoning effort none. Claude Sonnet 5.5 at effort low. Claude Haiku 5.5 with thinking disabled. Gemini 4 Hydrogen at thinking level low. Kimi K3.1 Pro, Qwen3.6 35B and GLM-5.3 Flash on Sail with reasoning effort none. GLM-5.4, Mistral Large 4 and Muse Spark open on Ollama with thinking off. All at their provider's default sampling with up to 4,096 output tokens, as the draft's class B sets. A model that refuses its setting in the two-prompt trial moves to the next lowest it accepts, recorded in the story.
+- **Items.** The full view of all four tests in the balanced shuffled orders of 18 December, and all 300 emotion scenarios a second time with the listener wording, since gate G6 fired and asks every model both wordings.
+- **Scoring.** As for every earlier round, beside the same yardsticks with clustered intervals. The new models appear in the shuffled run files with the group "current lineup".
+- **Prices.** Where providers or price lists disagree, the higher listed rate is used, so the ledger never undercounts. The provider's bill is final.
+- **Budget.** The owner lifted the cap. The round's stop rises to $200 as a guard against a runaway loop.
