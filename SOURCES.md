@@ -1,6 +1,6 @@
 # Source directory
 
-299 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
+322 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
 
 Follow a section heading for context, limitations and reuse notes. Entries are grouped by the first detailed note that cites the address. The script checks local file targets and regenerates this list offline. It does not download content or check HTTP status.
 
@@ -10,6 +10,34 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | --- | --- |
 | [0–5 scale](https://github.com/CoPsyN/sarcasm-friends#readme) | — |
 | [pinned CSV](https://github.com/CoPsyN/sarcasm-friends/blob/1635e2da2fe7a024fb03e1250f26b34a0a684e19/data.csv) | — |
+
+## [Building the reluctant-yes set](docs/new-set-sources.md)
+
+| Source | Also cited in |
+| --- | --- |
+| [2026 preprint](https://arxiv.org/abs/2605.29797) | — |
+| [AoIR ethics guidelines](https://aoir.org/reports/ethics3.pdf) | — |
+| [attention policy](https://researcher-help.prolific.com/en/articles/445153-prolific-s-attention-and-comprehension-check-policy) | — |
+| [BRANY via Rutgers](https://research.rutgers.edu/system/files/2025-10/brany-multisite-irb-fee-schedule.pdf) | — |
+| [Brinberg and Ram 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8315721) | — |
+| [ConvoKit page](https://convokit.cornell.edu/documentation/persuasionforgood.html) | — |
+| [dataset card](https://huggingface.co/datasets/kchawla123/casino) | — |
+| [download page](https://groups.inf.ed.ac.uk/ami/icsi/) | — |
+| [Louis, Roth and Radlinski 2020](https://aclanthology.org/2020.emnlp-main.601) | — |
+| [Michigan tip sheet](https://hrpp.umich.edu/wp-content/uploads/sites/4/2024/10/exemption_2_-_tips_and_examples.pdf) | — |
+| [Oregon template](https://research.uoregon.edu/sites/default/files/2024-11/HRP-502b%20-%20Exempt%20Consent%20Template%20and%20Guidance.pdf) | — |
+| [overview](https://groups.inf.ed.ac.uk/ami/corpus/overview.shtml) | — |
+| [paper](https://aclanthology.org/2026.lrec-1.123/) | — |
+| [pricing](https://researcher-help.prolific.com/en/articles/445239-what-is-your-pricing) | — |
+| [Prolific guidance](https://researcher-help.prolific.com/en/articles/449628-irb-applications-and-ethics-approval) | — |
+| [rejections](https://researcher-help.prolific.com/en/articles/445218-who-should-i-reject) | — |
+| [release](https://datashare.ed.ac.uk/handle/10283/9163) | — |
+| [repository](https://github.com/kushalchawla/CaSiNo) | — |
+| [RESPER labels](https://github.com/americast/resper) | — |
+| [Spoken BNC2014](https://corpora.lancs.ac.uk/bnc2014/) | — |
+| [University of Southern Maine external reviews](https://usm.maine.edu/orio/wp-content/uploads/sites/361/2022/07/IRB-External-Reviews-Fee-Schedule.pdf) | — |
+| [WCG](https://www.wcgclinical.com/insights/types-of-irb-review/) | — |
+| [West Georgia template](https://www.westga.edu/assets/orsp/docs/UWG_IRB_Anon_Survey_Info_Sheet_v5.docx) | — |
 
 ## [Can a model tell what a hesitant yes commits someone to?](docs/evidence-pragmatics.md)
 
@@ -82,7 +110,7 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | Source | Also cited in |
 | --- | --- |
 | [Louis, Roth and Radlinski, EMNLP 2020](https://aclanthology.org/2020.emnlp-main.601/) | [corpus-sources](docs/corpus-sources.md), [data-card](docs/data-card.md), [public-baselines](docs/public-baselines.md), [public-evidence](docs/public-evidence.md), [related-work](docs/related-work.md) |
-| [official Circa release](https://github.com/google-research-datasets/circa) | [corpus-sources](docs/corpus-sources.md), [evidence-human-text](docs/evidence-human-text.md), [evidence-pragmatics](docs/evidence-pragmatics.md), [public-baselines](docs/public-baselines.md), [public-circa](docs/public-circa.md), [public-evidence](docs/public-evidence.md), [public-transfer](docs/public-transfer.md), [related-work](docs/related-work.md), [replication-audit](docs/replication-audit.md), [study-design](docs/study-design.md) |
+| [official Circa release](https://github.com/google-research-datasets/circa) | [corpus-sources](docs/corpus-sources.md), [evidence-human-text](docs/evidence-human-text.md), [evidence-pragmatics](docs/evidence-pragmatics.md), [new-set-sources](docs/new-set-sources.md), [public-baselines](docs/public-baselines.md), [public-circa](docs/public-circa.md), [public-evidence](docs/public-evidence.md), [public-transfer](docs/public-transfer.md), [related-work](docs/related-work.md), [replication-audit](docs/replication-audit.md), [study-design](docs/study-design.md) |
 
 ## [Continue Subtext Bench](HANDOFF.md)
 
@@ -268,7 +296,7 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 
 | Source | Also cited in |
 | --- | --- |
-| [ACL Rolling Review’s responsible NLP checklist](https://aclrollingreview.org/responsibleNLPresearch/) | [standards](docs/standards.md), [writing](docs/writing.md) |
+| [ACL Rolling Review’s responsible NLP checklist](https://aclrollingreview.org/responsibleNLPresearch/) | [new-set-sources](docs/new-set-sources.md), [standards](docs/standards.md), [writing](docs/writing.md) |
 | [Gneiting and Raftery, Example 1](https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf#page=5) | — |
 | [Krumm et al.](https://pubmed.ncbi.nlm.nih.gov/25111248/) | [study-design](docs/study-design.md) |
 | [NIST AI 800-2, initial public draft](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf) | [standards](docs/standards.md) |
@@ -438,7 +466,7 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Edinburgh DataShare release, June 2026](https://datashare.ed.ac.uk/items/7daabcd9-bb5f-4106-adc3-45e831c5577c) | [evidence-human-text](docs/evidence-human-text.md) |
 | [license](https://github.com/ids-cv/wrime/blob/master/LICENSE) | [evidence-human-text](docs/evidence-human-text.md) |
 | [MaiChat, LREC 2026, §3, Table 2 and §4.4](https://aclanthology.org/2026.lrec-1.123.pdf) | [evidence-human-text](docs/evidence-human-text.md), [relationships](docs/relationships.md) |
-| [March 2015 release](https://github.com/kite1988/nus-sms-corpus) | [evidence-human-text](docs/evidence-human-text.md) |
+| [March 2015 release](https://github.com/kite1988/nus-sms-corpus) | [evidence-human-text](docs/evidence-human-text.md), [new-set-sources](docs/new-set-sources.md) |
 | [NUS SMS paper](https://arxiv.org/abs/1112.2468) | — |
 | [Pollmann and Roos](https://www.sciencedirect.com/science/article/pii/S2451958825001046) | — |
 | [Release README, §§3–10](https://datashare.ed.ac.uk/bitstreams/1fa2c7f0-d3e1-45da-a264-446b49206e8f/download) | [evidence-human-text](docs/evidence-human-text.md), [relationships](docs/relationships.md) |
