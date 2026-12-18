@@ -97,6 +97,26 @@ def prompt(scenario, reply):
     return INSTRUCTION + "\n\n" + json.dumps(exchange, ensure_ascii=False)
 
 
+# Fields only the game writes on a real reply, beside the app version it stamps.
+GAME_FIELDS = ("app_version", "saved_at", "shown_at", "typing_seconds")
+
+
+def origin(record, n):
+    """PERSON for a reply the game saved, STUB for one stub_records made, and a refusal for anything between. A real
+    reply carries every field only the game writes and no STUB marker. A STUB record carries all three markers, stub
+    true, an id starting stub- and a reply starting STUB, and none of the game's fields. So deleting one marker from
+    an invented record makes it refused, never the owner's."""
+    marks = (record.get("stub") is True, str(record.get("id", "")).startswith("stub-"),
+             str(record.get("reply", "")).startswith("STUB"))
+    game = all(k in record for k in GAME_FIELDS) and str(record.get("app_version", "")).startswith("writer-game")
+    if all(marks) and not any(k in record for k in GAME_FIELDS):
+        return STUB
+    if game and not any(marks):
+        return PERSON
+    raise ValueError(f"Saved record {n} is neither a reply the game saved nor a complete STUB record, so it can't be "
+                     "counted as the owner's. Restore the owner's file with python3.12 writer_sync.py restore.")
+
+
 def writer_replies(scenarios, records):
     """Every saved reply ready to score, oldest first, leaving out skips.
 
@@ -121,7 +141,7 @@ def writer_replies(scenarios, records):
         replies.append(WriterReply(record["id"], scenario["id"], record["stance"], text,
                                    {k: record[k] for k in wg.MEANING_KEYS}, record["would_send"],
                                    prompt(scenario, text), scenario["provenance"]["written_by"],
-                                   STUB if record.get("stub") is True else PERSON))
+                                   origin(record, n)))
     if len({r.key for r in replies}) != len(replies):
         raise ValueError("Two saved replies share one id, so their scores can't be told apart")
     if len({r.reply_written_by for r in replies}) > 1:

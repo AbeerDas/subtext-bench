@@ -33,6 +33,9 @@ __pycache__/
 !/results/diagnostics/
 /results/diagnostics/*
 !/results/diagnostics/*.json
+# The paper's numbers and figure data, built only from the committed aggregates.
+!/paper/**/*.json
+!/paper/*.json
 !/writer_scenarios.json
 subtext-report.html
 subtext-dashboard.html

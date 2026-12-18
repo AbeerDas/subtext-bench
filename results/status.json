@@ -84,10 +84,10 @@
    "detail": "Every model rerun with shuffled orders, a repeat and reversed subset, the speaker or listener wording on the same day, two model reviewers from other families and a full outside audit."
   },
   {
-   "step": "Finish the analysis code, then freeze version 3",
+   "step": "Freeze version 3",
    "status": "next",
    "cost": "Free",
-   "detail": "Fix the three bugs the outside review found, bring back the ten skipped tests, settle the readings of gates G2 and G6, and write every rule down before any main run."
+   "detail": "Settle the readings of gates G2 and G6 and the owner decisions, hide model names in the analysis inputs, and write every rule down before any main run."
   },
   {
    "step": "Fresh question-swap pairs rated by people",
@@ -270,11 +270,11 @@
    "next": "Before submission, build a review copy from a fresh history with a neutral author and add a license naming each source's terms."
   },
   {
-   "name": "Draft analysis mid-fix",
-   "status": "open",
+   "name": "Draft analysis repaired",
+   "status": "fixed",
    "severity": "major",
-   "what": "The draft analysis code was partway through a fix when a usage limit stopped it, so ten of its tests are skipped. The outside review found three bugs in it, including a headline picker that can choose a favourable story after its main test fails.",
-   "next": "Finish the fix and bring the ten tests back before any frozen analysis runs (T-033)."
+   "what": "The draft analysis was stopped partway by a usage limit, and the outside review found three bugs in it, including a headline picker that could choose a favourable story after its main test failed.",
+   "next": "Done on 18 December. The bugs are fixed with tests and every test runs. Model names behind codes is still to do before the freeze (T-033)."
   }
  ],
  "lineup": [

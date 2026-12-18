@@ -79,6 +79,7 @@ Every number the paper may cite that doesn't exist yet. Each renders as PENDING 
 | lead.L_interval | T-045, T-048 | The 95% interval of the lead number L |
 | lead.S1 | T-048 | Frontier models' mean d minus the question-and-reply counter's |
 | lead.S2 | T-048 | Frontier models' mean d minus Claude Opus 4.5's |
+| lead.S2_equivalent | T-048 | Whether two one-sided tests place S2 within the flip margin |
 | lead.S3 | T-048 | Frontier models' mean d minus the older controls' mean |
 | lead.S4 | T-048 | Older controls' mean d minus the counter's |
 | lead.S5 | T-048 | Pilot anchors' mean d minus the counter's |

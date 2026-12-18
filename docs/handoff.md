@@ -27,7 +27,7 @@ Everything under `results/` comes from real model answers scored against real re
 | Piece | What it is | What is still placeholder |
 | --- | --- | --- |
 | `stats.py` | Paired differences, Holm correction, rank ranges, equivalence checks and minimum meaningful differences | Tested on simulated data only |
-| `analysis_v3.py` and `paper/` | The frozen analysis and a full paper draft built from the run files | Every model the main run hasn't scored yet, marked STUB |
+| `analysis_v3.py` and `paper/` | The analysis for version 3 and a full paper draft built from the run files, 246 numbers filled from real results | 64 numbers waiting on runs that haven't happened, each shown as PENDING |
 | `docs/protocol-v3.md` | The frozen protocol for the full lineup | A draft awaiting the owner's approval |
 | `writer_eval.py` | The model test on the owner's writer-game replies | Runs on STUB answers until the owner approves a paid test |
 | `exposure.py` | Memorisation probes for Circa and CEI | Prompt plans and scorers only, exercised on STUB answers |

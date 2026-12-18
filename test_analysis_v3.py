@@ -18,9 +18,6 @@ ROOT = Path(__file__).resolve().parent
 DRAWS = 400
 
 
-MID_FIX = ("analysis_v3.py was partway through a fix from the outside review when the build workflow stopped on a "
-           "usage limit on 18 December. This test still expects the code from before that fix. Ticket T-033 finishes it.")
-
 
 def view(loss, n, invalid=0):
     return {"n": n, "invalid": invalid, "valid_only": loss, "loss": loss}
@@ -198,6 +195,40 @@ class LineupTests(unittest.TestCase):
         self.assertIsNone(av.find(planned, "gpt-2", "GPT-2 (2019)"))
 
 
+class ListenerGateTests(unittest.TestCase):
+    """Gate G6 under both committed rules, on invented changes. Two of four models in the ticket's rule, both pilot
+    models in the follow-up round's."""
+
+    @staticmethod
+    def numbers(changes):
+        listener = {name: (change, [change - .01, change + .01] if clear else [change - .05, change + .05], "x.json", "f")
+                    for name, (change, clear) in changes.items()}
+        numbers = {}
+        av.listener_numbers(numbers, listener)
+        return numbers
+
+    def test_one_of_two_pilot_models_meets_neither_rule(self):
+        n = self.numbers({"gpt-4.1-mini": (-.046, True), "claude-haiku-4.5": (-.019, False)})
+        self.assertEqual(n["listener.g6_rule"]["value"], "not met")
+        self.assertEqual(n["listener.round_rule"]["value"], "not met")
+
+    def test_both_pilot_models_meet_both_rules(self):
+        n = self.numbers({"gpt-4.1-mini": (-.046, True), "claude-haiku-4.5": (-.03, True)})
+        self.assertEqual(n["listener.g6_rule"]["value"], "met")
+        self.assertEqual(n["listener.round_rule"]["value"], "met")
+
+    def test_three_of_four_meets_the_ticket_rule_only(self):
+        n = self.numbers({"gpt-4.1-mini": (-.046, True), "claude-haiku-4.5": (-.019, False),
+                          "gpt-6.3-astra": (-.254, True), "claude-opus-5.5": (-.134, True)})
+        self.assertEqual(n["listener.models_past_rule"]["value"], 3)
+        self.assertEqual(n["listener.g6_rule"]["value"], "met")
+        self.assertEqual(n["listener.round_rule"]["value"], "not met")
+
+    def test_a_change_of_exactly_02_does_not_pass_the_ticket_rule(self):
+        n = self.numbers({"a": (-.02, True), "b": (-.02, True)})
+        self.assertEqual(n["listener.models_past_rule"]["value"], 0)
+
+
 class RunReadingTests(unittest.TestCase):
     def test_order_of_reads_a_stated_order_then_the_notes(self):
         self.assertEqual(av.order_of({"order": "shuffled"}, {}), "shuffled")
@@ -287,26 +318,24 @@ class BuildTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             av.approximate_p(.1, [.1, .1])
 
-    @unittest.skip(MID_FIX)
     def test_pilot_spend_and_planning_numbers(self):
         self.assertEqual(self.numbers["pilot.flips.fewest"]["value"], 14)
         self.assertEqual(self.numbers["pilot.flips.most"]["value"], 15)
         self.assertEqual(self.numbers["pilot.responses"]["value"], 3888)
         self.assertAlmostEqual(self.numbers["spend.in_run_files_usd"]["value"], .8 + 3 * .4 + .4 + .3)
-        power = self.numbers["planning.power_one_test"]
-        self.assertEqual(power["kind"], "planning")
-        self.assertGreater(power["value"], self.numbers["planning.power_story_family"]["value"])
+        # The invented data has no shuffled flipped-meaning run for every group, so no planning number is built.
+        self.assertFalse(any(k.startswith("planning.") for k in self.numbers))
 
-    @unittest.skip(MID_FIX)
     def test_softened_numbers_read_any_run_that_carries_them(self):
         run = {"id": "soft", "task": "cei", "models": {}, "shared_rows": 290, "references": {"usual_mix": .854},
                "comparison": {"a": {"label": "GPT-6.3 Astra", "softened_one_weight": .862},
                               "b": {"label": "Claude Opus 5.5", "softened_one_weight": .858}}}
         numbers = {}
         av.softened_numbers(numbers, [run], self.data["planned"])
-        self.assertEqual(numbers["cei.softened.gpt-6.3-astra"]["value"], .862)
-        self.assertEqual(numbers["cei.softened.lowest"]["value"], .858)
-        self.assertEqual(numbers["cei.softened.shared_rows"]["value"], 290)
+        self.assertEqual(numbers["cei.fixed.softened.gpt-6.3-astra"]["value"], .862)
+        self.assertEqual(numbers["cei.fixed.softened.lowest"]["value"], .858)
+        self.assertEqual(numbers["cei.fixed.softened.shared_rows"]["value"], 290)
+        self.assertFalse(any(k.startswith("cei.shuffled.softened") for k in numbers))
 
     def test_results_tables_name_the_order_and_mark_stub_rows(self):
         tables = {t["id"]: t for t in self.built["tables"]}
@@ -386,7 +415,7 @@ def simulated_loss_test(seed=7):
             scores["ref:setting_mix"][key] = base + .2
             scores["good"][key] = base - .25 + rng.gauss(0, .05)
             scores["level"][key] = base + rng.gauss(0, .05)
-    return {"rows": rows, "scores": scores}
+    return {"rows": rows, "scores": scores, "strict": copy.deepcopy(scores)}
 
 
 def flip_values(follow, flips, breaks, stable, shift=0):
@@ -411,7 +440,7 @@ def simulated_flips(frontier, opus, older, anchors, counter=(9, 12), n=60):
                                                                      for i in range(n)]
     groups = {"frontier": [f"front{i}" for i in range(4)], "older": ["opus45", "old0", "old1"],
               "anchors": [f"anchor{i}" for i in range(4)], "opus45": "opus45"}
-    return {"pairs": pairs, "values": values}, groups
+    return {"pairs": pairs, "values": values, "strict": copy.deepcopy(values)}, groups
 
 
 class VersionThreeTests(unittest.TestCase):
@@ -428,15 +457,14 @@ class VersionThreeTests(unittest.TestCase):
             path.write_text(json.dumps({"schema": 1, "tests": {}}))
             self.assertEqual(av.read_rows(path)["tests"], {})
 
-    @unittest.skip(MID_FIX)
     def test_verdict_words(self):
-        self.assertEqual(av.verdict(-.2, .01, False, .063), "beats by a meaningful margin")
-        self.assertEqual(av.verdict(-.03, .01, False, .063), "beats")
-        self.assertEqual(av.verdict(.03, .01, False, .063), "trails")
-        self.assertEqual(av.verdict(.01, .4, True, .063), "no meaningful difference")
-        self.assertEqual(av.verdict(.01, .4, False, .063), "can't tell")
+        self.assertEqual(av.verdict(-.2, True, False, .063), "beats by a meaningful margin")
+        self.assertEqual(av.verdict(-.03, True, False, .063), "beats")
+        self.assertEqual(av.verdict(.03, True, False, .063), "trails")
+        self.assertEqual(av.verdict(-.01, True, True, .063), "beats")
+        self.assertEqual(av.verdict(.01, False, True, .063), "no meaningful difference")
+        self.assertEqual(av.verdict(.01, False, False, .063), "can't tell")
 
-    @unittest.skip(MID_FIX)
     def test_loss_test_finds_the_planted_gap_and_not_the_level_one(self):
         result = av.loss_test("pairs", simulated_loss_test(), smallest=.063, draws=DRAWS)
         compared = result["compared"]
@@ -445,28 +473,35 @@ class VersionThreeTests(unittest.TestCase):
         self.assertNotIn("beats", compared["level vs ref:word_counter_reply_blocked"]["verdict"])
         self.assertEqual(result["ranks"], {"good": [1, 1], "level": [2, 2]})
 
-    @unittest.skip(MID_FIX)
     def test_flip_scores_average_to_f_minus_s(self):
         test, _ = simulated_flips((57, 2), (56, 2), (20, 10), (15, 10))
-        pairs, scores, counts = av.flip_scores(test)
+        pairs, scores, counts = av.flip_scores(test["pairs"], test["values"])
         self.assertEqual(counts, {"flip": 60, "stable": 60})
         mean = sum(scores["front0"].values()) / len(pairs)
         self.assertAlmostEqual(mean, 57 / 60 - 2 / 60)
         bad = copy.deepcopy(test)
         bad["values"]["front0"]["f0"] = 2
         with self.assertRaises(ValueError):
-            av.flip_scores(bad)
+            av.flip_scores(bad["pairs"], bad["values"])
 
     def test_pick_story_follows_the_protocol_order(self):
         none = dict.fromkeys(("S1", "S2", "S3", "S4", "S5"), False)
-        self.assertEqual(av.pick_story(True, .5, {**none, "S1": True}, .1), "B")
-        self.assertEqual(av.pick_story(True, .5, {**none, "S1": True, "S2": True, "S3": True}, .1), "A")
-        self.assertEqual(av.pick_story(True, .5, {**none, "S1": True, "S2": True}, .1), "D")
-        self.assertEqual(av.pick_story(False, .05, none, .1), "C")
-        self.assertEqual(av.pick_story(False, .2, none, .1), "D")
-        self.assertEqual(av.pick_story(False, .05, {**none, "S4": True}, .1), "D")
+        a = {**none, "S1": True, "S2": True, "S3": True}
+        self.assertEqual(av.pick_story(True, .5, a, False, .1), "A")
+        self.assertEqual(av.pick_story(True, .5, {**none, "S1": True}, True, .1), "B")
+        # A failed S2 that isn't shown inside the margin is can't tell, so the story is D, never B.
+        self.assertEqual(av.pick_story(True, .5, {**none, "S1": True}, False, .1), "D")
+        self.assertEqual(av.pick_story(True, .5, {**none, "S1": True, "S2": True}, False, .1), "D")
+        # No leg is tested when L fails, so a favourable leg can't pick A or B.
+        self.assertEqual(av.pick_story(False, .22, a, False, .1), "D")
+        self.assertEqual(av.pick_story(False, .22, {**none, "S1": True}, True, .1), "D")
+        self.assertEqual(av.pick_story(False, .05, none, False, .1), "C")
+        self.assertEqual(av.pick_story(False, .05, {**none, "S4": True}, False, .1), "C")
+        self.assertEqual(av.pick_story(False, .2, none, False, .1), "D")
+        # Gate G8 leaves S2 and S3 untested, so neither A nor B.
+        self.assertEqual(av.pick_story(True, .5, a, False, .1, settings_split=True), "D")
+        self.assertEqual(av.pick_story(True, .5, {**none, "S1": True}, True, .1, settings_split=True), "D")
 
-    @unittest.skip(MID_FIX)
     def test_flip_test_picks_story_b_when_opus45_keeps_up(self):
         test, groups = simulated_flips((57, 2), (56, 2), (40, 6), (20, 10))
         result = av.flip_test(test, groups, draws=DRAWS)
@@ -475,12 +510,10 @@ class VersionThreeTests(unittest.TestCase):
         self.assertTrue(result["lead_passes"])
         self.assertEqual(result["story"], "B")
 
-    @unittest.skip(MID_FIX)
     def test_flip_test_picks_story_a_when_older_models_fall_behind(self):
         test, groups = simulated_flips((57, 2), (20, 10), (20, 10), (20, 10))
         self.assertEqual(av.flip_test(test, groups, draws=DRAWS)["story"], "A")
 
-    @unittest.skip(MID_FIX)
     def test_flip_test_shows_futility_only_when_the_interval_clears_the_margin(self):
         small, small_groups = simulated_flips((9, 12), (9, 12), (9, 12), (9, 12), counter=(9, 12))
         result = av.flip_test(small, small_groups, draws=DRAWS)
@@ -494,7 +527,6 @@ class VersionThreeTests(unittest.TestCase):
         self.assertLess(result["lead_interval"][1], .10)
         self.assertEqual(result["story"], "C")
 
-    @unittest.skip(MID_FIX)
     def test_v3_numbers_replace_the_stubs_they_fill(self):
         built = av.build(invented_data(), draws=DRAWS)
         numbers = built["numbers"]
@@ -531,6 +563,13 @@ class CommittedResultsTests(unittest.TestCase):
                 self.assertIsNone(entry["value"], key)
             else:
                 self.assertTrue(entry["source"], key)
+
+    def test_planning_power_comes_from_the_shuffled_runs(self):
+        numbers = self.built["numbers"]
+        power = numbers["planning.S2.power_alone"]
+        self.assertEqual(power["kind"], "planning")
+        self.assertIn("shuffled", power["source"])
+        self.assertGreaterEqual(power["value"], numbers["planning.S2.power"]["value"])
 
     def test_the_build_writes_nothing_by_itself(self):
         before = sorted(p.name for p in av.RESULTS.rglob("*"))

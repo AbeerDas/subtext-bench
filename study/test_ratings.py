@@ -42,6 +42,14 @@ def build(moves=((3, 6), (2, 5)), stub=True, kinds=None):
 
 
 class Validate(unittest.TestCase):
+    def test_an_invented_file_never_passes_as_real(self):
+        from study import stub_ratings
+        for phase in ("pilot", "main"):
+            data = stub_ratings.generate(phase)
+            data["stub"] = False
+            with self.assertRaisesRegex(ValueError, "STUB markers"):
+                ratings.validate(data)
+
     def test_accepts_a_good_file_unchanged(self):
         data = build()
         self.assertIs(ratings.validate(data), data)

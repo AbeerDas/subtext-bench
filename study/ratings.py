@@ -71,6 +71,13 @@ def validate(data):
         raise ValueError(f"Expected schema {SCHEMA}, a phase in {PHASES} and stub set to true or false")
     if not all(isinstance(data[k], list) for k in ("families", "readers", "ratings")):
         raise ValueError("families, readers and ratings must be lists")
+    # A file the stub generator made can't be passed off as real by flipping its top-level flag alone.
+    marked = ("generator" in data or str(data["notice"]).startswith("STUB")
+              or any(str(f.get("family", "")).startswith("STUB-") for f in data["families"] if isinstance(f, dict))
+              or any(str(r.get("reader", "")).startswith("STUB-") for r in data["readers"] if isinstance(r, dict)))
+    if marked and not data["stub"]:
+        raise ValueError("This file carries STUB markers, a generator, a STUB notice or STUB- ids, but says stub false. "
+                         "Invented ratings can never be read as real ones")
     families = {}
     for i, family in enumerate(data["families"]):
         _check_fields(family, FAMILY_FIELDS, f"Family {i}")

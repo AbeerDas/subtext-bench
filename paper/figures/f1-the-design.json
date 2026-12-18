@@ -1,0 +1,24 @@
+{
+  "id": "F1",
+  "title": "F1. The design",
+  "caption": "A flip keeps the reply and setting and changes only the question. Two votes per row pick the pair and three other votes score it. Absence from Circa, CEI and CSC is checked in T-055.",
+  "stub": false,
+  "waits_on": null,
+  "data": {
+    "title": "F1. The design",
+    "example": [
+      {
+        "question": "Coming to dinner?",
+        "reply": "I have to work late",
+        "reading": "no"
+      },
+      {
+        "question": "Busy tonight?",
+        "reply": "I have to work late",
+        "reading": "yes"
+      }
+    ],
+    "fictional": true,
+    "caption": "A flip keeps the reply and setting and changes only the question. Two votes per row pick the pair and three other votes score it. Absence from Circa, CEI and CSC is checked in T-055."
+  }
+}

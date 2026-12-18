@@ -1,0 +1,401 @@
+{
+  "id": "F7",
+  "title": "F7. Answer order",
+  "caption": "Full-view loss for every model saved under both the fixed and the shuffled answer orders on the same items. Probability by listed position waits on T-006 and the balanced main run.",
+  "stub": false,
+  "waits_on": null,
+  "data": {
+    "rows": [
+      {
+        "label": "Claude Haiku 4.5, indirect answers",
+        "points": [
+          {
+            "value": 0.516441,
+            "order": "fixed"
+          },
+          {
+            "value": 0.670755,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "Claude Opus 4.5, indirect answers",
+        "points": [
+          {
+            "value": 0.428708,
+            "order": "fixed"
+          },
+          {
+            "value": 0.507256,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "DeepSeek V4.1 Flash, indirect answers",
+        "points": [
+          {
+            "value": 0.533808,
+            "order": "fixed"
+          },
+          {
+            "value": 0.701584,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "Gemma 4 31B, indirect answers",
+        "points": [
+          {
+            "value": 0.464451,
+            "order": "fixed"
+          },
+          {
+            "value": 0.602391,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "GPT-4.1 mini, indirect answers",
+        "points": [
+          {
+            "value": 0.590919,
+            "order": "fixed"
+          },
+          {
+            "value": 0.714077,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "GPT-4o, indirect answers",
+        "points": [
+          {
+            "value": 0.490683,
+            "order": "fixed"
+          },
+          {
+            "value": 0.613812,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "GPT-4o mini, indirect answers",
+        "points": [
+          {
+            "value": 0.571541,
+            "order": "fixed"
+          },
+          {
+            "value": 0.76498,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "Claude Haiku 4.5, flipped meaning",
+        "points": [
+          {
+            "value": 0.4442677,
+            "order": "fixed"
+          },
+          {
+            "value": 0.7018213,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "Claude Opus 4.5, flipped meaning",
+        "points": [
+          {
+            "value": 0.298672,
+            "order": "fixed"
+          },
+          {
+            "value": 0.423182,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "DeepSeek V4.1 Flash, flipped meaning",
+        "points": [
+          {
+            "value": 0.541976,
+            "order": "fixed"
+          },
+          {
+            "value": 0.7058957,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "Gemma 4 31B, flipped meaning",
+        "points": [
+          {
+            "value": 0.5447617,
+            "order": "fixed"
+          },
+          {
+            "value": 0.5900857,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "GPT-4.1 mini, flipped meaning",
+        "points": [
+          {
+            "value": 0.6346983,
+            "order": "fixed"
+          },
+          {
+            "value": 0.751997,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "GPT-4o, flipped meaning",
+        "points": [
+          {
+            "value": 0.5109463,
+            "order": "fixed"
+          },
+          {
+            "value": 0.715626,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "GPT-4o mini, flipped meaning",
+        "points": [
+          {
+            "value": 0.5886893,
+            "order": "fixed"
+          },
+          {
+            "value": 0.7759947,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "Claude Haiku 4.5, emotion",
+        "points": [
+          {
+            "value": 0.9197718,
+            "order": "fixed"
+          },
+          {
+            "value": 0.9336616,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "Claude Opus 4.5, emotion",
+        "points": [
+          {
+            "value": 1.0239447,
+            "order": "fixed"
+          },
+          {
+            "value": 1.0325871,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "Claude Opus 5.5, emotion",
+        "points": [
+          {
+            "value": 0.9370371,
+            "order": "fixed"
+          },
+          {
+            "value": 0.9489947,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "DeepSeek V4.1 Flash, emotion",
+        "points": [
+          {
+            "value": 0.9462269,
+            "order": "fixed"
+          },
+          {
+            "value": 0.8865809,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "Gemma 4 31B, emotion",
+        "points": [
+          {
+            "value": 1.0156838,
+            "order": "fixed"
+          },
+          {
+            "value": 1.0624298,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "GPT-4.1 mini, emotion",
+        "points": [
+          {
+            "value": 0.996844,
+            "order": "fixed"
+          },
+          {
+            "value": 0.9868118,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "GPT-4o, emotion",
+        "points": [
+          {
+            "value": 0.8943727,
+            "order": "fixed"
+          },
+          {
+            "value": 0.9037504,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "GPT-4o mini, emotion",
+        "points": [
+          {
+            "value": 0.8915176,
+            "order": "fixed"
+          },
+          {
+            "value": 0.8924484,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "GPT-6.3 Astra, emotion",
+        "points": [
+          {
+            "value": 1.010492,
+            "order": "fixed"
+          },
+          {
+            "value": 1.0092687,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "Claude Haiku 4.5, sarcasm",
+        "points": [
+          {
+            "value": 0.5116875,
+            "order": "fixed"
+          },
+          {
+            "value": 0.4898555,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "Claude Opus 4.5, sarcasm",
+        "points": [
+          {
+            "value": 0.4286758,
+            "order": "fixed"
+          },
+          {
+            "value": 0.4441445,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "DeepSeek V4.1 Flash, sarcasm",
+        "points": [
+          {
+            "value": 0.4415797,
+            "order": "fixed"
+          },
+          {
+            "value": 0.4439273,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "Gemma 4 31B, sarcasm",
+        "points": [
+          {
+            "value": 0.4714633,
+            "order": "fixed"
+          },
+          {
+            "value": 0.4759203,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "GPT-4.1 mini, sarcasm",
+        "points": [
+          {
+            "value": 0.5716281,
+            "order": "fixed"
+          },
+          {
+            "value": 0.5457812,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "GPT-4o, sarcasm",
+        "points": [
+          {
+            "value": 0.5883398,
+            "order": "fixed"
+          },
+          {
+            "value": 0.5175391,
+            "order": "shuffled"
+          }
+        ]
+      },
+      {
+        "label": "GPT-4o mini, sarcasm",
+        "points": [
+          {
+            "value": 0.4626953,
+            "order": "fixed"
+          },
+          {
+            "value": 0.487168,
+            "order": "shuffled"
+          }
+        ]
+      }
+    ]
+  }
+}

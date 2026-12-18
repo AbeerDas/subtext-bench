@@ -1153,14 +1153,18 @@ def mean_draws(boot, names):
     return [fmean(column) for column in zip(*(boot["draws"][n] for n in names))]
 
 
-def pick_story(lead_passes, upper, passes, margin):
-    """Gate G18's story from the five Holm-tested legs, checked in the protocol's order. passes maps S1 to S5 to
-    whether that leg passed in the frontier's or the group's favour."""
-    if passes["S1"] and not passes["S2"]:
-        return "B"
-    if passes["S1"] and passes["S2"] and passes["S3"]:
-        return "A"
-    if not lead_passes and not any(passes[s] for s in ("S1", "S4", "S5")) and upper < margin:
+def pick_story(lead_passes, upper, passes, s2_equivalent, margin, settings_split=False):
+    """Gate G18's story in protocol section 15's order. A and B need L to pass first, since no leg is tested when it
+    fails. B needs S2's two one-sided tests to place the frontier's gap to Claude Opus 4.5 inside the margin, so a
+    failed S2 alone never picks it. C needs L to fail with the upper end of its 90% interval below the margin. When
+    gate G8 splits the settings, S2 and S3 are only described, so neither A nor B can be picked. passes maps S1 to S5
+    to whether that leg read beats in the frontier's or the group's favour, and upper is L's 90% upper end."""
+    if lead_passes and not settings_split:
+        if passes["S1"] and passes["S2"] and passes["S3"]:
+            return "A"
+        if passes["S1"] and not passes["S2"] and s2_equivalent:
+            return "B"
+    if not lead_passes and upper < margin:
         return "C"
     return "D"
 
@@ -1184,9 +1188,10 @@ def flip_family(pairs, scores, groups, margin, draws):
         per_model[f"{m} vs no change"] = (estimate[m], boot["draws"][m])
         per_model[f"{m} vs counter"] = (estimate[m] - estimate[COUNTER],
                                         [x - c for x, c in zip(boot["draws"][m], counter)])
+    lead_draws = [m - c for m, c in zip(mean_draws(boot, models), counter)]
     result = dict(d={m: estimate[m] for m in models}, d_interval={m: stats.interval(boot["draws"][m]) for m in models},
                   counter=estimate[COUNTER], lead=fmean(estimate[m] for m in models) - estimate[COUNTER],
-                  lead_interval=stats.interval([m - c for m, c in zip(mean_draws(boot, models), counter)]),
+                  lead_interval=stats.interval(lead_draws), lead_upper_90=stats.interval(lead_draws, .90)[1],
                   family=tested("RQ1, per model", per_model), ranks=None, legs=None)
     if len(models) > 1:
         result["ranks"] = stats.rank_sets(dict(estimate={m: -estimate[m] for m in models},
@@ -1204,15 +1209,14 @@ def flip_family(pairs, scores, groups, margin, draws):
     return result
 
 
-def flip_test(test, groups=None, margin=.10, draws=stats.DRAWS):
+def flip_test(test, groups=None, margin=.10, draws=stats.DRAWS, settings_split=False):
     """Flip discrimination d per model, the lead number L, the per-model Holm family, rank sets on d and gate
     G18's story (protocol sections 7, 9 and 15). L is the equal-weight mean of every model's d minus the counter's.
 
     The strict row, with every slip counted as unusable, runs the same way, and a claim stands only when the two
     agree (section 11). L passes when both intervals clear zero, and a per-model test or a leg passes only when the
-    strict row passes it too in the same direction. Story B is picked when S1 passes and S2 doesn't, and S2's
-    `equivalent` flag says whether the paper may call the frontier models no better than Claude Opus 4.5, or only
-    that the two could not be told apart (section 10's verdict words).
+    strict row passes it too in the same direction. No leg passes when L fails. Story B needs S2's two one-sided
+    tests to place the frontier within the margin of Claude Opus 4.5 on both rows. settings_split says gate G8 fired.
     """
     if "strict" not in test:
         raise ValueError("The flip test needs strict values for every name it scores")
@@ -1235,11 +1239,14 @@ def flip_test(test, groups=None, margin=.10, draws=stats.DRAWS):
     if main["legs"]:
         for leg, t in main["legs"].items():
             t["failed"] = [] if holds(t, strict["legs"][leg]) else ["strict row"]
+            if not lead_passes:
+                t["failed"].append("L failed, so no leg is tested")
             t["passes"] = t["reject"] and t["estimate"] > 0 and not t["failed"]
         s2 = main["legs"]["S2"]
         s2["equivalent"] = s2["equivalent"] and strict["legs"]["S2"]["equivalent"]
-        upper = max(main["lead_interval"][1], strict["lead_interval"][1])
-        result["story"] = pick_story(lead_passes, upper, {leg: t["passes"] for leg, t in main["legs"].items()}, margin)
+        upper = max(main["lead_upper_90"], strict["lead_upper_90"])
+        result["story"] = pick_story(lead_passes, upper, {leg: t["passes"] for leg, t in main["legs"].items()},
+                                     s2["equivalent"], margin, settings_split)
     return result
 
 
@@ -1839,7 +1846,7 @@ def figures(found, references, numbers, results=None):
     rows = []
     for e in without_repeats([e for e in found if e["task"] == "cei" and e["kind"] == "main"]):
         series = [dict(value=e["model"]["views"]["full"]["loss"], interval=None, order=e["order"], what="raw")]
-        soft = numbers.get(f"cei.softened.{e['slug']}")
+        soft = numbers.get(f"cei.{e['order']}.softened.{e['slug']}")
         if soft and not soft["stub"]:
             series.append(dict(value=soft["value"], interval=None, order="reference", what="softened, one weight"))
         rows.append(dict(label=f"{e['label']} ({e['order']})", points=series, source=e["source"]))

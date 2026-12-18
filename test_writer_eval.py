@@ -25,7 +25,8 @@ def saved(n, situation, stance="reluctant_yes", labels=("yes", "reluctant", "non
     return {"kind": "reply", "id": f"r{n}", "scenario_id": scenario["id"],
             "scenario_sha256": wg.scenario_sha256(scenario), "stance": stance, "reply": reply,
             "agreement": labels[0], "willingness": labels[1], "annoyance": labels[2], "would_send": would_send,
-            **extra}
+            "shown_at": "2026-12-18T10:00:00Z", "saved_at": "2026-12-18T10:01:00Z", "typing_seconds": 12.0,
+            "app_version": wg.APP_VERSION, **extra}
 
 
 def perfect(reply):
@@ -104,10 +105,29 @@ class Replies(unittest.TestCase):
     def test_repeated_ids_and_mixed_stub_records_are_refused(self):
         with self.assertRaisesRegex(ValueError, "share one id"):
             we.writer_replies(BANK, [saved(1, 0), saved(1, 1)])
+        invented = we.stub_records(BANK, 2)
         with self.assertRaisesRegex(ValueError, "STUB"):
-            we.writer_replies(BANK, [saved(1, 0), saved(2, 1, stub=True)])
-        stub, = we.writer_replies(BANK, [saved(1, 0, stub=True)])
+            we.writer_replies(BANK, [saved(1, 0), invented[0]])
+        stub = we.writer_replies(BANK, invented[:1])[0]
         self.assertEqual(stub.reply_written_by, we.STUB)
+
+    def test_an_invented_record_never_passes_as_the_owners(self):
+        invented = we.stub_records(BANK, 1)[0]
+        for marker in ("stub", "id", "reply"):
+            changed = dict(invented)
+            if marker == "stub":
+                del changed["stub"]
+            else:
+                changed[marker] = "r1" if marker == "id" else "ok i can"
+            with self.assertRaisesRegex(ValueError, "neither a reply the game saved"):
+                we.writer_replies(BANK, [changed])
+        with self.assertRaisesRegex(ValueError, "neither a reply the game saved"):
+            we.writer_replies(BANK, [saved(1, 0, stub=True)])
+        without = saved(1, 0)
+        del without["app_version"]
+        with self.assertRaisesRegex(ValueError, "neither a reply the game saved"):
+            we.writer_replies(BANK, [without])
+        self.assertEqual(we.writer_replies(BANK, [saved(1, 0)])[0].reply_written_by, we.PERSON)
 
     def test_question_rows_hold_one_vote_for_the_writers_label(self):
         replies = we.writer_replies(BANK, [saved(1, 0, labels=("no", "neutral", "a_little"))])

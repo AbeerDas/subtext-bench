@@ -26,9 +26,6 @@ ALLOWED = (r"\b(?:19|20)\d\d\b",
            r"(?: and \d+)?\b", r"^#+ \d+(?:\.\d+)*", r"^\d+\. ", r"\b95%", r"\bchapter \d+[a-z]?\b")
 
 
-MID_FIX = ("analysis_v3.py was partway through a fix from the outside review when the build workflow stopped on a "
-           "usage limit on 18 December. This test still expects the code from before that fix. Ticket T-033 finishes it.")
-
 
 def invented(**entries):
     return {key: dict(stub=False, value=1, display=text) if text is not None
@@ -114,7 +111,6 @@ class DraftTests(unittest.TestCase):
         cls.data = av.load()
         cls.built = av.build(cls.data)
 
-    @unittest.skip(MID_FIX)
     def test_every_placeholder_names_a_number_the_analysis_builds(self):
         _, report = render.render(DRAFT, render.check(self.built["numbers"]))
         self.assertEqual(report["missing"], [])
