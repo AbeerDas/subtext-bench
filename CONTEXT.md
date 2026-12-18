@@ -8,7 +8,7 @@ Does the model change its reading when people change theirs, and stay steady whe
 
 ## Follow-up in progress
 
-The initial score audit reproduced the loss from the saved responses. The follow-up separates answer formatting, panel instructions, confidence and scenario-specific information. Preserve the original [pilot data](results/pilot.json). New attempts and completions live in the separate local directory `../../work/round2`. Check the files before resuming and never duplicate a completed request. Save aggregate checkpoints and refresh this file while working. The next deliverable is a plain-language dashboard with versioned results.
+The initial score audit reproduced the loss from the saved responses. Retest protocol `13c5f4f`. Both stronger-model smoke requests passed. The original interface example mentions listener and the instructions say speaker. Keep the [variant plan](docs/followup-protocol.md) distinct from the original scores. The follow-up separates answer formatting, panel instructions, confidence and scenario-specific information. Preserve the original [pilot data](results/pilot.json). New attempts and completions live in the separate local directory `../../work/round2`. Check the files before resuming and never duplicate a completed request. Save aggregate checkpoints and refresh this file while working. The next deliverable is a plain-language dashboard with versioned results.
 
 ## Original pilot
 

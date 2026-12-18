@@ -1,6 +1,6 @@
 # Source directory
 
-297 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
+299 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
 
 Follow a section heading for context, limitations and reuse notes. Entries are grouped by the first detailed note that cites the address. The script checks local file targets and regenerates this list offline. It does not download content or check HTTP status.
 
@@ -63,10 +63,12 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 
 | Source | Also cited in |
 | --- | --- |
-| [CEI guidelines](https://github.com/jon-chun/cei-tom-dataset-base/blob/ef39daebccc0012cef7fc6970c96fbaac7808050/paper/cei-benchmark_v2_unified.md#L709) | — |
+| [CEI guidelines](https://github.com/jon-chun/cei-tom-dataset-base/blob/ef39daebccc0012cef7fc6970c96fbaac7808050/paper/cei-benchmark_v2_unified.md#L1758-L1768) | — |
 | [Claude Opus 5.5](https://platform.claude.com/docs/en/about-claude/pricing) | — |
 | [GPT-5.4](https://developers.openai.com/api/docs/models/gpt-5.4) | — |
 | [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) | — |
+| [source's test screen](https://github.com/jon-chun/cei-tom-dataset-base/blob/ef39daebccc0012cef7fc6970c96fbaac7808050/paper/images/fig5_labelstudio_interface.png) | — |
+| [written directions](https://github.com/jon-chun/cei-tom-dataset-base/blob/ef39daebccc0012cef7fc6970c96fbaac7808050/paper/cei-benchmark_v2_unified.md#L1684-L1768) | — |
 
 ## [Circa replication audit](docs/replication-audit.md)
 
