@@ -1,0 +1,4 @@
+pairs muse main 100 200 invalid 0 stop 299 429 0 0.0022
+pairs muse main 200 200 invalid 0 stop 303 500 0 0.0025
+contrast muse main 1 200 invalid 0 stop 301 380 0 0.00199
+contrast muse main 100 200 invalid 0 stop 302 602 0 0.00294

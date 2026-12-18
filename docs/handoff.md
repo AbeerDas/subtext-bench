@@ -36,6 +36,18 @@ Everything under `results/` comes from real model answers scored against real re
 
 The setup guide and the test workflow on GitHub are real and finished.
 
+## If the lineup run was still going when the old laptop went
+
+On the evening of 18 December ten more models from the draft lineup were running (story chapter 16). Their raw answers are saved in `private-data/runs/round5` as they arrive, and the runner resumes from whatever is saved, never paying twice for an answer. To finish any that didn't complete, put the raw runs back in the workspace as step 9 of the setup guide says, including `round5`, copy `runners/lineup.py` and `runners/lineup_aggregate.py` into `../../work`, re-enter the keys, and run these from `../../work` with the checkout on `PYTHONPATH`. The first finishes each model's four tests, the second its listener wording, and the third scores everything into `results/`.
+
+```sh
+python3.12 lineup.py main pairs,contrast,cei,csc 0 sol62 luna6 sonnet55 haiku55 hydrogen kimi31 glm53flash glm54 mistral4 muse
+INVALID_STOP=1.0 python3.12 lineup.py listener-shuffled cei 0 sol62 luna6 sonnet55 haiku55 hydrogen kimi31 glm53flash glm54 mistral4 muse
+python3.12 lineup_aggregate.py ../outputs/subtext-bench/results
+```
+
+Each needs `W`, `TSV` and `CSC` set as the top of `lineup.py` says. Run the three Ollama models, glm54, mistral4 and muse, one at a time, since Ollama refuses too many requests at once. Qwen3.6 35B was skipped because Sail serves it only as background jobs.
+
 ## Waiting on the owner
 
 These are decisions only the owner can make. Each has a recommendation in its ticket.
