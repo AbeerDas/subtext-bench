@@ -2,13 +2,15 @@
 
 [Current project status and continuation instructions](CONTEXT.md)
 
-Read [the current context](CONTEXT.md) first. Update CONTEXT.md at every meaningful checkpoint with decisions, evidence, unresolved issues and the next reproducible commands. Keep [the original handoff](HANDOFF.md) as history. The active study uses public releases and local computations. The three-axis reader study is a proposal. Keep raw data, transcripts, private identifiers, ratings, logs, environment files and secrets out of Git. Keep fictional tests labeled. Do not treat a study plan as permission to recruit people, call a provider, publish data or change visibility.
+**This repository is public.** On 18 December 2026 the owner chose to make this repository public, their own writer replies and the raw model answers included. Full-text copies of other people's papers and web pages, which the audit tools had saved, were removed first in commit `d6e27c1`, because they aren't ours to republish. To read one of them, run `git show d6e27c1^:<path>`, or unpack them all outside the checkout with `git archive d6e27c1^ private-data/scratch-2026-12-18/txt private-data/audit2/n21/circa.txt | tar -x -C /tmp/subtext-old-notes`. Never commit them again. From now on, link to a paper or page and never commit a full copy of someone else's text. Keys stay out of git as before.
+
+Read [the current context](CONTEXT.md) first. Update CONTEXT.md at every meaningful checkpoint with decisions, evidence, unresolved issues and the next reproducible commands. Keep [the original handoff](HANDOFF.md) as history. The active study uses public releases and local computations. The three-axis reader study is a proposal. Keep keys, environment files, logs and full copies of other people's text out of Git. Raw model answers and the owner's replies go only in `private-data/`, as its README says. Keep fictional tests labeled. Do not treat a study plan as permission to recruit people, call a provider, publish data or change visibility.
 
 ## Working rhythm
 
 These hold in every session, whatever the tool.
 
-1. **Commit and push often.** After every finished run, results file, doc or code change, commit the specific files and push to `study/circa-context`. Messages are one short plain line. Run the tests and read `git show --stat` first. Never stage raw records, prompts with source text, keys or private paths.
+1. **Commit and push often.** After every finished run, results file, doc or code change, commit the specific files and push to `study/circa-context`. Messages are one short plain line. Run the tests and read `git show --stat` first. Never stage keys, prompts with source text or copies of other people's papers, and put raw records only in `private-data/`.
 2. **Keep the story.** Add a dated entry to [the research story](docs/research-story.md) at each checkpoint, with what we thought, what we did, what we found and what changed, plus a ledger row with cost and commit. Never rewrite an old entry except to correct a fact, with a note.
 3. **Keep the tickets.** [The tickets](TICKETS.md) run from today to the paper. Close, add or re-plan tickets as work lands, and record which path a decision gate took.
 4. **Check precedent before a method choice.** Look for prior work that supports or contradicts it and record the source in [the precedent map](docs/precedents.md). Say plainly when a choice has no precedent.

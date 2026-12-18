@@ -119,7 +119,7 @@ Each gate below has a rule written before its result, and says what each outcome
 - The owner approves or cuts every claim. An outside reader reads the draft if one can be found by T-065's deadline. Otherwise the preprint goes ahead on the owner's review alone.
 - *The tectonic download approved.* The PDF uses the ACL template. *Not approved.* The paper is written as HTML and printed to PDF, which matches no venue's template.
 - *The owner's arXiv account can already post to cs.CL.* Nothing more. *It needs an endorsement.* The owner asks a past cs.CL author by 10 January. Failing that, the PDF goes in the repo and the preprint waits.
-- The owner decides what goes public, the paper alone or the paper with the aggregate release. Without his approval everything stays private.
+- The owner decided on 18 December to make the whole repository public, as T-069 records.
 
 ### Gates in Path H
 
@@ -676,7 +676,9 @@ Every paid ticket starts with a small trial, has its own dollar cap and stop fil
 **Done when.** The package holds results files, the runner without keys, frozen protocols and the dashboard's offline build, with a licence file naming each source's terms and no per-item votes or prompts with source text. A fresh copy passes the tests and the project check, and the privacy check finds no source text, keys or private paths.
 
 #### T-069 Owner decides whether code and aggregates go public
-**Later** · Path P · Waits on T-068 · Free · Gate G19
+**Done, 18 December** · Path P · Free · Gate G19, yes
+
+**Outcome.** The owner made the whole repository public, their writer replies and the raw model answers included, under the MIT license. Full-text copies of other people's papers were removed first in `d6e27c1`.
 
 **Done when.** The owner's answer is recorded. If yes, a public repository built from a fresh history passes the privacy check before the preprint. If no, the paper says code and aggregates are available on request.
 

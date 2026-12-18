@@ -424,7 +424,11 @@
   },
   {
    "question": "Should the study branch be merged into main?",
-   "text": "Recommended, no. It holds private-data, your replies and every raw model answer, and a merge would put them in main's history for good. A public release starts from a fresh history (T-069)."
+   "text": "Not needed for sharing. The repository is public, so the study branch is visible as it is. Making it the default branch shows it first to visitors."
+  },
+  {
+   "question": "Should the repository go public?",
+   "text": "Answered yes on 18 December. The owner published it, replies and raw answers included, under the MIT license, after copies of other people's papers were removed."
   }
  ]
 }

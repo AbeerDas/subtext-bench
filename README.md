@@ -2,7 +2,7 @@
 
 **Do language models read subtext the way people do?** When someone texts "oh i can do it i guess", most people hear a yes with some reluctance and no irritation. This project tests whether models hear the same thing, and whether they notice when context changes what the same words mean.
 
-This is the private research branch `study/circa-context`. The `main` branch holds only the first two commits and is kept that way on purpose, since this branch carries private data in `private-data/`.
+This is the research branch `study/circa-context`, public since 18 December 2026. The `main` branch holds only the first two commits, from the original pilot. All later work is here.
 
 ## Where it stands, 18 December 2026
 
@@ -69,7 +69,11 @@ python3.12 writer_sync.py save
 | The paper template for version 3 | `paper/paper.rendered.md`, built by `python3.12 analysis_v3.py` then `python3.12 paper/render.py`. Numbers not yet run show as PENDING |
 | The scripts that called the models | [runners](runners/README.md) |
 
-**Private data.** `private-data/` holds the owner's writer replies and every raw model answer, so nothing lives only on one laptop. Remove it before any public release by starting a fresh history, as [its README](private-data/README.md) explains. Provider keys are never in git.
+**Raw data.** `private-data/` holds the owner's writer replies and every raw model answer, published by the owner's choice, as [its README](private-data/README.md) explains. Provider keys are never in git.
+
+## License
+
+The code, documents, results and the owner's replies are released under the [MIT license](LICENSE). The public datasets keep their own terms. Circa's README names CC BY 4.0, the Conversational Sarcasm Corpus is MIT, and CEI belongs to its authors. This repository holds no copy of their data, only invented examples, scores and model answers.
 
 ## The motivating example, and the original pilot of 17 December
 
@@ -157,4 +161,4 @@ To inspect the format locally, run `python3.12 pilot.py` or `python3.12 pilot.py
 
 [Collection exercise](docs/collection-kit.md) · [Reader instructions](docs/annotation-guide.md) · [Paired analysis](docs/analysis.md) · [Blind reply review](docs/reply-review.md)
 
-All materials here are for private research planning. No third-party raw corpus, participant file, credential or evaluation log is included. Review code and data licenses separately before any public release.
+No third-party raw corpus, participant file or credential is included.

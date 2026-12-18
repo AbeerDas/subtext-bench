@@ -1,6 +1,6 @@
 # Private data
 
-The owner asked on 18 December 2026 for everything that existed only on one laptop to be saved here, in this private repository. **Remove this whole folder before any public release or anonymised review copy.**
+The owner asked on 18 December 2026 for everything that existed only on one laptop to be saved here. On 18 December 2026 the owner chose to make this repository public, their own writer replies and the raw model answers included. Full-text copies of other people's papers and web pages, which the audit tools had saved, were removed first in commit `d6e27c1`, because they aren't ours to republish. A copy for anonymous peer review still leaves this folder out.
 
 | Folder | What it holds |
 | --- | --- |

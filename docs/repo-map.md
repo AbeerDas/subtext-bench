@@ -307,7 +307,7 @@ The kit for the human-rated reluctant-yes study, tickets T-074 to T-091. Nothing
 
 ## Private data
 
-[private-data/README.md](../private-data/README.md) explains this folder. It holds the owner's own replies and every raw model answer, saved so nothing lives only on one laptop. **It must be removed before any public release or anonymised review copy.** The public datasets and the provider keys are never here.
+[private-data/README.md](../private-data/README.md) explains this folder. It holds the owner's own replies and every raw model answer, saved so nothing lives only on one laptop. The owner published it with the rest of the repository on 18 December 2026. An anonymised review copy leaves it out. The public datasets and the provider keys are never here.
 
 | Folder | What it holds | Written by |
 | --- | --- | --- |

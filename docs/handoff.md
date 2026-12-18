@@ -44,7 +44,7 @@ These are decisions only the owner can make. Each has a recommendation in its ti
 | --- | --- | --- |
 | Call settings, flip-set growth, Claude Fable 5.2 in the lineup, the PDF route, a review calendar and how to timestamp the freeze | T-014 | Before the protocol freeze, which should land by Friday 8 January 2027 |
 | Approve the frozen protocol, version 3 ([draft](protocol-v3.md)) | T-036, gate G14 | Before the main run |
-| Send the drafted emails about Circa's licence and Sarcasm-Friends | T-015 | Before any public release |
+| Send the drafted emails about Circa's licence and Sarcasm-Friends | T-015 | Before the preprint |
 | Give Path H, the new reluctant-yes set, a go and a ceiling | T-075, gate H1 | Any time. Its ethics review alone can take weeks |
 | Keep writing in the writer game, 40 replies for the pilot | T-108 | Any time, about 20 to 25 minutes |
 | Approve the first model test on those replies | T-109 | After the 40 replies |
@@ -81,5 +81,5 @@ About $49.79 has been spent, priced at listed rates, after correcting Claude Fab
 | Order and wording checks | `results/diagnostics/` |
 | The dashboard | `python3.12 dashboard.py`, then http://127.0.0.1:8765 |
 | The writer game | `python3.12 writer_game.py`, after `python3.12 writer_sync.py restore` |
-| Raw model answers and the owner's replies | `private-data/`, which must be removed before any public release |
+| Raw model answers and the owner's replies | `private-data/`, public by the owner's choice since 18 December |
 | The scripts that called the providers | `runners/` |

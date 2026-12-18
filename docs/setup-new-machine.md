@@ -97,7 +97,7 @@ Choose GitHub.com and HTTPS, say yes when it offers to sign git in too, and fini
 
 Node 22 is optional. A few tests check the dashboard and writer game page scripts with Node and skip without it. The test run on GitHub covers them either way.
 
-## 3. Clone the private repository
+## 3. Clone the repository
 
 ```sh
 mkdir -p ~/subtext/outputs ~/subtext/work
@@ -275,7 +275,7 @@ The owner asked on 18 December 2026 for everything that existed only on the old 
 | `audit2` | The second audit's findings, verdict write-up and checking scripts, once step 2 of the list before the old Mac goes saves them |
 | `scripts` | Every script from the old private workspace |
 
-**Remove it before any public release.** Deleting the folder in a new commit isn't enough, because every earlier commit still holds it. A public or anonymised copy starts from a fresh history, as tickets T-068, T-069 and T-072 in [the tickets](../TICKETS.md) plan. Never switch this repository to public.
+On 18 December 2026 the owner chose to make this repository public, their own writer replies and the raw model answers included. Full-text copies of other people's papers and web pages, which the audit tools had saved, were removed first in commit `d6e27c1`, because they aren't ours to republish. An anonymised copy for peer review still starts from a fresh history without this folder, as T-072 in [the tickets](../TICKETS.md) plans.
 
 ## 13. Tests on GitHub
 
@@ -285,7 +285,7 @@ The owner asked on 18 December 2026 for everything that existed only on the old 
 gh run list --branch study/circa-context --limit 5
 ```
 
-The repository is private, so each run uses the account's GitHub Actions minutes. The suite itself takes seconds, and most of a run is setting up Python and Node.
+The repository is public, so these runs don't use the account's paid GitHub Actions minutes. The suite itself takes seconds, and most of a run is setting up Python and Node.
 
 ## 14. The first Claude Code session
 
