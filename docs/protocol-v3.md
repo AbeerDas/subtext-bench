@@ -13,7 +13,7 @@
 ## What this means
 
 - **Every model gets the same items in the same answer orders.** Each item shows one of 16 balanced orders of its answer list, the same for every model, undone before scoring.
-- **Only two results can be confirmatory.** Following reader flips, on fresh flips that played no part in building the test, and forecasting indirect answers, on 100 fresh Circa pairs. Results on CEI, CSC and the discovery flips are secondary analyses of data already seen.
+- **Only two item sets give confirmatory results.** The fresh flips, which played no part in building the test, for following reader flips, and 100 fresh Circa pairs, for forecasting indirect answers and for whether seeing the setting helps (RQ2). Results on CEI, CSC and the discovery flips are secondary analyses of data already seen.
 - **The lead number is a gain over a word counter.** It is how much more often the lineup's models follow reader flips, and hold when readers hold, than a word counter that reads the question and the reply. It averages the named models with equal weight, and the claim needs its interval above zero.
 - **No winner, ever.** Each test reports four fixed verdict words against yardsticks and one anchor model, with Holm correction, plus simultaneous rank sets. The smallest gap worth reporting is fixed per test before any main-run answer exists.
 - **Every unusable answer is counted, and claims have to survive the rule for them.** An unanswered row counts as the worst answer. A forecast whose numbers add to 95 is rescaled in the main score and charged as the worst answer in a check row, and a claim stands only when both agree.
@@ -135,7 +135,7 @@ That is 22 models with Claude Fable 5.2 and 21 without. Grok has no key, Meta's 
 | --- | --- | --- | --- | --- |
 | RQ1, the lead | The confirmatory flip set | L, the lineup's average flip discrimination minus the word counter's (section 7) | The question-plus-reply word counter | L's 95% interval above zero |
 | RQ1, per model | The same | Each model's flip discrimination d | No change at all, which scores 0, and the word counter | Holm-adjusted p at or below .05 |
-| RQ1, the stories | The same | Group averages of d (section 15, G18) | The word counter, Claude Opus 4.5 and the older controls | Holm-adjusted p at or below .05 in a family of five |
+| RQ1, the stories | The same | Group averages of d (section 15, G18) | The word counter, Claude Opus 4.5 and the older controls | L passing first, then Holm-adjusted p at or below .05 in a family of five |
 | Indirect answers | Fresh Circa pairs, full view | Loss | The reply-only word counter with repeated replies removed, the usual mix in the same setting, and the anchor | Holm-adjusted p at or below .05 |
 | RQ2 | Fresh Circa pairs | Full view minus question-plus-reply loss, per model | Zero, either direction | Holm-adjusted p at or below .05 |
 | RQ3, emotion | CEI, full view | Raw loss, and loss softened toward the same-subtype mix | The even split for raw loss, the same-subtype mix for softened loss | Holm-adjusted p at or below .05. Never a ranking |
@@ -177,18 +177,19 @@ That is 22 models with Claude Fable 5.2 and 21 without. Grok has no key, Meta's 
 
 **Exact-label sensitivity.** The pilot's rule, both top labels matching readers' strict majority labels, with tie credit split (T-009), plus Circa's relaxed labels (methods audit M13).
 
-**On the discovery challenge,** counted on 18 December from held-back votes alone, 48 of the 50 screened shifts are confirmed flips by sides, 2 held and are left out, and all 50 controls are confirmed stable. By exact top label the counts are 46 and 49, as in `results/references.json`. The second audit counted 48 and 52 by sides (N13), because it put the 2 shifts that held among the stable pairs.
+**On the discovery challenge,** counted on 18 December from held-back votes alone, 48 of the 50 screened shifts are confirmed flips by sides, 2 held and are left out, and all 50 controls are confirmed stable. By exact top label the counts are 46 and 49, as in `results/references.json`. The counts by sides come from a one-off count that no committed code reproduces yet, and the code that makes them joins `references.py` before the freeze (section 24). The second audit counted 48 and 52 by sides (N13), because it put the 2 shifts that held among the stable pairs.
 
 **An invented example.** "I have to work late" reads as no to "Coming to dinner?" and as yes to "Busy tonight?". A model leaning no on the first and yes on the second follows that flip.
 
 **The lead test (second audit N13).**
 - **Per model.** d for every eligible lineup model on the confirmatory flip set.
 - **The comparator.** d for the question-plus-reply word counter, `word_counter_question_reply` in `references.py`, computed the same way on the same pairs. The version with repeated replies removed is a sensitivity row.
-- **The primary number.** L is the mean of d over every eligible lineup model, each with equal weight, minus the counter's d. Its interval comes from one bootstrap that resamples flip pairs and stable pairs separately, with the same draws for every model and the counter, 10,000 draws, seed 42. The claim is that L is above zero, and it needs the 95% interval above zero. L is tested alone, outside any Holm family, as the single confirmatory claim of RQ1.
+- **The primary number.** L is the mean of d over every eligible lineup model, each with equal weight, minus the counter's d. Its interval comes from one bootstrap that resamples flip pairs and stable pairs separately, with the same draws for every model and the counter, 10,000 draws, seed 42. The claim is that L is above zero, and it needs the 95% interval above zero. L is tested alone, outside any Holm family, as the single confirmatory claim of RQ1. It is also the gate for the story family of G18, which is tested only when L passes, so the paper's lead sentence can't come from that family when the confirmatory test has failed (section 15).
 - **What L describes.** An average over these named models, picked by the lineup's rules, not over models in general.
-- **Sensitivity rows.** Exact labels, the counter with repeated replies removed, and pairs with an unusable row dropped. When one disagrees with the primary on whether the interval clears zero, the abstract says the result depends on that choice. On the pilot's four models the definition alone decided it. The second audit put the pooled four minus the counter at +.272 [+.069, +.474] by sides and +.118 [-.081, +.314] by exact label, counted over all 100 pairs.
+- **Sensitivity rows.** Exact labels, the counter with repeated replies removed, and pairs with an unusable row dropped. When one disagrees with the primary on whether the interval clears zero, the abstract says the result depends on that choice. On the pilot's four models the definition alone decided it. The second audit put the pooled four minus the counter at +.272 [+.069, +.474] by sides and +.118 [-.081, +.314] by exact label, counted over all 100 pairs. It counted the 2 screened shifts that held as stable pairs, which this section leaves out, so neither figure is L as defined here. Both are quoted from the audit's own result file, which isn't in the repository yet (T-013).
 - **Per model** d is tested against no change and against the counter, in one Holm family (section 9). Models are never tested against each other except through rank sets.
 - **Precision target.** The expected 95% half-width of L should be no wider than the flip margin of .10 (section 10). It guides how large the flip set is, and G13's power rule, not this target, decides whether the lead is confirmatory. **STUB**, the simulated half-width for each way of growing the flip set (T-031), from which the owner picks (T-014, decision 2). On the pilot's 100 pairs the second audit found each model's interval about .31 wide and the four pooled about .24 wide.
+- **Futility power.** If the lineup truly gains nothing over the counter, Story C's futility test (G18) reaches its verdict about 62% of the time at the target half-width of .10, and about 80% of the time at a half-width near .079, in a normal approximation. **STUB**, the simulated futility power at an L of zero for each way of growing the flip set (T-031), reported beside its half-width.
 
 ## 8. Yardsticks
 
@@ -223,7 +224,7 @@ Every model score sits beside forecasts that never use a language model, compute
 - **Circa pairs**, whole pairs within each of the 10 settings.
 - **Flip pairs**, whole pairs within the flip and stable groups.
 - **CEI**, scenarios within each of the 5 subtypes. Readers can't be resampled, since each subtype had one fixed trio, so a drop-one-reader check and the interval that treats readers as a sample, about 1.3 times wider, are sensitivity rows (methods audit M20).
-- **CSC**, writers, as `grade.bootstrap` does, for the draws that feed p-values and rank sets. Since 45 situations repeat across writers, the two-way clustered interval of Cameron, Gelbach and Miller is reported beside every sarcasm comparison (methods audit M21), and a sarcasm claim stands only when that interval agrees (precedent P8).
+- **CSC**, writers, as `grade.bootstrap` does, for the draws that feed p-values and rank sets. Since 45 situations repeat across writers, the two-way clustered interval of Cameron, Gelbach and Miller is reported beside every sarcasm comparison (methods audit M21), and a sarcasm claim stands only when that interval agrees. This departs from precedent P8's first point and from T-010, which ask for writers crossed with situations through the pigeonhole bootstrap. The methods audit (M21) found that resampling both ways at once widens intervals about 1.7 times even when situations don't matter, while gaps between models barely change, so writers carry the draws and the two-way interval is the check.
 - **Settings, subtypes and screen groups are strata, never clusters,** since 5 or 10 clusters give intervals too narrow.
 - **One set of draws per test.** Every model, yardstick and anchor on a test uses the same resampled units, so L, the Holm families and the rank sets rest on one joint resample. The plain bootstrap is primary, as in every earlier result, and the version that undoes its shrinkage on small strata is a sensitivity row for Circa's 10 pairs per setting.
 
@@ -233,7 +234,7 @@ Every model score sits beside forecasts that never use a language model, compute
 | --- | --- | ---: |
 | Indirect answers | Each model against the reply-only counter with repeats removed, the setting mix and the anchor | 65 |
 | RQ1, per model | Each model against no change and the question-and-reply counter | 44 |
-| RQ1, the stories | The five group comparisons of G18 (section 15) | 5 |
+| RQ1, the stories | The five group comparisons of G18 (section 15), tested only when L passes | 5 |
 | RQ2 | Each model's full-minus-question-plus-reply change against zero | 22 |
 | Sarcasm | Each model against the situation rate, the usual mix and the anchor | 65 |
 | Emotion | Each model raw against the even split, and softened against the same-subtype mix | 44 |
@@ -243,6 +244,8 @@ The anchor isn't compared with itself, which is why the families with an anchor 
 
 **The anchor is Claude Haiku 4.5 at pilot settings, awaiting the owner's yes.** It ran under every protocol so far, in the pilot, as the frontier check's bridge and in the drift check. It stays callable after the January retirements, and its settings are fixed. Emotion and RQ1 have no anchor, since emotion never ranks and RQ1 compares models only with references (second audit N13).
 
+**When gate G8 splits the classes.** The anchor runs at class A settings, so a class B model's gap to it crosses panels. Each such gap is then described with its interval and leaves its Holm family, so the indirect-answers and sarcasm families each lose one member per class B model. Comparisons with yardsticks stay in their families, since a yardstick has no settings.
+
 **Rank sets (second audit N12, precedent P9).** On indirect answers, RQ1 discrimination and sarcasm. Never on emotion. They come from the step-down max-t method of Mogstad, Romano, Shaikh and Wilhelm. Every pairwise gap between eligible models is divided by its bootstrap standard error. On the shared draws the largest standardised deviation over the pairs still open sets a critical value, every pair past it is separated, and the test repeats on the pairs left until none is separated. A model's set runs from one plus the number of models found better to the number of eligible models minus the number found worse. The sets are simultaneous, holding together for the whole table at least 95% of the time, because reading many single-model ranges as a table overstates certainty. No chance of being best is reported. A drop-one check removes each setting, subtype, situation or CEI reader in turn and reports any set that moves (T-010). If G8 splits the classes into panels, rank sets are built within each panel.
 
 **Code.** These methods live in the statistics module of T-010, `stats.py`, tested on simulated data with a planted gap and near-tied models before the freeze. **STUB**, its commit.
@@ -251,7 +254,7 @@ The anchor isn't compared with itself, which is why the families with an anchor 
 
 **Rule (second audit N14, precedent N9, T-031).** For each test the smallest gap is the larger of two numbers, both fixed before any main-run answer exists.
 - **A fixed bar**, 10% of the distance from the even split to the noise floor on that test's rows (methods audit M04).
-- **Twice the measured instability.** The root mean square, over models, of the change in each model's mean loss on that test's subset rows between its first answer and its reversed answer, undone. The reversed asking carries both run-to-run and order noise, the definition the methods audit's M24 fix gave. Repeat-only noise is reported beside it. The models are every one with complete subset arms before the freeze, which is the eleven of the round of 18 December if it finishes and never fewer than the five of T-022. The first answer is each model's shuffled full-view answer from that round. Second draws in the main run are reported beside every score and never move the bar.
+- **Twice the measured instability.** A model's instability on a test is the order noise of section 12, the definition the methods audit's M24 fix gave. It is the mean, over that test's subset rows, of half the squared distance between the model's first answer and its reversed answer, undone, which is the loss one answer carries from its own wobble. It is in loss units and covers run-to-run and order noise together. Being an average per row rather than a change in a mean, it doesn't grow when the subset is small. A row where either answer is unusable is left out. The test's instability is the mean of that number over models. Repeat-only noise is reported beside it. The models are every one with complete subset arms before the freeze, which is the eleven of the round of 18 December and never fewer than the five of T-022. The first answer is each model's shuffled full-view answer from that round. Second draws in the main run are reported beside every score and never move the bar.
 
 | Test | Even split | Noise floor | Fixed bar | Twice the instability | Smallest gap |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -266,8 +269,9 @@ The flip margin of .10 is about five of 48 flips. It has no outside source and i
 **Four verdict words, used everywhere (second audit N24).**
 - **Beats** or **trails.** Holm-adjusted p at or below .05, in the direction of the estimate.
 - **Beats by a meaningful margin.** Beats, and the estimate is past the smallest gap.
-- **No meaningful difference.** Two one-sided tests at .05 place the gap within plus or minus the smallest gap, Holm-adjusted in the same family. That asks roughly that the 90% interval sits inside the margin.
+- **No meaningful difference.** Two one-sided tests at .05 place the gap within plus or minus the smallest gap. That asks roughly that the 90% interval sits inside the margin. A test's equivalence tests form a Holm family of their own, with the same members as its family of difference tests, and each family holds its familywise rate at .05. No single comparison can make both kinds of mistake, but across the two families the chance of any wrong verdict can reach .10, and the paper says so.
 - **Can't tell.** Anything else. "Tie", "level with" and "no better than" appear only with the third verdict.
+- **One verdict per comparison.** A difference that passes Holm always reads beats or trails. When its equivalence test passes too, the sentence says it beats or trails by less than the smallest gap, never that there is no meaningful difference. No meaningful difference is written only when the equivalence test passes and the difference test doesn't.
 
 **What the bar can and can't do, said in advance.** Any gap that passes Holm already clears the fixed bars, except narrowly on indirect answers and the challenge, so the bar mostly governs the no-meaningful-difference sentence. On emotion and sarcasm the fixed bars, .020 and .016, sit below the expected interval half-widths of about .030 and .046, so "no meaningful difference" will rarely be writable there and those results will mostly read "can't tell" (second audit N14).
 
@@ -302,15 +306,15 @@ One rule for each case, applied the same way by every scorer (second audit N04).
 - **Items.** The 224 rows of `order_subset.py` (section 2).
 - **Who.** Every lineup model (precedent N8).
 - **Arms.** The **first answer** is the model's version 3 full-view answer to the subset row in its balanced order. For the 50 rows from the pilot Circa pairs, which the main run doesn't otherwise ask, that answer is asked as part of the subset. **Repeat** asks the identical prompt again, saved to its own record file so the runner can't skip it as already done (second audit N06). **Reverse** asks the full view with the answer list reversed from its canonical order, `order_subset.arm_prompt`, undone before scoring.
-- **Rows from before the freeze.** In the round of 18 December (`c7e42c4`) every model already tested, eleven in all, answers the fixed and reversed arms. For the seven fixed-order models the fixed arm repeats their pilot prompt. Those rows stay labelled as collected before the freeze, and they feed the smallest gap (section 10).
-- **What is measured.** Repeat noise, half the summed squared difference between the first and repeat forecasts, averaged over rows. Order noise, the same between the first and reversed forecasts. The change in mean loss between arms, with an interval. All in loss units, per test.
+- **Rows from before the freeze.** In the round of 18 December (`c7e42c4`) every model already tested, eleven in all, answered the fixed and reversed arms. For the seven fixed-order models the fixed arm repeats their pilot prompt. Those rows stay labelled as collected before the freeze, and they feed the smallest gap (section 10).
+- **What is measured.** Repeat noise, half the summed squared difference between the first and repeat forecasts, averaged over rows. Order noise, the same between the first and reversed forecasts, which is the instability behind each smallest gap (section 10). The change in mean loss between arms, with an interval. All in loss units, per test.
 - **How it is used.** The first answer stays the headline. The subset is never ranked.
 
 ## 13. Drift
 
 - **Who and what.** Claude Haiku 4.5 and GPT-4.1 mini answer the 300 CEI full-view prompts in their version 3 orders at pilot settings, once before the main run's first request and once after its last, saved apart from main-run rows (T-041). GPT-4.1 mini's end point lands before 14 January 2027, or Haiku 4.5 carries the end point alone (G11).
 - **The measure.** The distance between start and end forecasts, defined like repeat noise, and the paired loss change with its interval.
-- **A drift flag** goes up when the distance passes twice that model's repeat noise on the CEI part of the subset, or the loss change's interval excludes zero.
+- **A drift flag** goes up when the distance passes the larger of twice that model's repeat noise and its order noise, both on the CEI part of the subset, or when the loss change's interval excludes zero and its estimate is past emotion's smallest gap (section 10). Both models run at temperature 0, where the methods audit measured repeat noise of .0000 for Haiku 4.5 and .0039 for GPT-4.1 mini on 10 items (M24), so twice repeat noise alone would flag any change the provider makes between identical calls. Repeat noise here rests on the 60 CEI rows of the subset.
 - **What a flag does** is set by G15 (section 15).
 - **What it can't do.** It catches changes to these two dated models only, which the paper says (precedent N7).
 
@@ -338,7 +342,7 @@ The gates are those of [the tickets](../TICKETS.md), restated with how each chan
 
 **G1. The frontier check. Passed with outcome A on 18 December.** Under this protocol outcome A means what it tested, that each frontier model beat the reply-only word counter on indirect answers by .11 to .16, and half yes and half no on flipped meaning, on reused rows (second audit N03). It doesn't show that the public tests can rank strong models against each other, which version 3 tests separately with rank sets. Its eight comparisons are restated with Holm as a sensitivity. It reopens only under G2's bug outcome.
 
-**G2. Haiku's collapse (T-006).** The rule was committed at `cb7bd7f`, before its table was built. A bug is any saved shuffled answer whose rebuilt prompt doesn't reproduce its fingerprint, a stored order that isn't the one `answer_order.assign` gives, or Haiku running a different runner from the frontier models. A clear position lean is any listed slot where a model's probability minus readers' share for the answer shown there averages at least .05 over the 400 items, with its interval excluding zero. Outcome **STUB**, pending.
+**G2. Haiku's collapse (T-006).** The rule was committed at `cb7bd7f`, before its table was built. A bug is any saved shuffled answer whose rebuilt prompt doesn't reproduce its fingerprint, a stored order that isn't the one `answer_order.assign` gives, or Haiku running a different runner from the frontier models. A clear position lean is any listed slot where a model's probability minus readers' share for the answer shown there averages at least .05 over the 400 items, with its interval excluding zero. Outcome awaiting the owner and a skeptic. The check's file, `results/diagnostics/2026-12-18-position-lean.json`, finds no mismatched record, so there is no bug. As committed the lean rule is signed, a slot drawing at least .05 more than readers' share, and under it 1 of 11 models has a clear lean, GPT-4o mini, while Claude Haiku 4.5 has none. The table's code also counts a lean of that size away from a slot, which gives 3 of 11 with Haiku 4.5 among them, but that reading was set after the rule was committed. Adopting it would be a departure recorded with its date, and it decides which branch below applies to Haiku.
 - *A harness bug.* All paid work stops, the fix lands, the frontier check and Haiku are rescored from saved answers, and G1's rule is applied again exactly as committed.
 - *No bug, a clear position lean.* The drop is a real order effect and a measurement finding, and the reruns go ahead.
 - *No bug, no lean.* A skeptic sees it before any rerun is paid for. The shuffled reruns of 18 December ran before this check, with the owner's approval, and the story records that order.
@@ -351,15 +355,15 @@ The gates are those of [the tickets](../TICKETS.md), restated with how each chan
 
 **G5. The order bridge (T-021).** One part is decided already. Every fixed-order table moves to a historical appendix.
 - *Rule.* A material order effect is a paired change of more than .02 with its interval clear of zero.
-- *Any of the six other fixed-order models passes, or the order change swaps which of two of them scores lower with the shuffled gap's interval clear of zero.* Order effects become a headline measurement finding beside the lead.
+- *Any of the six other fixed-order models passes, or the order change reverses which of two of them scores better.* Order effects become a headline measurement finding beside the lead. This is the wording committed in the tickets before the bridge ran, and the reversal leg has no interval condition.
 - *None.* Order is a robustness row, with Haiku as the one large case.
-- Outcome **STUB**, pending the round of 18 December.
+- *Outcome, a headline, as the research story recorded on 18 December.* The bridge's file, `results/diagnostics/2026-12-18-order-bridge.json`, shows all six other fixed-order models past the material rule on at least one test, and the order change reverses 11 pairs among those six across the four tests. Reversals that involve Claude Haiku 4.5 aren't counted.
 
 **G6. Listener wording on emotion (T-024, controls frozen at `5ee4cf4`).**
-- *Rule.* Listener wording moves paired loss by more than .02, interval excluding zero, for at least two of the models run. The round of 18 December runs only GPT-4.1 mini and Claude Haiku 4.5, and its committed rule needs both.
+- *Rule.* Listener wording moves paired loss by more than .02, interval excluding zero. The two committed versions disagree on how many models that needs. The ticket, frozen at `5ee4cf4`, needs at least two of four. The follow-up protocol's round of 18 December, written for GPT-4.1 mini and Claude Haiku 4.5 alone, needs both of them. GPT-6.3 Astra and Claude Opus 5.5 then ran the check too, under the ticket's rule.
 - *It fires.* The main run asks every model both wordings, emotion is reported as a result about measurement, and sarcasm drops its reply-only view to pay for it.
 - *It doesn't.* Speaker wording only, with the arms in the robustness table. No wording is ever chosen for fitting readers better (precedent N6).
-- Outcome **STUB**, pending.
+- *Outcome awaiting the owner's choice of rule.* The check's file, `results/diagnostics/2026-12-18-listener.json`, shows 3 of 4 models past the threshold. GPT-4.1 mini moved -.046 [-.064, -.029], GPT-6.3 Astra -.254 [-.292, -.216] and Claude Opus 5.5 -.134 [-.174, -.094], while Claude Haiku 4.5's -.019 [-.042, +.002] reaches zero. Under the ticket's rule G6 fires, as the research story recorded. Under the round's rule it doesn't, since Haiku 4.5 fails.
 
 **G7. Emotion order (T-025).** Outcome **STUB**, pending.
 - *Probability follows the listed slot.* The pile-up on the first and last emotions is order bias, the balanced orders handle it, and leans are reported after it.
@@ -367,7 +371,7 @@ The gates are those of [the tickets](../TICKETS.md), restated with how each chan
 
 **G8. The settings bridge (T-026).** No direction is predicted for thinking (precedent P14).
 - *Rule.* A paired loss change of more than .03, interval excluding zero, on the 300 emotion or 200 flipped-meaning prompts, for Claude Opus 4.5 or GPT-5.4, between pilot settings and the class B policy, or between the class B policy and thinking on.
-- *Above it.* The lineup is reported in panels by class, gaps across panels are only described, the thinking check grows to the emotion subset (T-096), and the paper never says "generation".
+- *Above it.* The lineup is reported in panels by class, gaps across panels are only described, the thinking check grows to the emotion subset (T-096), and the paper never says "generation". Concretely, rank sets are built within each panel, class B models' gaps to the class A anchor leave their Holm families (section 9), and G18's legs S2 and S3, which set the class B frontier against class A models, become described intervals, so Stories A and B can't be picked. L and every comparison with a yardstick stand, since a yardstick has no settings, and L's value within each panel is reported beside it.
 - *Below it on both models.* One table with a settings column, and the bridge's size in its caption.
 - Outcome **STUB**, pending.
 
@@ -393,7 +397,7 @@ The gates are those of [the tickets](../TICKETS.md), restated with how each chan
 **G13. Power for the lead (T-031).** Outcome **STUB**, pending.
 - *At least 80% power for L* at the flip margin of .10, with its spread simulated from measured flip rates. RQ1's lead is confirmatory.
 - *Under 80%.* The lead is described, not claimed as confirmed, and the abstract says so.
-- Power for each of the five story comparisons, at the gaps the frontier check and the shuffled reruns measured, is reported beside it.
+- Power for each of the five story comparisons is reported beside it, simulated on d by sides over flips and stable pairs at the gaps the frontier check and the shuffled reruns measured. Every rate comes from shuffled-order runs, since the main run uses balanced orders and fixed-order rows are never set against shuffled ones. Story C's futility power at an L of zero is reported too (section 7).
 
 **G14. Freeze approval (T-036).**
 - *The owner's yes in chat.* The main run starts.
@@ -413,17 +417,19 @@ The gates are those of [the tickets](../TICKETS.md), restated with how each chan
 - *A CEI gain clearly larger than the Circa gain.* It fits exposure and is reported that way, with the caveat from section 14.
 - *No flag.* Reported as found none, which rules out only large exposure.
 
-**G17. The ceiling on flipped meaning (T-047).** This draft reads "within their intervals of the maximum" as follows. The ceiling holds when at least two frontier models have a 95% interval for F, the share of flips followed, that reaches 1.
+**G17. The ceiling on flipped meaning (T-047).** This draft reads "within their intervals of the maximum" as an explicit share. The ceiling holds when at least two frontier models have an F, the share of confirmed flips followed, of .93 or more on the confirmatory flip set. On 48 flips that is 45 followed, the count at which a percentile bootstrap interval for F first reaches 1, so the share keeps that reading without leaving it to the interval method.
 - *It holds.* The test separates older and smaller models from frontier ones, not frontier models from each other. The graded flip score describes the top, and rank sets among the frontier models are reported as not separable.
 - *It doesn't.* Rank sets as planned.
 
 **G18. The lead finding (T-048).** It picks one of the sentences in section 17.
 - *The groups.* The frontier models, the three older hosted controls, the four pilot anchors and the full lineup. Each group's number is its models' d averaged with equal weight.
-- *The story family, five comparisons under Holm (second audit N03 asked for named legs).* S1, frontier minus the question-and-reply counter. S2, frontier minus Claude Opus 4.5. S3, frontier minus the pooled older controls. S4, older controls minus the counter. S5, pilot anchors minus the counter.
-- *Story B, checked first.* S1 passes and S2 doesn't pass in the frontier's favour.
-- *Story A.* S1, S2 and S3 all pass in the frontier's favour.
-- *Story C, the futility branch (second audit N03).* L, S1, S4 and S5 all fail, and the upper end of L's 95% interval sits below the flip margin of .10. Only then does the paper say these models don't follow reader flips beyond what simple cues give. The written next step is that T-095 goes to the owner with its cost, the exposure result is reread, and no more paid Path P runs start until the owner decides.
+- *The story family, five comparisons under Holm (second audit N03 asked for named legs).* S1, frontier minus the question-and-reply counter. S2, frontier minus Claude Opus 4.5. S3, frontier minus the pooled older controls. S4, older controls minus the counter. S5, pilot anchors minus the counter. Each leg also gets two one-sided tests against the flip margin of .10, Holm-adjusted in the family's equivalence family (section 10), and Story B reads S2's.
+- *L first.* The family is tested only when L passes, a fixed sequence that holds the familywise rate of L and the family together at .05. When L fails no leg is tested, each is reported as an interval, and the story is C or D.
+- *Story A.* L passes, and S1, S2 and S3 all read beats in the frontier's favour.
+- *Story B.* L passes, S1 reads beats in the frontier's favour, and S2's verdict is no meaningful difference, its two one-sided tests placing the frontier's gap to Claude Opus 4.5 within plus or minus .10. A failed S2 that isn't shown inside the margin reads "can't tell", and the result goes to Story D. Stories A and B can't both hold, since each comparison gets one verdict (section 10).
+- *Story C, the futility branch (second audit N03).* L fails, and the upper end of L's 90% interval, a one-sided test at .05, sits below the flip margin of .10. Only then does the paper say these models, on average, don't follow reader flips meaningfully beyond what simple cues give. The written next step is that T-095 goes to the owner with its cost, the exposure result is reread, and no more paid Path P runs start until the owner decides.
 - *Story D, everything else.* Measurement findings lead, order effects first, and the lead is reported as it came out, including "can't tell" when no group passes and futility isn't shown.
+- *If G8 fires,* S2 and S3 are described rather than tested, the family holds S1, S4 and S5, and Stories A and B can't be picked (G8).
 - If G3 found too few fresh flips, every story is labelled exploratory. If G13 found the test underpowered, the chosen story is described rather than confirmed. "Generation" appears only if G8 and G16 both come back clean.
 
 ## 16. Exclusions
@@ -445,8 +451,8 @@ Nothing is ever excluded for its score.
 Each sentence below is a template. Every bracket is a **STUB** filled from the generated number file after the frozen analysis runs (T-058), and none says anything yet.
 
 - **Story A.** STUB template. "On [n] fresh question-swap flips with matched stable pairs, [the frontier models] changed their reading when readers did and held it when readers held more often than a word counter reading the question and the reply, Claude Opus 4.5 and the older hosted controls, by [gap] in flip discrimination [95% interval]."
-- **Story B.** STUB template. "On [n] fresh flips, [the frontier models] followed reader flips more often than a word counter reading the question and the reply, by [gap] [interval], but no more than Claude Opus 4.5, released in November 2025 [gap, interval]. Following readers here tracks how strong these models are rather than when they came out."
-- **Story C.** STUB template. "On [n] fresh flips, no named group of models followed reader flips beyond what a word counter reading the question and the reply does, and the lineup's gain over it stays below .10 [interval]. The pilot challenge's flip result did not replicate."
+- **Story B.** STUB template. "On [n] fresh flips, [the frontier models] followed reader flips more often than a word counter reading the question and the reply, by [gap] [interval], and came within .10 in flip discrimination of Claude Opus 4.5, released in November 2025 [gap, 90% interval]."
+- **Story C.** STUB template. "On [n] fresh flips, the lineup's average gain in flip discrimination over a word counter reading the question and the reply was below .10 [90% upper bound], so on average these models did not follow reader flips meaningfully beyond what that counter does. The pilot challenge's flip result did not replicate."
 - **Story D.** STUB template. "Whether these models follow reader flips beyond a word counter [can't be told, or a short description]. The clearest findings are about measurement. [Answer order moved n models' scores by more than .02 on the same items.]"
 - **Results that would count against the hypothesis.** A model that flips whenever any context appears shows a flip rate on stable pairs close to its rate on flips, and a d near zero. A model no better than the word counter has an interval for its d minus the counter's that includes zero or lies below it.
 - **Rules for the wording.** With G3 too few, each sentence opens "In an exploratory test". With G13 underpowered, "followed more often" becomes "had a higher measured rate". The abstract always gives the number of flips and the model versions.
@@ -456,7 +462,7 @@ Each sentence below is a template. Every bracket is a **STUB** filled from the g
 | Item | Tickets | Plan estimate | Cap |
 | --- | --- | --- | --- |
 | Spent before this draft | The story's ledger | $9.54 | None |
-| The shuffled reruns of 18 December | Follow-up protocol at `c7e42c4` | **STUB**, actual spend, with a ceiling of $20 | $20 |
+| The round of 18 December, shuffled reruns, subset arms and listener check | Follow-up protocol at `c7e42c4` | $12.89 at listed prices for every answered call, as its run and diagnostics files record. Its ledger says $13.52, since it keeps the reservation of every failed call (the research story, 18 December) | $20 |
 | Paid checks before the freeze | T-021 to T-028 | About $18 to $28 in the tickets, partly covered by the round above, **STUB** after T-030 | **STUB** per ticket |
 | Main run, second draws, drift and the thinking check | T-038 to T-043 | About $39 to $49 in the tickets, **STUB** after T-030 | **STUB** per model and test |
 | Optional extras | T-096 to T-104 | Up to about $21 | **STUB** per ticket |
@@ -473,7 +479,7 @@ Each sentence below is a template. Every bracket is a **STUB** filled from the g
 | study.toml with every model's settings, caps and timeouts, and a runner that refuses anything else | T-018, T-019 | **STUB** commit |
 | Item digests | T-035 | Seven known (section 2), the fresh pairs, fresh flips and probe items **STUB** |
 | Prompt digests | T-018 | **STUB** |
-| Outcomes of gates G2 to G13 | T-006 to T-031 | **STUB**, each pending |
+| Outcomes of gates G2 to G13 | T-006 to T-031 | G5 recorded as a headline. G2 and G6 await the owner's reading of their rules (section 15). The rest **STUB**, each pending |
 | A test that fails when the runner's settings or items differ from Appendix A | T-035 | **STUB** |
 | A skeptic from another model family or a person has listed objections and each is answered | T-036 | Pending |
 | The owner's yes, quoted in the story | T-036 | Pending |
@@ -484,8 +490,8 @@ Each sentence below is a template. Every bracket is a **STUB** filled from the g
 This answers the main questions of the template for analysing data the team may already have seen (precedent P7).
 
 **What has been seen before the freeze.**
-- **Pilot Circa pairs and the discovery challenge.** Results for the four pilot models, the three older controls, the four frontier models on full view, and every yardstick. The round of 18 December adds shuffled full-view results for all eleven models before the freeze. The follow-up protocol at `cb7bd7f` already records that every fixed-order model scored worse with shuffled orders, so the direction of the order bridge (G5) was seen before this draft. **STUB**, its run files and outcome.
-- **CEI.** Results for the pilot four, Astra, Opus 5.5 and the three older controls, plus the audit's study of each reader trio's habits. The round of 18 December adds shuffled results.
+- **Pilot Circa pairs and the discovery challenge.** Results for the four pilot models, the three older controls, the four frontier models on full view, and every yardstick. The round of 18 December adds shuffled full-view results for all eleven models before the freeze. The follow-up protocol at `cb7bd7f` already records that every fixed-order model scored worse with shuffled orders, so the direction of the order bridge (G5) was seen before this draft. The round's run and diagnostics files are committed (`af698a2`, `fda5037`, with the position check in `e82f941`), and section 15 gives what G2, G5 and G6 show.
+- **CEI.** Results for the pilot four, Astra, Opus 5.5 and the three older controls, plus the audit's study of each reader trio's habits. The round of 18 December adds shuffled results and the listener wording on four models.
 - **CSC.** Results for the pilot four and the three older controls, plus the situation rates. The round of 18 December adds shuffled results.
 - **Fresh Circa pairs and fresh flips.** Not yet selected. No model answer exists. The flip screen will read two votes per row, and nothing else is read before the freeze.
 
@@ -522,7 +528,7 @@ This answers the main questions of the template for analysing data the team may 
 
 **N13, the lead had no declared test or precision target.** Major. Section 7 declares L, the equal-weight lineup average of side-based, direction-checked flip discrimination minus the question-and-reply counter's, with one shared pair bootstrap and an interval above zero as the claim. Exact labels are a sensitivity row, per-model results are Holm-adjusted tests against references only, and the precision target is a half-width no wider than .10, with each growth option's half-width to be simulated before the owner picks one.
 
-**N14, the smallest gap rested on noise measured only after the freeze.** Its skeptic rated it minor, since some noise data do arrive before the freeze, and asked for the definition, the data source and a number per test. Section 10 takes the larger of a fixed bar and twice the instability measured before the freeze on every model with complete subset arms, never fewer than the five of T-022, defines instability as repeat plus order noise, never revises the bar with main-run data, and says in advance that on emotion and sarcasm the no-meaningful-difference sentence will rarely be writable.
+**N14, the smallest gap rested on noise measured only after the freeze.** Its skeptic rated it minor, since some noise data do arrive before the freeze, and asked for the definition, the data source and a number per test. Section 10 takes the larger of a fixed bar and twice the instability measured before the freeze on every model with complete subset arms, never fewer than the five of T-022, defines instability as the mean over models of each model's per-row order noise, which covers run-to-run and order noise together, never revises the bar with main-run data, and says in advance that on emotion and sarcasm the no-meaningful-difference sentence will rarely be writable.
 
 ## 23. Precedent citations
 
@@ -536,6 +542,7 @@ This answers the main questions of the template for analysing data the team may 
 | 16 balanced answer orders, undone before scoring | 4 | P6 | Strong |
 | Rules committed before results, timestamped outside the repo | 19, 21 | P7 | Strong |
 | Paired bootstrap stratified by setting, subtype or screen group | 9 | P8 | Strong |
+| Sarcasm draws by writer, with the two-way interval as a check | 9 | P8 | A departure from P8's writers crossed with situations, for the methods audit's reason in M21 |
 | Simultaneous rank sets, no chance of being best | 9 | P9 | Strong |
 | Softening fitted on held-out folds, raw loss primary | 6 | P10 | Strong |
 | Older models as exposure controls, and probes | 14 | P11 | Some |
@@ -554,7 +561,7 @@ This answers the main questions of the template for analysing data the team may 
 | The noise floor as a reference, never a ceiling | 8 | N10 | Closest is Nie and colleagues 2020 |
 | Aggregates-only release | 16 | N11 | No linked precedent |
 
-**New in this draft, with no linked precedent yet.** Claude Haiku 4.5 as the single anchor, the flip margin of .10, Story C's futility test, the two-way interval as a second check on sarcasm claims, and requiring the main score and the strict row to agree. Each stays only with its stated reason, and T-011 looks for a source before the freeze.
+**New in this draft, with no linked precedent yet.** Claude Haiku 4.5 as the single anchor, the flip margin of .10, Story C's futility test, testing the story family only after L passes, the two-way interval as a second check on sarcasm claims, and requiring the main score and the strict row to agree. Each stays only with its stated reason, and T-011 looks for a source before the freeze.
 
 ## 24. STUB register
 
@@ -574,18 +581,19 @@ This answers the main questions of the template for analysing data the team may 
 | Yardstick values and noise floors on the fresh sets | 8, 10 | `references.py` on the fresh rows | T-009 |
 | The statistics module's commit | 9 | `stats.py` with its tests on simulated data | T-010 |
 | Twice the instability per test, and so each smallest gap | 10 | The repeat-and-reversed subset answered before the freeze, by at least the five models of T-022 | T-022, T-031 |
-| The detectable gap per test, L's precision and power | 7, 10, 15 | Simulation from measured rates | T-031 |
+| The commit of the code that counts confirmed flips and stable pairs by sides | 7 | `references.py` reproducing the 48 and 50 of section 7 | T-009 |
+| The detectable gap per test, L's precision and power, and the futility power at an L of zero | 7, 10, 15 | Simulation from measured shuffled-order rates | T-031 |
 | Exposure dates, chance rates and the newer-model list | 14 | GitHub history and control items | T-017 |
-| Actual spend of the round of 18 December, every estimate and cap | 18 | Measured cost per prompt | T-030 |
+| Every estimate and cap after the round of 18 December | 18 | Measured cost per prompt | T-030 |
 | Commits of this document and the analysis code, and the settings test | 19 | The freeze | T-033, T-035 |
-| Outcomes of G2, G3 and G5 to G13 | 15 | Each gate's check | T-006 to T-031 |
+| Outcomes of G3 and G7 to G13 | 15 | Each gate's check | T-008 to T-031 |
 | Every bracket in the lead sentences | 17 | The generated number file after the frozen analysis | T-048, T-058 |
 
 ## 25. Decisions and ticket edits this draft waits on
 
 **The owner's decisions.** Each has a recommendation written into this draft and marked as awaiting a yes (T-014).
 1. **Settings.** Recommended, the two classes in section 5, with the seven fixed-order models kept at pilot settings (T-014, decision 1).
-2. **Growing the flip set.** Recommended, choose by the interval each option gives L once T-031 has simulated it, not by dollars alone (T-014 decision 2, second audit N13).
+2. **Growing the flip set.** Recommended, choose by the interval each option gives L and its futility power at an L of zero once T-031 has simulated both, not by dollars alone (T-014 decision 2, second audit N13).
 3. **Claude Fable 5.2.** In the lineup or not, after its price is checked (T-014 decision 3, T-007).
 4. **The timestamp.** An embargoed registration, a public hash or neither (T-014, decision 9).
 5. **The freeze date.** The review days, with approval by 8 January 2027 so the retiring models run under the freeze (T-014 decision 8, G11).
@@ -594,14 +602,23 @@ This answers the main questions of the template for analysing data the team may 
 8. **New, slips.** Recommended, rescale in the main score and require the strict row to agree. This settles a disagreement between T-009, which rescales, and the second audit's N04, which charged slips 2 (section 11).
 9. **New, the flip margin.** Recommended, .10 in flip discrimination, used for Story C's futility test and the precision target (sections 7 and 10).
 10. **New, fresh Circa pairs.** Recommended, 100 fresh pairs replace the pilot pairs in the main run, which keeps indirect answers and RQ2 confirmatory (section 2).
+11. **New, gate G6's rule.** At least two of four models, as the ticket froze it at `5ee4cf4`, or both pilot models, as the follow-up protocol's round said. It decides whether G6 fires (section 15).
+12. **New, gate G2's lean.** Signed, as committed, or in either direction, as the table's code counts it. It decides which branch applies to Claude Haiku 4.5, and a skeptic sees it either way (section 15).
 
 **Ticket edits needed once approved,** which this draft doesn't make itself.
-- G18 in the tickets gains the story family of five, Story C's futility test and its written next step.
-- G17 gains this draft's reading of "within their intervals of the maximum".
-- G6 says how many models the rule needs when only two have run.
+- G18 in the tickets gains the story family of five, the rule that it is tested only after L passes, Story B's condition that S2 shows no meaningful difference within .10, G8's effect on S2 and S3, Story C's futility test on L's 90% upper bound and its written next step.
+- G17 gains this draft's reading of "within their intervals of the maximum", F of .93 or more.
+- G6 and the follow-up protocol's round agree on how many models the rule needs, once the owner settles decision 11.
+- T-031 names section 10's instability, the mean over models of each model's order noise per row, and reports the futility power at an L of zero.
+- T-010's "Done when" and the precedent map's P8 record that sarcasm draws resample writers, with the two-way interval as the check (section 9).
 - T-022, T-038, T-039 and T-040 say the repeat arm asks the main-run prompt again into its own record file.
 - The roadmap's rule of comparing models only on rows both answered is marked dropped.
 - T-032 and T-035 point here for the secondaries, families and digests.
+
+**Code edits needed to match,** which this draft doesn't make itself.
+- `stats.minimum_meaningful_difference`, its definition string and its test take section 10's instability, the mean over models of each model's per-row order noise, in place of the root mean square of changes in mean loss.
+- The analysis's story picker tests the family only after L passes, gives Story B only on S2's equivalence verdict, and drops S2 and S3 from the family when G8 fires.
+- The analysis keeps each test's equivalence tests in their own Holm family and gives every comparison one verdict by section 10's order.
 
 ## Appendix A. Values for the code
 

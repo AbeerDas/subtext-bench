@@ -20,7 +20,7 @@ Path H started with a writer game. It's my home dataset, and here's why I'm doin
 RESULTS SO FAR
 Four frontier models, GPT-6.3 Astra, Gemini 4 Carbon, Claude Fable 5.2 and Claude Opus 5.5, beat the reply-only word counter on indirect answers by .107 to .161 and got 40 to 43 of 46 flipped pairs right on both sides. So the public tests can tell strong readers from weak ones.
 
-When I reran the seven older and pilot models with shuffled answer orders, every one got clearly worse on at least one Circa test, by roughly .1 to .26. All seven now lose to the word counter on indirect answers. A free check found no scoring bug. All 4,400 saved shuffled answers match the order they were shown in. Three of those models put 6 to 8 points too little on whatever answer is listed last. The other four dropped with no clear lean, so position alone doesn't explain it.
+When I reran the seven older and pilot models with shuffled answer orders, every one got clearly worse on at least one Circa test, by roughly .1 to .26. All seven now score worse than the word counter on indirect answers, six of them clearly. A free check found no scoring bug. All 4,400 saved shuffled answers match the order they were shown in. Read as the committed rule was written, only one model leans toward particular listed slots. A looser reading chosen after the fact finds three models putting 6 to 8 points too little on the last-listed answer. Either way position alone doesn't explain the drop.
 
 On emotions no model beats the mix of emotions readers chose within each scenario type, mostly because models bet too much on one emotion. So emotion is treated as a diagnostic, not a ranking.
 

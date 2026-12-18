@@ -4,7 +4,7 @@
  "date": "2026-12-18",
  "title": "Probability by listed slot, against the readers",
  "summary": "For each model, the probability it put in each listed slot minus the share of readers who chose the answer shown there, averaged over the 400 shuffled Circa items. A positive number means the model favours that slot whatever answer sits in it.",
- "rule": "Gate G2 in TICKETS.md, fixed in docs/followup-protocol.md before this table was built. A clear lean is an average excess of .05 or more in any slot with its interval excluding zero. Any saved prompt that doesn't match its stored order is a bug.",
+ "rule": "Gate G2 in TICKETS.md, fixed in docs/followup-protocol.md at cb7bd7f before this table was built. A clear lean is an average excess of .05 or more in any slot with its interval excluding zero, so only extra probability counts. Any saved prompt that doesn't match its stored order is a bug. The field lean_slots_either_direction also counts too little probability on a slot, a reading chosen only when the table was built and reported as a departure from the rule.",
  "mismatched_records": 0,
  "models": {
   "gpt41mini": {
@@ -81,10 +81,11 @@
      ]
     }
    ],
-   "lean_slots": [
+   "lean_slots": [],
+   "clear_lean": false,
+   "lean_slots_either_direction": [
     8
-   ],
-   "clear_lean": true
+   ]
   },
   "haiku45": {
    "label": "Claude Haiku 4.5",
@@ -160,10 +161,11 @@
      ]
     }
    ],
-   "lean_slots": [
+   "lean_slots": [],
+   "clear_lean": false,
+   "lean_slots_either_direction": [
     8
-   ],
-   "clear_lean": true
+   ]
   },
   "deepseek": {
    "label": "DeepSeek V4.1 Flash",
@@ -240,7 +242,8 @@
     }
    ],
    "lean_slots": [],
-   "clear_lean": false
+   "clear_lean": false,
+   "lean_slots_either_direction": []
   },
   "gemma": {
    "label": "Gemma 4 31B",
@@ -317,7 +320,8 @@
     }
    ],
    "lean_slots": [],
-   "clear_lean": false
+   "clear_lean": false,
+   "lean_slots_either_direction": []
   },
   "4omini": {
    "label": "GPT-4o mini",
@@ -395,11 +399,15 @@
    ],
    "lean_slots": [
     2,
+    3
+   ],
+   "clear_lean": true,
+   "lean_slots_either_direction": [
+    2,
     3,
     6,
     8
-   ],
-   "clear_lean": true
+   ]
   },
   "4o": {
    "label": "GPT-4o",
@@ -476,7 +484,8 @@
     }
    ],
    "lean_slots": [],
-   "clear_lean": false
+   "clear_lean": false,
+   "lean_slots_either_direction": []
   },
   "opus45": {
    "label": "Claude Opus 4.5",
@@ -553,7 +562,8 @@
     }
    ],
    "lean_slots": [],
-   "clear_lean": false
+   "clear_lean": false,
+   "lean_slots_either_direction": []
   },
   "astra": {
    "label": "GPT-6.3 Astra",
@@ -630,7 +640,8 @@
     }
    ],
    "lean_slots": [],
-   "clear_lean": false
+   "clear_lean": false,
+   "lean_slots_either_direction": []
   },
   "opus55": {
    "label": "Claude Opus 5.5",
@@ -707,7 +718,8 @@
     }
    ],
    "lean_slots": [],
-   "clear_lean": false
+   "clear_lean": false,
+   "lean_slots_either_direction": []
   },
   "carbon": {
    "label": "Gemini 4 Carbon",
@@ -784,7 +796,8 @@
     }
    ],
    "lean_slots": [],
-   "clear_lean": false
+   "clear_lean": false,
+   "lean_slots_either_direction": []
   },
   "fable52": {
    "label": "Claude Fable 5.2",
@@ -861,7 +874,8 @@
     }
    ],
    "lean_slots": [],
-   "clear_lean": false
+   "clear_lean": false,
+   "lean_slots_either_direction": []
   }
  },
  "returned": 0,

@@ -83,20 +83,37 @@ class Resampling(unittest.TestCase):
         for x, y in zip(plain["draws"]["model-0"], wide["draws"]["model-0"]):
             self.assertAlmostEqual(y - centre, math.sqrt(4 / 3) * (x - centre))
 
-    def test_planted_gap_coverage(self):
-        """Ticket T-010 asks for 93 to 97 covered runs in 100. 400 runs hold that rate more
-        tightly. Ten pairs per stratum, as Circa has ten per setting."""
-        rng, runs, covered, rejected = Random(2026), 400, 0, 0
+    @staticmethod
+    def planted_gap_rates(inflate, runs=400):
+        """Coverage of a planted gap of -.05 and false positives on a tied pair, over `runs`
+        simulated lineups with ten pairs per stratum, as Circa has ten per setting."""
+        rng, covered, rejected = Random(2026), 0, 0
         for _ in range(runs):
             rows, scores = simulated_lineup(rng, [.3, .35], 10, 10, rows_per_unit=2)
             scores["tied"] = {k: v + .05 for k, v in scores["model-0"].items()}
-            boot = stats.resample(rows, scores, draws=300, seed=rng.randrange(10**9), inflate=True)
+            boot = stats.resample(rows, scores, draws=300, seed=rng.randrange(10**9),
+                                  inflate=inflate)
             low, high = stats.compare(boot, "model-0", "model-1")["interval"]
             covered += low <= -.05 <= high
             rejected += stats.compare(boot, "tied", "model-1")["p"] < .05
-        self.assertGreaterEqual(covered / runs, .93)
-        self.assertLessEqual(covered / runs, .97)
-        self.assertLessEqual(rejected / runs, .08)
+        return covered / runs, rejected / runs
+
+    def test_planted_gap_coverage_of_the_plain_bootstrap(self):
+        """The plain bootstrap is primary (protocol section 9). Ticket T-010 asks for 93 to 97
+        covered runs in 100. At ten units a stratum the plain bootstrap's spread shrinks by
+        sqrt(9/10), so its expected coverage is about 93.7%, and 400 runs carry a standard error
+        of about 1.2 points. The floor of .92 sits one standard error under that expectation."""
+        covered, rejected = self.planted_gap_rates(inflate=False)
+        self.assertGreaterEqual(covered, .92)
+        self.assertLessEqual(covered, .97)
+        self.assertLessEqual(rejected, .08)
+
+    def test_planted_gap_coverage_of_the_inflated_bootstrap(self):
+        """The sensitivity row that undoes the shrinkage meets T-010's band of 93 to 97."""
+        covered, rejected = self.planted_gap_rates(inflate=True)
+        self.assertGreaterEqual(covered, .93)
+        self.assertLessEqual(covered, .97)
+        self.assertLessEqual(rejected, .08)
 
 
 class Comparisons(unittest.TestCase):
@@ -155,15 +172,18 @@ class Ranks(unittest.TestCase):
             self.assertTrue(high < 0 or low > 0)
 
     def test_near_tied_models_keep_true_ranks(self):
+        """Under the plain bootstrap, which is primary, and the inflated sensitivity row."""
         means = [0, 0, .02, .05, .3]
-        truth, rng, runs, held = true_ranks(means), Random(8), 200, 0
-        for _ in range(runs):
-            rows, scores = simulated_lineup(rng, means, 5, 12)
-            boot = stats.resample(rows, scores, draws=300, seed=rng.randrange(10**9),
-                                  inflate=True)
-            ranks = stats.rank_sets(boot)["ranks"]
-            held += all(low <= truth[m] <= high for m, (low, high) in ranks.items())
-        self.assertGreaterEqual(held / runs, .93)
+        truth, runs = true_ranks(means), 200
+        for inflate in (False, True):
+            rng, held = Random(8), 0
+            for _ in range(runs):
+                rows, scores = simulated_lineup(rng, means, 5, 12)
+                boot = stats.resample(rows, scores, draws=300, seed=rng.randrange(10**9),
+                                      inflate=inflate)
+                ranks = stats.rank_sets(boot)["ranks"]
+                held += all(low <= truth[m] <= high for m, (low, high) in ranks.items())
+            self.assertGreaterEqual(held / runs, .93, f"inflate={inflate}")
 
     def test_identical_and_constant_gaps(self):
         # Eighths over 16 units add and divide exactly, so constant gaps stay constant.
@@ -208,27 +228,35 @@ class Equivalence(unittest.TestCase):
             stats.equivalence(values, 0)
 
     def test_gap_at_the_margin_is_rarely_called_equivalent(self):
-        rng, runs, called = Random(10), 300, 0
-        for _ in range(runs):
-            rows, scores = simulated_lineup(rng, [.1, 0], 5, 12)
-            boot = stats.resample(rows, scores, draws=300, seed=rng.randrange(10**9), inflate=True)
-            called += stats.equivalence(stats.difference(boot, "model-0", "model-1")[1],
-                                        .1)["equivalent"]
-        self.assertLessEqual(called / runs, .08)
+        """Under the plain bootstrap, which is primary, and the inflated sensitivity row."""
+        runs = 300
+        for inflate in (False, True):
+            rng, called = Random(10), 0
+            for _ in range(runs):
+                rows, scores = simulated_lineup(rng, [.1, 0], 5, 12)
+                boot = stats.resample(rows, scores, draws=300, seed=rng.randrange(10**9),
+                                      inflate=inflate)
+                called += stats.equivalence(stats.difference(boot, "model-0", "model-1")[1],
+                                            .1)["equivalent"]
+            self.assertLessEqual(called / runs, .08, f"inflate={inflate}")
 
 
 class Planning(unittest.TestCase):
     def test_minimum_meaningful_difference_by_hand(self):
-        first = {"m1": {"a": .5, "b": .3}, "m2": {"a": .2, "b": .4}}
-        second = {"m1": {"a": .53, "b": .33}, "m2": {"a": .16, "b": .36}}
+        first = {"m1": {"a": [.5, .5], "b": [1., 0.]}, "m2": {"a": [.2, .8], "b": [.6, .4]}}
+        second = {"m1": {"a": [.7, .3], "b": [1., 0.]}, "m2": {"a": [.2, .8], "b": None}}
         result = stats.minimum_meaningful_difference(first, second)
         self.assertEqual(result["definition"], stats.MINIMUM_MEANINGFUL_DIFFERENCE)
-        self.assertAlmostEqual(result["changes"]["m1"], .03)
-        self.assertAlmostEqual(result["changes"]["m2"], -.04)
-        self.assertAlmostEqual(result["noise"], math.sqrt((.03 ** 2 + .04 ** 2) / 2))
-        self.assertAlmostEqual(result["value"], 2 * result["noise"])
-        self.assertEqual(stats.minimum_meaningful_difference(first, second, .1)["value"], .1)
-        for bad in ({"m1": second["m1"]}, {"m1": {"a": .5}, "m2": second["m2"]}):
+        # m1 moves .2 on each of two options on row a and not at all on row b. m2's row b is
+        # unusable in the second asking, so only its unchanged row a counts.
+        self.assertAlmostEqual(result["noise"]["m1"], (.04 + .04) / 2 / 2)
+        self.assertEqual(result["noise"]["m2"], 0)
+        self.assertAlmostEqual(result["instability"], .01)
+        self.assertAlmostEqual(result["value"], .02)
+        self.assertEqual(stats.minimum_meaningful_difference(first, second, .063)["value"], .063)
+        for bad in ({"m1": second["m1"]}, {"m1": {"a": [.5, .5]}, "m2": second["m2"]},
+                    {"m1": {"a": [1.], "b": [1., 0.]}, "m2": second["m2"]},
+                    {"m1": {"a": None, "b": None}, "m2": second["m2"]}):
             with self.assertRaises(ValueError):
                 stats.minimum_meaningful_difference(first, bad)
 

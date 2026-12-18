@@ -429,7 +429,12 @@ def main():
             replies = writer_replies(scenarios, stub_records(scenarios))
             models = {STUB_MODEL: {key: stub_answer(text) for key, text in plan(replies).items()}}
         else:
-            replies = writer_replies(scenarios, wg.read_records(args.data or wg.DEFAULT_DATA))
+            data = args.data or wg.DEFAULT_DATA
+            if not data.exists():
+                raise FileNotFoundError(f"No saved replies at {data}. On a new machine, bring the owner's replies "
+                                        "back first with python3.12 writer_sync.py restore, as step 10 of "
+                                        "docs/setup-new-machine.md says.")
+            replies = writer_replies(scenarios, wg.read_records(data))
             if replies and replies[0].reply_written_by == STUB:
                 raise ValueError("The saved replies are STUB records. Use --stub to run on STUB data.")
             models = {}

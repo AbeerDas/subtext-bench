@@ -4,26 +4,32 @@ python3.12 analysis_v3.py                  write paper/tables, paper/figures and
 python3.12 analysis_v3.py --rows FILE      also run the version 3 statistics on per-row scores kept outside git
 python3.12 analysis_v3.py --dry-run        build everything in memory and print the summary, writing nothing
 
-It reads results/pilot.json, every results/runs/*.json, results/references.json, the budget in
-results/status.json and the lineup table in section 5 of docs/protocol-v3.md. It never reads model answers,
-prompts or source rows. Run files are read generically, so a run that lands later joins the tables on the next
-build, and a run that states no answer order is read as the pilot's fixed order unless its setting note says
-shuffled.
+It reads results/pilot.json, every results/runs/*.json, every results/diagnostics/*.json, results/references.json,
+the budget in results/status.json and the lineup table in section 5 of docs/protocol-v3.md. It never reads model
+answers, prompts or source rows. Run files are read generically, so a run that lands later joins the tables on
+the next build, and a run that states no answer order is read as the pilot's fixed order unless its setting note
+says shuffled.
 
 Every number the paper cites goes into paper/numbers.json with the file and field it came from. A number that
 can't exist yet, such as a version 3 score or a gate's outcome, is a STUB entry with "stub": true, no value and
-the ticket that fills it. Tables and figures show those as PENDING. No STUB carries a value, a per-row file
-marked as a stub is refused, and nothing here writes inside results/.
+the ticket that fills it. Tables and figures show those as PENDING. No STUB carries a value, a run, diagnostics
+or per-row file marked as a stub is refused, and nothing here writes inside results/.
 
 The per-row file for --rows is written by the version 3 scorer (T-033) and stays outside git, since it holds a
 score for every item. Its shape is
-  {"schema": 1, "anchor": NAME, "groups": {"frontier": [...], "older": [...], "anchors": [...], "opus45": NAME},
-   "tests": {TASK: {"rows": [{"key", "unit", "group"}], "scores": {NAME: {ROW KEY: LOSS}}},
-             "flips": {"pairs": [{"key", "group"}], "values": {NAME: {PAIR KEY: 0 or 1}}}}}
+  {"schema": 1, "anchor": NAME, "smallest_gap": {TASK: GAP},
+   "groups": {"frontier": [...], "older": [...], "anchors": [...], "opus45": NAME},
+   "tests": {TASK: {"rows": [{"key", "unit", "group", "situation"}], "scores": {NAME: {ROW KEY: LOSS}},
+                    "strict": {NAME: {ROW KEY: LOSS}}},
+             "flips": {"pairs": [{"key", "group"}], "values": {NAME: {PAIR KEY: 0 or 1}},
+                       "strict": {NAME: {PAIR KEY: 0 or 1}}}}}
 where TASK is pairs, cei or csc, a NAME starting "ref:" is a yardstick from references.py, a NAME ending
-"~softened" is a model's softened forecast, and model names may be blinding codes. In "flips" a pair's group is
-"flip" or "stable", and its value is 1 when the model followed a confirmed flip or broke a stable pair, by the
-sides rule of protocol section 7.
+"~softened" is a model's softened forecast, a NAME ending "~qa" is a model's question-and-reply view on pairs for
+RQ2, and model names may be blinding codes. Only sarcasm rows carry a situation, which the two-way interval
+needs. "strict" holds the same names scored with every arithmetic slip charged as unusable, the strict row of
+protocol section 11. In "flips" a pair's group is "flip" or "stable", and its value is 1 when the model followed a
+confirmed flip or broke a stable pair, by the sides rule of protocol section 7. smallest_gap is each test's
+smallest gap worth reporting from the freeze document, and RQ2 uses the pairs gap.
 """
 import argparse
 import csv
@@ -38,6 +44,7 @@ from statistics import NormalDist, fmean
 from xml.sax.saxutils import escape
 
 import answer_order
+import grade
 import order_subset
 import stats
 
@@ -56,6 +63,9 @@ COMPARATORS = {"pairs": ("ref:word_counter_reply_blocked", "ref:setting_mix", "a
                "cei": ("ref:even_split",)}
 SOFTENED_COMPARATOR = "ref:type_mix"
 COUNTER = "ref:word_counter_question_reply"
+# Gate G18's five story legs, each one side's mean d minus the other's (protocol section 15).
+LEGS = {"S1": ("frontier", "counter"), "S2": ("frontier", "opus45"), "S3": ("frontier", "older"),
+        "S4": ("older", "counter"), "S5": ("anchors", "counter")}
 ORDERS = ("fixed", "shuffled", "reversed", "letters")
 # Words in a run's id that mark an arm or subset rather than a full main-view run of a test.
 VARIANT_WORDS = ("subset", "repeat", "revers", "listener", "guidance", "rotat", "named", "bridge", "drift",
@@ -88,8 +98,21 @@ FALLBACK_LINEUP = (
 # The batch of the main run that gives each group of the lineup its version 3 rows.
 BATCH = {"anchors": "T-038", "older": "T-038", "frontier": "T-040", "current": "T-039"}
 SHUFFLED_RERUNS = "the shuffled reruns of 18 December (follow-up protocol)"
-# T-031 plans the lead's power around about 50 fresh flips.
+# T-031 plans the lead's power around about 50 fresh flips, matched by as many stable pairs.
 PLANNED_FRESH_FLIPS = 50
+# Gate G6 in TICKETS.md: listener wording moves paired loss by more than .02, interval clear of zero, for at least
+# two of the models run. The follow-up protocol's wording for the same round asks instead for a shift of .02 or
+# more on both of the two models it planned, so both readings are computed and the owner settles which governs.
+LISTENER_SHIFT = .02
+LISTENER_MODELS_NEEDED = 2
+LISTENER_ROUND_MODELS = ("gpt-4.1-mini", "claude-haiku-4.5")
+# The position-lean rule for gate G2 in the follow-up protocol: a slot's average excess of at least .05, interval
+# clear of zero. Read as written, it counts leans toward a slot only.
+LEAN_EXCESS = .05
+# Gate G5 asks about the six fixed-order models besides this one, whose order effect was already known.
+ORDER_BRIDGE_KNOWN = "claude-haiku-4.5"
+# An invented two-option forecast in percent and invented reader votes, scored for the paper's worked example.
+WORKED_EXAMPLE = ((70, 30), (3, 1))
 # Numbers the paper quotes from a document rather than computes. test_analysis_v3 checks each display appears
 # in its source, so a typo here fails a test.
 QUOTED = (
@@ -139,7 +162,12 @@ QUOTED = (
     ("protocol.fixed_bar.cei", .020, ".020", "docs/protocol-v3.md", "section 10"),
     ("protocol.fixed_bar.csc", .016, ".016", "docs/protocol-v3.md", "section 10"),
     ("protocol.flip_margin", .10, ".10", "docs/protocol-v3.md", "section 10"),
-    ("protocol.lineup_eligible", 22, "22", "docs/protocol-v3.md", "section 9"),
+    ("protocol.lineup_planned", 22, "22", "docs/protocol-v3.md", "section 5"),
+    ("protocol.lineup_without_fable", 21, "21", "docs/protocol-v3.md", "section 5"),
+    ("protocol.flips_by_sides", 48, "48", "docs/protocol-v3.md", "section 7"),
+    ("protocol.alpha", .05, ".05", "docs/protocol-v3.md", "Appendix A, familywise_alpha"),
+    ("protocol.material_order", .02, ".02", "docs/protocol-v3.md", "section 15, G5"),
+    ("precedent.circa_answer_only", 81.7, "81.7%", "docs/precedents.md", "P3"),
     ("story.circa_answers", 34268, "34,268", "docs/research-story.md", "chapter 2"),
     ("story.i_guess", 12, "12", "docs/research-story.md", "chapter 2"),
     ("story.whatever", 24, "24", "docs/research-story.md", "chapter 2"),
@@ -158,6 +186,7 @@ STUBS = (
     ("lead.power", "T-031, G13", "Power for L at the gain the pilot and frontier rows suggest"),
     ("lead.S1", "T-048", "Frontier models' mean d minus the question-and-reply counter's"),
     ("lead.S2", "T-048", "Frontier models' mean d minus Claude Opus 4.5's"),
+    ("lead.S2_equivalent", "T-048", "Whether two one-sided tests place S2 within the flip margin"),
     ("lead.S3", "T-048", "Frontier models' mean d minus the older controls' mean"),
     ("lead.S4", "T-048", "Older controls' mean d minus the counter's"),
     ("lead.S5", "T-048", "Pilot anchors' mean d minus the counter's"),
@@ -253,6 +282,11 @@ def put(numbers, key, entry, replace_stub=False):
     numbers[key] = entry
 
 
+def percent(share):
+    """A planning chance in whole percent, never printed as a certain 100%."""
+    return ">99%" if share >= .995 else f"{100 * share:.0f}%"
+
+
 def interval_number(interval, source, field, kind="computed", note=""):
     return number(list(interval), source, field, show_interval(interval), kind, note)
 
@@ -264,6 +298,14 @@ def read(path):
         return json.loads(path.read_text("utf-8"))
     except (OSError, ValueError) as error:
         raise ValueError(f"{path.name}: {error}") from None
+
+
+def refuse_stub(doc, path):
+    """The document, unless it is marked as a placeholder by a "stub": true field or STUB in its file name, so
+    simulated numbers can never become paper numbers."""
+    if (isinstance(doc, dict) and doc.get("stub")) or "stub" in path.name.lower():
+        raise ValueError(f"Refusing {path.name}, a STUB file can't feed the paper's numbers")
+    return doc
 
 
 def slug(label):
@@ -361,11 +403,11 @@ def run_kind(run, model, expected_rows):
     return "main" if full.get("n") == expected_rows else "variant"
 
 
-def make_entry(task, run_id, title, source, field, model, planned, order, kind, comparison=None):
+def make_entry(task, run_id, source, field, model, planned, order, kind, comparison=None):
     ident = model.get("run", {}).get("model", "")
     match = find(planned, ident, model.get("label"))
     label = match["label"] if match else (model.get("label") or ident)
-    return dict(task=task, run=run_id, title=title, source=source, field=field, model=model, label=label,
+    return dict(task=task, run=run_id, source=source, field=field, model=model, label=label,
                 slug=match["slug"] if match else slug(label), planned=match, order=order, kind=kind,
                 comparison=comparison or {}, usd=model.get("run", {}).get("usd", 0))
 
@@ -377,15 +419,15 @@ def entries(pilot, runs, planned):
     found = []
     for task in TESTS:
         for provider, model in pilot["tasks"][task]["direct"].items():
-            found.append(make_entry(task, "pilot", "The first pilot, prompt version 2", "results/pilot.json",
-                                    f"tasks.{task}.direct.{provider}", model, planned, "fixed", "main"))
+            found.append(make_entry(task, "pilot", "results/pilot.json", f"tasks.{task}.direct.{provider}", model,
+                                    planned, "fixed", "main"))
     for run in runs:
         if run.get("task") not in TESTS:
             continue
         for key, model in run["models"].items():
             comparison = run.get("comparison", {}).get(key)
-            found.append(make_entry(run["task"], run["id"], run.get("title", run["id"]),
-                                    f"results/runs/{run['id']}.json", f"models.{key}", model, planned,
+            found.append(make_entry(run["task"], run["id"], f"results/runs/{run['id']}.json", f"models.{key}",
+                                    model, planned,
                                     order_of(run, model), run_kind(run, model, expected[run["task"]]),
                                     comparison if isinstance(comparison, dict) else None))
     return found
@@ -407,6 +449,7 @@ def references_by_task(references):
 # Number groups -----------------------------------------------------------------------------------------------
 
 def design_numbers(numbers, status):
+    """Method constants read from the code that sets them, so the paper's draw count or order count can't drift."""
     put(numbers, "design.draws", number(stats.DRAWS, "stats.py", "DRAWS", kind="constant"))
     put(numbers, "design.seed", number(stats.SEED, "stats.py", "SEED", kind="constant"))
     put(numbers, "design.orders", number(len(answer_order.orders(8)), "answer_order.py", "len(orders(8))",
@@ -422,7 +465,10 @@ def design_numbers(numbers, status):
                                                       kind="planning", note="The ticket's planning size"))
 
 
-def data_numbers(numbers, pilot):
+def data_numbers(numbers, pilot, references):
+    """Each test's rows, units, votes and option count, and the flipped-meaning set's screened and confirmed pairs.
+    Confirmed pairs are counted by the primary yardstick, which answers every row, so a model's unusable pair never
+    shrinks the count."""
     for task in TESTS:
         test, field = pilot["tasks"][task], f"tasks.{task}"
         for name in ("rows", "units", "votes"):
@@ -432,6 +478,30 @@ def data_numbers(numbers, pilot):
                                                     note="An even split scores 1 - 1/k on k options"))
         put(numbers, f"data.{task}.votes_per_row", number(round(test["votes"] / test["rows"]), "results/pilot.json",
                                                           f"{field}.votes over rows"))
+    provider, model = next(iter(pilot["tasks"]["contrast"]["direct"].items()))
+    field = f"tasks.contrast.direct.{provider}.by_screen"
+    for key, part in (("screened_shifts", "shift"), ("screened_stable", "stable")):
+        value = model["by_screen"][part]["complete"] + model["by_screen"][part]["excluded"]
+        put(numbers, f"data.contrast.{key}", number(value, "results/pilot.json", f"{field}.{part}.complete"))
+    i, ref = next((i, r) for i, r in enumerate(references["tests"]["contrast"]["references"])
+                  if r["key"] == PRIMARY["contrast"])
+    field = f"tests.contrast.references[{i}].by_screen"
+    for key, part, count in (("confirmed_flips", "shift", "reversals"), ("confirmed_stable", "stable", "same_majority")):
+        put(numbers, f"data.contrast.{key}", number(ref["by_screen"][part][count], "results/references.json",
+                                                    f"{field}.{part}.{count}"))
+
+
+def example_numbers(numbers):
+    """The paper's worked score, an invented forecast and invented votes scored by grade.loss."""
+    forecast, votes = WORKED_EXAMPLE
+    source, kind = "analysis_v3.WORKED_EXAMPLE", "constant"
+    for name, value in (("forecast_yes", forecast[0]), ("forecast_no", forecast[1]), ("votes_yes", votes[0]),
+                        ("votes_no", votes[1])):
+        put(numbers, f"example.{name}", number(value, source, name, kind=kind, note="Invented"))
+    loss = grade.loss([x / 100 for x in forecast], votes)
+    put(numbers, "example.loss", number(loss, source, "grade.loss", kind=kind, note="Invented"))
+    put(numbers, "example.even_split", number(grade.loss([.5, .5], votes), source, "grade.loss of an even split",
+                                              kind=kind, note="Invented"))
 
 
 def reference_numbers(numbers, references):
@@ -548,6 +618,7 @@ def order_numbers(numbers, found, planned):
 
 
 def pilot_numbers(numbers, pilot, found):
+    """The first pilot's cost, response count and range of flips both right."""
     totals = pilot["totals"]
     put(numbers, "pilot.cost_usd", number(sum(t["cost"] for t in totals.values()), "results/pilot.json",
                                           "sum of totals.*.cost", f"${sum(t['cost'] for t in totals.values()):.2f}"))
@@ -612,69 +683,317 @@ def frontier_numbers(numbers, found):
     return family
 
 
+def counter_family_numbers(numbers, found):
+    """How many of the models first run in a fixed order trail the reply-only word counter under shuffled orders,
+    tested together in one Holm family rather than counted from point estimates. Each p-value is read back from the
+    run file's saved interval, as in the restated frontier check."""
+    picked = [e for e in first_main(found, "pairs", "shuffled").values()
+              if e["planned"] and e["planned"]["family"] in ("anchors", "older")
+              and "word_counter_reply" in e["comparison"]]
+    if not picked:
+        return
+    gaps = {e["slug"]: e["comparison"]["word_counter_reply"] for e in picked}
+    family = stats.holm("Fixed-order models against the reply-only counter, shuffled orders",
+                        {name: approximate_p(gap["delta"], gap["interval"]) for name, gap in gaps.items()})["tests"]
+    sources = " and ".join(sorted({e["source"] for e in picked}))
+    note = "Normal approximation from saved intervals. Bootstrap p-values from per-row scores replace it (T-045)"
+    put(numbers, "pairs.shuffled.counter_family_size", number(len(gaps), sources, "comparisons in the family"))
+    for group in ("anchors", "older"):
+        trails = sum(family[e["slug"]]["reject"] and gaps[e["slug"]]["delta"] > 0
+                     for e in picked if e["planned"]["family"] == group)
+        put(numbers, f"pairs.shuffled.{group}.trails_counter", number(
+            trails, sources, "Holm rejections at .05 with the model's loss above comparison.*.word_counter_reply",
+            note=note))
+
+
 def softened_numbers(numbers, runs, planned):
-    """Each system's emotion loss softened by one shared weight, from any run whose comparison carries it."""
-    values = []
+    """Each system's emotion loss softened by one shared weight, from any emotion run whose comparison carries it,
+    keyed by the run's answer order, such as cei.fixed.softened.gpt-6.3-astra, so a fixed-order value never stands
+    for a shuffled one. The first run to carry a system in an order wins."""
+    values = {}
     for run in runs:
+        if run.get("task") != "cei":
+            continue
+        order, source = order_of(run, {}), f"results/runs/{run['id']}.json"
+        base = f"cei.{order}.softened"
         for key, row in run.get("comparison", {}).items():
             if isinstance(row, dict) and "softened_one_weight" in row:
                 match = find(planned, "", row.get("label"))
                 name = match["slug"] if match else slug(row.get("label", key))
-                source, field = f"results/runs/{run['id']}.json", f"comparison.{key}.softened_one_weight"
-                if f"cei.softened.{name}" not in numbers:
-                    put(numbers, f"cei.softened.{name}", number(row["softened_one_weight"], source, field))
-                    values.append((row["softened_one_weight"], source))
+                if f"{base}.{name}" not in numbers:
+                    put(numbers, f"{base}.{name}", number(row["softened_one_weight"], source,
+                                                          f"comparison.{key}.softened_one_weight"))
+                    values.setdefault(order, []).append((row["softened_one_weight"], source))
         prior = run.get("references", {}).get("usual_mix")
-        if prior is not None and run.get("shared_rows") and "cei.softened.prior" not in numbers:
-            source = f"results/runs/{run['id']}.json"
-            put(numbers, "cei.softened.prior", number(prior, source, "references.usual_mix"))
-            put(numbers, "cei.softened.shared_rows", number(run["shared_rows"], source, "shared_rows"))
-    if values:
-        sources = " and ".join(sorted({s for _, s in values}))
-        put(numbers, "cei.softened.lowest", number(min(v for v, _ in values), sources,
-                                                   "min of comparison.*.softened_one_weight"))
-        put(numbers, "cei.softened.highest", number(max(v for v, _ in values), sources,
-                                                    "max of comparison.*.softened_one_weight"))
-        put(numbers, "cei.softened.systems", number(len(values), sources, "count of softened systems"))
+        if prior is not None and run.get("shared_rows") and f"{base}.prior" not in numbers:
+            put(numbers, f"{base}.prior", number(prior, source, "references.usual_mix"))
+            put(numbers, f"{base}.shared_rows", number(run["shared_rows"], source, "shared_rows"))
+    for order, found in values.items():
+        sources, base = " and ".join(sorted({s for _, s in found})), f"cei.{order}.softened"
+        put(numbers, f"{base}.lowest", number(min(v for v, _ in found), sources,
+                                              "min of comparison.*.softened_one_weight"))
+        put(numbers, f"{base}.highest", number(max(v for v, _ in found), sources,
+                                               "max of comparison.*.softened_one_weight"))
+        put(numbers, f"{base}.systems", number(len(found), sources, "count of softened systems"))
 
 
-def spend_numbers(numbers, pilot, runs):
+def spend_numbers(numbers, pilot, runs, diagnostics=()):
+    """Model spend the result files record. A rescored model records nothing, so nothing is counted twice."""
     total = sum(t["cost"] for t in pilot["totals"].values())
     total += sum(m.get("run", {}).get("usd", 0) for run in runs for m in run["models"].values())
-    put(numbers, "spend.in_run_files_usd", number(total, "results/pilot.json and results/runs/*.json",
-                                                  "totals.*.cost plus models.*.run.usd", f"${total:.2f}",
+    total += sum(d.get("usd", 0) for d in diagnostics)
+    put(numbers, "spend.in_run_files_usd", number(total, "results/pilot.json, results/runs and results/diagnostics",
+                                                  "totals.*.cost plus models.*.run.usd plus usd",
+                                                  f"${total:.2f}",
                                                   note="Excludes trial and format calls kept only in the ledger"))
 
 
-def planning_numbers(numbers, found):
-    """Power for one frontier-versus-older flip comparison from measured both-right rates, as T-031 plans it.
+def success_shares(rates):
+    """The chance of each share of a group's models succeeding on one pair, each model succeeding independently at
+    its own rate, as {share: chance}."""
+    chances = {0: 1.}
+    for rate in rates:
+        step = {}
+        for hits, chance in chances.items():
+            step[hits + 1] = step.get(hits + 1, 0.) + chance * rate
+            step[hits] = step.get(hits, 0.) + chance * (1 - rate)
+        chances = step
+    return {hits / len(rates): chance for hits, chance in chances.items()}
 
-    The pilot differences assume a frontier model and Claude Opus 4.5 succeed on a pair independently, at the
-    frontier models' pooled shuffled rate and Opus 4.5's fixed-order rate. That is a planning assumption, so
-    these numbers are kind planning and never a result.
+
+def leg_differences(first, second, scale=1000):
+    """Per-pair score differences for one story leg under the planning assumptions, each value repeated in
+    proportion to its chance. first and second hold each side's (follow rate, break rate) per model. A flip pair
+    scores twice the gap in mean follows and a stable pair minus twice the gap in mean breaks, as flip_scores scores
+    equal numbers of each, so the differences average to the gap in d."""
+    values = []
+    for part, sign in ((0, 2), (1, -2)):
+        for x, p in success_shares([r[part] for r in first]).items():
+            for y, q in success_shares([r[part] for r in second]).items():
+                values += [sign * (x - y)] * round(scale * p * q)
+    return values
+
+
+def planning_numbers(numbers, found, references, sims=stats.DRAWS):
+    """Planning power for each of gate G18's five story legs from flip counts saved under shuffled orders, the
+    order the main run's balanced lists resemble, as T-031 asks.
+
+    Saved counts are by exact label, so following a flip is read as getting both rows right and breaking a stable
+    pair as not getting both right, a proxy for the sides rule of protocol section 7, and an unusable pair counts as
+    a miss. Each model is assumed to succeed on each pair independently at its own measured rate. Both are planning
+    assumptions, so these numbers are kind planning and never a result. Power is the chance of finding the planned
+    gap in its own direction on PLANNED_FRESH_FLIPS flips and as many stable pairs, at Holm's first step in the
+    family of five legs, a floor on what Holm gives, and alone for S2.
     """
-    frontier = [e["model"]["by_screen"]["shift"] for e in first_main(found, "contrast", "shuffled").values()
-                if e["planned"] and e["planned"]["family"] == "frontier"]
-    older = first_main(found, "contrast", "fixed").get("claude-opus-4.5")
-    if not frontier or not older:
+    shuffled = first_main(found, "contrast", "shuffled")
+    counter = references_by_task(references)["contrast"][PRIMARY["contrast"]]["by_screen"]
+    flips, stable = counter["shift"]["reversals"], counter["stable"]["same_majority"]
+
+    def rates(screen):
+        return screen["shift"]["both_reversed"] / flips, 1 - screen["stable"]["both_stable"] / stable
+
+    picked = {g: [e for e in shuffled.values() if e["planned"] and e["planned"]["family"] == g]
+              for g in ("frontier", "older", "anchors")}
+    picked["opus45"] = [shuffled["claude-opus-4.5"]] if "claude-opus-4.5" in shuffled else []
+    if not all(picked.values()):
         return
-    high = sum(f["both_reversed"] for f in frontier) / sum(f["reversals"] for f in frontier)
-    shift = older["model"]["by_screen"]["shift"]
-    low = shift["both_reversed"] / shift["reversals"]
-    scale = 1000
-    better, worse = round(scale * high * (1 - low)), round(scale * low * (1 - high))
-    differences = [1] * better + [-1] * worse + [0] * (scale - better - worse)
-    note = ("Planning only. Assumes independent success on each pair at the frontier models' pooled shuffled "
-            "rate and Claude Opus 4.5's fixed-order rate")
-    source = "results/runs contrast files"
-    put(numbers, "planning.frontier_rate", number(high, source, "pooled frontier both_reversed over reversals",
-                                                  kind="planning", note=note))
-    put(numbers, "planning.opus45_rate", number(low, older["source"], f"{older['field']}.by_screen.shift",
-                                                kind="planning", note=note))
-    for family_size, key in ((1, "planning.power_one_test"), (5, "planning.power_story_family")):
-        value = stats.power(differences, high - low, PLANNED_FRESH_FLIPS, family_size=family_size)
-        put(numbers, key, number(value, source, f"stats.power on {PLANNED_FRESH_FLIPS} flips, family of "
-                                                f"{family_size}", f"{100 * value:.0f}%", kind="planning", note=note))
+    groups = {g: [rates(e["model"]["by_screen"]) for e in members] for g, members in picked.items()}
+    groups["counter"] = [rates(counter)]
+    sources = " and ".join(sorted({e["source"] for members in picked.values() for e in members}
+                                  | {"results/references.json"}))
+    note = ("Planning only. Exact-label counts stand in for the sides rule, an unusable pair counts as a miss, and "
+            "each model succeeds on each pair independently at its own shuffled-order rate")
+    for group, values in groups.items():
+        for i, name in enumerate(("follow", "break")):
+            put(numbers, f"planning.{group}.{name}", number(fmean(r[i] for r in values), sources,
+                                                            f"mean {name} rate by exact label", kind="planning",
+                                                            note=note))
+    units = 2 * PLANNED_FRESH_FLIPS
+    for leg, (first, second) in LEGS.items():
+        gap = (fmean(r[0] for r in groups[first]) - fmean(r[0] for r in groups[second])
+               - fmean(r[1] for r in groups[first]) + fmean(r[1] for r in groups[second]))
+        differences = leg_differences(groups[first], groups[second])
+        put(numbers, f"planning.{leg}.gap", number(gap, sources, f"planned gap in d, {first} minus {second}",
+                                                   show(gap, signed=True), kind="planning", note=note))
+        sizes = ((5, "power"), (1, "power_alone")) if leg == "S2" else ((5, "power"),)
+        for family_size, name in sizes:
+            value = stats.power(differences, gap, units, family_size=family_size, sims=sims)
+            put(numbers, f"planning.{leg}.{name}", number(
+                value, sources, f"stats.power on {PLANNED_FRESH_FLIPS} flips and {PLANNED_FRESH_FLIPS} stable pairs, "
+                                f"family of {family_size}", percent(value), kind="planning", note=note))
+
+
+def range_numbers(numbers, found, references):
+    """Per test and order, how many planned models have a full run, their lowest and highest loss, and how many
+    score worse than an even split. Point estimates only, used to describe a set of rows without naming a winner."""
+    refs = references_by_task(references)
+    for task in TESTS:
+        for order in ("fixed", "shuffled"):
+            every = [e for e in first_main(found, task, order).values() if e["planned"]]
+            groups = [("", every)] + [(f".{family}", [e for e in every if e["planned"]["family"] == family])
+                                      for family in ("anchors", "older", "frontier")]
+            for suffix, picked in groups:
+                if picked:
+                    describe(numbers, f"{task}.{order}{suffix}", picked, refs[task], PRIMARY[task])
+
+
+def describe(numbers, base, picked, refs, primary):
+    """Count, lowest and highest loss, how many sit above the even split and the primary yardstick, and on
+    flipped meaning the fewest and most flips both right, for one set of entries."""
+    losses = [e["model"]["views"]["full"]["loss"] for e in picked]
+    source = " and ".join(sorted({e["source"] for e in picked}))
+    field = "views.full.loss of each planned model's earliest full run"
+    put(numbers, f"{base}.models", number(len(picked), source, f"count of {field}"))
+    put(numbers, f"{base}.loss_lowest", number(min(losses), source, f"min of {field}"))
+    put(numbers, f"{base}.loss_highest", number(max(losses), source, f"max of {field}"))
+    for name, ref in (("even", "even_split"), ("primary", primary)):
+        put(numbers, f"{base}.worse_than_{name}", number(
+            sum(loss > refs[ref]["loss"] for loss in losses), f"{source} and results/references.json",
+            f"count of {field} above {ref}", note="Point estimates, no interval"))
+    flips = [e["model"]["by_screen"]["shift"]["both_reversed"] for e in picked if e["model"].get("by_screen")]
+    if flips:
+        put(numbers, f"{base}.flips_fewest", number(min(flips), source, "min of by_screen.shift.both_reversed"))
+        put(numbers, f"{base}.flips_most", number(max(flips), source, "max of by_screen.shift.both_reversed"))
+
+
+def yes_no(flag):
+    return "yes" if flag else "no"
+
+
+def clear_of_zero(interval):
+    return interval[0] > 0 or interval[1] < 0
+
+
+def met(flag):
+    return "met" if flag else "not met"
+
+
+def diagnostic_numbers(numbers, diagnostics, planned):
+    """Numbers from the order, wording and position checks in results/diagnostics, read by the fields each carries
+    rather than by file name, so a later check of the same shape joins in. Files come in name order, which starts
+    with the date, so a model checked twice keeps its latest result, while the counts a file makes of its own
+    records, mismatched prompts and reversed orderings, add up across files. Gate outcomes stay stubs, since the
+    story records them, and the counts here only say how many models met each committed rule."""
+    listener, bridge, position, mismatched, reversed_pairs = {}, {}, {}, {}, {}
+    for diagnostic in diagnostics:
+        source, names = f"results/diagnostics/{diagnostic['id']}.json", {}
+        for key, model in diagnostic.get("models", {}).items():
+            match = find(planned, model.get("run", {}).get("model", ""), model.get("label"))
+            name = names[key] = match["slug"] if match else slug(model.get("label", key))
+            field = f"models.{key}"
+            if "listener_minus_speaker" in model and "interval" in model:
+                listener[name] = (model["listener_minus_speaker"], model["interval"], source, field)
+            for task, check in model.get("tasks", {}).items():
+                if "shuffled_minus_fixed" in check:
+                    bridge[task, name] = (check, source, f"{field}.tasks.{task}")
+            if "slots" in model:
+                position[name] = (model["slots"], source, f"{field}.slots")
+        if "mismatched_records" in diagnostic:
+            mismatched[source] = diagnostic["mismatched_records"]
+        if "reversed_pairs" in diagnostic:
+            reversed_pairs[source] = sum(ORDER_BRIDGE_KNOWN not in (names.get(a), names.get(b))
+                                         for pairs in diagnostic["reversed_pairs"].values() for a, b in pairs)
+    listener_numbers(numbers, listener)
+    bridge_numbers(numbers, bridge, reversed_pairs)
+    position_numbers(numbers, position, mismatched)
+
+
+def listener_numbers(numbers, listener):
+    """Each model's listener-minus-speaker change, and gate G6 under both written wordings. listener maps a model
+    to its change, interval, source and field."""
+    for name, (change, interval, source, field) in listener.items():
+        put(numbers, f"listener.{name}", number(change, source, f"{field}.listener_minus_speaker",
+                                                show(change, signed=True)), True)
+        put(numbers, f"listener.{name}.interval", interval_number(interval, source, f"{field}.interval"))
+    if not listener:
+        return
+    sources = " and ".join(sorted({source for _, _, source, _ in listener.values()}))
+    past = sum(abs(change) > LISTENER_SHIFT and clear_of_zero(interval) for change, interval, *_ in listener.values())
+    rule = "TICKETS.md G6, more than .02 with the interval clear of zero"
+    put(numbers, "listener.rule_shift", number(LISTENER_SHIFT, "TICKETS.md", "G6", kind="constant"))
+    put(numbers, "listener.rule_models_needed", number(LISTENER_MODELS_NEEDED, "TICKETS.md", "G6", kind="constant"))
+    put(numbers, "listener.models", number(len(listener), sources, "models with a listener arm"))
+    put(numbers, "listener.models_past_rule", number(past, sources, rule))
+    put(numbers, "listener.g6_rule", number(met(past >= LISTENER_MODELS_NEEDED), sources, rule,
+                                            met(past >= LISTENER_MODELS_NEEDED)))
+    if all(name in listener for name in LISTENER_ROUND_MODELS):
+        rule = "docs/followup-protocol.md, .02 or more with the interval clear of zero on both models"
+        past = sum(abs(listener[n][0]) >= LISTENER_SHIFT and clear_of_zero(listener[n][1])
+                   for n in LISTENER_ROUND_MODELS)
+        put(numbers, "listener.round_models", number(len(LISTENER_ROUND_MODELS), "docs/followup-protocol.md",
+                                                     "Shuffled reruns, speaker or listener", kind="constant"))
+        put(numbers, "listener.round_models_past_rule", number(past, sources, rule))
+        put(numbers, "listener.round_rule", number(met(past == len(LISTENER_ROUND_MODELS)), sources, rule,
+                                                   met(past == len(LISTENER_ROUND_MODELS))))
+
+
+def bridge_numbers(numbers, bridge, reversed_pairs):
+    """Each model's shuffled-minus-fixed change with its interval and material flag, and gate G5's committed rule.
+    bridge maps (test, model) to its check, source and field, and reversed_pairs maps a source to the orderings it
+    reverses between two of the six models besides Claude Haiku 4.5."""
+    for (task, name), (check, source, field) in bridge.items():
+        base = f"order_change.{task}.{name}"
+        if numbers.get(base, {"stub": True})["stub"]:
+            put(numbers, base, number(check["shuffled_minus_fixed"], source, f"{field}.shuffled_minus_fixed",
+                                      show(check["shuffled_minus_fixed"], signed=True)), True)
+        put(numbers, f"{base}.interval", interval_number(check["interval"], source, f"{field}.interval"))
+        put(numbers, f"{base}.material", number(yes_no(check["material"]), source, f"{field}.material",
+                                                yes_no(check["material"])))
+    if not bridge:
+        return
+    sources = " and ".join(sorted({source for _, source, _ in bridge.values()}))
+    rule = "TICKETS.md G5, a change of more than .02 with its interval clear of zero"
+    others = {name for _, name in bridge if name != ORDER_BRIDGE_KNOWN}
+    material = {name for (_, name), (check, *_) in bridge.items() if check["material"] and name != ORDER_BRIDGE_KNOWN}
+    put(numbers, "order.bridge_others", number(len(others), sources, "fixed-order models besides Haiku 4.5"))
+    put(numbers, "order.material_models", number(len(material), sources, rule), True)
+    put(numbers, "order.material_rows", number(sum(check["material"] for check, *_ in bridge.values()), sources,
+                                               "models and tests with a material change"))
+    put(numbers, "order.bridge_rows", number(len(bridge), sources, "models and tests in the bridge"))
+    reversals = sum(reversed_pairs.values())
+    if reversed_pairs:
+        put(numbers, "order.reversed_pairs", number(
+            reversals, " and ".join(sorted(reversed_pairs)), "count of reversed_pairs.* between two models other "
+                                                             "than Claude Haiku 4.5",
+            note="Orderings among the six other fixed-order models that the change reverses, by point estimate"))
+    put(numbers, "order.g5_rule", number(met(material or reversals), sources, rule, met(material or reversals),
+                                         note="Met when another fixed-order model passes or an ordering among them "
+                                              "reverses"))
+
+
+def position_numbers(numbers, position, mismatched):
+    """Each model's largest position lean, and how many models lean under the committed rule and under the
+    either-direction reading the position table's builder used. position maps a model to its slots, source and
+    field, and mismatched maps a source to its saved prompts that failed to match their stored order."""
+    toward, either = {}, {}
+    for name, (slots, source, field) in position.items():
+        toward[name] = any(s["excess"] >= LEAN_EXCESS and s["interval"][0] > 0 for s in slots)
+        either[name] = any(abs(s["excess"]) >= LEAN_EXCESS and clear_of_zero(s["interval"]) for s in slots)
+        base = f"position.{name}"
+        put(numbers, f"{base}.clear_lean", number(yes_no(toward[name]), source, f"{field}, toward a slot",
+                                                  yes_no(toward[name])))
+        put(numbers, f"{base}.clear_lean_either", number(yes_no(either[name]), source, f"{field}, either direction",
+                                                         yes_no(either[name])))
+        for suffix, slot in (("largest", max(slots, key=lambda s: abs(s["excess"]))),
+                             ("toward", max(slots, key=lambda s: s["excess"]))):
+            put(numbers, f"{base}.{suffix}_excess", number(slot["excess"], source, f"{field}, {suffix} excess",
+                                                           show(slot["excess"], signed=True)))
+            put(numbers, f"{base}.{suffix}_slot", number(slot["slot"], source, f"{field}.slot"))
+            put(numbers, f"{base}.{suffix}_interval", interval_number(slot["interval"], source, f"{field}.interval"))
+    if mismatched:
+        put(numbers, "position.mismatched_records", number(sum(mismatched.values()), " and ".join(sorted(mismatched)),
+                                                           "mismatched_records"))
+    if not position:
+        return
+    sources = " and ".join(sorted({source for _, source, _ in position.values()}))
+    put(numbers, "position.rule_excess", number(LEAN_EXCESS, "docs/followup-protocol.md", "Position lean for gate G2",
+                                                kind="constant"))
+    put(numbers, "position.models", number(len(position), sources, "models in the position check"))
+    put(numbers, "position.clear_lean_models", number(sum(toward.values()), sources,
+                                                      "the committed rule, at least .05 toward a slot"))
+    put(numbers, "position.clear_lean_either_models", number(
+        sum(either.values()), sources, "at least .05 toward or away from a slot",
+        note="A reading set when the position table was built, after the rule was committed"))
 
 
 def stub_numbers(numbers):
@@ -688,49 +1007,122 @@ def stub_numbers(numbers):
 def read_rows(path):
     """The private per-row file the version 3 scorer writes. A file marked as a stub is refused, so simulated
     scores can never become paper numbers."""
-    doc = read(path)
+    doc = refuse_stub(read(path), path)
     if not isinstance(doc, dict) or doc.get("schema") != 1 or not isinstance(doc.get("tests"), dict):
         raise ValueError(f"{path.name} must hold schema 1 and its tests")
-    if doc.get("stub") or "stub" in path.name.lower():
-        raise ValueError(f"Refusing {path.name}, a STUB file can't feed the paper's numbers")
     return doc
 
 
-def verdict(estimate, adjusted, equivalent, smallest):
-    """One of the protocol's four verdict words for a model against a comparator, lower loss being better."""
-    if adjusted < .05:
+def verdict(estimate, rejected, equivalent, smallest):
+    """One of the protocol's four verdict words for a model against a comparator, lower loss being better.
+
+    rejected is the comparison's Holm flag, an adjusted p at or below .05, and equivalent the same flag for its two
+    one-sided tests against the smallest gap. A gap that passes Holm reads beats or trails even when it also sits
+    within the smallest gap, since a difference the test found outranks closeness. Each test's equivalence tests
+    form a Holm family of their own beside its difference tests, so the family sizes in protocol section 9 count
+    the difference tests only.
+    """
+    if rejected:
         if estimate < 0:
             return "beats by a meaningful margin" if smallest and -estimate > smallest else "beats"
         return "trails"
     return "no meaningful difference" if equivalent else "can't tell"
 
 
-def loss_test(task, test, anchor=None, smallest=None, draws=stats.DRAWS):
-    """Every model's loss, its Holm family against the test's comparators, and rank sets, on one shared
-    resample of whole units within strata (protocol section 9)."""
-    rows = [Row(r["key"], r["unit"], r["group"]) for r in test["rows"]]
-    scores = test["scores"]
-    boot = stats.resample(rows, scores, draws)
-    models = [n for n in scores if not n.startswith("ref:") and not n.endswith("~softened")]
-    softened = [n for n in scores if n.endswith("~softened")]
+def holds(main, strict):
+    """Whether a claim survives the slip rule of protocol section 11, the main score and the strict row agreeing on
+    whether a comparison passes Holm and, when it does, on its direction."""
+    if main["reject"] != strict["reject"]:
+        return False
+    return not main["reject"] or (main["estimate"] > 0) == (strict["estimate"] > 0)
+
+
+def two_way_holds(c, gaps, writers, situations, smallest):
+    """Whether the two-way interval for writers crossed with situations agrees with a sarcasm comparison's verdict
+    (protocol section 9). A difference needs the 95% two-way interval clear of zero on its side, and no meaningful
+    difference needs the 90% two-way interval inside the smallest gap, as the two one-sided tests ask of the
+    bootstrap. Can't tell asks nothing of it."""
+    if c["reject"]:
+        low, high = stats.two_way_interval(gaps, writers, situations)["interval"]
+        return high < 0 if c["estimate"] < 0 else low > 0
+    if c["equivalent"]:
+        low, high = stats.two_way_interval(gaps, writers, situations, .90)["interval"]
+        return -smallest < low and high < smallest
+    return True
+
+
+def model_names(scores):
+    """The models among a test's score names, leaving out yardsticks and each model's softened or reduced view."""
+    return [n for n in scores if not n.startswith("ref:") and not n.endswith(("~softened", "~qa"))]
+
+
+def comparison_pairs(task, scores, anchor):
+    """Each Holm family's (model, comparator) pairs on one test (protocol section 9). Indirect answers and sarcasm
+    compare each model with two yardsticks and the anchor, emotion compares raw forecasts with the even split and
+    softened ones with the same-subtype mix, and RQ2 compares each model's full view with its question-and-reply
+    view on the pairs test, either direction counting."""
     pairs = []
-    for model in models:
+    for model in model_names(scores):
         for comparator in COMPARATORS.get(task, ()):
             name = anchor if comparator == "anchor" else comparator
             if name and name in scores and name != model:
                 pairs.append((model, name))
-    pairs += [(model, SOFTENED_COMPARATOR) for model in softened if SOFTENED_COMPARATOR in scores]
-    compared = {f"{a} vs {b}": stats.compare(boot, a, b) for a, b in pairs}
-    family = stats.holm(TESTS[task], {k: c["p"] for k, c in compared.items()}) if compared else None
-    sameness = {}
-    if smallest and compared:
-        tost = {k: stats.equivalence(stats.difference(boot, c["a"], c["b"])[1], smallest)["p"]
-                for k, c in compared.items()}
-        sameness = stats.holm(TESTS[task] + ", equivalence", tost)["tests"]
-    for key, c in compared.items():
-        adjusted = family["tests"][key]["adjusted"]
-        c.update(adjusted=adjusted, verdict=verdict(c["estimate"], adjusted,
-                                                    sameness.get(key, {}).get("reject", False), smallest))
+    pairs += [(n, SOFTENED_COMPARATOR) for n in scores if n.endswith("~softened") and SOFTENED_COMPARATOR in scores]
+    families = {TESTS[task]: pairs}
+    if task == "pairs":
+        families["RQ2"] = [(m, f"{m}~qa") for m in model_names(scores) if f"{m}~qa" in scores]
+    return {family: members for family, members in families.items() if members}
+
+
+def compared_families(task, rows, scores, anchor, smallest, draws):
+    """One score set's comparisons, each with its Holm flag and, given a smallest gap, its equivalence flag, from
+    one resample of whole units within strata. The strict row runs through here too, on the same units and seed,
+    so its draws pair with the main score's. Returns the resample and {family: {comparison: result}}."""
+    boot = stats.resample(rows, scores, draws)
+    families = {}
+    for family, pairs in comparison_pairs(task, scores, anchor).items():
+        compared = {f"{a} vs {b}": stats.compare(boot, a, b) for a, b in pairs}
+        tested = stats.holm(family, {k: c["p"] for k, c in compared.items()})["tests"]
+        same = {}
+        if smallest:
+            same = stats.holm(f"{family}, equivalence", {
+                k: stats.equivalence(stats.difference(boot, c["a"], c["b"])[1], smallest)["p"]
+                for k, c in compared.items()})["tests"]
+        for k, c in compared.items():
+            c.update(family=family, adjusted=tested[k]["adjusted"], reject=tested[k]["reject"],
+                     equivalent=same.get(k, {}).get("reject", False))
+        families[family] = compared
+    return boot, families
+
+
+def loss_test(task, test, anchor=None, smallest=None, draws=stats.DRAWS):
+    """Every model's loss, its Holm families against the test's comparators, and rank sets, on one shared
+    resample of whole units within strata (protocol section 9). A verdict stands only when the strict row agrees
+    (section 11) and, on sarcasm, when the two-way interval agrees too. Otherwise it reads can't tell, and
+    `failed` names the check it missed."""
+    rows = [Row(r["key"], r["unit"], r["group"]) for r in test["rows"]]
+    scores, strict = test["scores"], test.get("strict")
+    if not isinstance(strict, dict) or set(strict) != set(scores):
+        raise ValueError(f"{task} needs strict scores for every name it scores")
+    if task == "csc" and any("situation" not in r for r in test["rows"]):
+        raise ValueError("Every sarcasm row needs its situation for the two-way interval")
+    boot, families = compared_families(task, rows, scores, anchor, smallest, draws)
+    _, strict_families = compared_families(task, rows, strict, anchor, smallest, draws)
+    writers = {r["key"]: r["unit"] for r in test["rows"]}
+    situations = {r["key"]: r.get("situation") for r in test["rows"]}
+    compared = {}
+    for family, members in families.items():
+        for key, c in members.items():
+            failed = [] if holds(c, strict_families[family][key]) else ["strict row"]
+            if task == "csc":
+                gaps = {k: scores[c["a"]][k] - scores[c["b"]][k] for k in writers}
+                c["two_way"] = stats.two_way_interval(gaps, writers, situations)["interval"]
+                if not two_way_holds(c, gaps, writers, situations, smallest):
+                    failed.append("two-way interval")
+            word = verdict(c["estimate"], c["reject"], c["equivalent"], smallest)
+            c.update(failed=failed, verdict="can't tell" if failed else word)
+            compared[key] = c
+    models = model_names(scores)
     ranks = None
     if task != "cei" and len(models) > 1:
         ranks = stats.rank_sets(dict(estimate={m: boot["estimate"][m] for m in models},
@@ -738,22 +1130,23 @@ def loss_test(task, test, anchor=None, smallest=None, draws=stats.DRAWS):
     return dict(task=task, estimate=boot["estimate"], compared=compared, ranks=ranks, models=models)
 
 
-def flip_scores(test):
+def flip_scores(pairs, values):
     """Per-pair scores whose mean over all pairs is F minus S, followed flips scaled up by all pairs over flips
     and broken stable pairs scaled down by all pairs over stable pairs. Resampling pairs within the flip and
-    stable strata then gives each model's d on every draw."""
-    pairs = [Row(p["key"], p["key"], p["group"]) for p in test["pairs"]]
-    counts = {g: sum(p.group == g for p in pairs) for g in ("flip", "stable")}
-    if not all(counts.values()) or len(pairs) != sum(counts.values()):
+    stable strata then gives each model's d on every draw. pairs and values are the per-row file's, or its strict
+    values."""
+    rows = [Row(p["key"], p["key"], p["group"]) for p in pairs]
+    counts = {g: sum(p.group == g for p in rows) for g in ("flip", "stable")}
+    if not all(counts.values()) or len(rows) != sum(counts.values()):
         raise ValueError("Expected flip and stable pairs only, at least one of each")
-    total = len(pairs)
+    total = len(rows)
     scores = {}
-    for name, values in test["values"].items():
-        if set(values) != {p.key for p in pairs} or any(v not in (0, 1) for v in values.values()):
+    for name, by_pair in values.items():
+        if set(by_pair) != {p.key for p in rows} or any(v not in (0, 1) for v in by_pair.values()):
             raise ValueError(f"{name} needs a 0 or 1 for every pair")
-        scores[name] = {p.key: values[p.key] * total / counts["flip"] if p.group == "flip"
-                        else -values[p.key] * total / counts["stable"] for p in pairs}
-    return pairs, scores, counts
+        scores[name] = {p.key: by_pair[p.key] * total / counts["flip"] if p.group == "flip"
+                        else -by_pair[p.key] * total / counts["stable"] for p in rows}
+    return rows, scores, counts
 
 
 def mean_draws(boot, names):
@@ -772,47 +1165,95 @@ def pick_story(lead_passes, upper, passes, margin):
     return "D"
 
 
-def flip_test(test, groups=None, margin=.10, draws=stats.DRAWS):
-    """Flip discrimination d per model, the lead number L, the per-model Holm family and gate G18's story
-    (protocol sections 7 and 15). L is the equal-weight mean of every model's d minus the counter's."""
-    pairs, scores, counts = flip_scores(test)
-    if COUNTER not in scores:
-        raise ValueError(f"The flip test needs {COUNTER}")
+def tested(name, gaps):
+    """Each gap's estimate, interval and Holm flag in one family. gaps maps a test to its estimate and draws."""
+    family = stats.holm(name, {k: stats.p_value(draws) for k, (_, draws) in gaps.items()})["tests"]
+    return {k: dict(estimate=estimate, interval=stats.interval(draws), adjusted=family[k]["adjusted"],
+                    reject=family[k]["reject"]) for k, (estimate, draws) in gaps.items()}
+
+
+def flip_family(pairs, scores, groups, margin, draws):
+    """d per model, L with its interval, the per-model Holm family, rank sets on d and gate G18's legs from one
+    score set. Rank sets read the highest d as rank 1. The five legs are one Holm family, and S2's two one-sided
+    tests against the flip margin form an equivalence family of their own, as every test's do (see verdict)."""
     boot = stats.resample(pairs, scores, draws)
     models = [n for n in scores if not n.startswith("ref:")]
-    counter = boot["draws"][COUNTER]
-    lead_draws = [m - c for m, c in zip(mean_draws(boot, models), counter)]
-    lead = fmean(boot["estimate"][m] for m in models) - boot["estimate"][COUNTER]
-    lead_interval = stats.interval(lead_draws)
+    estimate, counter = boot["estimate"], boot["draws"][COUNTER]
     per_model = {}
     for m in models:
-        per_model[f"{m} vs no change"] = stats.p_value(boot["draws"][m])
-        per_model[f"{m} vs counter"] = stats.p_value([x - c for x, c in zip(boot["draws"][m], counter)])
-    result = dict(counts=counts, d={m: boot["estimate"][m] for m in models},
-                  d_interval={m: stats.interval(boot["draws"][m]) for m in models}, counter=boot["estimate"][COUNTER],
-                  lead=lead, lead_interval=lead_interval, lead_passes=lead_interval[0] > 0,
-                  family=stats.holm("RQ1, per model", per_model), story=None, legs=None)
-    if groups and all(groups.get(g) for g in ("frontier", "older", "anchors", "opus45")):
-        frontier, older, anchors = (mean_draws(boot, groups[g]) for g in ("frontier", "older", "anchors"))
-        estimate = {g: fmean(boot["estimate"][m] for m in groups[g]) for g in ("frontier", "older", "anchors")}
-        opus = boot["draws"][groups["opus45"]]
-        legs = {"S1": (frontier, counter, estimate["frontier"] - boot["estimate"][COUNTER]),
-                "S2": (frontier, opus, estimate["frontier"] - boot["estimate"][groups["opus45"]]),
-                "S3": (frontier, older, estimate["frontier"] - estimate["older"]),
-                "S4": (older, counter, estimate["older"] - boot["estimate"][COUNTER]),
-                "S5": (anchors, counter, estimate["anchors"] - boot["estimate"][COUNTER])}
-        gaps = {s: [a - b for a, b in zip(x, y)] for s, (x, y, _) in legs.items()}
-        stories = stats.holm("RQ1, the stories", {s: stats.p_value(v) for s, v in gaps.items()})
-        passes = {s: stories["tests"][s]["reject"] and legs[s][2] > 0 for s in legs}
-        result["legs"] = {s: dict(estimate=legs[s][2], interval=stats.interval(gaps[s]),
-                                  adjusted=stories["tests"][s]["adjusted"], passes=passes[s]) for s in legs}
-        result["story"] = pick_story(result["lead_passes"], lead_interval[1], passes, margin)
+        per_model[f"{m} vs no change"] = (estimate[m], boot["draws"][m])
+        per_model[f"{m} vs counter"] = (estimate[m] - estimate[COUNTER],
+                                        [x - c for x, c in zip(boot["draws"][m], counter)])
+    result = dict(d={m: estimate[m] for m in models}, d_interval={m: stats.interval(boot["draws"][m]) for m in models},
+                  counter=estimate[COUNTER], lead=fmean(estimate[m] for m in models) - estimate[COUNTER],
+                  lead_interval=stats.interval([m - c for m, c in zip(mean_draws(boot, models), counter)]),
+                  family=tested("RQ1, per model", per_model), ranks=None, legs=None)
+    if len(models) > 1:
+        result["ranks"] = stats.rank_sets(dict(estimate={m: -estimate[m] for m in models},
+                                               draws={m: [-x for x in boot["draws"][m]] for m in models}))["ranks"]
+    if groups:
+        sides = {"counter": (estimate[COUNTER], counter),
+                 "opus45": (estimate[groups["opus45"]], boot["draws"][groups["opus45"]])}
+        for group in ("frontier", "older", "anchors"):
+            sides[group] = (fmean(estimate[m] for m in groups[group]), mean_draws(boot, groups[group]))
+        gaps = {leg: (sides[a][0] - sides[b][0], [x - y for x, y in zip(sides[a][1], sides[b][1])])
+                for leg, (a, b) in LEGS.items()}
+        result["legs"] = tested("RQ1, the stories", gaps)
+        same = stats.holm("RQ1, the stories, equivalence", {"S2": stats.equivalence(gaps["S2"][1], margin)["p"]})
+        result["legs"]["S2"]["equivalent"] = same["tests"]["S2"]["reject"]
     return result
 
 
+def flip_test(test, groups=None, margin=.10, draws=stats.DRAWS):
+    """Flip discrimination d per model, the lead number L, the per-model Holm family, rank sets on d and gate
+    G18's story (protocol sections 7, 9 and 15). L is the equal-weight mean of every model's d minus the counter's.
+
+    The strict row, with every slip counted as unusable, runs the same way, and a claim stands only when the two
+    agree (section 11). L passes when both intervals clear zero, and a per-model test or a leg passes only when the
+    strict row passes it too in the same direction. Story B is picked when S1 passes and S2 doesn't, and S2's
+    `equivalent` flag says whether the paper may call the frontier models no better than Claude Opus 4.5, or only
+    that the two could not be told apart (section 10's verdict words).
+    """
+    if "strict" not in test:
+        raise ValueError("The flip test needs strict values for every name it scores")
+    pairs, scores, counts = flip_scores(test["pairs"], test["values"])
+    _, strict_scores, _ = flip_scores(test["pairs"], test["strict"])
+    if set(strict_scores) != set(scores):
+        raise ValueError("The flip test needs strict values for every name it scores")
+    if COUNTER not in scores:
+        raise ValueError(f"The flip test needs {COUNTER}")
+    if not (groups and all(groups.get(g) for g in ("frontier", "older", "anchors", "opus45"))):
+        groups = None
+    main = flip_family(pairs, scores, groups, margin, draws)
+    strict = flip_family(pairs, strict_scores, groups, margin, draws)
+    for key, t in main["family"].items():
+        t["failed"] = [] if holds(t, strict["family"][key]) else ["strict row"]
+    lead_passes = main["lead_interval"][0] > 0 and strict["lead_interval"][0] > 0
+    result = dict(counts=counts, lead_passes=lead_passes, story=None,
+                  **{k: main[k] for k in ("d", "d_interval", "counter", "lead", "lead_interval", "family", "ranks",
+                                          "legs")})
+    if main["legs"]:
+        for leg, t in main["legs"].items():
+            t["failed"] = [] if holds(t, strict["legs"][leg]) else ["strict row"]
+            t["passes"] = t["reject"] and t["estimate"] > 0 and not t["failed"]
+        s2 = main["legs"]["S2"]
+        s2["equivalent"] = s2["equivalent"] and strict["legs"]["S2"]["equivalent"]
+        upper = max(main["lead_interval"][1], strict["lead_interval"][1])
+        result["story"] = pick_story(lead_passes, upper, {leg: t["passes"] for leg, t in main["legs"].items()}, margin)
+    return result
+
+
+def flip_verdict(t):
+    """A per-model flip test's reading, higher d being better, can't tell when Holm or the strict row says so."""
+    if not t["reject"] or t["failed"]:
+        return "can't tell"
+    return "higher" if t["estimate"] > 0 else "lower"
+
+
 def key_name(name):
-    """A per-row name as it appears in a number key, with the yardstick prefix written ref. rather than ref:."""
-    return name.replace("ref:", "ref.", 1)
+    """A per-row name as it appears in a number key, with the yardstick prefix written ref. rather than ref: and a
+    view suffix such as ~qa written .qa, so every key can sit in a paper placeholder."""
+    return name.replace("ref:", "ref.", 1).replace("~", ".")
 
 
 def v3_numbers(numbers, doc, source, draws=stats.DRAWS):
@@ -831,26 +1272,36 @@ def v3_numbers(numbers, doc, source, draws=stats.DRAWS):
                                                                      f"tests.{task}.scores.{model} mean"))
         for c in result["compared"].values():
             base = f"v3.{task}.{key_name(c['a'])}.vs.{key_name(c['b'])}"
+            note = f"Downgraded to can't tell by the {' and '.join(c['failed'])}" if c["failed"] else ""
             put(numbers, base, number(c["estimate"], source, "paired bootstrap", show(c["estimate"], signed=True)))
             put(numbers, f"{base}.interval", interval_number(c["interval"], source, "paired bootstrap"))
-            put(numbers, f"{base}.verdict", number(c["verdict"], source, "Holm family", c["verdict"]))
+            put(numbers, f"{base}.verdict", number(c["verdict"], source, f"Holm family {c['family']}", c["verdict"],
+                                                   note=note))
+            if "two_way" in c:
+                put(numbers, f"{base}.two_way", interval_number(c["two_way"], source,
+                                                                "two-way interval, writers crossed with situations"))
         for model, (low, high) in (result["ranks"] or {}).items():
             put(numbers, f"v3.{task}.{key_name(model)}.rank_set", number([low, high], source, "stats.rank_sets",
-                                                              f"{low} to {high}" if low != high else str(low)))
+                                                                         rank_text(low, high)))
         put(numbers, f"v3.{task}.eligible", number(len(result["models"]), source, "models scored"), True)
         if task != "cei":
             primary = "ref:" + PRIMARY[task]
             beats = sum(c["b"] == primary and c["verdict"].startswith("beats") for c in result["compared"].values())
-            put(numbers, f"v3.{task}.beats_primary", number(beats, source, "Holm verdicts"), True)
+            put(numbers, f"v3.{task}.beats_primary", number(beats, source, "Holm verdicts that passed every check"),
+                True)
     if "flips" in doc["tests"]:
         flips = flip_test(doc["tests"]["flips"], doc.get("groups"), QUOTED_VALUES["protocol.flip_margin"],
                           draws)
         results["flips"] = flips
         for model, value in flips["d"].items():
-            put(numbers, f"v3.flips.{key_name(model)}.d", number(value, source, "flip discrimination",
-                                                                show(value, signed=True)))
-            put(numbers, f"v3.flips.{key_name(model)}.d_interval", interval_number(flips["d_interval"][model], source,
-                                                                        "flip discrimination"))
+            base = f"v3.flips.{key_name(model)}"
+            put(numbers, f"{base}.d", number(value, source, "flip discrimination", show(value, signed=True)))
+            put(numbers, f"{base}.d_interval", interval_number(flips["d_interval"][model], source,
+                                                               "flip discrimination"))
+            if flips["ranks"]:
+                low, high = flips["ranks"][model]
+                put(numbers, f"{base}.rank_set", number([low, high], source, "stats.rank_sets on d, highest first",
+                                                        rank_text(low, high)))
         put(numbers, "lead.L", number(flips["lead"], source, "L", show(flips["lead"], signed=True)), True)
         put(numbers, "lead.L_interval", interval_number(flips["lead_interval"], source, "L"), True)
         put(numbers, "lead.n_flips", number(flips["counts"]["flip"], source, "flip pairs"), True)
@@ -858,10 +1309,17 @@ def v3_numbers(numbers, doc, source, draws=stats.DRAWS):
         for leg, value in (flips["legs"] or {}).items():
             put(numbers, f"lead.{leg}", number(value["estimate"], source, f"G18 leg {leg}",
                                                show(value["estimate"], signed=True)), True)
+        if flips["legs"]:
+            equivalent = yes_no(flips["legs"]["S2"]["equivalent"])
+            put(numbers, "lead.S2_equivalent", number(equivalent, source, "two one-sided tests of S2 against the flip "
+                                                                          "margin", equivalent), True)
         if flips["story"]:
             put(numbers, "lead.story", number(flips["story"], source, "G18", flips["story"]), True)
     return results
 
+
+def rank_text(low, high):
+    return f"{low} to {high}" if low != high else str(low)
 
 
 # Tables ------------------------------------------------------------------------------------------------------
@@ -902,14 +1360,15 @@ def reference_rows(task, references, numbers):
     return rows
 
 
-def model_row(e, numbers, ranks=None):
+def model_row(e, numbers):
+    """One saved run's row in a results table. Rank sets stay PENDING here and appear in the version 3 table."""
     base = f"{e['task']}.{e['order']}.{e['slug']}"
     full = e["model"]["views"]["full"]
     saved = [f"{ref}, {numbers[f'{base}.vs.{ref}']['display']} {numbers[f'{base}.vs.{ref}.interval']['display']}"
              for ref, c in e["comparison"].items() if isinstance(c, dict) and f"{base}.vs.{ref}" in numbers]
     row = [e["label"], "Model", e["order"], e["planned"]["cls"] if e["planned"] else "", e["source"], full["n"],
            full["invalid"], show(full["loss"]), cell(numbers, f"{base}.minus_primary"), "; ".join(saved),
-           ranks or PENDING]
+           PENDING]
     if e["task"] == "contrast":
         row += [f"{cell(numbers, base + '.flips')} of {cell(numbers, base + '.flips_of')}",
                 f"{cell(numbers, base + '.stable')} of {cell(numbers, base + '.stable_of')}"]
@@ -924,7 +1383,7 @@ def results_table(task, order, found, planned, references, numbers, ident):
     if task == "contrast":
         columns += ["Flips both right", "Stable both right"]
     rows = reference_rows(task, references, numbers)
-    picked = [e for e in found if e["task"] == task and e["order"] == order and e["kind"] == "main"]
+    picked = without_repeats([e for e in found if e["task"] == task and e["order"] == order and e["kind"] == "main"])
     position = {m["slug"]: i for i, m in enumerate(planned)}
     picked.sort(key=lambda e: (position.get(e["slug"], len(position)), e["source"]))
     rows += [model_row(e, numbers) for e in picked]
@@ -940,14 +1399,29 @@ def results_table(task, order, found, planned, references, numbers, ident):
     rows_note = (f"{references['tests'][task]['rows']} reused rows from the pilot's item set, full view. Every "
                  "row here is exploratory, since these items were seen before the freeze (protocol section 20).")
     caption = (f"{TESTS[task]}, {order} answer orders. {rows_note} Lower loss is better. The primary yardstick is "
-               f"{PRIMARY[task]}, and the minus column is a point difference from it on the same rows. A saved comparison is the run file's own paired bootstrap. Rank sets "
-               "need per-row scores and stay PENDING until the version 3 analysis runs. PENDING rows are planned "
-               "models with no saved row in this order and carry no value.")
+               f"{PRIMARY[task]}, and the minus column is a point difference from it on the same rows. A saved "
+               "comparison is the run file's own paired bootstrap. A row rescored from answers an earlier file saved "
+               "appears once, under that file. Rank sets need per-row scores and stay PENDING until the version 3 "
+               "analysis runs, which lists them in its own table. PENDING rows are planned models with no saved row "
+               "in this order and carry no value.")
     title = f"{ident}. {TESTS[task]}, {order} answer orders"
     return table(ident, title, caption, columns, rows)
 
 
-def models_table(planned, found, numbers):
+def without_repeats(picked):
+    """Drop a row that repeats an earlier file's score for the same model, as when a later run rescores answers
+    an earlier run already saved. A genuine rerun scores differently and keeps its own row."""
+    seen, kept = set(), []
+    for e in picked:
+        key = (e["slug"], e["task"], e["order"], e["model"]["views"]["full"]["loss"], e["model"]["views"]["full"]["n"])
+        if key not in seen:
+            seen.add(key)
+            kept.append(e)
+    return kept
+
+
+def models_table(planned, found):
+    """Table T2, the planned lineup with what each model has saved so far."""
     rows = []
     for model in planned:
         mine = [e for e in found if e["slug"] == model["slug"] and e["kind"] == "main"]
@@ -999,7 +1473,29 @@ def exposure_table(numbers):
                  rows)
 
 
+def order_status(numbers, key):
+    """The order bridge's word for one model and test, or the ticket that gives one."""
+    flag = cell(numbers, f"{key}.material")
+    return {"yes": "material", "no": "not material"}.get(flag, "T-021")
+
+
+def position_rows(model, numbers):
+    """A model's largest lean toward one listed slot, the only kind the committed rule counts, and its largest lean
+    away from one when that is the larger, which counts only under the either-direction reading."""
+    base = f"position.{model['slug']}"
+    rows = [[f"Position lean toward slot {cell(numbers, base + '.toward_slot')}", model["label"], "", "",
+             cell(numbers, f"{base}.toward_excess"), cell(numbers, f"{base}.toward_interval"),
+             "clear lean" if cell(numbers, f"{base}.clear_lean") == "yes" else "no clear lean"]]
+    if numbers[f"{base}.largest_excess"]["value"] < 0:
+        either = cell(numbers, f"{base}.clear_lean_either") == "yes" and cell(numbers, f"{base}.clear_lean") == "no"
+        rows.append([f"Position lean away from slot {cell(numbers, base + '.largest_slot')}", model["label"], "", "",
+                     cell(numbers, f"{base}.largest_excess"), cell(numbers, f"{base}.largest_interval"),
+                     "past the bar away from the slot, outside the committed rule" if either else "no clear lean"])
+    return rows
+
+
 def robustness_table(found, planned, numbers):
+    """Table T5, every paired check of order, wording, settings, thinking, noise and drift, PENDING where unrun."""
     rows = []
     for task in TESTS:
         fixed, shuffled = first_main(found, task, "fixed"), first_main(found, task, "shuffled")
@@ -1008,26 +1504,38 @@ def robustness_table(found, planned, numbers):
             if key in numbers:
                 a, b = fixed.get(model["slug"]), shuffled.get(model["slug"])
                 rows.append([f"Answer order, {TESTS[task].lower()}", model["label"],
-                             show(a["model"]["views"]["full"]["loss"]),
+                             show(a["model"]["views"]["full"]["loss"]) if a else "",
                              show(b["model"]["views"]["full"]["loss"]) if b else PENDING, cell(numbers, key),
-                             PENDING, "T-021"])
+                             cell(numbers, f"{key}.interval", PENDING), order_status(numbers, key)])
     rows.append(["Reversed answer list on 10 pilot items", "Pilot four, pooled", "", "",
                  cell(numbers, "audit.reverse.pooled"),
                  f"[{cell(numbers, 'audit.reverse.low')}, {cell(numbers, 'audit.reverse.high')}]", "M05"])
-    for key, label, models in (("listener", "Listener wording on emotion", ("gpt-4.1-mini", "claude-haiku-4.5")),
+    labels = {m["slug"]: m["label"] for m in planned}
+    listener = tuple(m["slug"] for m in planned if f"listener.{m['slug']}" in numbers)
+    for key, label, models in (("listener", "Listener wording on emotion", listener),
                                ("settings_bridge", "Settings bridge", ("claude-opus-4.5", "gpt-5.4")),
                                ("thinking", "Thinking effort on flipped meaning",
                                 ("gpt-6-luna", "claude-haiku-5.5", "gemini-4-hydrogen")),
                                ("drift", "Drift across the main run", ("claude-haiku-4.5", "gpt-4.1-mini"))):
         for name in models:
             entry = numbers[f"{key}.{name}"]
-            rows.append([label, name, "", "", cell(numbers, f"{key}.{name}"), PENDING, entry.get("waits_on", "")])
+            rows.append([label, labels.get(name, name), "", "", cell(numbers, f"{key}.{name}"),
+                         cell(numbers, f"{key}.{name}.interval", PENDING), entry.get("waits_on") or entry["source"]])
+    for model in planned:
+        if f"position.{model['slug']}.clear_lean" in numbers:
+            rows += position_rows(model, numbers)
     for task in TESTS:
         rows.append([f"Repeat noise, {TESTS[task].lower()}", "Five models of T-022", "", "",
                      cell(numbers, f"repeat_noise.{task}"), PENDING, "T-022"])
     caption = ("Robustness and measurement checks, each a paired change on the same items. Answer-order rows are "
-               "point differences, shuffled minus fixed, where both full runs exist, and PENDING where the shuffled "
-               "run hasn't landed. Their intervals need per-row scores. Every other row waits on the ticket named.")
+               "shuffled minus fixed loss, with the order bridge's interval, and read material when the change passes "
+               f"{cell(numbers, 'protocol.material_order')} with its interval clear of zero (gate G5). Position rows "
+               "give a model's largest excess probability toward one listed slot over the readers' share there, on "
+               "the 400 shuffled Circa items, and its largest excess away from a slot when that is larger. The rule "
+               f"committed for gate G2 counts a clear lean when a slot's excess is at least {show(LEAN_EXCESS, 2)} "
+               "toward it with the interval clear of zero. A lean away from a slot counts only under the "
+               "either-direction reading set when this table was first built, a departure. PENDING rows wait on the "
+               "ticket named.")
     return table("T5", "T5. Robustness", caption, ["Check", "Model", "Before", "After", "Change", "Interval",
                                                     "Source or ticket"], rows)
 
@@ -1065,7 +1573,8 @@ def letters_table(found, numbers):
                  ["Model", "Test", "Loss", "Even split", "Letter share", "Order shift"], rows)
 
 
-def frontier_table(found, family):
+def frontier_table(family):
+    """Table T7, the frontier check's comparisons restated in one Holm family."""
     rows = []
     for name, test in sorted((family or {}).get("tests", {}).items()):
         rows.append([name, "<.001" if test["p"] < .001 else show(test["p"]),
@@ -1079,21 +1588,35 @@ def frontier_table(found, family):
 
 
 def v3_table(results):
+    """Table T3v3, every version 3 comparison with its checks. Before the per-row file exists it holds one PENDING
+    row per test, so a rebuild without that file overwrites any earlier real table instead of leaving it on disk."""
+    columns = ["Family", "Comparison", "Estimate", "95% interval", "Two-way 95% interval", "Verdict",
+               "Checks failed", "Rank set"]
     rows = []
-    for task, result in results.items():
+    for task, result in (results or {}).items():
+        ranks = result["ranks"] or {}
         if task == "flips":
-            for model, value in result["d"].items():
-                rows.append([TESTS["contrast"], model, show(value, signed=True),
-                             show_interval(result["d_interval"][model]), "", ""])
+            for key, t in result["family"].items():
+                model = key.rsplit(" vs ", 1)[0]
+                rows.append(["RQ1, per model", key, show(t["estimate"], signed=True), show_interval(t["interval"]), "",
+                             flip_verdict(t), ", ".join(t["failed"]),
+                             rank_text(*ranks[model]) if model in ranks else ""])
             continue
         for c in result["compared"].values():
-            rank = result["ranks"].get(c["a"]) if result["ranks"] else None
-            rows.append([TESTS[task], f"{c['a']} vs {c['b']}", show(c["estimate"], signed=True),
-                         show_interval(c["interval"]), c["verdict"], f"{rank[0]} to {rank[1]}" if rank else ""])
-    caption = ("Version 3 comparisons from the per-row file, each test its own Holm family, rank sets simultaneous "
-               "by the step-down max-t method. On flipped meaning each row is a model's flip discrimination d.")
-    return table("T3v3", "T3. Version 3 comparisons", caption,
-                 ["Test", "Comparison", "Estimate", "95% interval", "Verdict", "Rank set"], rows)
+            rows.append([c["family"], f"{c['a']} vs {c['b']}", show(c["estimate"], signed=True),
+                         show_interval(c["interval"]), show_interval(c["two_way"]) if "two_way" in c else "",
+                         c["verdict"], ", ".join(c["failed"]),
+                         rank_text(*ranks[c["a"]]) if c["a"] in ranks else ""])
+    if not results:
+        rows = [[name, PENDING, PENDING, PENDING, PENDING, PENDING, PENDING, PENDING]
+                for name in (*(TESTS[t] for t in COMPARATORS), "RQ1, per model", "RQ2")]
+    caption = ("Version 3 comparisons from the per-row file, each family Holm-corrected on its own and rank sets "
+               "simultaneous by the step-down max-t method, rank 1 being the lowest loss or the highest flip "
+               "discrimination d. A verdict stands only when the strict row, which charges every arithmetic slip as "
+               "unusable, agrees on whether it passes Holm and in which direction, and on sarcasm only when the "
+               "two-way interval for writers crossed with situations agrees too. Otherwise it reads can't tell and "
+               "names the check it failed. PENDING rows wait on the per-row scores of T-033 and T-045.")
+    return table("T3v3", "T3. Version 3 comparisons", caption, columns, rows)
 
 
 def pending_table(numbers):
@@ -1210,8 +1733,10 @@ def scatter(title, points, references, xlabel, ylabel, diagonal=False, note=""):
         body.append(svg_marker(x(point["x"]), y(point["y"]), point["order"], i))
         body.append(svg_text(key_x, key_y + 14 * i, f"{i}  {point['label']} ({point['order']})", 10))
     for j, ref in enumerate(references):
+        letter = "abcdefgh"[j]
         body += [f'<path d="M{x(ref["x"]):.1f} {y(ref["y"]) - 6:.1f} l6 10 h-12 z" fill="{COLORS["reference"]}"/>',
-                 svg_text(key_x, key_y + 14 * (len(points) + 2 + j), f"triangle  {ref['label']}", 10,
+                 svg_text(x(ref["x"]) + 8, y(ref["y"]) - 6, letter, 10, fill=COLORS["reference"]),
+                 svg_text(key_x, key_y + 14 * (len(points) + 2 + j), f"{letter}  {ref['label']}, a yardstick", 10,
                           fill=COLORS["reference"])]
     body.append(svg_text(20, top + size + 56, note, 10, fill=COLORS["reference"]))
     return svg_document(key_x + 330, top + size + 70, title, "".join(body))
@@ -1257,6 +1782,7 @@ def pending_figure(ident, title, waits_on, what):
 
 
 def figures(found, references, numbers, results=None):
+    """Figures F1 to F10 from the planned list in the paper outline, a STUB placeholder where data don't exist."""
     refs = references_by_task(references)
     made = []
     example = [dict(question="Coming to dinner?", reply="I have to work late", reading="no"),
@@ -1267,7 +1793,8 @@ def figures(found, references, numbers, results=None):
     made.append(figure("F1", f1["title"], f1["caption"], False, f1, design_svg(f1)))
 
     points, rows = [], []
-    for e in [e for e in found if e["task"] == "contrast" and e["kind"] == "main" and e["model"].get("by_screen")]:
+    for e in without_repeats([e for e in found if e["task"] == "contrast" and e["kind"] == "main"
+                              and e["model"].get("by_screen")]):
         shift, stable = e["model"]["by_screen"]["shift"], e["model"]["by_screen"]["stable"]
         point = dict(label=e["label"], order=e["order"], source=e["source"],
                      x=shift["both_reversed"] / shift["reversals"],
@@ -1290,7 +1817,7 @@ def figures(found, references, numbers, results=None):
                                "share of stable pairs not both right", note="Proxy axes. See the caption.")))
 
     rows = []
-    for e in [e for e in found if e["task"] == "pairs" and e["kind"] == "main"]:
+    for e in without_repeats([e for e in found if e["task"] == "pairs" and e["kind"] == "main"]):
         model, views = e["model"], e["model"]["views"]
         series = []
         if "delta" in model:
@@ -1310,7 +1837,7 @@ def figures(found, references, numbers, results=None):
                                  "Grey points have no interval.", "loss difference, lower favours context")))
 
     rows = []
-    for e in [e for e in found if e["task"] == "cei" and e["kind"] == "main"]:
+    for e in without_repeats([e for e in found if e["task"] == "cei" and e["kind"] == "main"]):
         series = [dict(value=e["model"]["views"]["full"]["loss"], interval=None, order=e["order"], what="raw")]
         soft = numbers.get(f"cei.softened.{e['slug']}")
         if soft and not soft["stub"]:
@@ -1332,7 +1859,8 @@ def figures(found, references, numbers, results=None):
     made.append(pending_figure("F5", "F5. Score split", "T-032, T-045",
                                "Concentration cost against alignment credit needs per-row forecasts"))
     points = []
-    for e in [e for e in found if e["task"] == "cei" and e["kind"] == "main" and "confidence" in e["model"]]:
+    for e in without_repeats([e for e in found if e["task"] == "cei" and e["kind"] == "main"
+                              and "confidence" in e["model"]]):
         points.append(dict(label=e["label"], order=e["order"], x=e["model"]["confidence"]["predicted"],
                            y=e["model"]["confidence"]["observed"], source=e["source"]))
     title = "F6. Confidence on emotion"
@@ -1382,13 +1910,16 @@ def digest(path):
 
 
 def load(results=RESULTS, protocol=PROTOCOL):
-    runs = [read(p) for p in sorted((results / "runs").glob("*.json"))]
+    """Every input the build reads, refusing any run or diagnostics file marked as a STUB."""
+    runs = [refuse_stub(read(p), p) for p in sorted((results / "runs").glob("*.json"))]
+    diagnostics = [refuse_stub(read(p), p) for p in sorted((results / "diagnostics").glob("*.json"))]
     planned, lineup_source = load_lineup(protocol)
     inputs = [results / "pilot.json", results / "references.json", results / "status.json",
-              *sorted((results / "runs").glob("*.json"))] + ([protocol] if protocol.exists() else [])
+              *sorted((results / "runs").glob("*.json")), *sorted((results / "diagnostics").glob("*.json"))]
+    inputs += [protocol] if protocol.exists() else []
     return dict(pilot=read(results / "pilot.json"), references=read(results / "references.json"),
-                status=read(results / "status.json"), runs=runs, planned=planned, lineup_source=lineup_source,
-                inputs={p.name: digest(p) for p in inputs})
+                status=read(results / "status.json"), runs=runs, diagnostics=diagnostics, planned=planned,
+                lineup_source=lineup_source, inputs={p.name: digest(p) for p in inputs})
 
 
 def build(data, rows_doc=None, rows_source=None, draws=stats.DRAWS):
@@ -1396,7 +1927,8 @@ def build(data, rows_doc=None, rows_source=None, draws=stats.DRAWS):
     found = entries(data["pilot"], data["runs"], data["planned"])
     numbers = {}
     design_numbers(numbers, data["status"])
-    data_numbers(numbers, data["pilot"])
+    example_numbers(numbers)
+    data_numbers(numbers, data["pilot"], data["references"])
     reference_numbers(numbers, data["references"])
     quoted_numbers(numbers)
     entry_numbers(numbers, found, data["references"])
@@ -1404,22 +1936,23 @@ def build(data, rows_doc=None, rows_source=None, draws=stats.DRAWS):
     order_numbers(numbers, found, data["planned"])
     pilot_numbers(numbers, data["pilot"], found)
     family = frontier_numbers(numbers, found)
+    counter_family_numbers(numbers, found)
     softened_numbers(numbers, data["runs"], data["planned"])
-    spend_numbers(numbers, data["pilot"], data["runs"])
-    planning_numbers(numbers, found)
+    spend_numbers(numbers, data["pilot"], data["runs"], data.get("diagnostics", []))
+    planning_numbers(numbers, found, data["references"], draws)
+    range_numbers(numbers, found, data["references"])
     stub_numbers(numbers)
+    diagnostic_numbers(numbers, data.get("diagnostics", []), data["planned"])
     results = v3_numbers(numbers, rows_doc, rows_source, draws) if rows_doc else None
-    tables = [datasets_table(numbers), models_table(data["planned"], found, numbers)]
+    tables = [datasets_table(numbers), models_table(data["planned"], found)]
     for i, task in enumerate(TESTS):
         tables.append(results_table(task, "shuffled", found, data["planned"], data["references"], numbers,
                                     f"T3{'abcd'[i]}"))
         tables.append(results_table(task, "fixed", found, data["planned"], data["references"], numbers,
                                     f"A{i + 1}"))
     tables += [exposure_table(numbers), robustness_table(found, data["planned"], numbers),
-               pilot_table(found, numbers), letters_table(found, numbers), frontier_table(found, family)]
-    if results:
-        tables.append(v3_table(results))
-    tables.append(pending_table(numbers))
+               pilot_table(found, numbers), letters_table(found, numbers), frontier_table(family), v3_table(results),
+               pending_table(numbers)]
     return dict(numbers=numbers, tables=tables, figures=figures(found, data["references"], numbers, results),
                 entries=found, results=results)
 
@@ -1471,6 +2004,7 @@ def summary(built):
 
 
 def main():
+    """Build from the committed results, write unless asked for a dry run, and print the summary."""
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument("--rows", type=Path, help="private per-row scores from the version 3 scorer")
     cli.add_argument("--out", type=Path, default=PAPER, help="folder for tables, figures and numbers.json")

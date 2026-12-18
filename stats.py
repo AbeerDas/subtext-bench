@@ -1,7 +1,8 @@
 """Paired gaps, Holm families, rank sets, equivalence and power for scores already worked out.
 
-Every function takes per-row scores the caller computed, such as grade.primary losses, and never
-reads model answers or source rows. Lower is better throughout, as with the bench's Brier loss.
+Every function takes per-row scores or forecasts the caller computed, such as grade.primary losses,
+and never reads model answers or source rows. Lower is better throughout, as with the bench's Brier
+loss.
 Resampling follows grade.bootstrap. Whole units (a Circa pair, a CEI scenario, a sarcasm writer)
 are redrawn within the stratum their rows' groups name, and one set of redrawn units serves every
 model, so each comparison stays paired row by row.
@@ -18,9 +19,11 @@ import grade
 DRAWS = 10000
 SEED = 42
 MINIMUM_MEANINGFUL_DIFFERENCE = (
-    "Twice the run-to-run noise, or the floor chosen for resource reasons if that is larger. "
-    "The run-to-run noise is the root mean square, over models, of the change in a model's mean "
-    "score when the same rows are asked again unchanged.")
+    "Twice the measured instability, or the fixed bar if that is larger. The instability is the "
+    "mean over models of each model's per-row noise, half the squared distance between its two "
+    "answers to a row averaged over the rows, which is the loss one answer is expected to lose to "
+    "its own wobble (methods audit M24). With the second answer in reversed order it covers "
+    "run-to-run and order noise together.")
 
 
 def strata(rows):
@@ -209,19 +212,27 @@ def minimum_meaningful_difference(first, second, floor=0.):
     """The smallest gap between two models' mean scores on one test worth reporting.
 
     The definition is MINIMUM_MEANINGFUL_DIFFERENCE, from the precedent map's N9. first and
-    second map each model to {row key: score} from two askings of the same rows, such as the
-    repeat on the 224-item subset.
+    second map each model to {row key: forecast}, a forecast being the probabilities a model put
+    on each answer, from two askings of the same rows, such as the first and reversed answers on
+    the 224-item subset with the reversal undone. A row where either answer is unusable (None) is
+    left out. Per-row noise is in loss units, and since it measures how far each row's forecast
+    moves rather than how far a mean over a few rows moves, its expected size is the same on the
+    subset as on the main run. floor is the test's fixed bar.
     """
     if not first or set(first) != set(second):
         raise ValueError("Expected the same models in both askings")
-    changes = {}
-    for model, scores in first.items():
-        if not scores or set(scores) != set(second[model]):
+    noise = {}
+    for model, forecasts in first.items():
+        if set(forecasts) != set(second[model]):
             raise ValueError("Expected the same rows in both askings")
-        changes[model] = fmean(second[model].values()) - fmean(scores.values())
-    noise = math.sqrt(fmean(c * c for c in changes.values()))
-    return dict(definition=MINIMUM_MEANINGFUL_DIFFERENCE, changes=changes, noise=noise,
-                floor=floor, value=max(2 * noise, floor))
+        pairs = [(p, second[model][key]) for key, p in forecasts.items()
+                 if p is not None and second[model][key] is not None]
+        if not pairs or any(len(p) != len(q) for p, q in pairs):
+            raise ValueError(f"Expected usable forecasts of one length for {model}")
+        noise[model] = fmean(sum((x - y) ** 2 for x, y in zip(p, q)) / 2 for p, q in pairs)
+    instability = fmean(noise.values())
+    return dict(definition=MINIMUM_MEANINGFUL_DIFFERENCE, noise=noise, instability=instability,
+                floor=floor, value=max(2 * instability, floor))
 
 
 def _detection_thresholds(differences, units, alpha, family_size, sims, seed):

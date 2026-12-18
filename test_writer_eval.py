@@ -390,6 +390,14 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(done.returncode, 2)
         self.assertIn("STUB records", done.stderr)
 
+    def test_a_missing_replies_file_names_the_file_and_the_restore_step(self):
+        missing = self.folder / "writer.jsonl"
+        done = run("--data", str(missing), "--scenarios", str(self.bank))
+        self.assertEqual(done.returncode, 2)
+        self.assertIn(str(missing), done.stderr)
+        self.assertIn("writer_sync.py restore", done.stderr)
+        self.assertNotIn("two situations", done.stderr)
+
     def test_scores_an_answers_file_and_refuses_an_incomplete_one(self):
         records = [saved(n, n, labels=("yes" if n % 2 else "no", "neutral", "none")) for n in range(6)]
         data = self.write_lines("writer.jsonl", records)

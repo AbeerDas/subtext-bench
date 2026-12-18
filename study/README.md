@@ -57,15 +57,15 @@ Once the practice round has real ratings, an import from the survey tool writes 
 - The repository ignores `*.json` outside the reviewed results, so a stub file can't be committed by accident.
 - The draft page shows a DRAFT banner and labels every chat "STUB chat, invented for this draft". Its chats share no run of six words with Circa, CEI or CSC. Its two shortest replies, "yeah ok" and "if i have to", appear in them whole, as everyday phrases do.
 
-## What the planning numbers say, from assumed inputs
+## STUB planning numbers, from assumed inputs
 
-These come from `python3.12 -m study.power` with placeholder inputs. They assume 30% of readers hear reluctance after a welcome history, families differ in how far readers move by 15 points, and a model's move for one family strays from readers' by 10 points. The practice round replaces all but the last. They are planning numbers, not findings, and the tool prints each line with STUB.
+These come from `python3.12 -m study.power` with placeholder inputs. They assume 30% of readers hear reluctance after a welcome history, families differ in how far readers move by 15 points, and a model's move for one family strays from readers' by 10 points. The practice round replaces all but the last. They are planning numbers, not findings, and like the tool's own output each line below starts with STUB.
 
-- **The pilot rule is a coin flip at its own threshold.** The rule passes when the mean move over the hedged practice families is at least 20 points. If readers truly move 20 points it passes about 52% of the time, at 25 points about 79% and at 30 points about 95%. At 10 points it still passes about 7% of the time.
-- **The pilot's mean move is less certain than the plan says.** The plan puts it within about 8 points, averaging all 20 practice families at an even split. But the rule reads only the hedged families, 13 of 20 in the plan's mix, so readers' votes alone give about 9.5 points, and with families differing it is about 12.5.
-- **The main round as planned catches a 10-point shortfall but not reliably a 5-point one.** With 150 families and 15 readers per version, a model whose move falls 10 points short of readers' is caught nearly every time, and one falling 5 points short about 74% of the time. Reaching 80% for 5 points takes about 200 families at 15 readers (83%, about $2,190 on an ordinary account) or 150 families at 30 readers (89%, about $3,270). 150 at 20 readers reaches about 79%.
-- **The leaner plan loses the small gaps.** 100 families at 10 readers costs about $730 and catches a 10-point shortfall about 94% of the time, but a 5-point one only about 44%.
-- **Costs match the plan within $10.** The practice round is about $266 ordinary or $248 academic, and the main ratings about $1,635 or $1,526 with the 15% top-up.
+- **STUB planning number. The pilot rule is a coin flip at its own threshold.** The rule passes when the mean move over the hedged practice families is at least 20 points. If readers truly move 20 points it passes about 52% of the time, at 25 points about 79% and at 30 points about 95%. At 10 points it still passes about 7% of the time.
+- **STUB planning number. The pilot's mean move is less certain than the plan says.** The plan puts it within about 8 points, averaging all 20 practice families at an even split. But the rule reads only the hedged families, 13 of 20 in the plan's mix, so readers' votes alone give about 9.5 points, and with families differing it is about 12.5.
+- **STUB planning number. The main round as planned catches a 10-point shortfall but not reliably a 5-point one.** With 150 families and 15 readers per version, a model whose move falls 10 points short of readers' is caught nearly every time, and one falling 5 points short about 74% of the time. Reaching 80% for 5 points takes about 200 families at 15 readers (83%, about $2,190 on an ordinary account) or 150 families at 30 readers (89%, about $3,270). 150 at 20 readers reaches about 79%.
+- **STUB planning number. The leaner plan loses the small gaps.** 100 families at 10 readers costs about $730 and catches a 10-point shortfall about 94% of the time, but a 5-point one only about 44%.
+- **STUB planning number. Costs match the plan within $10.** The practice round is about $266 ordinary or $248 academic, and the main ratings about $1,635 or $1,526 with the 15% top-up.
 
 ## The tickets
 

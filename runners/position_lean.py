@@ -67,17 +67,22 @@ def main(out):
                 mean = fmean(e[k] for e in excess.values() if e is not None)
                 delta = {r.key: excess[r.key][k] if excess[r.key] is not None else mean for r in all_rows}
                 slots.append(dict(slot=k + 1, excess=mean, interval=grade.bootstrap(all_rows, delta)))
-            lean = [s["slot"] for s in slots if abs(s["excess"]) >= LEAN and (s["interval"][0] > 0 or s["interval"][1] < 0)]
+            # The rule as committed counts extra probability on a slot. Too little on a slot was added when the table was built.
+            written = [s["slot"] for s in slots if s["excess"] >= LEAN and s["interval"][0] > 0]
+            either = [s["slot"] for s in slots if abs(s["excess"]) >= LEAN and (s["interval"][0] > 0 or s["interval"][1] < 0)]
             result[name] = dict(label=LABELS[name][0], records=checked, source=sorted(sources), unusable=sum(e is None for e in excess.values()),
-                                rows=len(all_rows), slots=slots, lean_slots=lean, clear_lean=bool(lean))
+                                rows=len(all_rows), slots=slots, lean_slots=written, clear_lean=bool(written),
+                                lean_slots_either_direction=either)
     write_diag(out, "2026-12-18-position-lean", dict(
         title="Probability by listed slot, against the readers",
         summary=("For each model, the probability it put in each listed slot minus the share of readers who chose the "
                  "answer shown there, averaged over the 400 shuffled Circa items. A positive number means the model "
                  "favours that slot whatever answer sits in it."),
-        rule=("Gate G2 in TICKETS.md, fixed in docs/followup-protocol.md before this table was built. A clear lean is "
-              "an average excess of .05 or more in any slot with its interval excluding zero. Any saved prompt that "
-              "doesn't match its stored order is a bug."),
+        rule=("Gate G2 in TICKETS.md, fixed in docs/followup-protocol.md at cb7bd7f before this table was built. A clear "
+              "lean is an average excess of .05 or more in any slot with its interval excluding zero, so only extra "
+              "probability counts. Any saved prompt that doesn't match its stored order is a bug. The field "
+              "lean_slots_either_direction also counts too little probability on a slot, a reading chosen only when "
+              "the table was built and reported as a departure from the rule."),
         mismatched_records=len(mismatches), models=result, returned=0, usd=0.0))
     print("mismatched records", len(mismatches), mismatches[:5])
 

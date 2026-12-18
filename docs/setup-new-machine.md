@@ -2,23 +2,50 @@
 
 > **For the owner, moving to a new Mac with Claude Code.** It covers what to check before the old Mac goes, then the order to rebuild everything on the new one. Each command was read against its script on 18 December 2026, and the ones that need no keys, large downloads or private replies were run. Commands run from the checkout's root unless a step says otherwise.
 
-Almost everything comes back from this repository or from a pinned public address. Two things don't. The provider keys live only in a file on the old Mac, and Claude Code's own notes live in its home folder.
+Almost everything comes back from this repository or from a pinned public address. Three things don't. The provider keys live only in a file on the old Mac, and Claude Code's own notes live in its home folder. Anything a Claude Code session left in its temporary folder is gone once the Mac restarts, and the second audit's results sit there until step 2 of the next list saves them.
 
 ## Before the old Mac goes
 
-1. **Save any run that finished after the last save.** The shuffled reruns of 18 December write to `../../work/round5`. Once they finish, copy that folder into `private-data/runs` and commit it, as rounds 2 to 4 were.
+1. **Save any run that finished after the last save.** Most of the round of 18 December is already committed in `private-data/runs/round5`. Runs and checks still going keep writing to `../../work/round5`, so copy the folder again once they finish. The copy replaces saved files with their newer versions, such as a spending ledger, and adds new ones. The second line lists what changed.
 
    ```sh
    cp -R ../../work/round5 private-data/runs/
+   git status --short private-data/runs/round5
    ```
 
-2. **Save the writer replies.** This copies the game's private file into `private-data/writer/writer.jsonl` for the next commit.
+2. **Save the second audit.** Its findings, its verdict write-up and the scripts that checked them sit only in a Claude Code session's temporary folder, which macOS empties when it restarts, so do this before any restart. The `echo` line should print one folder whose name ends in `scratchpad`. If it prints `.` or more than one line, stop and ask Claude Code where `audit2_result.json` is.
+
+   ```sh
+   audit2=$(dirname "$(find /private/tmp/claude-$(id -u) -maxdepth 4 -name audit2_result.json)")
+   echo "$audit2"
+   mkdir -p private-data/audit2
+   cp "$audit2/audit2_result.json" private-data/audit2/
+   rsync -a --exclude /repo --exclude /merge_repo --exclude /n07/clean --exclude /n07/refbuild --exclude /n07/worktree --exclude /n10 --exclude /n21 --exclude /n27_web --exclude /trace --exclude /tmp "$audit2/audit2/" private-data/audit2/
+   ```
+
+   The copy leaves out five copies of this checkout, which git already holds, and the web pages and papers the audit downloaded. One of those is a copy of the Circa paper that quotes dataset rows. A scan on 18 December 2026 compared what the copy keeps, about 130 files and 1.7 MB, with every Circa, CEI and CSC text field of 30 characters or more. It found no dataset text apart from one stock phrase that two committed test files already hold. If the folder changed after that, have Claude Code scan it again before committing.
+
+3. **Save the writer replies.** This copies the game's private file into `private-data/writer/writer.jsonl` for the next commit.
 
    ```sh
    python3.12 writer_sync.py save
    ```
 
-3. **Commit and push, then check nothing is left.** Follow the working rhythm in [AGENTS.md](../AGENTS.md). Then `git status --short` and the `git log` line below both print nothing when every change is committed and pushed.
+4. **Commit, read the list, then push.** The working rhythm in [AGENTS.md](../AGENTS.md) says never to stage raw records. `private-data` is the one exception, by the owner's decision of 18 December 2026, so tell a new Claude Code session that if it refuses. Add any other finished work by name the same way.
+
+   ```sh
+   git add private-data/runs/round5 private-data/audit2 private-data/writer/writer.jsonl
+   git commit -m "Save the last runs, the second audit and writer replies"
+   git show --stat
+   ```
+
+   If step 2 found nothing, leave `private-data/audit2` out of the `git add` line, since git refuses the whole line over a missing folder. The list `git show --stat` prints should name only files you meant to save. Then push.
+
+   ```sh
+   git push
+   ```
+
+5. **Check nothing is left.** `git status --short` and the `git log` line both print nothing when every change is committed and pushed.
 
    ```sh
    git status --short
@@ -26,9 +53,9 @@ Almost everything comes back from this repository or from a pinned public addres
    git log --oneline origin/study/circa-context..HEAD
    ```
 
-4. **Make sure you can get every key again.** The keys file isn't in git. Have each key in a password manager, or plan to make a new one in that provider's console. The providers are OpenAI, Anthropic, Ollama, Sail Research, Google AI Studio and xAI, whichever of them you use.
-5. **Copy Claude Code's notes if you want them.** Your global notes in `~/.claude/CLAUDE.md` and personal skills in `~/.claude/skills` sit outside this repository.
-6. **Erase the old Mac.** Use System Settings, General, Transfer or Reset, Erase All Content and Settings. The keys file and the private workspace are ordinary files, so erasing is what removes them.
+6. **Make sure you can get every key again.** The keys file isn't in git. Have each key in a password manager, or plan to make a new one in that provider's console. The providers are OpenAI, Anthropic, Ollama, Sail Research, Google AI Studio and xAI, whichever of them you use.
+7. **Copy Claude Code's notes if you want them.** Your global notes in `~/.claude/CLAUDE.md` and personal skills in `~/.claude/skills` sit outside this repository.
+8. **Erase the old Mac.** Use System Settings, General, Transfer or Reset, Erase All Content and Settings. The keys file and the private workspace are ordinary files, so erasing is what removes them.
 
 The rest of the old workspace stays behind on purpose. The Python environments, model weights, dataset copies and download caches are rebuilt below. The reproduction tables come back from the commands in [the reproduction notes](reproduction.md), the letter-score logs are already in `private-data/runs/local-letters`, and the scratch copies of the repository are older versions of this checkout.
 
@@ -50,11 +77,12 @@ Keep the base folder out of Desktop and Documents if iCloud syncs them, since th
 ```sh
 xcode-select --install
 curl -LsSf https://astral.sh/uv/install.sh | sh
+source $HOME/.local/bin/env
 uv python install 3.12
 python3.12 --version
 ```
 
-The first line installs git. The next two install uv and, through it, Python 3.12 as `python3.12` in `~/.local/bin`. If `python3.12` isn't found, open a new Terminal window or run `uv python update-shell`.
+The first line installs git. The second installs uv, and the `source` line lets this Terminal window find it without opening a new one. uv then installs Python 3.12 as `python3.12` in `~/.local/bin`. If `python3.12` still isn't found, run `uv python update-shell` and open a new Terminal window.
 
 **Always type `python3.12`.** The Mac's own `python3` is version 3.9, and the test suite fails under it. Where a note in this repository says `python3`, type `python3.12` instead.
 
@@ -139,7 +167,7 @@ python3.12 runners/add_key.py xai
 
 `keys.py` asks for four keys in turn, OpenAI, Anthropic, Ollama and Other. Other is Sail Research, which served DeepSeek in the pilot. Press Return to skip one or to keep a key already saved. `add_key.py` saves one Google AI Studio or xAI key and leaves the others alone.
 
-To check the keys work, `python3.12 runners/access.py` lists the models each key can reach. It contacts each provider but asks only for its model list, which costs nothing. It stops with an error at the first provider with no saved key, in the order OpenAI, Anthropic, Sail Research, Ollama and Google, and it doesn't check xAI.
+To check the keys work, `python3.12 runners/access.py` lists up to 40 models each key can reach. For OpenAI it shows only the GPT-4.1 and GPT-5 mini and nano models, so GPT-4o or a newer GPT missing from its list is expected and doesn't mean the key lacks access. It contacts each provider but asks only for its model list, which costs nothing. It stops with an error at the first provider with no saved key, in the order OpenAI, Anthropic, Sail Research, Ollama and Google, and it doesn't check xAI.
 
 A working key is not a reason to run anything. A paid round starts only with a budget, a ledger with a dollar ceiling and a stop file, as the working rhythm in [AGENTS.md](../AGENTS.md) sets out.
 
@@ -195,12 +223,12 @@ rm ../../work/probe-check.jsonl
 This is needed only before re-scoring a saved run or resuming a paid one. Each runner and scorer reads and writes in a folder beside itself in the workspace, such as `../../work/round4`. A runner resumes from the answers and the spending ledger in that folder. Started without them, it would pay again for every answer already saved and count its dollar ceiling from zero.
 
 ```sh
-cp -Rn private-data/runs/hosted private-data/runs/normalized private-data/runs/round2 private-data/runs/round3 private-data/runs/round4 ../../work/
-cp -Rn private-data/validity private-data/audit ../../work/
+cp -Rn private-data/runs/hosted private-data/runs/normalized private-data/runs/round2 private-data/runs/round3 private-data/runs/round4 private-data/runs/round5 ../../work/
+cp -Rn private-data/validity private-data/audit private-data/audit2 ../../work/
 cp -n runners/*.py ../../work/
 ```
 
-Add `private-data/runs/round5` to the first line once it is saved. The `-n` never overwrites a file already in the workspace. Run each copied script from the workspace with the checkout on `PYTHONPATH`, as the usage lines at the top of each script show.
+The `-n` never overwrites a file already in the workspace. Run each copied script from the workspace with the checkout on `PYTHONPATH`, as the usage lines at the top of each script show.
 
 ## 10. The writer game
 
@@ -240,17 +268,18 @@ The owner asked on 18 December 2026 for everything that existed only on the old 
 | Folder | What it holds |
 | --- | --- |
 | `writer/writer.jsonl` | The owner's writer-game replies and self-labels |
-| `runs/hosted`, `runs/round2`, `runs/round3`, `runs/round4`, `runs/normalized` | Every raw model answer from the pilot, the newer emotion models, the older models and the frontier check. Each record holds a prompt fingerprint and the model's reply, never the prompt or a dataset row |
+| `runs/hosted`, `runs/round2`, `runs/round3`, `runs/round4`, `runs/round5`, `runs/normalized` | Every raw model answer from the pilot, the newer emotion models, the older models, the frontier check and the shuffled reruns of 18 December with their order and wording checks. Each record holds a prompt fingerprint and the model's reply, never the prompt or a dataset row |
 | `runs/local-letters` | The local MLX letter scores for Qwen3, GPT-2 and Mistral |
 | `runs/*/ledger`, `runs/hosted/reservations` | The spending ledgers |
-| `audit`, `validity` | The two audits' analysis scripts and verified results |
+| `audit`, `validity` | The earlier audits' analysis scripts and verified results |
+| `audit2` | The second audit's findings, verdict write-up and checking scripts, once step 2 of the list before the old Mac goes saves them |
 | `scripts` | Every script from the old private workspace |
 
 **Remove it before any public release.** Deleting the folder in a new commit isn't enough, because every earlier commit still holds it. A public or anonymised copy starts from a fresh history, as tickets T-068, T-069 and T-072 in [the tickets](../TICKETS.md) plan. Never switch this repository to public.
 
 ## 13. Tests on GitHub
 
-[The test workflow](../.github/workflows/tests.yml) runs `python3.12 -B -m unittest -v` on GitHub's Linux machines for every push and pull request. It uses no data and no keys. The tests run on small invented fixtures, and the Inspect checks skip because Inspect isn't installed there. The latest results show with this command.
+[The test workflow](../.github/workflows/tests.yml) runs `python3.12 check_project.py` and then `python3.12 -B -m unittest -v` on GitHub's Linux machines for every push and pull request. It uses no data and no keys. The project check fails on a broken local link or a source index left stale, so run `python3.12 check_project.py --write` after editing Markdown and commit `SOURCES.md` with it. The tests run on small invented fixtures, and the Inspect checks skip because Inspect isn't installed there. The latest results show with this command.
 
 ```sh
 gh run list --branch study/circa-context --limit 5
