@@ -10,7 +10,7 @@
   },
   {
    "headline": "The newest models follow flipped meanings almost every time.",
-   "detail": "They got both sides right on 40 to 43 of the 45 or 46 confirmed flips and held steady on 45 to 47 of the stable pairs. The four pilot models managed 13 to 19 flips.",
+   "detail": "They got both sides right on 40 to 43 of the 46 confirmed flips (Claude Opus 5.5 left one pair unanswered) and held steady on 45 to 47 of the 49 steady pairs. The four pilot models managed 13 to 19 flips, with a fixed answer order and thinking off.",
    "test": "contrast"
   },
   {
@@ -25,7 +25,7 @@
   },
   {
    "headline": "On emotions, a label mix that never reads the scenario beats every model, so this test can't rank them.",
-   "detail": "Three students labelled each scenario type, each with strong habits. Their type's usual mix scores .834. Models add a small real amount beyond the overall mix, too small to rank them.",
+   "detail": "Each scenario type was labelled by the same three trained student readers, each with strong habits. That type's usual mix scores .834. Models add a small real amount beyond the overall mix, too small to rank them.",
    "test": "cei"
   },
   {
@@ -51,7 +51,7 @@
    "step": "Methods audit and free yardsticks",
    "status": "done",
    "cost": "Free",
-   "detail": "45 reviewers found the cracks. Simple forecasts that never use a language model now sit beside every score."
+   "detail": "A two-pass review listed 47 possible problems and rechecked 36 of them against the code and data. Simple forecasts that never use a language model now sit beside every score."
   },
   {
    "step": "Older models as controls",
@@ -92,7 +92,7 @@
   {
    "step": "New reader study for the original question",
    "status": "later",
-   "cost": "About $400 to $750, your call",
+   "cost": "About $4,400 plus review, your call",
    "detail": "Real messages as seeds, several earlier histories each, rated by people for agreement, reluctance and irritation."
   },
   {
@@ -108,14 +108,14 @@
    "status": "fixed",
    "severity": "major",
    "what": "Forecasts that never read the item match or beat most models. A word counter that sees only the reply beats three of four models on indirect answers. No chart shows these.",
-   "next": "Done. references.py computes them on each chart's own rows and the dashboard draws them."
+   "next": "Done. The yardsticks are computed on each chart's own items and drawn on every chart."
   },
   {
    "name": "Emotion test can't rank models",
-   "status": "open",
+   "status": "planned",
    "severity": "critical",
    "what": "The raw emotion score mostly tracks how boldly a model bets. A label mix that never reads the scenario beats every model. Models add a small real signal, too small to rank them.",
-   "next": "Report emotions as a diagnostic beside the subtype label mix, not a ranking, and replace 'none beats the usual mix' with the like-for-like result."
+   "next": "Show emotions as a side check beside the usual mix for each scenario type, never as a ranking."
   },
   {
    "name": "Answer order",
@@ -129,56 +129,56 @@
    "status": "open",
    "severity": "major",
    "what": "Four models pile probability on anger or trust, the first and last emotions listed. DeepSeek puts 36% on trust where readers put 10%. The order check only covers the two models that do this least.",
-   "next": "Run the rotate arm on every model and report probability by listed position."
+   "next": "Show each model the emotions in shuffled orders and report how much it favours each position in the list."
   },
   {
    "name": "Speaker or listener",
    "status": "open",
    "severity": "major",
    "what": "The emotion dataset's written instructions say speaker, but its sample screen says listener.",
-   "next": "Run the frozen listener and guidance arms, about $1.5, and check whether unanimous matches rise above the 35% from always saying sadness."
+   "next": "Ask two cheap models the same scenarios with the word changed, about $1.50, and see whether they agree with readers more often."
   },
   {
    "name": "Too many models to rank",
    "status": "open",
    "severity": "major",
    "what": "Among 20 models, two must differ by about .07 on emotions and .14 on indirect answers before the gap is reliable. A sorted table would suggest an order the data can't support.",
-   "next": "Freeze a minimum meaningful difference per test, test each model against references and one anchor, and show rank ranges instead of a sorted list."
+   "next": "Before the main run, write down the smallest gap worth reporting on each test, compare every model with the yardsticks and one fixed model, and show likely rank ranges instead of a sorted list."
   },
   {
    "name": "Call settings",
    "status": "open",
    "severity": "major",
    "what": "Nothing written fixes temperature, thinking level, token cap or timeout for a new model. The pilot ran with thinking off at temperature 0, and about half the new models can't.",
-   "next": "Write per-model settings into the study file, make the runner refuse anything else, and run a settings bridge with a thinking-on arm on Opus 4.5 and GPT-5.4."
+   "next": "Write each model's settings down before the main run, make the code refuse anything else, and measure how much thinking alone changes scores on two models."
   },
   {
    "name": "Cut-off and slow replies",
    "status": "open",
    "severity": "major",
    "what": "A reply cut off by the token cap would score as the worst possible answer. The 40-second timeout already fired five times in the pilot.",
-   "next": "Treat cut-offs and timeouts as harness failures to rerun, raise the cap for always-thinking models, and save reasoning tokens for every reply."
+   "next": "Treat cut-off or timed-out replies as our failure and ask again, allow longer replies for models that always think, and record how much each one thought."
   },
   {
    "name": "Hedge labels on indirect answers",
    "status": "open",
    "severity": "major",
    "what": "Counting 'probably yes' as yes lifts flipped-meaning scores from 13 to 19 of 46 up to 17 to 24. GPT-4.1 mini gains 10 and passes half.",
-   "next": "Report a yes-or-no direction count and a relaxed-label score beside the strict ones, with intervals."
+   "next": "Also report a simple yes-or-no direction count and a score that treats 'probably yes' as yes, each with its range."
   },
   {
    "name": "Context gain is partly calibration",
    "status": "open",
    "severity": "major",
    "what": "Without the question, models put a quarter to two thirds of their forecast on 'in the middle' or 'unsure'. Corrected for that, the gain from seeing the question roughly halves for three models.",
-   "next": "Report the gain raw, against a recalibrated reply-only forecast, and against the usual mix."
+   "next": "Report the gain as it is and again after correcting the reply-only forecasts for overconfidence."
   },
   {
    "name": "Gemma declines without the question",
    "status": "open",
    "severity": "major",
    "what": "Gemma declined 65 of 100 reply-only prompts. Its large context gain comes from those. On rows where it answered, the question made it slightly worse.",
-   "next": "Add one sentence naming the hidden parts as prompt version 2.1, count declines separately, and rerun reply-only for a few cents."
+   "next": "Tell the model plainly which parts are hidden, count refusals separately, and rerun the reply-only questions for a few cents."
   },
   {
    "name": "Letter-score old models",
@@ -198,57 +198,57 @@
    "name": "GPT-4.1 mini shutdown",
    "status": "open",
    "severity": "major",
-   "what": "The pilot anchor GPT-4.1 mini shuts down on 14 January 2027, so any rerun it needs must finish before then.",
-   "next": "Run its repeat, reversed-order and drift checks in the same batch as the older models."
+   "what": "GPT-4.1 mini, GPT-4o and GPT-4o mini shut down on 14 January 2027, and Claude Opus 4.5 on 22 January, so anything needing them must finish first.",
+   "next": "Run their shuffled-order reruns, repeats and drift checks first, in one batch."
   },
   {
    "name": "Models may have seen the datasets",
    "status": "open",
    "severity": "major",
    "what": "No hosted model predates Circa. The older models can't have seen the emotion votes. A free check finds no lean toward the released emotion labels, which rules out only a large leak.",
-   "next": "Write the older-against-newer contrast down first, then try three cheap probes on two old and two new models."
+   "next": "Compare older and newer models with a rule written down first, then try three cheap memory probes on two old and two new models."
   },
   {
    "name": "Run-to-run noise",
    "status": "open",
    "severity": "minor",
    "what": "One answer per item charges each model its own wobble. At temperature 0 DeepSeek's was about .012, as big as some raw gaps. About half the new models can't use temperature 0.",
-   "next": "Draw a second answer on a fixed subset for every model and report the noise beside the score."
+   "next": "Ask every model a fixed set of questions a second time and show the wobble beside each score."
   },
   {
    "name": "Model version records",
    "status": "open",
    "severity": "minor",
    "what": "Saved records only echo the requested model name, so they can't reveal a silent model change. Google already routes retired Gemini names to newer models.",
-   "next": "Save OpenAI's fingerprint, response ids and Gemini's model version, and rerun Haiku and GPT-4.1 mini at the start and end of the lineup."
+   "next": "Save each provider's own version stamp with every answer, and rerun two fixed models at the start and end of the main run to catch silent changes."
   },
   {
    "name": "Arithmetic slips",
    "status": "open",
    "severity": "minor",
-   "what": "Twelve of 24 invalid answers were arrays adding to 85 or 105 instead of 100. Each counts as the worst score, and rescaling would flip two close results.",
-   "next": "Rescale right-length arrays, report slips and refusals as a separate compliance rate, and keep the strict score as a check."
+   "what": "Twelve of 24 unusable answers were lists whose totals were off, from 26 to 105, instead of 100. Each counts as the worst score.",
+   "next": "Rescale lists of the right length, report slips and refusals as their own rate, and keep the strict score as a check."
   },
   {
    "name": "Small reversal sample",
    "status": "open",
    "severity": "minor",
    "what": "The flipped-meaning test uses 46 flips picked in one hash order. Other orders keep only 31 to 45 of its 50 pairs, and close results can't be ranked.",
-   "next": "Label it exploratory, report the spread across orders, and optionally score all 98 candidate pairs for about $1.50."
+   "next": "Call it exploratory, show how much the count moves with a different random pick, and optionally score all 98 candidate pairs for about $1.50."
   },
   {
    "name": "Sarcasm error labels",
    "status": "open",
    "severity": "minor",
-   "what": "The dashboard says models see sarcasm that isn't there. The writer meant sarcasm in 14% of those replies and didn't in 45% of the 'missed' ones.",
-   "next": "Rename them 'more sarcasm than observers heard' and 'less than observers heard', and add a reference to both bars."
+   "what": "The two kinds of sarcasm mistake are now labelled 'more sarcasm than observers heard' and 'less than observers heard', since writers sometimes meant what observers missed.",
+   "next": "Add a yardstick to both bars."
   },
   {
    "name": "Results files in git",
    "status": "fixed",
    "severity": "critical",
    "what": "The results history and status files used to be silently left out of commits. They're no longer ignored.",
-   "next": "Check that each new run file is tracked before every commit."
+   "next": "Check every new results file is saved in git before each commit."
   },
   {
    "name": "Anonymous review copy",
@@ -360,7 +360,7 @@
  "decisions": [
   {
    "question": "Should every lineup model run under one shared setting?",
-   "text": "Recommended. Each model runs at the lowest thinking it allows with default sampling, values are written per model into study.toml, and a settings bridge measures what that costs. Two separate panels cost nothing extra but give two tables that can't be compared."
+   "text": "Recommended. Each model runs at the lowest thinking it allows with its provider's default randomness, the settings are written down per model, and a small test measures what that costs. Two separate tables cost nothing extra but can't be compared."
   },
   {
    "question": "How should the flipped-meaning test grow?",
@@ -368,7 +368,7 @@
   },
   {
    "question": "What gives way if spending nears the $95 stop?",
-   "text": "The audit's checks raise the expected total to about $88 to $91. Adding Claude Fable 5.2, about $13, would pass the stop unless the thinking-effort check or the second draw shrinks, or the $100 ceiling rises."
+   "text": "The audits' checks raise the expected total to about $88 to $91. Adding Claude Fable 5.2 to the full lineup, about $13, would pass the stop unless the thinking test or the second round of questions shrinks, or the $100 ceiling rises."
   },
   {
    "question": "Is the Gemini key on a Google project with billing on?",
@@ -387,8 +387,8 @@
    "text": "The download allows an offline check of which sarcasm replies were in a public test set. The emails ask which Circa license applies and for permission to use Sarcasm-Friends."
   },
   {
-   "question": "Should a fresh human-rated set be pursued later?",
-   "text": "It is the only way to test the reluctant-yes question, at roughly $400 to $750 in rater time, and needs an ethics review. It doesn't fix ordering, settings, uncertainty or baselines."
+   "question": "Should the reluctant-yes reader set go ahead?",
+   "text": "It is the only way to test the original question. A 20-family pilot comes first, roughly $1,000 to $1,500 with writers and readers. The full 150 families cost about $4,400 on Prolific, plus up to about $1,300 for an ethics review, over about 12 weeks. Nothing is recruited without your go-ahead."
   }
  ]
 }
