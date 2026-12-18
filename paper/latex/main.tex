@@ -1,0 +1,256 @@
+% Subtext Bench, working draft of 18 December 2026.
+% Build the figures and tables first with ../../work/plots/bin/python paper/latex/build.py from the repository root,
+% then compile with tectonic paper/latex/main.tex, or upload this folder to Overleaf.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{url}
+\usepackage[section]{placeins}
+
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parskip}{3pt}
+\newcommand{\ms}{$-$}
+
+\title{\textbf{Do Language Models Read Subtext the Way People Do?}\\[2pt]
+\large Forecasting how readers split on indirect answers, flipped meanings, emotions and sarcasm}
+\author{Abeer Das}
+\date{Working draft, 18 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\linewidth}{\small\textbf{Status of this draft.} This records the study as it stood on 18 December 2026. It is not peer reviewed. The results on public data are measured and reproducible from the saved answers in the private repository, but the confirmatory analysis under a frozen protocol has not run, the flipped-meaning result is exploratory, and the human-rated study for the motivating question has not started. A Claude model ran the analysis and drafted this text, and four of the eleven models evaluated are Claude models (Appendix~\ref{app:ai}).}}
+\end{center}
+
+\begin{abstract}
+When a friend texts ``oh i can do it i guess'', most readers hear a yes with some reluctance and no irritation. This study asks whether language models read such subtext the way people do, measured as a forecast of how a panel of human readers would split across the possible readings. Eleven hosted models, from small 2024 models to four 2026 frontier models, forecast reader splits on four public tests: indirect answers and a flipped-meaning set built from Circa, contextual emotions from CEI, and sarcasm from the Conversational Sarcasm Corpus. Each forecast is scored with the Brier score against every reader's vote and read beside yardsticks that use no language model. Four findings stand out. First, the four frontier models beat a word counter that reads only the reply on indirect answers by .107 to .161, while all seven older models score worse than it once answer orders are shuffled. Second, a fixed answer order flattered every older model, by .12 to .26 in 12 of 14 comparisons, and flattered frontier models a little. Third, switching on extended thinking moved Claude Opus 4.5 from 24 to 41 of 46 flipped pairs right, level with the frontier models, so much of the gap is the thinking setting rather than the model's age. Fourth, changing the single word ``speaker'' to ``listener'' in the emotion question improved 9 of 11 models on the same day and let all four frontier models beat the strongest emotion yardstick, which suggests the dataset's readers may have judged the listener. Every rule was committed before the results it governs, three outside reviews tested the claims, and the order, thinking and wording findings are offered as measurement results about how such benchmarks behave.
+\end{abstract}
+
+\section{Introduction}
+
+Ordinary messages carry more than their literal content. ``Oh i can do it i guess'' commits to a task while signalling that the writer would rather not, and a careful reader neither misses the reluctance nor invents anger that isn't there. Whether a language model reads such messages the way people do matters for any system that drafts, summarises or responds to personal communication.
+
+Most emotional intelligence and social reasoning benchmarks for language models ask for one keyed answer, or have another model grade a conversation (Section~\ref{sec:related}). Both choices hide something. A keyed answer treats a split among human readers as noise, and a model grader brings its own tastes. This study instead asks each model to forecast how 100 readers would split across the possible readings, and scores that forecast against every real reader's vote, following work on human label variation \citep{pavlick2019inherent,nie2020chaosnli,plank2022problem,meister2025distributional}.
+
+The contributions so far are measurements rather than a leaderboard.
+\begin{enumerate}
+\item A protocol for forecasting reader splits on four public tests, with yardsticks that use no language model, balanced answer orders that are undone before scoring, clustered intervals, and every pass rule committed before scoring (Section~\ref{sec:method}).
+\item Results for eleven hosted models under shuffled answer orders, showing that frontier models clearly beat the yardsticks on indirect answers and sarcasm, and that no model beats the emotion yardstick when asked about the speaker (Section~\ref{sec:results}).
+\item Three measurement findings that change how such results should be read. A fixed answer order inflates older models' scores. Thinking settings, not model age, carry most of the flipped-meaning gap. One word in the emotion question changes which models beat the yardstick (Sections~\ref{sec:order} to~\ref{sec:emotion}).
+\item A first step toward the motivating question, a writer game in which the author answers invented texting situations in assigned stances and labels their own intent (Section~\ref{sec:writer}).
+\end{enumerate}
+
+\section{Related work}\label{sec:related}
+
+\paragraph{Emotional intelligence and social reasoning benchmarks.} Open benchmarks in this area take three main shapes. Multiple-choice tests such as Social IQa \citep{sap2019socialiqa} and EmoBench \citep{sabour2024emobench} key one answer chosen by the authors or a majority. EQ-Bench in its first versions asks for emotion intensities scored against a reference set by its author, and its scores tracked general ability closely \citep{paech2023eqbench}. Its later versions have models hold role-played conversations that judge models grade \citep{eqbench3}, so no human answer enters at all. A survey of this landscape for the present study is in the repository's \path{docs/benchmark-landscape.md}.
+
+\paragraph{Forecasting how people split.} A fourth family scores how well a model forecasts the spread of human answers. ChaosNLI collected 100 labels per item and found models matched the spread poorly where people disagreed \citep{nie2020chaosnli}. The Learning with Disagreements shared tasks score only reader splits, and the 2025 edition already includes the Conversational Sarcasm Corpus \citep{leonardelli2025lewidi}. \citet{meister2025distributional} found that asking a model to write out the split, as this study does, matched people better than sampling from it. Work on label variation argues that disagreement carries signal \citep{plank2022problem,uma2021learning}, that calibration against a majority label misleads where people disagree \citep{baan2022stop}, and that few labels per item and annotation errors limit what a split can show \citep{gruber2024labels,weber2024varierr,lee2023dissenting}.
+
+\paragraph{Order and prompt sensitivity.} Models are swayed by the order of multiple-choice options \citep{zheng2024selectors,pezeshkpour2024order,gupta2024mmlu} and by spurious features of prompt format \citep{sclar2024spurious}. The order result here extends that finding from accuracy on keyed answers to forecasts of reader votes.
+
+\paragraph{Benchmark practice.} The design follows calls for uncertainty estimates and pre-specified analyses \citep{miller2024errorbars,card2020power,reuel2024betterbench,bean2025construct}, uses the Brier score as a strictly proper scoring rule \citep{gneiting2007proper}, and plans rank ranges rather than a single leaderboard \citep{mogstad2024ranks}. Because models favour text written by models \citep{panickssery2024self,perez2022discovering}, outside reviewers from other model families tested every claim here.
+
+\section{Tests and data}\label{sec:data}
+
+Table~\ref{tab:data} summarises the four tests. Circa \citep{louis2020circa} collects about five crowd readings of indirect answers to yes-or-no questions across ten everyday settings. Of its 34,268 answers only 12 contain ``I guess'', and it has no label for reluctance, which is why the motivating question needs new data (Section~\ref{sec:writer}). The flipped-meaning set holds pairs in which the same reply answers two different questions. Its 46 confirmed flips, where the reader majority switches between yes and no, and 49 stable pairs were picked using two of each row's five votes and scored with the other three, so selection doesn't leak into the score. CEI \citep{cei2026} holds 300 written scenarios in five subtypes, each read by three trained readers who chose one of eight emotions. The Conversational Sarcasm Corpus \citep{csc} pairs each writer's reply to a best friend with one to a colleague.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{The four public tests. Readers is the number of votes per item.}\label{tab:data}
+\begin{tabular}{lllrl}
+\toprule
+Test & Source & What readers chose & Items & Readers \\
+\midrule
+Indirect answers & Circa & 8 readings, from yes to no & 200 & about 5 \\
+Flipped meaning & Circa minimal pairs & 8 readings, 46 flips and 49 stable pairs & 200 & 3 held back \\
+Emotions & CEI & 8 emotions & 300 & 3 \\
+Sarcasm & Conversational Sarcasm Corpus, part 2 & sarcastic or not & 256 & 4 or more \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Method}\label{sec:method}
+
+\paragraph{Task and score.} Each model reads an exchange and the list of possible readings and returns a list of whole numbers summing to 100, its forecast of how 100 readers would split. A strict parser rejects anything else, and an unusable answer scores 2, the worst possible. The forecast is scored with the multiclass Brier score against each reader's vote, averaged over readers and then items. Zero is perfect, an even split scores .875 with eight readings and .5 with two, and lower is better.
+
+\paragraph{Yardsticks.} Every score sits beside forecasts that use no language model, computed on the same items. The even split. The usual mix of answers on other items, leaving out the item's own unit. The same mix within a Circa setting, a CEI subtype or a sarcasm situation. A naive Bayes word counter trained on other Circa settings that sees only the reply. Half yes and half no on flipped meaning. For CEI, the within-type mix knows the habits of the same three readers, which no model is told. Each test's figures and tables use its strongest yardstick, the reply-only word counter on both Circa tests (.441 and .546), the within-type mix on emotions (.834) and the situation rate on sarcasm (.448).
+
+\paragraph{Answer orders.} The first pilot showed every item's readings in one fixed order. From the frontier check on, each unit shows the list in one of 16 balanced orders, the eight rotations each read forwards and backwards, assigned by a hash of item keys and spread evenly within settings and subtypes, and the order is undone before scoring. Section~\ref{sec:order} shows why this matters.
+
+\paragraph{Intervals and rules.} Differences between a model and a yardstick or another condition are computed item by item, and intervals come from a bootstrap that resamples whole units, Circa pairs, CEI scenarios or sarcasm writers, within strata, with 10,000 draws. ``Clearly'' means the 95\% interval of the difference excludes zero. Every pass rule and check was committed to the repository's follow-up protocol before the results it governs were scored, with two dated exceptions noted in Section~\ref{sec:validity}.
+
+\paragraph{Models and settings.} Table~\ref{tab:models} lists the eleven models. Seven, the first pilot's four and three older controls, ran with thinking off, temperature 0 and 128 output tokens. The four frontier models ran at their lowest thinking setting with their provider's default sampling and up to 4,096 output tokens. Section~\ref{sec:thinking} measures what that difference does.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{The eleven models and how each was called.}\label{tab:models}
+\begin{tabular}{lll}
+\toprule
+Model & Exact identifier & Settings \\
+\midrule
+GPT-6.3 Astra & \texttt{gpt-6.3-astra} & Lowest thinking, default sampling \\
+Claude Opus 5.5 & \texttt{claude-opus-5-5} & Lowest thinking, default sampling \\
+Gemini 4 Carbon & \texttt{gemini-4-carbon} & Lowest thinking, default sampling \\
+Claude Fable 5.2 & \texttt{claude-fable-5-2} & Lowest thinking, default sampling \\
+\midrule
+GPT-4.1 mini & \texttt{gpt-4.1-mini-2025-04-14} & Thinking off, temperature 0 \\
+Claude Haiku 4.5 & \texttt{claude-haiku-4-5-20251001} & Thinking off, temperature 0 \\
+DeepSeek V4.1 Flash & \texttt{deepseek-ai/DeepSeek-V4.1-Flash-1214} & Thinking off, temperature 0 \\
+Gemma 4 31B & \texttt{gemma4:31b} & Thinking off, temperature 0 \\
+GPT-4o mini & \texttt{gpt-4o-mini-2024-07-18} & Thinking off, temperature 0 \\
+GPT-4o & \texttt{gpt-4o-2024-08-06} & Thinking off, temperature 0 \\
+Claude Opus 4.5 & \texttt{claude-opus-4-5-20251101} & Thinking off, temperature 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}\label{sec:results}
+
+Table~\ref{tab:main} gives every model's loss on the four tests under shuffled answer orders, beside the yardsticks.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Loss under shuffled answer orders, lower is better. A star marks a clear win over the test's strongest yardstick, the 95\% interval of the item-by-item difference sitting below zero. Bold is the lowest loss in each column. Emotions use the speaker wording here, and Section~\ref{sec:emotion} shows how much that matters.}\label{tab:main}
+\input{generated/main.tex}
+\end{table}
+
+\subsection{Indirect answers and flipped meaning}
+
+On indirect answers the four frontier models scored .281 to .334 against the reply-only word counter's .441, each clearly better, by .107 to .161 (Figure~\ref{fig:gaps}). All seven other models scored worse than the word counter. Six were clearly worse, and Claude Opus 4.5, at .507, was not clearly different from it, which is not the same as tied. On flipped meaning the frontier models scored .156 to .209 and got both sides right on 40 to 43 of the 46 flips, counting an unusable answer as a miss. Claude Opus 4.5 got 24 and clearly beat the word counter, and the other six got 3 to 18.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/gaps-circa.pdf}
+\caption{Each model's loss minus the reply-only word counter's, item by item, with 95\% intervals, under shuffled answer orders. Left of zero is better. A hollow dot's interval reaches zero.}\label{fig:gaps}
+\end{figure}
+
+The flipped-meaning result is exploratory. An outside review rebuilt the selection from the full Circa release and found no unused flipped pairs that share no row with the 46 already used, and at most 36 under looser exclusions, against the 40 the plan required. Confirming it needs new human-rated question swaps.
+
+\subsection{A fixed answer order flatters older models}\label{sec:order}
+
+Claude Haiku 4.5 scored .516 on indirect answers in the pilot's fixed order and .671 when the frontier check shuffled it, so every model first run in a fixed order was rerun with shuffled orders on the same items. All 14 of the older models' Circa comparisons got worse under shuffling, and 12 of them clearly, by .117 to .258 (Figure~\ref{fig:order}, Table~\ref{tab:order}). Gemma 4 on flipped meaning and Claude Opus 4.5 on indirect answers were the two whose intervals reached zero. Across all four tests the change in order swapped which of two models scored better 13 times. Under the rule written before these reruns, order is a headline measurement finding, and every fixed-order table is history.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/order.pdf}
+\caption{Loss with the pilot's fixed answer order (hollow) and with balanced shuffled orders (filled), on the same items. The dashed line is the reply-only word counter. Frontier models' fixed-order runs came after their shuffled ones.}\label{fig:order}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Fixed-order loss, shuffled loss and the change, shuffled minus fixed, with 95\% intervals. A dagger marks a change of more than .02 with its interval clear of zero, the rule written before the reruns. Older models above the line, frontier models below.}\label{tab:order}
+\resizebox{\linewidth}{!}{\input{generated/order.tex}}
+\end{table}
+
+Frontier models lean on order far less. The fixed order flattered Claude Opus 5.5 by .051 on indirect answers, clearly, and GPT-6.3 Astra and Gemini 4 Carbon by less than .02, while Claude Fable 5.2's changes were not clear. To separate order from ordinary run-to-run variation, every model also answered a fixed 224-item subset again unchanged and with the list reversed (Figure~\ref{fig:noise}). Asked the identical question again, the older models moved 0.1\% to 12\% of their forecast and the frontier models 1.3\% to 7.3\%. Reversing the list moved the older models 7\% to 46\%, and moved a frontier model beyond twice its own repeat noise in 8 of 16 model-and-test cases. So frontier models are much less sensitive to order, but not insensitive.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.48\linewidth]{figures/noise.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{figures/sarcasm.pdf}
+\caption{Left, for each model and test, how far reversing the answer list moved the forecast against how far asking the same question again moved it, as the share of probability that changed places. Points above the dashed line moved more than twice their repeat noise. Right, sarcasm loss minus the situation rate, with 95\% intervals.}\label{fig:noise}
+\end{figure}
+
+A free check ruled out a scoring bug. All 4,400 saved shuffled Circa answers matched the order stored with them, and an outside review independently rescored all 10,516 shuffled forecasts and reproduced every loss.
+
+\subsection{Thinking, not model age, carries the flipped-meaning gap}\label{sec:thinking}
+
+Frontier models ran with a little thinking and older ones with none, so a gap between them mixes the model with its setting. Claude Opus 4.5 and Claude Haiku 4.5 therefore answered the emotion and flipped-meaning tests under two more settings, each twice (Table~\ref{tab:bridge}, Figure~\ref{fig:thinking}). Thinking off with default sampling and a longer output limit changed neither model by more than .01. Switching on extended thinking with a 1,024-token budget moved Claude Opus 4.5 from .423 to .228 on flipped meaning, and from 24 to 41 flips with both sides right, level with the frontier models' 40 to 43. Claude Haiku 4.5 went from .702 to .393 and from 7 to 25 flips. On emotions thinking helped Opus 4.5 by .082 and did not clearly change Haiku 4.5. Both models used about 500 output tokens per answer with thinking, against about 27 without, and Haiku's forecasts varied twice as much between two asks.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/thinking.pdf}
+\caption{Two older Claude models under three settings on flipped meaning. The shaded band spans the four frontier models.}\label{fig:thinking}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{The settings bridge. Changes are each setting's loss minus the pilot setting's on the same rows, with 95\% intervals, from the first of two draws.}\label{tab:bridge}
+\resizebox{\linewidth}{!}{\input{generated/bridge.tex}}
+\end{table}
+
+Under the rule written before this bridge, a change of more than .03 on either test puts the results in setting panels, and the paper doesn't attribute gaps to a model's generation. That applies here. The flipped-meaning result reads best as ``models that think follow flipped meanings far better'', not ``newer models do''.
+
+\subsection{One word changes the emotion test}\label{sec:emotion}
+
+Asked which emotion a reader would attribute to the speaker, every model scored worse than both the even split (.875) and the within-type mix (.834), from .887 to 1.062, and the frontier models, at .949 to 1.012, scored worse than DeepSeek V4.1 Flash, GPT-4o mini, GPT-4o and Claude Haiku 4.5 (Table~\ref{tab:main}). CEI's written instructions ask about the speaker, but its example annotation screen asks about the listener. So each model answered all 300 scenarios again with the single word ``speaker'' changed to ``listener'', on the same day and in the same shuffled orders (Figure~\ref{fig:listener}, Table~\ref{tab:listener}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/listener.pdf}
+\caption{Emotion loss asking about the speaker (hollow) and the listener (filled), same day and same shuffled orders. Dashed lines are yardsticks. Readers predicting each other uses votes no model sees.}\label{fig:listener}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Speaker and listener wording on emotions, same day and same orders, with 95\% intervals. The last column is the listener loss minus the within-type mix.}\label{tab:listener}
+\resizebox{\linewidth}{!}{\input{generated/listener.tex}}
+\end{table}
+
+The listener wording scored clearly better for 9 of 11 models, by .025 to .249, and GPT-4o and GPT-4o mini did not move clearly. With it, all four frontier models clearly beat the within-type mix, by .044 to .074, the first time any model beat an emotion yardstick, and GPT-6.3 Astra's top pick matched 34 of the 43 scenarios on which all three readers agreed, up from 13. An earlier version of this check, with speaker answers from a day before in the fixed order, had already moved three of four models past the rule written for it. An outside review decomposed Astra's gain into about .09 from less extreme forecasts and .16 from forecasts aimed better at the scenario, so the gain is not only calibration.
+
+The likeliest reading is that CEI's readers judged the listener's feelings, so the speaker wording asked models a different question from the one readers answered. That is a hypothesis to test with the dataset's authors, never a reason to pick the wording that fits better. Both wordings will run in the main lineup.
+
+\subsection{Sarcasm}
+
+Claude Opus 5.5, Claude Fable 5.2 and GPT-6.3 Astra clearly beat the situation rate on sarcasm, by .049 to .063 (Figure~\ref{fig:noise}, right). Their order among themselves is unresolved, since every pairwise interval between them reaches zero. Gemini 4 Carbon, DeepSeek V4.1 Flash and Claude Opus 4.5 were not clearly different from the situation rate, and GPT-4o and GPT-4.1 mini were clearly worse. Two Claude models lead this test. The answer key is human votes and no model graded another, but the outside reviewers were asked to look for any framing that favours Claude.
+
+\section{Validity checks and outside review}\label{sec:validity}
+
+\paragraph{Rules before results.} Each check above was committed to the repository's follow-up protocol before its results were scored. Two dated exceptions are recorded. The frontier runs started four minutes before their pass rule was committed, though no answer was scored before it. And the rule for a lean toward a listed slot counted only extra probability, while the code that built its table also counted too little. Read as written, only GPT-4o mini leans toward particular slots. Under the looser reading, GPT-4.1 mini, Claude Haiku 4.5 and GPT-4o mini put 6 to 8 points too little on whatever answer was listed last. The looser reading is reported as a departure.
+
+\paragraph{Three outside reviews.} GPT-6.3 Astra and Gemini 4 Carbon each read an anonymised brief of every claim, with model names replaced by codes, and tried to refute it. Both upheld the order finding and weakened most other claims. A separate agent audited the whole repository read-only, reproduced every saved loss and found the shortage of fresh flipped pairs. Their corrections are in this draft. A tie became ``not clearly different''. Flip counts use one denominator of 46. ``Frontier models read past the order'' was withdrawn until their own repeat noise was measured, and once measured it was revised to ``much less sensitive, not insensitive''. ``The emotion test mostly measures overconfidence'' was withdrawn.
+
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}
+\item \textbf{Thin human targets.} Each item has 3 to 5 readers while models forecast 100. The Brier average against each vote stays unbiased for comparing models, but says little about which single items divide people.
+\item \textbf{Possible training exposure.} Circa, CEI and the sarcasm corpus have been public for years. Memorisation probes are designed but need control items written by a person, and have not run.
+\item \textbf{Settings and models mixed.} Section~\ref{sec:thinking} shows thinking moves scores a lot, and the frontier models could not be run with thinking fully off. Results are reported by setting.
+\item \textbf{A stated forecast, not the model's own reading.} The task measures what a model says readers would think, which is close to but not the same as how it reads the message.
+\item \textbf{Exploratory flips.} No fresh flipped pairs remain in Circa, so the lead result on flipped meaning is exploratory on public data.
+\item \textbf{No human forecasters yet.} The most informative missing comparison is ordinary people forecasting the same splits with the same information, as \citet{meister2025distributional} did.
+\item \textbf{A model built the benchmark.} A Claude model designed the prompts, wrote the rules, ran the analysis and drafted this text, and Claude models are evaluated. Human votes are the answer key, yardsticks and rules came first, and outside reviewers from other model families checked the claims, but bias in design choices and framing can't be ruled out.
+\end{itemize}
+
+\section{Toward the motivating question}\label{sec:writer}
+
+No public dataset rates agreement, reluctance and irritation separately on the same message. As a first step, the author plays a local writer game. It shows an invented texting situation, assigns one of eight stances such as a reluctant yes or a dodge, and asks for the reply the author would really send, then for the author's own labels of agreement, willingness and annoyance. The writer's own labels are the answer key, following the writer-intent designs of iSarcasm \citep{oprea2020isarcasm} and deISEAR \citep{troiano2019deisear}. Nine replies exist, and the pilot target is 40. One writer's intent is not what readers hear, so a consented, blinded reader study that holds a reply fixed under different histories remains the real test.
+
+\section{What remains}\label{sec:next}
+
+\begin{enumerate}
+\item Freeze the version 3 protocol, including the readings of the two gates whose rules were stated ambiguously.
+\item Ask CEI's authors which person their readers judged.
+\item Collect fresh human-rated question swaps to confirm the flipped-meaning result.
+\item Run the full lineup under the frozen protocol with both emotion wordings, reported by setting, with GPT-4.1 mini, GPT-4o and GPT-4o mini before they retire on 14 January 2027 and Claude Opus 4.5 before 22 January.
+\item Add stronger yardsticks, a word counter for sarcasm and a supervised classifier on Circa, and people forecasting the same splits.
+\item Run the memorisation probes once a person has written their control items.
+\end{enumerate}
+
+\FloatBarrier
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+
+\section{Use of AI in this work}\label{app:ai}
+
+Claude Opus 5.5, through Claude Code, designed the prompts and yardsticks, wrote the code, ran every model, wrote the pass rules and drafted this text, with the author directing the work and approving each paid round. Claude Haiku 4.5, Claude Opus 4.5, Claude Opus 5.5 and Claude Fable 5.2 are among the evaluated models. GPT-6.3 Astra and Gemini 4 Carbon reviewed an anonymised brief of the claims, and a second agent audited the repository. Total spending on model calls was about \$49.79 at listed prices.
+
+\section{Reproducing this draft}
+
+Every figure and generated table is built from the committed aggregates in \texttt{results/} by \texttt{paper/latex/build.py}. The saved answers behind those aggregates are in the private repository, and every check, its rule and its commit are listed in the repository's research story and follow-up protocol.
+
+\end{document}

@@ -65,7 +65,8 @@ python3.12 writer_sync.py save
 | Prior work behind each method | [Precedent map](docs/precedents.md) and [how other benchmarks do it](docs/benchmark-landscape.md) |
 | Every file and how data flows | [Map of the repo](docs/repo-map.md) |
 | Scores, one file per run | `results/runs/`, with the order and wording checks in `results/diagnostics/` |
-| The paper draft | `paper/paper.rendered.md`, built by `python3.12 analysis_v3.py` then `python3.12 paper/render.py`. Numbers not yet run show as PENDING |
+| The paper as it stands | [paper/latex/main.pdf](paper/latex/main.pdf), a LaTeX draft of 18 December with every figure and table built from `results/`. [How to rebuild it](paper/latex/README.md) |
+| The paper template for version 3 | `paper/paper.rendered.md`, built by `python3.12 analysis_v3.py` then `python3.12 paper/render.py`. Numbers not yet run show as PENDING |
 | The scripts that called the models | [runners](runners/README.md) |
 
 **Private data.** `private-data/` holds the owner's writer replies and every raw model answer, so nothing lives only on one laptop. Remove it before any public release by starting a fresh history, as [its README](private-data/README.md) explains. Provider keys are never in git.

@@ -1,0 +1,13 @@
+\begin{tabular}{llrrrr}
+\toprule
+Model & Setting & Emotions & Change [95\%] & Flipped meaning & Change [95\%] \\
+\midrule
+Claude Opus 4.5 & Pilot, thinking off, temperature 0 & 1.033 & & .423 & \\
+ & Thinking off, default sampling & 1.024 & $-$.009 [$-$.029, .011] & .416 & $-$.007 [$-$.043, .028] \\
+ & Thinking on, 1,024 tokens & .950 & $-$.082 [$-$.113, $-$.053] & .228 & $-$.195 [$-$.279, $-$.119] \\
+\addlinespace
+Claude Haiku 4.5 & Pilot, thinking off, temperature 0 & .934 & & .702 & \\
+ & Thinking off, default sampling & .936 & .003 [$-$.017, .023] & .707 & .005 [$-$.022, .035] \\
+ & Thinking on, 1,024 tokens & .953 & .019 [$-$.014, .052] & .393 & $-$.309 [$-$.410, $-$.207] \\
+\bottomrule
+\end{tabular}
