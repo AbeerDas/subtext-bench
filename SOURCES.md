@@ -1,6 +1,6 @@
 # Source directory
 
-322 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
+443 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
 
 Follow a section heading for context, limitations and reuse notes. Entries are grouped by the first detailed note that cites the address. The script checks local file targets and regenerates this list offline. It does not download content or check HTTP status.
 
@@ -15,7 +15,7 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 
 | Source | Also cited in |
 | --- | --- |
-| [2026 preprint](https://arxiv.org/abs/2605.29797) | — |
+| [An unreviewed 2026 preprint](https://arxiv.org/abs/2605.29797) | [precedents](docs/precedents.md) |
 | [AoIR ethics guidelines](https://aoir.org/reports/ethics3.pdf) | — |
 | [attention policy](https://researcher-help.prolific.com/en/articles/445153-prolific-s-attention-and-comprehension-check-policy) | — |
 | [BRANY via Rutgers](https://research.rutgers.edu/system/files/2025-10/brany-multisite-irb-fee-schedule.pdf) | — |
@@ -23,7 +23,7 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [ConvoKit page](https://convokit.cornell.edu/documentation/persuasionforgood.html) | — |
 | [dataset card](https://huggingface.co/datasets/kchawla123/casino) | — |
 | [download page](https://groups.inf.ed.ac.uk/ami/icsi/) | — |
-| [Louis, Roth and Radlinski 2020](https://aclanthology.org/2020.emnlp-main.601) | — |
+| [Louis, Roth and Radlinski 2020](https://aclanthology.org/2020.emnlp-main.601) | [precedents](docs/precedents.md) |
 | [Michigan tip sheet](https://hrpp.umich.edu/wp-content/uploads/sites/4/2024/10/exemption_2_-_tips_and_examples.pdf) | — |
 | [Oregon template](https://research.uoregon.edu/sites/default/files/2024-11/HRP-502b%20-%20Exempt%20Consent%20Template%20and%20Guidance.pdf) | — |
 | [overview](https://groups.inf.ed.ac.uk/ami/corpus/overview.shtml) | — |
@@ -198,6 +198,134 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [research on ranking uncertainty](https://arxiv.org/abs/2607.16259) | — |
 | [Stanford HELM](https://crfm.stanford.edu/2022/11/17/helm) | — |
 
+## [Precedent map](docs/precedents.md)
+
+| Source | Also cited in |
+| --- | --- |
+| [Abadie and colleagues 2023](https://arxiv.org/abs/1710.02926) | — |
+| [Alzahrani and colleagues 2024](https://aclanthology.org/2024.acl-long.744) | — |
+| [Arai and Ren 2026](https://aclanthology.org/2026.acl-long.1597/) | [related-work](docs/related-work.md), [study-design](docs/study-design.md) |
+| [Baan and colleagues 2022](https://aclanthology.org/2022.emnlp-main.124) | — |
+| [Barnett, van der Pols and Dobson 2005](https://pubmed.ncbi.nlm.nih.gov/15333621/) | — |
+| [Baxt and colleagues 1998](https://scilit.com/publications/b9715d1bc02586d4519b158ffa5c7f07) | — |
+| [Biderman and colleagues 2024](https://arxiv.org/abs/2405.14782) | — |
+| [Boeschoten and colleagues 2022](https://doi.org/10.5117/CCR2022.2.002.BOES) | — |
+| [Bowman and Dahl 2021](https://aclanthology.org/2021.naacl-main.385) | — |
+| [Brier 1950](https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2) | — |
+| [Cameron, Gelbach and Miller 2008](https://www.nber.org/papers/t0344) | — |
+| [Card and colleagues 2020](https://aclanthology.org/2020.emnlp-main.745) | — |
+| [Cheng and colleagues 2024](https://arxiv.org/abs/2403.12958) | — |
+| [Chernozhukov and colleagues 2018](https://arxiv.org/abs/1608.00060) | — |
+| [Chiang and colleagues 2024](https://arxiv.org/abs/2403.04132) | — |
+| [Claesen and colleagues 2021](https://doi.org/10.1098/rsos.211037) | — |
+| [Cox 1975](https://doi.org/10.1093/biomet/62.2.441) | — |
+| [Das, Zhang and Tramer 2025](https://arxiv.org/abs/2406.16201) | — |
+| [de Haan, van der Putten and van Duijn 2026](https://arxiv.org/abs/2601.16853) | — |
+| [Dekoninck, Mueller and Vechev 2024](https://arxiv.org/abs/2405.16281) | — |
+| [Deng and colleagues 2024](https://aclanthology.org/2024.naacl-long.482) | — |
+| [Dimitriadis, Gneiting and Jordan 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC7923594) | — |
+| [Diwan and colleagues 2022](https://doi.org/10.18653/v1/2022.emnlp-main.143) | — |
+| [Dominguez-Olmedo, Hardt and Mendler-Dunner 2024](https://arxiv.org/abs/2306.07951) | — |
+| [Duan and colleagues 2024](https://arxiv.org/abs/2402.07841) | — |
+| [Elazar and colleagues 2021](https://aclanthology.org/2021.emnlp-main.819) | — |
+| [Epstein 1969](https://doi.org/10.1175/1520-0450(1969)008%3C0985:ASSFPF%3E2.0.CO;2) | — |
+| [Feng, Wallace and Boyd-Graber 2019](https://aclanthology.org/P19-1554/) | — |
+| [Field and Welsh 2007](https://doi.org/10.1111/j.1467-9868.2007.00593.x) | — |
+| [Flake and Fried 2020](https://doi.org/10.1177/2515245920952393) | — |
+| [full text](https://arxiv.org/abs/2411.05403) | — |
+| [Gardner and colleagues 2020](https://aclanthology.org/2020.findings-emnlp.117) | — |
+| [Garimella and Chauchard 2024](https://arxiv.org/html/2404.01328v1) | — |
+| [Gelman and Loken 2013](https://sites.stat.columbia.edu/gelman/research/unpublished/p_hacking.pdf) | — |
+| [Gema and colleagues 2025](https://arxiv.org/abs/2507.14417) | — |
+| [Gneiting and Raftery 2007](https://doi.org/10.1198/016214506000001437) | — |
+| [Gneiting, Balabdaoui and Raftery 2007](https://sites.stat.washington.edu/people/raftery/Research/PDF/Gneiting2007jrssb.pdf) | — |
+| [GoEmotions](https://aclanthology.org/2020.acl-main.372) | — |
+| [Golchin and Surdeanu 2024](https://arxiv.org/abs/2308.08493) | — |
+| [Goldstein and Spiegelhalter 1996](https://academic.oup.com/jrsssa/article-abstract/159/3/385/7102490) | — |
+| [Gong and colleagues 2026](https://arxiv.org/abs/2602.10625) | — |
+| [Gruber and colleagues 2024](https://aclanthology.org/2024.unimplicit-1.2) | — |
+| [Gu and colleagues 2025](https://aclanthology.org/2025.findings-naacl.282) | — |
+| [Guo and colleagues 2017](https://proceedings.mlr.press/v70/guo17a.html) | — |
+| [Gururangan and colleagues 2018](https://aclanthology.org/N18-2017/) | — |
+| [Hall and Miller 2009](https://doi.org/10.1214/09-AOS699) | — |
+| [Hamill and Juras 2006](https://doi.org/10.1256/qj.06.25) | — |
+| [Hendrycks and colleagues 2021](https://arxiv.org/abs/2009.03300) | — |
+| [Holtzman and colleagues 2021](https://aclanthology.org/2021.emnlp-main.564) | — |
+| [Huang and colleagues 2024](https://arxiv.org/abs/2310.01798) | — |
+| [Huang and colleagues 2026](https://arxiv.org/abs/2508.11847) | — |
+| [Joshi and He 2022](https://aclanthology.org/2022.acl-long.256) | — |
+| [Kapoor and colleagues 2024](https://arxiv.org/abs/2407.01502) | — |
+| [Kaushik and Lipton 2018](https://aclanthology.org/D18-1546/) | — |
+| [Kaushik, Hovy and Lipton 2020](https://arxiv.org/abs/1909.12434) | — |
+| [Khan and colleagues 2024](https://proceedings.mlr.press/v235/khan24a.html) | — |
+| [Kim and colleagues 2025](https://proceedings.mlr.press/v267/kim25e.html) | — |
+| [Kocijan and colleagues 2023](https://doi.org/10.1016/j.artint.2023.103971) | — |
+| [Kriegeskorte and colleagues 2009](https://doi.org/10.1038/nn.2303) | — |
+| [Krosnick and Alwin 1987](https://web.stanford.edu/dept/communication/faculty/krosnick/docs/1987/1987%20an%20evaluation%20of%20a%20cognitive%20theory%20of%20response-order%20effect.pdf) | — |
+| [Kumar and colleagues 2026](https://arxiv.org/abs/2603.23485) | — |
+| [Lee, An and Thorne 2023](https://aclanthology.org/2023.emnlp-main.278) | — |
+| [Leonardelli and colleagues 2025](https://aclanthology.org/2025.nlperspectives-1.16) | — |
+| [Levesque, Davis and Morgenstern 2012](https://cs.nyu.edu/~ed1/papers/WSKR2012.pdf) | — |
+| [Li and Flanigan 2024](https://arxiv.org/abs/2312.16337) | — |
+| [Liang and colleagues 2023](https://arxiv.org/abs/2211.09110) | — |
+| [Liang and colleagues 2024](https://doi.org/10.1056/AIoa2400196) | — |
+| [Litman and colleagues 2021](https://papers.ssrn.com/abstract=3775075) | — |
+| [Lombardi and Lenci 2026](https://aclanthology.org/2026.lrec-1.389/) | [related-work](docs/related-work.md), [roadmap](docs/roadmap.md) |
+| [Marshall and Spiegelhalter 1998](https://pmc.ncbi.nlm.nih.gov/articles/PMC28567) | — |
+| [Mason 2004](https://doi.org/10.1175/1520-0493(2004)132%3C1891:OUCAAR%3E2.0.CO;2) | — |
+| [McAleese and colleagues 2024](https://arxiv.org/abs/2407.00215) | — |
+| [Mei and colleagues 2026](https://aclanthology.org/2026.findings-eacl.178) | — |
+| [Meister, Guestrin and Hashimoto 2025](https://aclanthology.org/2025.naacl-long.2) | — |
+| [Mellers and colleagues 2014](https://doi.org/10.1177/0956797614524255) | — |
+| [Mellers, Hertwig and Kahneman 2001](https://pubmed.ncbi.nlm.nih.gov/11476091) | — |
+| [Merkle and Steyvers 2013](https://doi.org/10.1287/deca.2013.0280) | — |
+| [Miller 2024](https://arxiv.org/abs/2411.00640) | — |
+| [Mogstad and colleagues 2024](https://doi.org/10.1093/restud/rdad006) | — |
+| [Murphy 1973](https://doi.org/10.1175/1520-0450(1973)012%3C0595:ANVPOT%3E2.0.CO;2) | — |
+| [Murphy 1988](https://doi.org/10.1175/1520-0493(1988)116%3C2417:SSBOTM%3E2.0.CO;2) | — |
+| [Nie, Zhou and Bansal 2020](https://aclanthology.org/2020.emnlp-main.734) | — |
+| [Nosek and colleagues 2018](https://doi.org/10.1073/pnas.1708274114) | — |
+| [Oren and colleagues 2024](https://arxiv.org/abs/2310.17623) | — |
+| [Ovadia and colleagues 2019](https://arxiv.org/abs/1906.02530) | — |
+| [Owen 2007](https://doi.org/10.1214/07-AOAS122) | — |
+| [Panickssery, Bowman and Feng 2024](https://arxiv.org/abs/2404.13076) | — |
+| [Pavlick and Kwiatkowski 2019](https://aclanthology.org/Q19-1043/) | — |
+| [Peer and colleagues 2022](https://doi.org/10.3758/s13428-021-01694-3) | — |
+| [Pew Research Center, writing survey questions](https://www.pewresearch.org/writing-survey-questions/) | — |
+| [Pezeshkpour and Hruschka 2024](https://aclanthology.org/2024.findings-naacl.130) | — |
+| [Phang and colleagues 2022](https://aclanthology.org/2022.dadc-1.8) | — |
+| [Plank 2022](https://aclanthology.org/2022.emnlp-main.731) | — |
+| [Poliak and colleagues 2018](https://aclanthology.org/S18-2023/) | — |
+| [Ribeiro and colleagues 2020](https://aclanthology.org/2020.acl-main.442) | — |
+| [Rizzi and colleagues 2024](https://aclanthology.org/2024.nlperspectives-1.9/) | — |
+| [Roberts and colleagues 2024](https://arxiv.org/abs/2310.10628) | — |
+| [Robinson, Rytting and Wingate 2023](https://arxiv.org/abs/2210.12353) | — |
+| [Rottger and colleagues 2022](https://aclanthology.org/2022.naacl-main.13) | — |
+| [Santurkar and colleagues 2023](https://proceedings.mlr.press/v202/santurkar23a.html) | — |
+| [Shmueli and colleagues 2021](https://aclanthology.org/2021.naacl-main.295) | — |
+| [Simmons, Nelson and Simonsohn 2011](https://doi.org/10.1177/0956797611417632) | — |
+| [Song and colleagues 2014](https://www.ldc.upenn.edu/sites/www.ldc.upenn.edu/files/lrec2014-bolt-sms-chat-collection.pdf) | — |
+| [Sprague and colleagues 2025](https://arxiv.org/abs/2409.12183) | — |
+| [Szollosi and colleagues 2020](https://doi.org/10.1016/j.tics.2019.11.009) | — |
+| [The ACL publication ethics policy](https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics) | — |
+| [the csranks package](https://cran.r-project.org/web/packages/csranks/refman/csranks.html) | — |
+| [their follow-up](https://arxiv.org/abs/2310.15683) | — |
+| [Uma and colleagues 2021](https://jair.org/index.php/jair/article/view/12752) | — |
+| [van den Akker and colleagues 2021](https://doi.org/10.15626/MP.2020.2625) | — |
+| [van Driel and colleagues 2022](https://doi.org/10.1080/19312458.2022.2109608) | — |
+| [van Miltenburg, van der Lee and Krahmer 2021](https://aclanthology.org/2021.naacl-main.51) | — |
+| [Veselovsky, Horta Ribeiro and West 2023](https://arxiv.org/abs/2306.07899) | — |
+| [Vovk 2020](https://arxiv.org/abs/2008.11474) | — |
+| [Vul and colleagues 2009](https://doi.org/10.1111/j.1745-6924.2009.01125.x) | — |
+| [Wang and colleagues 2024, on fair evaluators](https://aclanthology.org/2024.acl-long.511) | — |
+| [Wang and colleagues 2024, on first-token answers](https://aclanthology.org/2024.findings-acl.441) | — |
+| [Warstadt and colleagues 2020](https://aclanthology.org/2020.tacl-1.25) | — |
+| [Weber-Genzel and colleagues 2024](https://aclanthology.org/2024.acl-long.123) | — |
+| [Wei and colleagues 2026](https://arxiv.org/abs/2612.05742) | — |
+| [Zhang and colleagues 2024](https://arxiv.org/abs/2405.00332) | — |
+| [Zhao and colleagues 2021](https://arxiv.org/abs/2102.09690) | — |
+| [Zheng and colleagues 2024](https://arxiv.org/abs/2309.03882) | — |
+
 ## [Public pilot protocol](docs/pilot-protocol.md)
 
 | Source | Also cited in |
@@ -308,10 +436,8 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 
 | Source | Also cited in |
 | --- | --- |
-| [DRInQ](https://aclanthology.org/2026.acl-long.1597/) | [study-design](docs/study-design.md) |
 | [Fuse](https://arxiv.org/abs/2609.17496) | — |
 | [Jang et al. (2024)](https://aclanthology.org/2024.figlang-1.1/) | — |
-| [Lombardi and Lenci](https://aclanthology.org/2026.lrec-1.389/) | [roadmap](docs/roadmap.md) |
 | [Plepi and Flek (2021)](https://aclanthology.org/2021.findings-emnlp.408/) | — |
 | [SI-Bench preprint](https://arxiv.org/abs/2510.23182) | — |
 
@@ -463,11 +589,11 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Benus, Gravano & Hirschberg, §3.2.2 and Figure 4](https://www.isca-archive.org/interspeech_2007/benus07_interspeech.pdf) | [evidence-eq](docs/evidence-eq.md), [evidence-human-text](docs/evidence-human-text.md), [situations](docs/situations.md) |
 | [CANDOR corpus and license, §§3–8](https://huggingface.co/datasets/betterup/candor-raw#candor-corpus-license) | [evidence-human-text](docs/evidence-human-text.md) |
 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [evidence-human-text](docs/evidence-human-text.md) |
+| [Chen and Kan 2012](https://arxiv.org/abs/1112.2468) | [precedents](docs/precedents.md) |
 | [Edinburgh DataShare release, June 2026](https://datashare.ed.ac.uk/items/7daabcd9-bb5f-4106-adc3-45e831c5577c) | [evidence-human-text](docs/evidence-human-text.md) |
 | [license](https://github.com/ids-cv/wrime/blob/master/LICENSE) | [evidence-human-text](docs/evidence-human-text.md) |
 | [MaiChat, LREC 2026, §3, Table 2 and §4.4](https://aclanthology.org/2026.lrec-1.123.pdf) | [evidence-human-text](docs/evidence-human-text.md), [relationships](docs/relationships.md) |
 | [March 2015 release](https://github.com/kite1988/nus-sms-corpus) | [evidence-human-text](docs/evidence-human-text.md), [new-set-sources](docs/new-set-sources.md) |
-| [NUS SMS paper](https://arxiv.org/abs/1112.2468) | — |
 | [Pollmann and Roos](https://www.sciencedirect.com/science/article/pii/S2451958825001046) | — |
 | [Release README, §§3–10](https://datashare.ed.ac.uk/bitstreams/1fa2c7f0-d3e1-45da-a264-446b49206e8f/download) | [evidence-human-text](docs/evidence-human-text.md), [relationships](docs/relationships.md) |
 | [SwDA-IA, Sanagavarapu et al., NAACL 2022](https://aclanthology.org/2022.naacl-main.345.pdf) | [evidence-human-text](docs/evidence-human-text.md), [evidence-pragmatics](docs/evidence-pragmatics.md) |
