@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-18",
- "stage": "Writer game ready for your pilot",
+ "stage": "Handing over to the new laptop. Shuffled reruns and outside reviews done, analysis code mid-fix",
  "budget_usd": 100,
  "findings": [
   {
@@ -10,12 +10,12 @@
   },
   {
    "headline": "The newest models follow flipped meanings almost every time.",
-   "detail": "They got both sides right on 40 to 43 of the 46 confirmed flips (Claude Opus 5.5 left one pair unanswered) and held steady on 45 to 47 of the 49 steady pairs. The four pilot models managed 13 to 19 flips, with a fixed answer order and thinking off.",
+   "detail": "They got both sides right on 40 to 43 of the 46 confirmed flips (Claude Opus 5.5 left one pair unanswered) and held steady on 45 to 47 of the 49 steady pairs. The four pilot models managed 13 to 19 flips, with a fixed answer order and thinking off. These 46 flips are the only ones Circa offers, so this result stays exploratory, and confirmation needs new human-rated pairs.",
    "test": "contrast"
   },
   {
-   "headline": "Smaller models lean on the order the answers are listed in.",
-   "detail": "Claude Haiku 4.5 scored .516 on indirect answers with the pilot's fixed order and .671 with shuffled orders, worse than the word counter. Its flipped pairs fell from 15 to 7. The pilot table has to be rerun with shuffled orders.",
+   "headline": "The fixed answer order flattered every older model.",
+   "detail": "Rerun with shuffled orders, all seven models first run in a fixed order scored worse on the Circa tests, 12 of 14 times clearly, by .12 to .26. All seven then scored worse than the reply-only word counter on indirect answers, six of them clearly. No scoring bug was found in 4,400 saved answers.",
    "test": "pairs"
   },
   {
@@ -24,8 +24,8 @@
    "test": "pairs"
   },
   {
-   "headline": "On emotions, a label mix that never reads the scenario beats every model, so this test can't rank them.",
-   "detail": "Each scenario type was labelled by the same three trained student readers, each with strong habits. That type's usual mix scores .834. Models add a small real amount beyond the overall mix, too small to rank them.",
+   "headline": "One word in the emotion question changes everything.",
+   "detail": "Asked how the speaker felt, every model lost to an even guess. Asked how the listener felt, on the same day in the same orders, 9 of 11 models did clearly better, and the four frontier models beat the within-type mix by .04 to .07. CEI's instructions say speaker and its example screen says listener, so the authors are being asked which their readers judged.",
    "test": "cei"
   },
   {
@@ -62,7 +62,7 @@
   {
    "step": "Frontier check",
    "status": "done",
-   "cost": "$3.80",
+   "cost": "$3.41",
    "detail": "Four frontier models with shuffled answer orders. All four beat the yardsticks on both tests, so public data can separate strong readers from weak ones."
   },
   {
@@ -78,22 +78,28 @@
    "detail": "Answer invented texting situations in an assigned stance and label what you meant. 40 replies for a pilot, 240 for a first result."
   },
   {
-   "step": "Checks before the freeze",
-   "status": "next",
-   "cost": "About $15",
-   "detail": "Rerun the pilot models with shuffled orders, the speaker or listener wording, emotion order, and how much thinking settings alone move scores."
+   "step": "Shuffled reruns, order and wording checks, outside reviews",
+   "status": "done",
+   "cost": "$17.25",
+   "detail": "Every model rerun with shuffled orders, a repeat and reversed subset, the speaker or listener wording on the same day, two model reviewers from other families and a full outside audit."
   },
   {
-   "step": "Freeze the next version of the tests",
+   "step": "Finish the analysis code, then freeze version 3",
    "status": "next",
    "cost": "Free",
-   "detail": "Write every rule and comparison down before the main run."
+   "detail": "Fix the three bugs the outside review found, bring back the ten skipped tests, settle the readings of gates G2 and G6, and write every rule down before any main run."
+  },
+  {
+   "step": "Fresh question-swap pairs rated by people",
+   "status": "next",
+   "cost": "A few hundred dollars, your call",
+   "detail": "Circa has no unused flipped pairs left, so confirming the lead result needs new pairs rated by people (T-095)."
   },
   {
    "step": "Full model lineup",
-   "status": "later",
+   "status": "on-hold",
    "cost": "About $60",
-   "detail": "About 18 current models from 9 companies, reported as groups and ranges, not a sorted list."
+   "detail": "Paused on the outside review's advice until version 3 is frozen. About 18 current models from 9 companies, reported as groups and ranges, not a sorted list."
   },
   {
    "step": "New reader study for the original question",
@@ -120,15 +126,15 @@
    "name": "Emotion test can't rank models",
    "status": "planned",
    "severity": "critical",
-   "what": "The raw emotion score mostly tracks how boldly a model bets. A label mix that never reads the scenario beats every model. Models add a small real signal, too small to rank them.",
-   "next": "Show emotions as a side check beside the usual mix for each scenario type, never as a ranking."
+   "what": "Asked about the speaker, every model loses to an even guess. Asked about the listener, the frontier models beat the within-type mix, so the speaker wording may have asked a different question from the readers'.",
+   "next": "Report both wordings as a measurement result, and keep emotion out of any ranking until CEI's authors answer (T-111)."
   },
   {
    "name": "Answer order",
-   "status": "running",
+   "status": "fixed",
    "severity": "major",
-   "what": "Reversing or shuffling the answer list moves small models a lot. Claude Haiku 4.5 went from .516 to .671 on indirect answers once orders were shuffled.",
-   "next": "The frontier check already shuffles and undoes the order. Rerun the pilot and older models the same way, about $5."
+   "what": "The fixed answer order flattered all seven models first run that way, by .12 to .26 on the Circa tests.",
+   "next": "Done. Every model now has shuffled scores, and order is reported as a headline measurement finding. Frontier repeat noise is T-112."
   },
   {
    "name": "Emotions at the end of the list",
@@ -139,10 +145,10 @@
   },
   {
    "name": "Speaker or listener",
-   "status": "open",
+   "status": "fixed",
    "severity": "major",
-   "what": "The emotion dataset's written instructions say speaker, but its sample screen says listener.",
-   "next": "Ask two cheap models the same scenarios with the word changed, about $1.50, and see whether they agree with readers more often."
+   "what": "Changing speaker to listener improved 9 of 11 models on the same day, and the frontier models then beat the emotion yardstick.",
+   "next": "Gate G6 fired, so the main run asks both wordings. CEI's authors are asked which person readers judged (T-111)."
   },
   {
    "name": "Too many models to rank",
@@ -216,10 +222,10 @@
   },
   {
    "name": "Run-to-run noise",
-   "status": "open",
+   "status": "running",
    "severity": "minor",
-   "what": "One answer per item charges each model its own wobble. At temperature 0 DeepSeek's was about .012, as big as some raw gaps. About half the new models can't use temperature 0.",
-   "next": "Ask every model a fixed set of questions a second time and show the wobble beside each score."
+   "what": "The seven older models moved 0.1% to 12% of their forecast when asked again, far less than when the list was reversed.",
+   "next": "The frontier models' own repeat noise is still missing (T-112)."
   },
   {
    "name": "Model version records",
@@ -238,9 +244,9 @@
   {
    "name": "Small reversal sample",
    "status": "open",
-   "severity": "minor",
-   "what": "The flipped-meaning test uses 46 flips picked in one hash order. Other orders keep only 31 to 45 of its 50 pairs, and close results can't be ranked.",
-   "next": "Call it exploratory, show how much the count moves with a different random pick, and optionally score all 98 candidate pairs for about $1.50."
+   "severity": "major",
+   "what": "The outside review found no unused flipped pairs left in Circa, so the 46 flips can't be confirmed on public data.",
+   "next": "Gate G3 lands on too few. Confirmation moves to new human-rated question swaps (T-095)."
   },
   {
    "name": "Sarcasm error labels",
@@ -262,6 +268,13 @@
    "severity": "minor",
    "what": "Every commit names the author, the handoff file links the private repo, and the repo has no license of its own. Not yet rechecked.",
    "next": "Before submission, build a review copy from a fresh history with a neutral author and add a license naming each source's terms."
+  },
+  {
+   "name": "Draft analysis mid-fix",
+   "status": "open",
+   "severity": "major",
+   "what": "The draft analysis code was partway through a fix when a usage limit stopped it, so ten of its tests are skipped. The outside review found three bugs in it, including a headline picker that can choose a favourable story after its main test fails.",
+   "next": "Finish the fix and bring the ten tests back before any frozen analysis runs (T-033)."
   }
  ],
  "lineup": [
@@ -373,8 +386,8 @@
    "text": "Adding 54 fresh screened pairs gives about 90 confirmed flips, about $9.80 across 18 models against $4.70 for the existing rows alone. Scoring the audit's pool of 98 candidate pairs costs about $1.50 for 15 models. Keeping the 46 leaves it exploratory. Per-model results stay rough either way."
   },
   {
-   "question": "What gives way if spending nears the $95 stop?",
-   "text": "The audits' checks raise the expected total to about $88 to $91. Adding Claude Fable 5.2 to the full lineup, about $13, would pass the stop unless the thinking test or the second round of questions shrinks, or the $100 ceiling rises."
+   "question": "What gives way if spending nears the stop?",
+   "text": "Answered on 18 December. The owner lifted the $100 cap, so nothing has to give way. Each paid round still keeps a ledger, a ceiling and a stop file."
   },
   {
    "question": "Is the Gemini key on a Google project with billing on?",
@@ -395,6 +408,18 @@
   {
    "question": "Should the reluctant-yes reader set go ahead?",
    "text": "It is the only way to test the original question. A 20-family pilot comes first, roughly $1,000 to $1,500 with writers and readers. The full 150 families cost about $4,400 on Prolific, plus up to about $1,300 for an ethics review, over about 12 weeks. Nothing is recruited without your go-ahead."
+  },
+  {
+   "question": "Which reading of the position rule decides gate G2?",
+   "text": "As committed, only extra probability on a slot counts, and Claude Haiku 4.5 has no clear lean. The looser reading chosen when the table was built also counts too little, and finds one. Recommended, keep the committed reading and report the other beside it."
+  },
+  {
+   "question": "Which rule decides the listener gate?",
+   "text": "The ticket's two of four models passes and the round's both pilot models fails. The same-day check then moved all four ticket models, so the recommended answer is that the gate fired, with both histories kept on the record."
+  },
+  {
+   "question": "Should the study branch be merged into main?",
+   "text": "Recommended, no. It holds private-data, your replies and every raw model answer, and a merge would put them in main's history for good. A public release starts from a fresh history (T-069)."
   }
  ]
 }

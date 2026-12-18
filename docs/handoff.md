@@ -15,8 +15,10 @@ These are the findings as of the afternoon of 18 December. The research story an
 - **The frontier check passed.** GPT-6.3 Astra, Gemini 4 Carbon, Claude Fable 5.2 and Claude Opus 5.5 beat the reply-only word counter on indirect answers by .107 to .161 and got 40 to 43 of 46 flipped pairs right on both sides. Public data can tell strong readers of indirect answers from weak ones.
 - **A fixed answer list flattered the older models.** Rerun with the answer list shuffled, all seven models first run in a fixed order scored worse on the two Circa tests, by .05 to .26, and every one of them now scores worse than the word counter on indirect answers, six of them clearly. Under the rule written before the reruns (gate G5), answer order is a headline measurement finding, and every fixed-order table is history.
 - **That is not a scoring bug.** All 4,400 saved shuffled answers match the order they were shown in. Read as the committed rule was written, only GPT-4o mini leans toward particular listed slots, so the drop is mostly unexplained (gate G2, no bug and no lean). A looser reading, chosen only after the table was built, finds three models putting 6 to 8 points too little on the last-listed answer. The owner decides which reading G2 takes.
-- **Emotions are a diagnostic, not a ranking.** No model beats the mix of emotions readers chose within each scenario type (.834), mostly because models bet too heavily on one emotion.
-- **Still being scored on 18 December.** The shuffled reruns on emotions and sarcasm, the repeat and reversed-list checks, the speaker or listener wording check, and an outside review by a GPT and a Gemini model. Their results land in `results/runs`, `results/diagnostics` and the story when they finish.
+- **One word in the emotion question changes everything.** Asked how the speaker felt, every model lost to an even guess. Asked how the listener felt, on the same day in the same orders, 9 of 11 models did clearly better, and the four frontier models beat the mix of emotions readers chose within each scenario type (.834) by .04 to .07. CEI's instructions say speaker and its example screen says listener, so its authors are being asked which person readers judged (T-111).
+- **Sarcasm.** Claude Opus 5.5, Claude Fable 5.2 and GPT-6.3 Astra beat the situation reference. Their order among themselves is unresolved.
+- **Three outside reviews.** Two models from other families rated every claim, and a second agent wrote [a full audit](reviews/2026-12-18-outside-review.md). All agree the saved scores are right and the order finding holds. They knocked down "ties", "frontier models read past the order" and "emotion is mostly overconfidence", and the story's chapter 13 records each correction.
+- **No fresh flipped pairs remain in Circa.** So the flipped-meaning result stays exploratory, and confirming it needs new pairs rated by people (T-095). The outside review's advice is to narrow the paper to the order and perspective findings and pause the big model run until the analysis is fixed and the protocol frozen.
 
 ## What is real and what is a placeholder
 
@@ -54,16 +56,17 @@ These are decisions only the owner can make. Each has a recommendation in its ti
 
 ## Money
 
-About $9.25 was spent before 18 December's afternoon round, after correcting Claude Fable 5.2 to its listed price of $8 and $40 per million tokens. The afternoon round has its own $20 stop. The overall budget is $100. Every round keeps a ledger in `private-data/runs`, and the story's ledger has the running total.
+About $26.40 has been spent, priced at listed rates, after correcting Claude Fable 5.2 to its listed $8 and $40 per million tokens. That is $9.15 before 18 December's afternoon, $12.89 for the afternoon round, $0.92 for the two model reviewers and $3.44 for the same-day listener check. The owner lifted the $100 cap on 18 December. Every round still keeps a ledger in `private-data/runs`, and the story's ledger has the running total.
 
 ## Next work, in order
 
 1. **Rebuild on the new laptop** with the setup guide and confirm the tests pass.
-2. **Read the outside review** in the research story, and settle each point it raises.
-3. **Answer the owner decisions in T-014,** then approve or change the draft protocol, version 3, so the freeze lands by 8 January.
-4. **Run the main lineup** (T-038 to T-044) under the frozen protocol, with the four retiring models first.
-5. **Run the frozen analysis and fill the paper draft** (T-045 onward). The STUB rows disappear as real run files arrive.
-6. **In parallel, Path H.** Play 40 writer-game replies (T-108), then approve the first model test on them (T-109), and decide whether the reluctant-yes study goes ahead (T-075).
+2. **Read [the outside review](reviews/2026-12-18-outside-review.md)** and the story's chapter 13, and settle each point.
+3. **Finish the analysis code** (T-033), the reporting fixes (T-113) and the stronger yardsticks (T-114). Send the email to CEI's authors (T-111).
+4. **Answer the owner decisions** in T-014 and the new ones on the dashboard, then approve or change the draft protocol, version 3, so the freeze lands by 8 January.
+5. **Decide on fresh human-rated question swaps** (T-095), the only way left to confirm the flipped-meaning result.
+6. **Run the main lineup** (T-038 to T-044) under the frozen protocol, with the four retiring models first, then the frozen analysis and the paper draft (T-045 onward). The STUB rows disappear as real run files arrive.
+7. **In parallel, Path H.** Play 40 writer-game replies (T-108), then approve the first model test on them (T-109), and decide whether the reluctant-yes study goes ahead (T-075).
 
 ## Where everything lives
 

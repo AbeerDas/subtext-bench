@@ -1,6 +1,8 @@
 # Tickets to the paper
 
-**Where we are, 18 December 2026.** The frontier check passed with outcome A, so the public tests go ahead to a full model lineup, but Claude Haiku 4.5 fell apart once answer orders were shuffled, so every model first run in a fixed order needs a shuffled rerun before it sits beside the new ones. About $9.54 of the $100 budget is spent, and the dashboard comes first.
+**Where we are, 18 December 2026, evening.** Every model has now run with shuffled answer orders. The fixed order had flattered all seven older models (G5, a headline). Changing "speaker" to "listener" in the emotion question improved 9 of 11 models on the same day, and with it the four frontier models beat the emotion yardstick for the first time (G6, fired and confirmed). The outside review found no fresh flipped pairs left in Circa, so G3 lands on too few and the lead question stays exploratory on public data. Its advice is to keep the project, trust the saved scores, narrow the paper to the order and perspective findings, and pause the confirmatory claim and the big model run until the draft analysis is fixed (T-033) and the protocol is frozen. About $26.40 is spent, priced at listed rates, and the owner lifted the $100 cap on 18 December. Next steps are in the [handoff](docs/handoff.md).
+
+*Earlier, 18 December morning.* The frontier check passed with outcome A, so the public tests go ahead to a full model lineup, but Claude Haiku 4.5 fell apart once answer orders were shuffled, so every model first run in a fixed order needs a shuffled rerun before it sits beside the new ones. About $9.54 of the $100 budget is spent, and the dashboard comes first.
 
 This file is the plan of record. Ticket ids stay fixed from today. A cut ticket keeps its id and says why it was cut. The [research story](docs/research-story.md) holds what happened so far, the [precedent map](docs/precedents.md) holds the prior work behind each method choice, and the [status file](results/status.json) feeds the dashboard.
 
@@ -24,13 +26,13 @@ Each gate below has a rule written before its result, and says what each outcome
 - *C, not taken.* Anything else would have gone to the owner.
 - *Reopens only if* G2 finds a bug in undoing the answer order and the rescored check no longer passes under the same rule.
 
-**G2. Haiku's collapse, T-006.**
+**G2. Haiku's collapse, T-006. Read on 18 December, branch awaiting the owner.** No bug in 4,400 records. Read as the rule at `cb7bd7f` was written, which counts only extra probability on a slot, Haiku has no clear lean, which is the "no bug, no lean" branch. A looser reading counting too little probability, chosen only when the table was built, finds Haiku under-weighting the last slot by about 6 points. The owner picks the reading (protocol version 3, decision 12). The reruns had already run, and three outside reviews have looked at the drop.
 - *Rule, fixed before looking.* A bug means a saved Haiku prompt doesn't match the order stored for it, or Haiku ran a different code path from the frontier models. A position lean means Haiku's probability by listed position passes a threshold written in T-006 before the table is built.
 - *Bug.* All paid work stops. The fix lands, the frontier check and Haiku are rescored from saved answers with no new calls, and G1's rule is applied again exactly as committed.
 - *No bug, clear position lean.* The drop is a real order effect, a measurement finding, and the reruns go ahead.
 - *No bug, no lean.* The drop is unexplained and goes to a skeptic before any rerun is paid for.
 
-**G3. Fresh flips, T-008 then T-014.**
+**G3. Fresh flips, T-008 then T-014. Too few, found by the outside review on 18 December.** No unused confirmed flips remain under the original exclusions, and at most 36 under looser ones. The lead question stays exploratory on public data, and confirmation moves to T-095.
 - *Rule.* Enough means at least 40 confirmed flips with matched stable pairs that share no row with the 46 used in discovery. That number is a proposal for the owner.
 - *Enough.* The fresh set becomes the confirmatory test of the lead question, and the 46 stay exploratory.
 - *Too few.* The abstract itself calls the lead question exploratory, and the confirmatory test moves to fresh human-rated question-swap pairs (T-095). It doesn't move to the reluctant-yes set, which holds a reply fixed under different histories and never changes the question.
@@ -41,13 +43,13 @@ Each gate below has a rule written before its result, and says what each outcome
 - A minor finding is logged with a ticket.
 - If the audit hasn't finished by the freeze, the freeze goes ahead, and a later critical finding becomes an amendment committed before the run it affects.
 
-**G5. Order bridge, T-021.**
+**G5. Order bridge, T-021. Headline, 18 December.** All 14 Circa changes worsened under shuffling and 12 were material, from +.117 to +.258, in `results/diagnostics/2026-12-18-order-bridge.json`.
 - *Decided now, not a gate.* Every fixed-order table moves to a historical appendix. Haiku's fixed-minus-shuffled change of +.155 on indirect answers already passes any threshold, so a gate on it would have a known answer.
 - *Rule, written in T-016 before the bridge runs.* A material order effect is a paired change of more than .02 with its interval clear of zero.
 - *Any of the six other fixed-order models passes, or the order change reverses which of two of them scores better.* The size of the order effect becomes a headline measurement finding beside the lead.
 - *None does.* Order is a robustness row, with Haiku as the one large case.
 
-**G6. Listener wording on emotions, T-024. Frozen at `5ee4cf4`.**
+**G6. Listener wording on emotions, T-024. Arms locked at `5ee4cf4`, two-of-four threshold added at `6b480ff`. Fired on 18 December and confirmed the same day.** Three of four models moved clearly with a day between wordings, and all four did on the same day in shuffled orders. The follow-up protocol's round rule, both pilot models, fails at one of two, so both histories stay on the record.
 - *Listener wording moves paired loss by more than .02, interval excluding zero, for at least two of four models.* The main run asks every model both wordings, emotion is reported as a measurement-sensitivity result, and sarcasm drops its reply-only view to pay for it.
 - *Otherwise.* Speaker wording only, and the arms go in the robustness table.
 - No wording is ever chosen because it fits readers better.
@@ -232,21 +234,27 @@ The [new-set plan](docs/new-set-sources.md) prices the full build at about $4,10
 ### Phase 1. Free checks that can change what gets paid for
 
 #### T-006 Rule out a harness error behind Haiku's collapse
-**Now** · Path P · Waits on nothing · Free · Gate G2
+**Done, 18 December** · Path P · Commit `cb7bd7f` for the rule · Free · Gate G2
+
+**Outcome.** No bug, and the lean depends on how the rule is read, as G2 records. The table is `results/diagnostics/2026-12-18-position-lean.json`.
 
 **Why.** When only the answer order changed, Haiku 4.5 went from .516 to .671 on indirect answers and from 15 to 7 flipped pairs. The second audit already ran a fake model that always gives the true reader split through the shuffled scoring and got the reader-panel scores back, and the frontier models score well on the same shuffled rows, so a wrong undo in scoring is mostly ruled out. What hasn't been checked is whether the order shown in each saved Haiku prompt matches the order used to undo it.
 
 **Done when.** The threshold for a position lean is written down first. Each saved Haiku prompt rebuilt from its stored order matches its saved digest, and Haiku is confirmed to have run the same code path as the frontier models. A test round-trips all 16 orders for every eight-option task and both orders for sarcasm. Haiku's and each frontier model's probability by listed position sit in one table. The verdict and its evidence are in the story.
 
 #### T-007 Check Claude Fable 5.2's real price, and close the Opus 5.5 question
-**Next** · Path P · Waits on nothing · Free
+**Done, 18 December** · Path P · Free
+
+**Outcome.** Anthropic lists Fable 5.2 at $8 and $40 per million tokens, not the assumed $10 and $50. Its frontier-check cost fell from $1.51 to $1.21, and the ledgers and run files were corrected.
 
 **Why.** Fable 5.2 was priced as if it cost the same as Fable 5.1. The other half of this check is already answered. Every Opus 5.5 reply in the frontier check stopped normally with no cut-offs, so its 4 unusable answers on indirect answers and 3 on flipped meaning were format failures that stay scored.
 
 **Done when.** Fable 5.2's price comes from Anthropic's price page or the usage page, it is in study.toml, the ledger is corrected, and any changed cost appears in the story with its old and new value.
 
 #### T-008 Count fresh flip pairs that share no row with the discovery set
-**Next** · Path P · Waits on nothing · Free · Gate G3
+**Done by the outside review, 18 December** · Path P · Free · Gate G3, too few
+
+**Outcome.** None remain under the original exclusions and at most 36 under looser ones, while 100 more ordinary pairs are available without reading their votes.
 
 **Why.** The methods audit says no screened pair independent of the used rows is left, while the roadmap's first growth option adds 54 fresh pairs. Both can't hold. The lead question can only be confirmatory on flips that played no part in building the test (precedent P5).
 
@@ -376,14 +384,14 @@ The [new-set plan](docs/new-set-sources.md) prices the full build at about $4,10
 Every paid ticket starts with a small trial, has its own dollar cap and stop file, and records its spend in the ledger.
 
 #### T-021 Order bridge, the fixed-order models rerun shuffled on the frontier check's 400 rows
-**Next** · Path P · Waits on T-006 and T-016 · About $1 · Gate G5
+**Done, 18 December** · Path P · Commit `fda5037` · Part of the $12.89 round · Gate G5, a headline
 
 **Why.** No fixed-order row can share a table with shuffled ones. GPT-4.1 mini, DeepSeek V4.1 Flash, Gemma 4 31B, GPT-4o mini, GPT-4o and Claude Opus 4.5 rerun on the 200 indirect-answer and 200 flipped-meaning rows Haiku already ran both ways, full view, original settings. Opus 4.5 matters most, since it got 32 of 46 flips in the fixed order. The frontier runner already shuffles and records finish reasons, so this doesn't wait for T-018, and it saves shuffled rows from the four retiring models early. Their full shuffled rows on every test come in the main run (T-038).
 
 **Done when.** One run file gives each model's loss and flips under both orders on identical rows, with fixed-minus-shuffled changes and intervals beside Haiku's. The fixed-order notes on the dashboard and in the status file are updated, and G5's outcome is in the story.
 
 #### T-022 The 224-item repeat-and-reversed subset
-**Next** · Path P · Waits on T-006 and T-016 · About $1
+**Done, 18 December, for all 11 models** · Path P · Commit `fda5037` · Part of the $12.89 round
 
 **Why.** The older-model protocol fixed this subset before those runs, and nothing has run on it yet. It holds 60 emotion scenarios, 25 Circa pairs, 32 sarcasm writers and 25 flipped-meaning pairs. Asking each item again unchanged and reversed gives each model's run-to-run noise and order shift, which sets the smallest gap worth reporting (T-031).
 
@@ -397,7 +405,7 @@ Every paid ticket starts with a small trial, has its own dollar cap and stop fil
 **Done when.** Each new model has a trial record with its valid share, median and 90th-percentile reasoning tokens and projected cost, and a cap of that projection plus 30% in study.toml. A model under 90% valid is flagged to the owner. Cut-offs get the cap raised once. Format failures never get a model-specific prompt. A projection above Gemini 4 Carbon's $15 cap or Kimi K3.1 Pro's $7 cap moves that model to the smaller frozen set of flipped meaning, emotion and the Circa full view. Models leave the lineup only on their main-run validity (G15).
 
 #### T-024 Listener and speaker-guidance arms on emotion, frozen at `5ee4cf4`
-**Next** · Path P · Waits on T-006 · About $1.5 · Gate G6
+**Done for the listener arm, 18 December** · Path P · Commits `fda5037` and the same-day check after `ffa5c39` · About $4.60 · Gate G6, fired. The speaker-guidance arm is still open.
 
 **Why.** CEI's written instructions say speaker while its sample screen says listener. GPT-4.1 mini, Haiku 4.5, Astra and Opus 5.5 run the listener wording on 300 scenarios, and the two pilot models also run the speaker guidance, each compared with its own speaker run on the same items.
 
@@ -460,7 +468,9 @@ Every paid ticket starts with a small trial, has its own dollar cap and stop fil
 **Done when.** The freeze document lists total variation on every test, the ranked probability score on Circa's yes-to-no axis, Wasserstein distance for CSC in an appendix beside LeWiDi, log loss with a stated floor, skill within each setting, subtype or situation against its matched yardstick before averaging, the split into miscalibration and discrimination, a graded flip score from the change in yes-side probability between the two questions, the softened score as a secondary, the agreement breakdown, and the charge of 2 per unusable answer as a sensitivity column. It names the primary yardstick for each test.
 
 #### T-033 Version 3 analysis code, tested end to end with model names hidden
-**Next** · Path P · Waits on T-009, T-010 and T-032 · Free
+**Now, partly built and mid-fix** · Path P · Waits on T-009, T-010 and T-032 · Free
+
+**State on 18 December.** `analysis_v3.py` and the paper draft exist, but a fix from the build review stopped partway on a usage limit, so ten tests are skipped with the reason `MID_FIX`. Finishing it means fixing the three bugs the outside review found (the story picker can choose a favourable headline after its primary test fails, a synthetic writer record passes as real once its stub marker is deleted, and the wording gate needs every model), bringing the ten tests back, and keeping softened emotion numbers and planning power to one answer order.
 
 **Why.** A rule written in prose can still bend in code once data arrive. The reviewers are partly from the same model family as some of the evaluated models (precedent P15).
 
@@ -880,7 +890,9 @@ The [new-set plan](docs/new-set-sources.md) holds the detailed design, sources, 
 **Done when.** Every text in the set records whether a person or a model wrote it, model scores are compared between the two kinds with intervals, and a gap larger than the run-to-run noise sends the model-written texts back to people.
 
 #### T-107 A reviewer from another model family checks the claims now
-**Next** · Path P · Waits on nothing · A few dollars
+**Done, 18 December** · Path P · $0.92
+
+**Outcome.** GPT-6.3 Astra and Gemini 4 Carbon each rated every claim. Both upheld the order finding, weakened most others and knocked down two, which the story's chapter 13 lists with each correction. A separate outside audit by a second agent is in [docs/reviews](docs/reviews/2026-12-18-outside-review.md).
 
 **Why.** Every reviewer so far is the same model family as two of the models tested, and the analysis is run by Claude Opus 5.5 (precedent P15). T-054 does this at the end. A cheap pass now catches shared blind spots before the freeze.
 
@@ -900,6 +912,39 @@ The [new-set plan](docs/new-set-sources.md) holds the detailed design, sources, 
 **Later** · Path H · Waits on T-109 · Free for the owner, more for other writers
 
 **Gate.** If models already read the owner well above the hedge-word rule, the owner continues to 240 and friends join as writers. If not, the stance cards and situations are revised first.
+
+#### T-111 Ask CEI's authors which person their readers judged
+**Next** · Path P · Waits on nothing · Free, an email the owner sends
+
+**Why.** CEI's instructions ask about the speaker and its example screen asks about the listener, and the listener wording improved 9 of 11 models on the same day. Knowing what readers saw decides how the emotion results are read. No wording is ever chosen for fitting readers better.
+
+**Done when.** The owner has sent a short question to the dataset's authors, drafted from the story's chapter 12, and any answer is in the story.
+
+#### T-112 Repeat noise for the frontier models, and a fixed-order run for them
+**Next** · Path P · Waits on a rule committed first · A few dollars
+
+**Why.** Both model reviewers said frontier models can't be called robust to order without their own repeat noise, and the order finding is shown only for models first run in a fixed order.
+
+**Done when.** The four frontier models answer the 224-item subset again unchanged, and the Circa tests once in the fixed order, under a rule committed first, with repeat noise and fixed-minus-shuffled changes beside the older models'.
+
+#### T-113 Reporting fixes from the outside reviews
+**Next** · Path P · Waits on nothing · Free
+
+**Done when.** Flip counts are read out of 46 with unusable answers as misses everywhere. "Not clearly different" replaces "tie" unless an equivalence margin was fixed first. The emotion chapter shows each model's calibration and resolution under both wordings. Strict, valid-only and jointly valid scores sit in separate columns. Every reference is labelled as label-free, trained or privileged, as the outside review asks.
+
+#### T-114 Stronger and fairer yardsticks
+**Next** · Path P · Waits on nothing · Free
+
+**Why.** The outside reviews asked for a word counter on sarcasm, question-only and context-only versions on Circa, and a regularised classifier with reply and question features, so a win isn't only over a weak bar.
+
+**Done when.** Each is in `references.py` with a test, computed on the same rows, and every results chapter shows it.
+
+#### T-115 People forecasting the same splits
+**Later** · Path P · Waits on the owner and an ethics decision · A few hundred dollars
+
+**Why.** The biggest missing comparison, per the outside review, is ordinary people forecasting how readers split on the same items, as Meister and colleagues 2025 did.
+
+**Done when.** A small panel forecasts the split on a held-back subset with the same information models get, and the paper compares models against it.
 
 ## How this plan was built
 

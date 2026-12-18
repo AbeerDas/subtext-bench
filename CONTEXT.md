@@ -2,7 +2,18 @@
 
 **Methods audit, older-model controls and the plan to a paper · 18 December 2026 · private branch `study/circa-context`.** Update this file at each meaningful checkpoint. Start here regardless of coding tool. The [earlier handoff](HANDOFF.md) is historical. The original pilot is complete. The user authorized stronger models on the same public material. See the [follow-up protocol](docs/followup-protocol.md) before interpreting changes. Keep credentials, prompts with source text, participant identifiers, per-item votes and raw results outside Git.
 
-## Latest checkpoint, 18 December 2026 about 01:40 PST
+## Latest checkpoint, 18 December 2026 evening PST, the handoff
+
+**Start with [the handoff](docs/handoff.md) on a new laptop, then [the setup guide](docs/setup-new-machine.md).** Everything that lived only on the old laptop is in `private-data/`, checked file by file against GitHub.
+
+- **Every model rerun with shuffled orders.** Results in `results/runs/2026-12-18-shuffled-*.json`, checks in `results/diagnostics/`. The fixed order flattered all seven older models (G5, a headline). Frontier models still beat the word counter on indirect answers. Only the frontier models clearly beat it.
+- **The listener finding.** Changing "speaker" to "listener" in the emotion question improved 9 of 11 models on the same day, and the four frontier models then beat the within-type mix (G6, fired and confirmed). T-111 asks CEI's authors which person readers judged.
+- **Three outside reviews.** GPT-6.3 Astra and Gemini 4 Carbon rated every claim (T-107), and a second agent wrote [a full audit](docs/reviews/2026-12-18-outside-review.md). The story's chapter 13 lists every correction. No fresh flipped pairs remain in Circa, so G3 is too few and the lead question stays exploratory on public data.
+- **Draft analysis and paper.** `analysis_v3.py`, `paper/`, `stats.py`, `docs/protocol-v3.md` (DRAFT), `writer_eval.py`, `exposure.py` and `study/` exist. The analysis was mid-fix when a usage limit stopped it, so ten tests are skipped with the reason `MID_FIX` (T-033).
+- **Plan of record.** [The tickets](TICKETS.md), now with T-111 to T-115. The owner lifted the $100 cap. About $26.40 spent at listed prices.
+- **Not merged into main,** on purpose, because the branch carries `private-data/`.
+
+## Checkpoint, 18 December 2026 about 01:40 PST
 
 - **Frontier check passed, outcome A.** GPT-6.3 Astra, Gemini 4 Carbon, Claude Fable 5.2 and Claude Opus 5.5, with shuffled answer orders, beat the reply-only word counter on Circa pairs by .107 to .161 and got 40 to 43 of 46 flipped pairs both right. Rule in [the follow-up protocol](docs/followup-protocol.md), results in `results/runs/2026-12-18-frontier-*.json`, runners in `runners/`.
 - **Answer order matters for small models.** Claude Haiku 4.5 fell from .516 to .671 on pairs under shuffled orders. Every fixed-order model needs a shuffled rerun before it is compared with the frontier rows.
