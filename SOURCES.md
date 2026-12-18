@@ -1,6 +1,6 @@
 # Source directory
 
-447 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
+495 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
 
 Follow a section heading for context, limitations and reuse notes. Entries are grouped by the first detailed note that cites the address. The script checks local file targets and regenerates this list offline. It does not download content or check HTTP status.
 
@@ -15,7 +15,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 
 | Source | Also cited in |
 | --- | --- |
-| [An unreviewed 2026 preprint](https://arxiv.org/abs/2605.29797) | [precedents](docs/precedents.md) |
 | [AoIR ethics guidelines](https://aoir.org/reports/ethics3.pdf) | — |
 | [attention policy](https://researcher-help.prolific.com/en/articles/445153-prolific-s-attention-and-comprehension-check-policy) | — |
 | [BRANY via Rutgers](https://research.rutgers.edu/system/files/2025-10/brany-multisite-irb-fee-schedule.pdf) | — |
@@ -71,7 +70,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [release README](https://github.com/hjarai/drinq) | — |
 | [replication package](https://github.com/jon-chun/cei-tom-dataset-public) | — |
 | [repository](https://github.com/cesare-spinoso/ImplicatureX) | — |
-| [repository](https://github.com/jennhu/lm-pragmatics) | — |
 | [repository](https://github.com/rong4ivy/llm-politeness) | — |
 | [Sieker & Zarrieß, Findings of ACL 2026, Fig. 2 and Table 1](https://aclanthology.org/2026.findings-acl.372.pdf) | — |
 | [Spinoso-Di Piano et al., ImplicatureX, EMNLP 2026, §§7.1–7.2](https://aclanthology.org/2026.emnlp-main.139.pdf) | — |
@@ -104,13 +102,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | --- | --- |
 | [paper’s 3,431 questions](https://aclanthology.org/2020.emnlp-main.601.pdf#page=2) | — |
 | [README](https://github.com/google-research-datasets/circa#readme) | — |
-
-## [Compare reader forecasts on 100 public Circa examples](docs/circa-inspect.md)
-
-| Source | Also cited in |
-| --- | --- |
-| [Louis, Roth and Radlinski, EMNLP 2020](https://aclanthology.org/2020.emnlp-main.601/) | [corpus-sources](docs/corpus-sources.md), [data-card](docs/data-card.md), [public-baselines](docs/public-baselines.md), [public-evidence](docs/public-evidence.md), [related-work](docs/related-work.md) |
-| [official Circa release](https://github.com/google-research-datasets/circa) | [corpus-sources](docs/corpus-sources.md), [evidence-human-text](docs/evidence-human-text.md), [evidence-pragmatics](docs/evidence-pragmatics.md), [new-set-sources](docs/new-set-sources.md), [public-baselines](docs/public-baselines.md), [public-circa](docs/public-circa.md), [public-evidence](docs/public-evidence.md), [public-transfer](docs/public-transfer.md), [related-work](docs/related-work.md), [replication-audit](docs/replication-audit.md), [study-design](docs/study-design.md) |
 
 ## [Continue Subtext Bench](HANDOFF.md)
 
@@ -175,6 +166,84 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Version 4 methodology and limitations](https://eqbench.com/) | — |
 | [What Did They Mean? §3.3 and findings](https://arxiv.org/pdf/2604.23942#page=5) | — |
 
+## [How other benchmarks do it, and whether this one is right](docs/benchmark-landscape.md)
+
+| Source | Also cited in |
+| --- | --- |
+| [AI2 dataset, CC BY 4.0](https://huggingface.co/datasets/allenai/social_i_qa) | [evidence-eq](docs/evidence-eq.md) |
+| [An unreviewed 2026 preprint](https://arxiv.org/abs/2605.29797) | [new-set-sources](docs/new-set-sources.md), [precedents](docs/precedents.md) |
+| [archived](https://github.com/facebookresearch/ToMi) | — |
+| [Baan and colleagues 2022](https://aclanthology.org/2022.emnlp-main.124) | [precedents](docs/precedents.md) |
+| [Bean and colleagues](https://arxiv.org/abs/2511.04703) | — |
+| [BetterBench](https://arxiv.org/abs/2411.12990) | — |
+| [Biderman and colleagues 2024](https://arxiv.org/abs/2405.14782) | [precedents](docs/precedents.md) |
+| [BigToM](https://ar5iv.labs.arxiv.org/html/2306.15448) | — |
+| [Card and colleagues 2020](https://aclanthology.org/2020.emnlp-main.745/) | — |
+| [ChaosNLI](https://aclanthology.org/2020.emnlp-main.734/) | — |
+| [Data](https://huggingface.co/datasets/SeacowX/OpenToM) | — |
+| [data](https://huggingface.co/datasets/cfilt/PUB) | — |
+| [data and runner, MIT repository](https://github.com/Sahandfer/EmoBench) | [evidence-eq](docs/evidence-eq.md) |
+| [dataset card](https://huggingface.co/datasets/jonc/cei-benchmark/blob/main/README.md) | [evidence-eq](docs/evidence-eq.md), [evidence-pragmatics](docs/evidence-pragmatics.md), [relationships](docs/relationships.md) |
+| [Dominguez-Olmedo, Hardt and Mendler-Dunner 2024](https://arxiv.org/abs/2306.07951) | [precedents](docs/precedents.md) |
+| [EmoBench](https://arxiv.org/html/2402.12071) | — |
+| [EmotionBench](https://arxiv.org/html/2308.03656v5) | — |
+| [EQ-Bench 4 runner and 120 personas](https://github.com/EQ-bench/eqbench4) | [evidence-eq](docs/evidence-eq.md), [evidence-interaction](docs/evidence-interaction.md) |
+| [ExploreToM](https://arxiv.org/abs/2412.12175) | — |
+| [FACET](https://arxiv.org/html/2605.24686) | — |
+| [FANToM](https://ar5iv.labs.arxiv.org/html/2310.15421) | — |
+| [GitHub](https://github.com/LauraRuis/do-pigs-fly) | — |
+| [GlobalOpinionQA](https://arxiv.org/abs/2306.16388) | — |
+| [Gupta and colleagues 2024](https://arxiv.org/abs/2406.19470) | — |
+| [Hi-ToM](https://ar5iv.labs.arxiv.org/html/2310.16755) | — |
+| [Hu and colleagues 2023](https://ar5iv.labs.arxiv.org/html/2212.06801) | — |
+| [Jacovi and colleagues](https://aclanthology.org/2023.emnlp-main.308/) | — |
+| [legacy MIT repository](https://github.com/EQ-bench/EQ-Bench) | [evidence-eq](docs/evidence-eq.md) |
+| [Leonardelli and colleagues 2025](https://aclanthology.org/2025.nlperspectives-1.16) | [precedents](docs/precedents.md) |
+| [LeWiDi 2021](https://aclanthology.org/2021.semeval-1.41/) | — |
+| [LeWiDi 2023](https://aclanthology.org/2023.semeval-1.314) | — |
+| [Li and colleagues 2026](https://arxiv.org/abs/2610.22807) | — |
+| [Louis, Roth and Radlinski, EMNLP 2020](https://aclanthology.org/2020.emnlp-main.601/) | [circa-inspect](docs/circa-inspect.md), [corpus-sources](docs/corpus-sources.md), [data-card](docs/data-card.md), [public-baselines](docs/public-baselines.md), [public-evidence](docs/public-evidence.md), [related-work](docs/related-work.md) |
+| [Meister, Guestrin and Hashimoto 2025](https://aclanthology.org/2025.naacl-long.2) | [precedents](docs/precedents.md) |
+| [Miller 2024](https://arxiv.org/abs/2411.00640) | [precedents](docs/precedents.md) |
+| [Mimori and colleagues](https://proceedings.mlr.press/v130/mimori21a.html) | — |
+| [Mizrahi and colleagues](https://arxiv.org/abs/2401.00595) | — |
+| [Ni and colleagues](https://aclanthology.org/2026.eacl-long.3/) | — |
+| [official Circa release](https://github.com/google-research-datasets/circa) | [circa-inspect](docs/circa-inspect.md), [corpus-sources](docs/corpus-sources.md), [evidence-human-text](docs/evidence-human-text.md), [evidence-pragmatics](docs/evidence-pragmatics.md), [new-set-sources](docs/new-set-sources.md), [public-baselines](docs/public-baselines.md), [public-circa](docs/public-circa.md), [public-evidence](docs/public-evidence.md), [public-transfer](docs/public-transfer.md), [related-work](docs/related-work.md), [replication-audit](docs/replication-audit.md), [study-design](docs/study-design.md) |
+| [OpenToM](https://arxiv.org/html/2402.06044v3) | — |
+| [OpinionQA](https://ar5iv.labs.arxiv.org/html/2303.17548) | — |
+| [Original paper, January 2024 revision](https://arxiv.org/html/2312.06281v2) | [evidence-eq](docs/evidence-eq.md) |
+| [Panickssery, Bowman and Feng 2024](https://arxiv.org/abs/2404.13076) | [precedents](docs/precedents.md), [research-story](docs/research-story.md) |
+| [Pezeshkpour and Hruschka](https://aclanthology.org/2024.findings-naacl.130/) | [constructs](docs/constructs.md) |
+| [Plank 2022](https://aclanthology.org/2022.emnlp-main.731/) | [measurement](docs/measurement.md) |
+| [PUB](https://arxiv.org/html/2401.07078) | — |
+| [repository](https://github.com/EQ-bench/eqbench3) | [evidence-eq](docs/evidence-eq.md), [evidence-interaction](docs/evidence-interaction.md) |
+| [repository](https://github.com/CUHK-ARISE/EmotionBench) | — |
+| [repository](https://github.com/cicl-stanford/procedural-evals-tom) | — |
+| [repository](https://github.com/skywalker023/fantom) | — |
+| [repository](https://github.com/ying-hui-he/Hi-ToM_dataset) | — |
+| [repository](https://github.com/zhchen18/ToMBench) | — |
+| [repository](https://github.com/jennhu/lm-pragmatics) | [evidence-pragmatics](docs/evidence-pragmatics.md) |
+| [Rizzi and colleagues 2024](https://aclanthology.org/2024.nlperspectives-1.9/) | [precedents](docs/precedents.md) |
+| [Robinson, Rytting and Wingate 2023](https://arxiv.org/abs/2210.12353) | [precedents](docs/precedents.md) |
+| [Ruis and colleagues 2023](https://ar5iv.labs.arxiv.org/html/2210.14986) | — |
+| [SAGE](https://arxiv.org/abs/2505.02847) | — |
+| [Schlegel, Sommer and Mortillaro 2025](https://archive-ouverte.unige.ch/unige:185363) | — |
+| [Sclar and colleagues](https://ar5iv.labs.arxiv.org/html/2306.00924) | — |
+| [Sclar and colleagues](https://arxiv.org/abs/2310.11324) | [standards](docs/standards.md) |
+| [SECEU](https://emotional-intelligence.github.io) | — |
+| [Shapira and colleagues 2024](https://aclanthology.org/2024.eacl-long.138/) | — |
+| [SimpleToM](https://arxiv.org/html/2410.13648v2) | — |
+| [SocialIQA](https://ar5iv.labs.arxiv.org/html/1904.09728) | — |
+| [SOTOPIA](https://ar5iv.labs.arxiv.org/html/2310.11667) | — |
+| [Strachan and colleagues 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11272575/) | — |
+| [Tamba 2026](https://arxiv.org/html/2607.20864) | — |
+| [ToMBench](https://aclanthology.org/2024.acl-long.847/) | — |
+| [ToMi](https://aclanthology.org/D19-1598/) | — |
+| [Ullman 2023](https://arxiv.org/abs/2302.08399) | — |
+| [Version 3 methodology](https://eqbench.com/about.html) | [evidence-eq](docs/evidence-eq.md), [evidence-interaction](docs/evidence-interaction.md) |
+| [Wei and colleagues 2025](https://arxiv.org/abs/2506.13776) | — |
+| [Zheng and colleagues 2024](https://arxiv.org/abs/2309.03882) | [precedents](docs/precedents.md) |
+
 ## [How to mix relationships and split the cases](docs/relationships.md)
 
 | Source | Also cited in |
@@ -205,10 +274,8 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Abadie and colleagues 2023](https://arxiv.org/abs/1710.02926) | — |
 | [Alzahrani and colleagues 2024](https://aclanthology.org/2024.acl-long.744) | — |
 | [Arai and Ren 2026](https://aclanthology.org/2026.acl-long.1597/) | [related-work](docs/related-work.md), [study-design](docs/study-design.md) |
-| [Baan and colleagues 2022](https://aclanthology.org/2022.emnlp-main.124) | — |
 | [Barnett, van der Pols and Dobson 2005](https://pubmed.ncbi.nlm.nih.gov/15333621/) | — |
 | [Baxt and colleagues 1998](https://scilit.com/publications/b9715d1bc02586d4519b158ffa5c7f07) | — |
-| [Biderman and colleagues 2024](https://arxiv.org/abs/2405.14782) | — |
 | [Boeschoten and colleagues 2022](https://doi.org/10.5117/CCR2022.2.002.BOES) | — |
 | [Bowman and Dahl 2021](https://aclanthology.org/2021.naacl-main.385) | — |
 | [Brier 1950](https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2) | — |
@@ -227,7 +294,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Deng and colleagues 2024](https://aclanthology.org/2024.naacl-long.482) | — |
 | [Dimitriadis, Gneiting and Jordan 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC7923594) | — |
 | [Diwan and colleagues 2022](https://doi.org/10.18653/v1/2022.emnlp-main.143) | — |
-| [Dominguez-Olmedo, Hardt and Mendler-Dunner 2024](https://arxiv.org/abs/2306.07951) | — |
 | [Duan and colleagues 2024](https://arxiv.org/abs/2402.07841) | — |
 | [Elazar and colleagues 2021](https://aclanthology.org/2021.emnlp-main.819) | — |
 | [Epstein 1969](https://doi.org/10.1175/1520-0450(1969)008%3C0985:ASSFPF%3E2.0.CO;2) | — |
@@ -267,7 +333,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Krosnick and Alwin 1987](https://web.stanford.edu/dept/communication/faculty/krosnick/docs/1987/1987%20an%20evaluation%20of%20a%20cognitive%20theory%20of%20response-order%20effect.pdf) | — |
 | [Kumar and colleagues 2026](https://arxiv.org/abs/2603.23485) | — |
 | [Lee, An and Thorne 2023](https://aclanthology.org/2023.emnlp-main.278) | — |
-| [Leonardelli and colleagues 2025](https://aclanthology.org/2025.nlperspectives-1.16) | — |
 | [Levesque, Davis and Morgenstern 2012](https://cs.nyu.edu/~ed1/papers/WSKR2012.pdf) | — |
 | [Li and Flanigan 2024](https://arxiv.org/abs/2312.16337) | — |
 | [Liang and colleagues 2023](https://arxiv.org/abs/2211.09110) | — |
@@ -278,11 +343,9 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Mason 2004](https://doi.org/10.1175/1520-0493(2004)132%3C1891:OUCAAR%3E2.0.CO;2) | — |
 | [McAleese and colleagues 2024](https://arxiv.org/abs/2407.00215) | — |
 | [Mei and colleagues 2026](https://aclanthology.org/2026.findings-eacl.178) | — |
-| [Meister, Guestrin and Hashimoto 2025](https://aclanthology.org/2025.naacl-long.2) | — |
 | [Mellers and colleagues 2014](https://doi.org/10.1177/0956797614524255) | — |
 | [Mellers, Hertwig and Kahneman 2001](https://pubmed.ncbi.nlm.nih.gov/11476091) | — |
 | [Merkle and Steyvers 2013](https://doi.org/10.1287/deca.2013.0280) | — |
-| [Miller 2024](https://arxiv.org/abs/2411.00640) | — |
 | [Mogstad and colleagues 2024](https://doi.org/10.1093/restud/rdad006) | — |
 | [Murphy 1973](https://doi.org/10.1175/1520-0450(1973)012%3C0595:ANVPOT%3E2.0.CO;2) | — |
 | [Murphy 1988](https://doi.org/10.1175/1520-0493(1988)116%3C2417:SSBOTM%3E2.0.CO;2) | — |
@@ -291,7 +354,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Oren and colleagues 2024](https://arxiv.org/abs/2310.17623) | — |
 | [Ovadia and colleagues 2019](https://arxiv.org/abs/1906.02530) | — |
 | [Owen 2007](https://doi.org/10.1214/07-AOAS122) | — |
-| [Panickssery, Bowman and Feng 2024](https://arxiv.org/abs/2404.13076) | [research-story](docs/research-story.md) |
 | [Pavlick and Kwiatkowski 2019](https://aclanthology.org/Q19-1043/) | — |
 | [Peer and colleagues 2022](https://doi.org/10.3758/s13428-021-01694-3) | — |
 | [Pew Research Center, writing survey questions](https://www.pewresearch.org/writing-survey-questions/) | — |
@@ -300,9 +362,7 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Plank 2022](https://aclanthology.org/2022.emnlp-main.731) | — |
 | [Poliak and colleagues 2018](https://aclanthology.org/S18-2023/) | — |
 | [Ribeiro and colleagues 2020](https://aclanthology.org/2020.acl-main.442) | — |
-| [Rizzi and colleagues 2024](https://aclanthology.org/2024.nlperspectives-1.9/) | — |
 | [Roberts and colleagues 2024](https://arxiv.org/abs/2310.10628) | — |
-| [Robinson, Rytting and Wingate 2023](https://arxiv.org/abs/2210.12353) | — |
 | [Rottger and colleagues 2022](https://aclanthology.org/2022.naacl-main.13) | — |
 | [Santurkar and colleagues 2023](https://proceedings.mlr.press/v202/santurkar23a.html) | — |
 | [Shmueli and colleagues 2021](https://aclanthology.org/2021.naacl-main.295) | — |
@@ -327,7 +387,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Wei and colleagues 2026](https://arxiv.org/abs/2612.05742) | — |
 | [Zhang and colleagues 2024](https://arxiv.org/abs/2405.00332) | — |
 | [Zhao and colleagues 2021](https://arxiv.org/abs/2102.09690) | — |
-| [Zheng and colleagues 2024](https://arxiv.org/abs/2309.03882) | — |
 
 ## [Public pilot protocol](docs/pilot-protocol.md)
 
@@ -359,7 +418,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Croissant responsible AI specification](https://docs.mlcommons.org/croissant/docs/croissant-rai-spec.html) | — |
 | [Dataset cards](https://huggingface.co/docs/hub/datasets-cards) | — |
 | [datasheets](https://arxiv.org/abs/1803.09010) | — |
-| [formatting variation](https://arxiv.org/abs/2310.11324) | — |
 | [Instruction-following evaluation](https://arxiv.org/abs/2310.07641) | — |
 | [listed as initial public draft](https://www.nist.gov/caissi/guidelines) | — |
 | [NeurIPS 2026 Evaluations and Datasets call](https://neurips.cc/Conferences/2026/CallForEvaluationsDatasets) | — |
@@ -438,7 +496,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Krumm et al.](https://pubmed.ncbi.nlm.nih.gov/25111248/) | [study-design](docs/study-design.md) |
 | [NIST AI 800-2, initial public draft](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf) | [standards](docs/standards.md) |
 | [Patterson et al.](https://openaccess.city.ac.uk/id/eprint/12506/1/AMEE%20SJT%20Guide%202015.pdf#page=40) | — |
-| [Plank](https://aclanthology.org/2022.emnlp-main.731/) | — |
 | [Rockstuhl et al.](https://pubmed.ncbi.nlm.nih.gov/25285384/) | [study-design](docs/study-design.md) |
 
 ## [What can we learn from a reluctant yes?](docs/related-work.md)
@@ -479,7 +536,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [corpus documentation](https://github.com/CoPsyN/CSC#4-scale-descriptions) | [public-csc](docs/public-csc.md) |
 | [DisCo, Findings of ACL 2023](https://aclanthology.org/2023.findings-acl.287/) | [evidence-eq](docs/evidence-eq.md), [related-work](docs/related-work.md) |
 | [first-token letter probabilities](https://aclanthology.org/2024.findings-acl.441/) | — |
-| [option reordering](https://aclanthology.org/2024.findings-naacl.130/) | — |
 | [Rockstuhl et al., Study 2](https://culturalq.com/wp-content/uploads/2019/03/JAP-2015-Rockstuhl-et-al-SJT.pdf#page=5) | — |
 | [v1 paper, especially Tables 3–4 and §5](https://arxiv.org/html/2603.09993v1) | [evidence-eq](docs/evidence-eq.md), [relationships](docs/relationships.md) |
 | [Writer and observer judgments can diverge](https://aclanthology.org/2025.iwcs-main.23/) | [related-work](docs/related-work.md) |
@@ -522,22 +578,15 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | Source | Also cited in |
 | --- | --- |
 | [2025 study of 200 Australian undergraduates](https://doi.org/10.1016/j.tele.2025.102241) | [evidence-pragmatics](docs/evidence-pragmatics.md) |
-| [AI2 dataset, CC BY 4.0](https://huggingface.co/datasets/allenai/social_i_qa) | — |
 | [anonymous code and data link](https://anonymous.4open.science/r/APRiL-05DE/) | — |
 | [arXiv record](https://arxiv.org/abs/2603.09993) | — |
 | [Caprario, *Contrastive Pragmatics*, vol. 4, §§5.2.1–5.2.2](https://doi.org/10.1163/26660393-bja10066) | [evidence-pragmatics](docs/evidence-pragmatics.md), [related-work](docs/related-work.md) |
-| [data and runner, MIT repository](https://github.com/Sahandfer/EmoBench) | — |
-| [dataset card](https://huggingface.co/datasets/jonc/cei-benchmark/blob/main/README.md) | [evidence-pragmatics](docs/evidence-pragmatics.md), [relationships](docs/relationships.md) |
 | [EmoBench, ACL 2024, §§3–5](https://aclanthology.org/2024.acl-long.326.pdf) | [relationships](docs/relationships.md) |
 | [empathic accuracy research](https://pubmed.ncbi.nlm.nih.gov/1403614/) | — |
-| [EQ-Bench 4 runner and 120 personas](https://github.com/EQ-bench/eqbench4) | [evidence-interaction](docs/evidence-interaction.md) |
 | [Fuse, September 2026 preprint, §3](https://arxiv.org/html/2609.17496v1) | — |
 | [Geneva Emotional Competence Test manual](https://www.unige.ch/cisa/files/5015/5197/3956/The_Geneva_Emotional_Competence_Test_MANUAL_v1.0.pdf) | — |
-| [legacy MIT repository](https://github.com/EQ-bench/EQ-Bench) | — |
 | [license](https://github.com/EQ-bench/eqbench4/blob/main/LICENSE) | — |
 | [linked project directory](https://github.com/google-research/google-research/tree/master/user_mediated_social_reasoning) | [evidence-interaction](docs/evidence-interaction.md) |
-| [MIT runner](https://github.com/EQ-bench/eqbench3) | [evidence-interaction](docs/evidence-interaction.md) |
-| [Original paper, January 2024 revision](https://arxiv.org/html/2312.06281v2) | — |
 | [Patricia Ji’s design and reported results](https://www.kaggle.com/competitions/kaggle-measuring-agi/writeups/hedgedecode) | [related-work](docs/related-work.md), [roadmap](docs/roadmap.md) |
 | [project repository](https://github.com/SI-Bench/SI-Bench) | [evidence-interaction](docs/evidence-interaction.md) |
 | [replication repository, release 1.0.2](https://github.com/jon-chun/cei-tom-dataset-base) | — |
@@ -547,7 +596,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Sycophantic AI decreases prosocial intentions and promotes dependence, Science 2026, abstract](https://pubmed.ncbi.nlm.nih.gov/41886588/) | [evidence-interaction](docs/evidence-interaction.md) |
 | [v1 paper, §§3–6 and Appendix D](https://arxiv.org/html/2610.20785v1) | — |
 | [v2 paper, §§4–5 and Table 19](https://arxiv.org/html/2605.21739v2) | — |
-| [Version 3 methodology](https://eqbench.com/about.html) | [evidence-interaction](docs/evidence-interaction.md) |
 | [Zaki and colleagues](https://pubmed.ncbi.nlm.nih.gov/18399894/) | — |
 
 ## [What the controls can tell us](docs/comparison.md)
