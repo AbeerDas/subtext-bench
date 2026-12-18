@@ -1,6 +1,6 @@
 # Source directory
 
-274 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
+280 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
 
 Follow a section heading for context, limitations and reuse notes. Entries are grouped by the first detailed note that cites the address. The script checks local file targets and regenerates this list offline. It does not download content or check HTTP status.
 
@@ -143,6 +143,15 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [SOTOPIA, ICLR 2024, pp. 3–4](https://maartensap.com/pdfs/zhou2024sotopia.pdf) | — |
 | [Workplace requests](https://www.sciencedirect.com/science/article/abs/pii/S0378216625001213) | — |
 
+## [How to read the figures](docs/figures.md)
+
+| Source | Also cited in |
+| --- | --- |
+| [LeWiDi 2025](https://aclanthology.org/2025.nlperspectives-1.16/) | — |
+| [Miller, §§2.2 and 4.2](https://arxiv.org/html/2411.00640v1) | [measurement](docs/measurement.md), [study-design](docs/study-design.md) |
+| [research on ranking uncertainty](https://arxiv.org/abs/2607.16259) | — |
+| [Stanford HELM](https://crfm.stanford.edu/2022/11/17/helm) | — |
+
 ## [Public pilot protocol](docs/pilot-protocol.md)
 
 | Source | Also cited in |
@@ -225,10 +234,9 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 
 | Source | Also cited in |
 | --- | --- |
-| [ACL Rolling Review responsible NLP checklist](https://aclrollingreview.org/responsibleNLPresearch/) | [standards](docs/standards.md) |
+| [ACL Rolling Review’s responsible NLP checklist](https://aclrollingreview.org/responsibleNLPresearch/) | [standards](docs/standards.md), [writing](docs/writing.md) |
 | [Gneiting and Raftery, Example 1](https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf#page=5) | — |
 | [Krumm et al.](https://pubmed.ncbi.nlm.nih.gov/25111248/) | [study-design](docs/study-design.md) |
-| [Miller, sections 4–5](https://arxiv.org/html/2411.00640v1) | [study-design](docs/study-design.md) |
 | [NIST AI 800-2, initial public draft](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf) | [standards](docs/standards.md) |
 | [Patterson et al.](https://openaccess.city.ac.uk/id/eprint/12506/1/AMEE%20SJT%20Guide%202015.pdf#page=40) | — |
 | [Plank](https://aclanthology.org/2022.emnlp-main.731/) | — |
@@ -422,3 +430,11 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [split description, PDF p. 6](https://aclanthology.org/2020.emnlp-main.601.pdf#page=6) | [relationships](docs/relationships.md), [replication-audit](docs/replication-audit.md) |
 | [Table 10, PDF p. 9](https://aclanthology.org/2020.emnlp-main.601.pdf#page=9) | — |
 | [§6.1](https://aclanthology.org/2020.emnlp-main.601.pdf#page=8) | — |
+
+## [Writing a benchmark report](docs/writing.md)
+
+| Source | Also cited in |
+| --- | --- |
+| [APA JARS–Quant, Table 1](https://apastyle.apa.org/jars/quant-table-1.pdf) | — |
+| [Dodge et al.](https://aclanthology.org/D19-1224.pdf) | — |
+| [NeurIPS reporting guidance](https://neurips.cc/public/guides/PaperChecklist) | — |
