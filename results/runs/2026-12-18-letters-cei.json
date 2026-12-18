@@ -121,6 +121,117 @@
     "failed": 0,
     "usd": 0.0
    }
+  },
+  "mistral": {
+   "label": "Mistral 7B Instruct v0.2 (2023)",
+   "provider": "Local, Mistral AI's released weights",
+   "settings": "Letter scores on this Mac. The answer letters are read from the next-word probabilities, once in the listed order and once reversed, and the two are averaged",
+   "views": {
+    "answer": {
+     "n": 300,
+     "invalid": 0,
+     "valid_only": 1.2375655,
+     "loss": 1.2375655
+    },
+    "full": {
+     "n": 300,
+     "invalid": 0,
+     "valid_only": 1.2218932,
+     "loss": 1.2218932
+    }
+   },
+   "groups": {
+    "deflection-misdirection": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.2612049,
+      "loss": 1.2612049
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.2017633,
+      "loss": 1.2017633
+     }
+    },
+    "mixed-signals": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.2398769,
+      "loss": 1.2398769
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.2542833,
+      "loss": 1.2542833
+     }
+    },
+    "passive-aggression": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.3409302,
+      "loss": 1.3409302
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.3880183,
+      "loss": 1.3880183
+     }
+    },
+    "sarcasm-irony": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.3434532,
+      "loss": 1.3434532
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.2277961,
+      "loss": 1.2277961
+     }
+    },
+    "strategic-politeness": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0023626,
+      "loss": 1.0023626
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.037605,
+      "loss": 1.037605
+     }
+    }
+   },
+   "delta": -0.0156723,
+   "valid_delta": -0.0156723,
+   "common_valid": 300,
+   "interval": [
+    -0.0649578,
+    0.0333612
+   ],
+   "confidence": {
+    "valid": 300,
+    "predicted": 0.6773554,
+    "observed": 0.2211111
+   },
+   "order_tv": 0.6091994,
+   "letter_mass": 0.2410498,
+   "run": {
+    "model": "mlx-community/Mistral-7B-Instruct-v0.2-4bit@64481e3a4a",
+    "returned": 300,
+    "failed": 0,
+    "usd": 0.0
+   }
   }
  }
 }

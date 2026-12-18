@@ -81,6 +81,77 @@
     "failed": 0,
     "usd": 0.0
    }
+  },
+  "mistral": {
+   "label": "Mistral 7B Instruct v0.2 (2023)",
+   "provider": "Local, Mistral AI's released weights",
+   "settings": "Letter scores on this Mac. The answer letters are read from the next-word probabilities, once in the listed order and once reversed, and the two are averaged",
+   "views": {
+    "answer": {
+     "n": 256,
+     "invalid": 0,
+     "valid_only": 0.9287153,
+     "loss": 0.9287153
+    },
+    "full": {
+     "n": 256,
+     "invalid": 0,
+     "valid_only": 0.9283398,
+     "loss": 0.9283398
+    }
+   },
+   "groups": {
+    "best_friend": {
+     "answer": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.9492453,
+      "loss": 0.9492453
+     },
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.9754377,
+      "loss": 0.9754377
+     }
+    },
+    "colleague": {
+     "answer": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.9081853,
+      "loss": 0.9081853
+     },
+     "full": {
+      "n": 128,
+      "invalid": 0,
+      "valid_only": 0.881242,
+      "loss": 0.881242
+     }
+    }
+   },
+   "delta": -0.0003754,
+   "valid_delta": -0.0003754,
+   "common_valid": 256,
+   "interval": [
+    -0.0611878,
+    0.0574617
+   ],
+   "sarcasm": {
+    "low_n": 120,
+    "overcall": 0.7666352,
+    "high_n": 65,
+    "miss": 0.0835635,
+    "ties": 71
+   },
+   "order_tv": 0.1844916,
+   "letter_mass": 0.5848786,
+   "run": {
+    "model": "mlx-community/Mistral-7B-Instruct-v0.2-4bit@64481e3a4a",
+    "returned": 256,
+    "failed": 0,
+    "usd": 0.0
+   }
   }
  }
 }
