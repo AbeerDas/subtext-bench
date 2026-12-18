@@ -69,3 +69,12 @@ For the two pilot systems above, separately add the speaker guidance, including 
 - **Comparison.** Each model's listener score minus its speaker score on the same scenarios, with the clustered interval, and each wording's gap to the within-type mix (.834) with its interval. Unusable answers count 2, as everywhere.
 - **Reading.** The G6 finding is confirmed when at least two of the four G6 models again move by more than .02 with an interval excluding zero in the same direction. Whatever the result, no wording is chosen because it fits readers better. Both wordings go into the main run, as G6 already requires.
 - **Budget.** It stops at the round's $20 ledger.
+
+## Frontier repeat noise and fixed order, fixed before running (T-112)
+
+**Written 18 December 2026 before any request in this check.** Both model reviewers said the frontier models can't be called robust to answer order without their own repeat noise, and the order finding so far covers only models first run in a fixed order. The owner lifted the $100 cap on 18 December, so the round's stop rises from $20 to $40.
+
+- **Run.** GPT-6.3 Astra, Claude Opus 5.5, Gemini 4 Carbon and Claude Fable 5.2, at the frontier check's settings, answer the 224-item subset a second time in the fixed order, identical to their first fixed-order subset answers and saved to their own files. They also answer all 400 Circa items, indirect answers and flipped meaning, once in the original fixed order.
+- **Repeat noise.** How much each forecast moves between the two identical asks, as half the summed absolute change in probability, and the change in mean loss with its clustered interval.
+- **Fixed order.** Each model's fixed-order score minus its shuffled score from the frontier check, on the same items, with the clustered interval. Gate G5's rule applies unchanged. A change of more than .02 with its interval clear of zero is material.
+- **Reading.** If any frontier model has a material fixed-minus-shuffled change, the order effect is reported for frontier models too. If none does, the paper says it was not detected for them on Circa, never that they are immune. A reversed-list shift is compared with the same model's repeat noise, and a shift inside twice the repeat noise is not called an order effect.
