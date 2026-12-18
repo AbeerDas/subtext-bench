@@ -133,6 +133,21 @@ These are the checks used throughout, in the order a new result meets them.
 7. **Honest uncertainty.** Report intervals that resample whole pairs, scenarios or writers, and report groups rather than a strict ranking when gaps are small.
 8. **Invented examples only.** Nothing on a public page quotes the datasets, and every example is checked against them.
 
+## 10. Is it strange that a model built a test of models? 18 December
+
+**The owner's question.** Isn't it odd that a model designed this benchmark, wrote its tools and judged its own work, when it has its own biases?
+
+**The honest answer.** Yes, it is a real risk, and it is a known problem in this field. Models favour text written by models, their own family most of all ([Panickssery, Bowman and Feng 2024](https://arxiv.org/abs/2404.13076)), and tests written by models carry the writer's habits ([Perez and colleagues 2022](https://arxiv.org/abs/2212.09251)). Here the analysis is run by Claude Opus 5.5, and Claude Opus 5.5 and Claude Fable 5.2 are among the models tested.
+
+**What already guards against it.**
+- **People supply the answers.** Every score compares a model's forecast with real human readers' votes. No model grades another model's answer anywhere in the tests.
+- **Yardsticks and rules come first.** Simple forecasts that never use a language model sit beside every score, and the pass rules were committed before scoring.
+- **The results don't favour Claude.** In the frontier check, GPT-6.3 Astra scored best on indirect answers (.281) and Claude Opus 5.5 scored worst of the four (.334).
+
+**Where bias could still get in.** The model chose which datasets to use, how the question is worded, which yardsticks to build and how to describe the results. Every skeptic so far has been the same model family. In the reluctant-yes set, any history the model drafts could read more naturally to models than to people.
+
+**What changed.** Three tickets. T-107 has a model from another family, GPT or Gemini, try to refute the claims now rather than at the end. T-106 records who wrote every text in the new set, person or model, and checks whether models score better on model-written texts. T-105 lets the owner and friends write a free starter set from their own experience. The paper will disclose that a model ran the analysis and is one of the models evaluated, and a person reviews every claim before it is published.
+
 ## Running ledger
 
 | When (PST) | Step | Cost | Commit |

@@ -1,6 +1,6 @@
 # Source directory
 
-443 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
+444 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
 
 Follow a section heading for context, limitations and reuse notes. Entries are grouped by the first detailed note that cites the address. The script checks local file targets and regenerates this list offline. It does not download content or check HTTP status.
 
@@ -288,7 +288,7 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Oren and colleagues 2024](https://arxiv.org/abs/2310.17623) | — |
 | [Ovadia and colleagues 2019](https://arxiv.org/abs/1906.02530) | — |
 | [Owen 2007](https://doi.org/10.1214/07-AOAS122) | — |
-| [Panickssery, Bowman and Feng 2024](https://arxiv.org/abs/2404.13076) | — |
+| [Panickssery, Bowman and Feng 2024](https://arxiv.org/abs/2404.13076) | [research-story](docs/research-story.md) |
 | [Pavlick and Kwiatkowski 2019](https://aclanthology.org/Q19-1043/) | — |
 | [Peer and colleagues 2022](https://doi.org/10.3758/s13428-021-01694-3) | — |
 | [Pew Research Center, writing survey questions](https://www.pewresearch.org/writing-survey-questions/) | — |
@@ -419,6 +419,12 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | Source | Also cited in |
 | --- | --- |
 | [Inspect AI](https://inspect.aisi.org.uk/) | — |
+
+## [The research story so far](docs/research-story.md)
+
+| Source | Also cited in |
+| --- | --- |
+| [Perez and colleagues 2022](https://arxiv.org/abs/2212.09251) | — |
 
 ## [What a Subtext score means](docs/measurement.md)
 

@@ -865,6 +865,27 @@ The [new-set plan](docs/new-set-sources.md) holds the detailed design, sources, 
 
 **Done when.** An emotion dataset with per-reader votes released before every older model, such as GoEmotions after checking its terms, is scored on a small hash-picked subset for the older and newer models, or table T4's caption says Circa can't absorb the gain.
 
+#### T-105 A free starter set the owner writes now
+**Optional** · Path H · Waits on the owner's yes · Free
+
+**Why.** The full reluctant-yes set needs paid writers, readers and an ethics review. A small starter set tests the design today. The owner and a few friends write realistic replies from their own experience, the assistant drafts the earlier histories, people edit them, and at least 10 volunteers rate every version on agreement, reluctance and irritation through a simple form.
+
+**Done when.** About 20 families with three histories each are rated by at least 10 volunteers, every text records who wrote it, the 20-point reluctance shift is checked, and the set is labelled practice material that never enters the published set. Nothing personal is collected, and publishing anything from it still waits on T-080.
+
+#### T-106 Check whether models do better on model-written items
+**Next** · Path H · Waits on T-105 or T-087 · Free
+
+**Why.** Models can favour text written by models, their own family most of all ([Panickssery, Bowman and Feng 2024](https://arxiv.org/abs/2404.13076)), and model-written test items carry the writer's habits ([Perez and colleagues 2022](https://arxiv.org/abs/2212.09251)). Any history the assistant drafts could make the set easier for its own family.
+
+**Done when.** Every text in the set records whether a person or a model wrote it, model scores are compared between the two kinds with intervals, and a gap larger than the run-to-run noise sends the model-written texts back to people.
+
+#### T-107 A reviewer from another model family checks the claims now
+**Next** · Path P · Waits on nothing · A few dollars
+
+**Why.** Every reviewer so far is the same model family as two of the models tested, and the analysis is run by Claude Opus 5.5 (precedent P15). T-054 does this at the end. A cheap pass now catches shared blind spots before the freeze.
+
+**Done when.** GPT-6.3 Astra or Gemini 4 Carbon reads the research story, the frontier rule and its results, with model names hidden where possible, and tries to refute each claim. Every point gets a verdict in the story, and the spend is in the ledger.
+
 ## How this plan was built
 
 It merges two plans written on 18 December, one with two paths and full gates and one held under $100 with measured costs, and applies every fix from a red-team review that checked out against the repo. One fix needed no work, since Mistral 7B's missing rows were already committed (T-004). The precedent map was drafted from the precedent search at the same time. Each finished ticket closes through [the journal workflow](.agents/skills/subtext-journal/SKILL.md), with a story entry, a ledger row, updated tickets and status, and a pushed commit that records which way any gate went.
