@@ -1,5 +1,7 @@
 # Continue Subtext Bench
 
+[Current project status and continuation instructions](CONTEXT.md)
+
 **Current checkpoint · private pilot using public data.** Read [scope](docs/scope.md), [machine-readable manifest](study.toml) and [protocol](docs/pilot-protocol.md) first. The original checkout matched the GitHub tree. All five original data commands reproduced. Python 3.12 and Inspect 0.3.298 passed all 52 original tests, including the four optional checks. The fictional 0.445 replay and a 100-row always-yes mock log (1.064) round-tripped. Hosted testing began after separate authorization. Credentials and logs must stay outside the checkout. Never launch a new chargeable run just because this file mentions one.
 
 ## Archived starting point

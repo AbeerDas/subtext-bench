@@ -1,6 +1,6 @@
 # Source directory
 
-257 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
+274 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
 
 Follow a section heading for context, limitations and reuse notes. Entries are grouped by the first detailed note that cites the address. The script checks local file targets and regenerates this list offline. It does not download content or check HTTP status.
 
@@ -271,7 +271,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [AERA, APA and NCME Standards 1.0–1.1](https://www.testingstandards.net/uploads/7/6/6/4/76643089/standards_2014edition.pdf#page=33) | [measurement](docs/measurement.md) |
 | [Attribution research](https://pubmed.ncbi.nlm.nih.gov/30832486/) | — |
 | [CheckList](https://aclanthology.org/2020.acl-main.442/) | [measurement](docs/measurement.md) |
-| [Circa, Table 5](https://aclanthology.org/2020.emnlp-main.601.pdf#page=4) | [replication-audit](docs/replication-audit.md) |
 | [corpus documentation](https://github.com/CoPsyN/CSC#4-scale-descriptions) | [public-csc](docs/public-csc.md) |
 | [DisCo, Findings of ACL 2023](https://aclanthology.org/2023.findings-acl.287/) | [evidence-eq](docs/evidence-eq.md), [related-work](docs/related-work.md) |
 | [first-token letter probabilities](https://aclanthology.org/2024.findings-acl.441/) | — |
@@ -279,12 +278,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Rockstuhl et al., Study 2](https://culturalq.com/wp-content/uploads/2019/03/JAP-2015-Rockstuhl-et-al-SJT.pdf#page=5) | — |
 | [v1 paper, especially Tables 3–4 and §5](https://arxiv.org/html/2603.09993v1) | [evidence-eq](docs/evidence-eq.md), [relationships](docs/relationships.md) |
 | [Writer and observer judgments can diverge](https://aclanthology.org/2025.iwcs-main.23/) | [related-work](docs/related-work.md) |
-
-## [What does it mean to read between the lines?](docs/scope.md)
-
-| Source | Also cited in |
-| --- | --- |
-| [CEI](https://github.com/jon-chun/cei-tom-dataset-base/blob/ef39daebccc0012cef7fc6970c96fbaac7808050/DATASHEET.md) | — |
 
 ## [What people can hear in a text](docs/evidence-human-text.md)
 
@@ -351,6 +344,30 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [v2 paper, §§4–5 and Table 19](https://arxiv.org/html/2605.21739v2) | — |
 | [Version 3 methodology](https://eqbench.com/about.html) | [evidence-interaction](docs/evidence-interaction.md) |
 | [Zaki and colleagues](https://pubmed.ncbi.nlm.nih.gov/18399894/) | — |
+
+## [What the controls can tell us](docs/comparison.md)
+
+| Source | Also cited in |
+| --- | --- |
+| [`--predict_only` with private output](https://github.com/EleutherAI/lm-evaluation-harness/blob/3f99f338284b4797f9d46768fc399065da887815/docs/interface.md) | — |
+| [`generate_until`](https://github.com/EleutherAI/lm-evaluation-harness/blob/3f99f338284b4797f9d46768fc399065da887815/docs/task_guide.md) | — |
+| [a controlled irony study, Fig. 4](https://aclanthology.org/2026.findings-acl.962.pdf#page=6) | — |
+| [An exploratory study of 72 responses](https://arxiv.org/html/2604.23942v1) | — |
+| [CEI data](https://github.com/jon-chun/cei-tom-dataset-base/blob/ef39daebccc0012cef7fc6970c96fbaac7808050/DATASHEET.md) | [scope](docs/scope.md) |
+| [Circa's release](https://github.com/google-research-datasets/circa/blob/eaeeea4bcfbe38d1a66aa4028b31e06a8c366c7f/README.md) | — |
+| [Circa, Table 5](https://aclanthology.org/2020.emnlp-main.601.pdf#page=4) | [constructs](docs/constructs.md), [replication-audit](docs/replication-audit.md) |
+| [corrected analysis](https://github.com/jon-chun/cei-tom-dataset-base/blob/ef39daebccc0012cef7fc6970c96fbaac7808050/reports/v2/REPORT_ANALYSIS_V2.md) | — |
+| [CSC codebook](https://github.com/CoPsyN/CSC/blob/3a57046acc10ddc82d9992f7f858b72e8f266ced/README.md) | — |
+| [CSC lists MIT](https://github.com/CoPsyN/CSC/blob/3a57046acc10ddc82d9992f7f858b72e8f266ced/LICENSE) | — |
+| [custom scorer](https://github.com/UKGovernmentBEIS/inspect_ai/blob/0ee33ae393bfa23ba064ab234c87a31d7670c7ab/docs/custom-scorers.qmd) | — |
+| [deferred scoring workflow](https://github.com/UKGovernmentBEIS/inspect_ai/blob/0ee33ae393bfa23ba064ab234c87a31d7670c7ab/docs/scoring-workflow.qmd) | — |
+| [DRInQ's 400-item hard set](https://aclanthology.org/2026.acl-long.1597.pdf#page=5) | — |
+| [HEART, §§4.1–4.2](https://arxiv.org/html/2601.19922v1) | — |
+| [ImplicatureX's control](https://aclanthology.org/2026.emnlp-main.139.pdf#page=8) | — |
+| [Lombardi and Lenci, §3.2](https://aclanthology.org/2026.tacl-1.111.pdf#page=4) | — |
+| [public release](https://github.com/hjarai/drinq/blob/8359ad23ee0ae9758b70e3067dc6c8f843686983/README.md) | — |
+| [replication, Table 2](https://aclanthology.org/2025.scil-1.17.pdf#page=6) | — |
+| [revised manuscript](https://github.com/jon-chun/cei-tom-dataset-base/blob/ef39daebccc0012cef7fc6970c96fbaac7808050/paper/cei-benchmark_v2_unified.md) | — |
 
 ## [What would be worth publishing?](docs/roadmap.md)
 

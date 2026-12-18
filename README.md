@@ -1,5 +1,7 @@
 # Subtext Bench
 
+[Current project status and continuation instructions](CONTEXT.md)
+
 **When does context change how people read the same words?**
 
 [Current scope](docs/scope.md) · [Public pilot protocol](docs/pilot-protocol.md) · [Machine-readable tasks](study.toml) · [Continue here](HANDOFF.md)

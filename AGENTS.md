@@ -1,6 +1,8 @@
 # Working on Subtext Bench
 
-Read [the handoff](HANDOFF.md) when continuing this project in a new session. The active study uses public releases and local computations. The three-axis reader study is a proposal. Keep raw data, transcripts, private identifiers, ratings, logs, environment files and secrets out of Git. Keep fictional tests labeled. Do not treat a study plan as permission to recruit people, call a provider, publish data or change visibility.
+[Current project status and continuation instructions](CONTEXT.md)
+
+Read [the current context](CONTEXT.md) first. Update CONTEXT.md at every meaningful checkpoint with decisions, evidence, unresolved issues and the next reproducible commands. Keep [the original handoff](HANDOFF.md) as history. The active study uses public releases and local computations. The three-axis reader study is a proposal. Keep raw data, transcripts, private identifiers, ratings, logs, environment files and secrets out of Git. Keep fictional tests labeled. Do not treat a study plan as permission to recruit people, call a provider, publish data or change visibility.
 
 ## Choose the workflow
 

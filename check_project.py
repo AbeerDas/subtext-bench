@@ -11,7 +11,7 @@ LINK = re.compile(r"\[([^\]\n]+)\]\(((?:[^\s()]+|\([^\s()]*\))+)\)")
 
 
 def source_index():
-    docs = [ROOT / "README.md", ROOT / "AGENTS.md", ROOT / "HANDOFF.md",
+    docs = [ROOT / "CONTEXT.md", ROOT / "README.md", ROOT / "AGENTS.md", ROOT / "HANDOFF.md",
             *sorted(ROOT.glob("docs/*.md")),
             *sorted(ROOT.glob(".agents/skills/*/SKILL.md"))]
     sources = defaultdict(dict)
