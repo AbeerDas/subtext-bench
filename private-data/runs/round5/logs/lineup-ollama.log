@@ -13,3 +13,108 @@ csc glm54 main 256 256 invalid 0 stop 178 20 0 0.00034
 cei glm54 listener-shuffled 200 300 invalid 1 stop 192 33 0 0.00041
 cei glm54 listener-shuffled 300 300 invalid 1 stop 192 89 0 0.00066
 pairs mistral4 main 100 200 invalid 1 stop 173 1214 0 0.00267
+pairs mistral4 main 200 200 invalid 2 stop 175 1446 0 0.00316
+contrast mistral4 main 1 200 invalid 0 stop 175 211 0 0.00057
+contrast mistral4 main 100 200 invalid 0 stop 181 1431 0 0.00313
+contrast mistral4 main 179 failed 200 cut 
+contrast mistral4 main 200 200 invalid 0 stop 174 615 0 0.00141
+cei mistral4 main 1 300 invalid 0 stop 183 859 0 0.00193
+cei mistral4 main 100 300 invalid 0 stop 191 1229 0 0.00271
+Traceback (most recent call last):
+  File "/Users/abeerdas/Documents/Codex/2026-12-17/i-gave-full-access-so-be/work/lineup.py", line 277, in <module>
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/Documents/Codex/2026-12-17/i-gave-full-access-so-be/work/lineup.py", line 272, in run
+  File "/Users/abeerdas/Documents/Codex/2026-12-17/i-gave-full-access-so-be/work/lineup.py", line 239, in evaluate
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/Documents/Codex/2026-12-17/i-gave-full-access-so-be/work/lineup.py", line 165, in call
+  File "/Users/abeerdas/Documents/Codex/2026-12-17/i-gave-full-access-so-be/work/lineup.py", line 82, in reserve
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/abeerdas/Documents/Codex/2026-12-17/i-gave-full-access-so-be/work/round5/ledger'
+Traceback (most recent call last):
+  File "/Users/abeerdas/.Trash/handoff-cleanup-2026-12-18/codex-workspaces/Codex/2026-12-17/i-gave-full-access-so-be/work/lineup.py", line 268, in <module>
+    plans = {t: jobs_for(t, arm) for t in tasks}
+                ^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.Trash/handoff-cleanup-2026-12-18/codex-workspaces/Codex/2026-12-17/i-gave-full-access-so-be/work/lineup.py", line 173, in jobs_for
+    rows = cases(task, SOURCES[task])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.Trash/handoff-cleanup-2026-12-18/codex-workspaces/Codex/2026-12-17/i-gave-full-access-so-be/outputs/subtext-bench/study_cases.py", line 114, in cases
+    result = list(cei_cases(path))
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.Trash/handoff-cleanup-2026-12-18/codex-workspaces/Codex/2026-12-17/i-gave-full-access-so-be/outputs/subtext-bench/study_cases.py", line 80, in cei_cases
+    check(path, digest)
+  File "/Users/abeerdas/.Trash/handoff-cleanup-2026-12-18/codex-workspaces/Codex/2026-12-17/i-gave-full-access-so-be/outputs/subtext-bench/study_cases.py", line 26, in check
+    if hashlib.sha256(Path(path).read_bytes()).hexdigest() != expected:
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/abeerdas/Documents/Codex/2026-12-17/i-gave-full-access-so-be/work/cei/data_deflection-misdirection.csv'
+Traceback (most recent call last):
+  File "/Users/abeerdas/.Trash/handoff-cleanup-2026-12-18/codex-workspaces/Codex/2026-12-17/i-gave-full-access-so-be/work/lineup.py", line 268, in <module>
+    plans = {t: jobs_for(t, arm) for t in tasks}
+                ^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.Trash/handoff-cleanup-2026-12-18/codex-workspaces/Codex/2026-12-17/i-gave-full-access-so-be/work/lineup.py", line 173, in jobs_for
+    rows = cases(task, SOURCES[task])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.Trash/handoff-cleanup-2026-12-18/codex-workspaces/Codex/2026-12-17/i-gave-full-access-so-be/outputs/subtext-bench/study_cases.py", line 109, in cases
+    result = list(circa_cases(path, task))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.Trash/handoff-cleanup-2026-12-18/codex-workspaces/Codex/2026-12-17/i-gave-full-access-so-be/outputs/subtext-bench/study_cases.py", line 54, in circa_cases
+    check(path, CIRCA_SHA)
+  File "/Users/abeerdas/.Trash/handoff-cleanup-2026-12-18/codex-workspaces/Codex/2026-12-17/i-gave-full-access-so-be/outputs/subtext-bench/study_cases.py", line 26, in check
+    if hashlib.sha256(Path(path).read_bytes()).hexdigest() != expected:
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/abeerdas/Downloads/circa-data.tsv'
+Traceback (most recent call last):
+  File "/Users/abeerdas/.Trash/handoff-cleanup-2026-12-18/codex-workspaces/Codex/2026-12-17/i-gave-full-access-so-be/work/lineup.py", line 268, in <module>
+    plans = {t: jobs_for(t, arm) for t in tasks}
+                ^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.Trash/handoff-cleanup-2026-12-18/codex-workspaces/Codex/2026-12-17/i-gave-full-access-so-be/work/lineup.py", line 173, in jobs_for
+    rows = cases(task, SOURCES[task])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.Trash/handoff-cleanup-2026-12-18/codex-workspaces/Codex/2026-12-17/i-gave-full-access-so-be/outputs/subtext-bench/study_cases.py", line 114, in cases
+    result = list(cei_cases(path))
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.Trash/handoff-cleanup-2026-12-18/codex-workspaces/Codex/2026-12-17/i-gave-full-access-so-be/outputs/subtext-bench/study_cases.py", line 80, in cei_cases
+    check(path, digest)
+  File "/Users/abeerdas/.Trash/handoff-cleanup-2026-12-18/codex-workspaces/Codex/2026-12-17/i-gave-full-access-so-be/outputs/subtext-bench/study_cases.py", line 26, in check
+    if hashlib.sha256(Path(path).read_bytes()).hexdigest() != expected:
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/abeerdas/Documents/Codex/2026-12-17/i-gave-full-access-so-be/work/cei/data_deflection-misdirection.csv'

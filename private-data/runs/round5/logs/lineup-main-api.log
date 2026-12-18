@@ -57,3 +57,41 @@ csc hydrogen main 200 256 invalid 0 STOP 236 9 311 0.00275
 csc hydrogen main 256 256 invalid 0 STOP 206 9 217 0.002
 contrast glm53flash main 200 200 invalid 5 stop 175 18 9 0.00014
 cei glm53flash main 1 300 invalid 0 stop 175 25 9 0.00016
+cei glm53flash main 100 300 invalid 1 stop 180 18 20 0.00017
+cei glm53flash main 200 300 invalid 2 stop 171 25 14 0.00016
+sail TimeoutError
+cei glm53flash main 299 failed 0  
+cei glm53flash main 300 300 invalid 4 stop 169 25 12 0.00016
+csc glm53flash main 1 256 invalid 0 stop 201 7 16 0.00015
+Traceback (most recent call last):
+  File "/Users/abeerdas/Documents/Codex/2026-12-17/i-gave-full-access-so-be/work/lineup.py", line 277, in <module>
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/Documents/Codex/2026-12-17/i-gave-full-access-so-be/work/lineup.py", line 272, in run
+  File "/Users/abeerdas/Documents/Codex/2026-12-17/i-gave-full-access-so-be/work/lineup.py", line 239, in evaluate
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abeerdas/Documents/Codex/2026-12-17/i-gave-full-access-so-be/work/lineup.py", line 165, in call
+  File "/Users/abeerdas/Documents/Codex/2026-12-17/i-gave-full-access-so-be/work/lineup.py", line 82, in reserve
+  File "/Users/abeerdas/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/abeerdas/Documents/Codex/2026-12-17/i-gave-full-access-so-be/work/round5/ledger'
