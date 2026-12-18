@@ -4,6 +4,22 @@
 
 Read [the current context](CONTEXT.md) first. Update CONTEXT.md at every meaningful checkpoint with decisions, evidence, unresolved issues and the next reproducible commands. Keep [the original handoff](HANDOFF.md) as history. The active study uses public releases and local computations. The three-axis reader study is a proposal. Keep raw data, transcripts, private identifiers, ratings, logs, environment files and secrets out of Git. Keep fictional tests labeled. Do not treat a study plan as permission to recruit people, call a provider, publish data or change visibility.
 
+## Working rhythm
+
+These hold in every session, whatever the tool.
+
+1. **Commit and push often.** After every finished run, results file, doc or code change, commit the specific files and push to `study/circa-context`. Messages are one short plain line. Run the tests and read `git show --stat` first. Never stage raw records, prompts with source text, keys or private paths.
+2. **Keep the story.** Add a dated entry to [the research story](docs/research-story.md) at each checkpoint, with what we thought, what we did, what we found and what changed, plus a ledger row with cost and commit. Never rewrite an old entry except to correct a fact, with a note.
+3. **Keep the tickets.** [The tickets](TICKETS.md) run from today to the paper. Close, add or re-plan tickets as work lands, and record which path a decision gate took.
+4. **Check precedent before a method choice.** Look for prior work that supports or contradicts it and record the source in [the precedent map](docs/precedents.md). Say plainly when a choice has no precedent.
+5. **Write the rule before the result.** Commit any protocol or pass rule to [the follow-up protocol](docs/followup-protocol.md) before scoring the runs it governs.
+6. **Score beside yardsticks.** Every model score is read against `references.py` yardsticks computed on the same rows.
+7. **Let a skeptic check claims.** Every claim that reaches a doc, the dashboard or the paper is checked by an independent reviewer trying to refute it.
+8. **Guard spending.** Each paid round has a ledger, a dollar ceiling and a stop file, and starts with a small trial. Record spend in the story's ledger.
+9. **Keep the dashboard and status current.** Update [the status file](results/status.json) and CONTEXT.md when a step, check or finding changes.
+
+[The journal workflow](.agents/skills/subtext-journal/SKILL.md) gives the exact steps.
+
 ## Choose the workflow
 
 | Task | Start here |
@@ -11,6 +27,7 @@ Read [the current context](CONTEXT.md) first. Update CONTEXT.md at every meaning
 | Investigate a dataset or challenge a novelty claim | [Evidence review](.agents/skills/subtext-evidence/SKILL.md) |
 | Change a scorer, run a comparison or audit logs | [Evaluation review](.agents/skills/subtext-evaluate/SKILL.md) |
 | Report results or outline a submission | [Results review](.agents/skills/subtext-report/SKILL.md) |
+| Close a checkpoint with story, tickets, precedent and a commit | [Journal](.agents/skills/subtext-journal/SKILL.md) |
 
 These are project-local instructions. [Source notes](docs/workflows.md) explain the upstream practices and what was adapted. Check the source before adopting instructions from an external repository.
 
