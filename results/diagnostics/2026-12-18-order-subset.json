@@ -1,0 +1,749 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-order-subset",
+ "date": "2026-12-18",
+ "title": "Repeat and reversed answer order on the 224-item subset",
+ "summary": "Each model answered the same subset twice more, once in the fixed order and once with the answer list reversed. Order shift is half the summed absolute change in probability between the two. For the seven fixed-order models, repeat noise compares the fixed-order answer with the one they gave originally.",
+ "models": {
+  "gpt41mini": {
+   "label": "GPT-4.1 mini",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "tasks": {
+    "pairs": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.555856,
+     "loss_reverse": 0.765848,
+     "order_shift_tv": 0.2968,
+     "reverse_minus_repeat": 0.209992,
+     "interval": [
+      0.156624,
+      0.265792
+     ],
+     "returned": 100,
+     "usd": 0.0093232,
+     "loss_original": 0.52096,
+     "repeat_noise_tv": 0.106
+    },
+    "contrast": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.6362787,
+     "loss_reverse": 0.7111893,
+     "order_shift_tv": 0.2476,
+     "reverse_minus_repeat": 0.0749107,
+     "interval": [
+      -0.0119,
+      0.160284
+     ],
+     "returned": 100,
+     "usd": 0.0093728,
+     "loss_original": 0.6129747,
+     "repeat_noise_tv": 0.082
+    },
+    "cei": {
+     "rows": 60,
+     "valid_both": 60,
+     "loss_repeat": 0.9658611,
+     "loss_reverse": 0.9305456,
+     "order_shift_tv": 0.3333333,
+     "reverse_minus_repeat": -0.0353156,
+     "interval": [
+      -0.0911289,
+      0.0218233
+     ],
+     "returned": 120,
+     "usd": 0.012028,
+     "loss_original": 0.9553056,
+     "repeat_noise_tv": 0.0733333
+    },
+    "csc": {
+     "rows": 64,
+     "valid_both": 64,
+     "loss_repeat": 0.6047656,
+     "loss_reverse": 0.5678125,
+     "order_shift_tv": 0.1664062,
+     "reverse_minus_repeat": -0.0369531,
+     "interval": [
+      -0.1492187,
+      0.075625
+     ],
+     "returned": 128,
+     "usd": 0.0099688,
+     "loss_original": 0.6032312,
+     "repeat_noise_tv": 0.0151563
+    }
+   }
+  },
+  "haiku45": {
+   "label": "Claude Haiku 4.5",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "tasks": {
+    "pairs": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.463016,
+     "loss_reverse": 0.741524,
+     "order_shift_tv": 0.404,
+     "reverse_minus_repeat": 0.278508,
+     "interval": [
+      0.21972,
+      0.340548
+     ],
+     "returned": 100,
+     "usd": 0.031458,
+     "loss_original": 0.463144,
+     "repeat_noise_tv": 0.0032
+    },
+    "contrast": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.489096,
+     "loss_reverse": 0.7130853,
+     "order_shift_tv": 0.3638,
+     "reverse_minus_repeat": 0.2239893,
+     "interval": [
+      0.0958053,
+      0.354172
+     ],
+     "returned": 100,
+     "usd": 0.031564,
+     "loss_original": 0.4835387,
+     "repeat_noise_tv": 0.0122
+    },
+    "cei": {
+     "rows": 60,
+     "valid_both": 57,
+     "loss_repeat": 0.8899278,
+     "loss_reverse": 0.9527478,
+     "order_shift_tv": 0.2496491,
+     "reverse_minus_repeat": 0.06282,
+     "interval": [
+      -0.0081933,
+      0.1452344
+     ],
+     "returned": 120,
+     "usd": 0.040587,
+     "loss_original": 0.8925944,
+     "repeat_noise_tv": 0.0033333
+    },
+    "csc": {
+     "rows": 64,
+     "valid_both": 64,
+     "loss_repeat": 0.5620531,
+     "loss_reverse": 0.5173,
+     "order_shift_tv": 0.2017188,
+     "reverse_minus_repeat": -0.0447531,
+     "interval": [
+      -0.1451594,
+      0.0521844
+     ],
+     "returned": 128,
+     "usd": 0.03035,
+     "loss_original": 0.5611156,
+     "repeat_noise_tv": 0.0009375
+    }
+   }
+  },
+  "deepseek": {
+   "label": "DeepSeek V4.1 Flash",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "tasks": {
+    "pairs": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.51174,
+     "loss_reverse": 0.730688,
+     "order_shift_tv": 0.3076,
+     "reverse_minus_repeat": 0.218948,
+     "interval": [
+      0.168592,
+      0.27108
+     ],
+     "returned": 100,
+     "usd": 0.0022231,
+     "loss_original": 0.525816,
+     "repeat_noise_tv": 0.076
+    },
+    "contrast": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.517508,
+     "loss_reverse": 0.692376,
+     "order_shift_tv": 0.2784,
+     "reverse_minus_repeat": 0.174868,
+     "interval": [
+      0.0814427,
+      0.2505507
+     ],
+     "returned": 100,
+     "usd": 0.0022309,
+     "loss_original": 0.5166493,
+     "repeat_noise_tv": 0.068
+    },
+    "cei": {
+     "rows": 60,
+     "valid_both": 60,
+     "loss_repeat": 0.9535789,
+     "loss_reverse": 0.9008978,
+     "order_shift_tv": 0.278,
+     "reverse_minus_repeat": -0.0526811,
+     "interval": [
+      -0.0944389,
+      -0.0116667
+     ],
+     "returned": 120,
+     "usd": 0.0028926,
+     "loss_original": 0.9568844,
+     "repeat_noise_tv": 0.0705
+    },
+    "csc": {
+     "rows": 64,
+     "valid_both": 64,
+     "loss_repeat": 0.4732781,
+     "loss_reverse": 0.4623594,
+     "order_shift_tv": 0.0696875,
+     "reverse_minus_repeat": -0.0109187,
+     "interval": [
+      -0.0350156,
+      0.0138187
+     ],
+     "returned": 128,
+     "usd": 0.0022907,
+     "loss_original": 0.4690781,
+     "repeat_noise_tv": 0.02875
+    }
+   }
+  },
+  "gemma": {
+   "label": "Gemma 4 31B",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "tasks": {
+    "pairs": {
+     "rows": 50,
+     "valid_both": 47,
+     "loss_repeat": 0.383336,
+     "loss_reverse": 0.7368,
+     "order_shift_tv": 0.33,
+     "reverse_minus_repeat": 0.353464,
+     "interval": [
+      0.179988,
+      0.545232
+     ],
+     "returned": 100,
+     "usd": 0.0034928,
+     "loss_original": 0.354632,
+     "repeat_noise_tv": 0.0352
+    },
+    "contrast": {
+     "rows": 50,
+     "valid_both": 47,
+     "loss_repeat": 0.489428,
+     "loss_reverse": 0.8898,
+     "order_shift_tv": 0.283617,
+     "reverse_minus_repeat": 0.400372,
+     "interval": [
+      0.2228293,
+      0.606672
+     ],
+     "returned": 100,
+     "usd": 0.0034688,
+     "loss_original": 0.481552,
+     "repeat_noise_tv": 0.0194
+    },
+    "cei": {
+     "rows": 60,
+     "valid_both": 60,
+     "loss_repeat": 1.0405,
+     "loss_reverse": 1.01669,
+     "order_shift_tv": 0.3196667,
+     "reverse_minus_repeat": -0.02381,
+     "interval": [
+      -0.0994811,
+      0.0508178
+     ],
+     "returned": 120,
+     "usd": 0.00471,
+     "loss_original": 1.0276689,
+     "repeat_noise_tv": 0.0416667
+    },
+    "csc": {
+     "rows": 64,
+     "valid_both": 64,
+     "loss_repeat": 0.4747312,
+     "loss_reverse": 0.4738656,
+     "order_shift_tv": 0.0957812,
+     "reverse_minus_repeat": -0.0008656,
+     "interval": [
+      -0.0815375,
+      0.0746563
+     ],
+     "returned": 128,
+     "usd": 0.003789,
+     "loss_original": 0.4757469,
+     "repeat_noise_tv": 0.0007812
+    }
+   }
+  },
+  "4omini": {
+   "label": "GPT-4o mini",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "tasks": {
+    "pairs": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.583188,
+     "loss_reverse": 0.907,
+     "order_shift_tv": 0.422,
+     "reverse_minus_repeat": 0.323812,
+     "interval": [
+      0.249012,
+      0.405068
+     ],
+     "returned": 100,
+     "usd": 0.0039162,
+     "loss_original": 0.567024,
+     "repeat_noise_tv": 0.0434
+    },
+    "contrast": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.583156,
+     "loss_reverse": 0.9161333,
+     "order_shift_tv": 0.432,
+     "reverse_minus_repeat": 0.3329773,
+     "interval": [
+      0.230316,
+      0.4282227
+     ],
+     "returned": 100,
+     "usd": 0.0039348,
+     "loss_original": 0.5872187,
+     "repeat_noise_tv": 0.0554
+    },
+    "cei": {
+     "rows": 60,
+     "valid_both": 60,
+     "loss_repeat": 0.8873633,
+     "loss_reverse": 0.8691111,
+     "order_shift_tv": 0.221,
+     "reverse_minus_repeat": -0.0182522,
+     "interval": [
+      -0.0463689,
+      0.00888
+     ],
+     "returned": 120,
+     "usd": 0.0050145,
+     "loss_original": 0.8808467,
+     "repeat_noise_tv": 0.0491667
+    },
+    "csc": {
+     "rows": 64,
+     "valid_both": 64,
+     "loss_repeat": 0.5098438,
+     "loss_reverse": 0.553125,
+     "order_shift_tv": 0.21875,
+     "reverse_minus_repeat": 0.0432812,
+     "interval": [
+      -0.0680469,
+      0.1534375
+     ],
+     "returned": 128,
+     "usd": 0.0038151,
+     "loss_original": 0.5114063,
+     "repeat_noise_tv": 0.034375
+    }
+   }
+  },
+  "4o": {
+   "label": "GPT-4o",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "tasks": {
+    "pairs": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.413628,
+     "loss_reverse": 0.61958,
+     "order_shift_tv": 0.356,
+     "reverse_minus_repeat": 0.205952,
+     "interval": [
+      0.114008,
+      0.298812
+     ],
+     "returned": 100,
+     "usd": 0.06527,
+     "loss_original": 0.440856,
+     "repeat_noise_tv": 0.0704
+    },
+    "contrast": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.5014533,
+     "loss_reverse": 0.5762907,
+     "order_shift_tv": 0.2988,
+     "reverse_minus_repeat": 0.0748373,
+     "interval": [
+      -0.052764,
+      0.198916
+     ],
+     "returned": 100,
+     "usd": 0.06537,
+     "loss_original": 0.4564933,
+     "repeat_noise_tv": 0.121
+    },
+    "cei": {
+     "rows": 60,
+     "valid_both": 60,
+     "loss_repeat": 0.8796111,
+     "loss_reverse": 0.9217578,
+     "order_shift_tv": 0.2438333,
+     "reverse_minus_repeat": 0.0421467,
+     "interval": [
+      -0.0036944,
+      0.09348
+     ],
+     "returned": 120,
+     "usd": 0.078955,
+     "loss_original": 0.8958333,
+     "repeat_noise_tv": 0.0558333
+    },
+    "csc": {
+     "rows": 64,
+     "valid_both": 64,
+     "loss_repeat": 0.6027344,
+     "loss_reverse": 0.4374219,
+     "order_shift_tv": 0.184375,
+     "reverse_minus_repeat": -0.1653125,
+     "interval": [
+      -0.2396094,
+      -0.0970312
+     ],
+     "returned": 128,
+     "usd": 0.062365,
+     "loss_original": 0.57375,
+     "repeat_noise_tv": 0.0273438
+    }
+   }
+  },
+  "opus45": {
+   "label": "Claude Opus 4.5",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "tasks": {
+    "pairs": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.405704,
+     "loss_reverse": 0.339096,
+     "order_shift_tv": 0.234,
+     "reverse_minus_repeat": -0.066608,
+     "interval": [
+      -0.163244,
+      0.030108
+     ],
+     "returned": 100,
+     "usd": 0.15169,
+     "loss_original": 0.3902,
+     "repeat_noise_tv": 0.0392
+    },
+    "contrast": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.250084,
+     "loss_reverse": 0.2488693,
+     "order_shift_tv": 0.187,
+     "reverse_minus_repeat": -0.0012147,
+     "interval": [
+      -0.1031733,
+      0.0857187
+     ],
+     "returned": 100,
+     "usd": 0.154845,
+     "loss_original": 0.247904,
+     "repeat_noise_tv": 0.0054
+    },
+    "cei": {
+     "rows": 60,
+     "valid_both": 55,
+     "loss_repeat": 1.06488,
+     "loss_reverse": 1.1222644,
+     "order_shift_tv": 0.4558182,
+     "reverse_minus_repeat": 0.0573844,
+     "interval": [
+      -0.0599967,
+      0.1711256
+     ],
+     "returned": 120,
+     "usd": 0.202935,
+     "loss_original": 1.0527867,
+     "repeat_noise_tv": 0.0171667
+    },
+    "csc": {
+     "rows": 64,
+     "valid_both": 64,
+     "loss_repeat": 0.413975,
+     "loss_reverse": 0.4214094,
+     "order_shift_tv": 0.0885937,
+     "reverse_minus_repeat": 0.0074344,
+     "interval": [
+      -0.0345031,
+      0.051225
+     ],
+     "returned": 128,
+     "usd": 0.15175,
+     "loss_original": 0.4225969,
+     "repeat_noise_tv": 0.0089062
+    }
+   }
+  },
+  "astra": {
+   "label": "GPT-6.3 Astra",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "tasks": {
+    "pairs": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.2479,
+     "loss_reverse": 0.248908,
+     "order_shift_tv": 0.057,
+     "reverse_minus_repeat": 0.001008,
+     "interval": [
+      -0.010532,
+      0.012924
+     ],
+     "returned": 100,
+     "usd": 0.211264
+    },
+    "contrast": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.1377507,
+     "loss_reverse": 0.1529107,
+     "order_shift_tv": 0.0316,
+     "reverse_minus_repeat": 0.01516,
+     "interval": [
+      0.001684,
+      0.0338427
+     ],
+     "returned": 100,
+     "usd": 0.212256
+    },
+    "cei": {
+     "rows": 60,
+     "valid_both": 60,
+     "loss_repeat": 1.0509733,
+     "loss_reverse": 1.0357656,
+     "order_shift_tv": 0.087,
+     "reverse_minus_repeat": -0.0152078,
+     "interval": [
+      -0.0339678,
+      0.0046533
+     ],
+     "returned": 120,
+     "usd": 0.27032
+    },
+    "csc": {
+     "rows": 64,
+     "valid_both": 64,
+     "loss_repeat": 0.3985562,
+     "loss_reverse": 0.3931125,
+     "order_shift_tv": 0.033125,
+     "reverse_minus_repeat": -0.0054437,
+     "interval": [
+      -0.0200562,
+      0.00755
+     ],
+     "returned": 128,
+     "usd": 0.218832
+    }
+   }
+  },
+  "opus55": {
+   "label": "Claude Opus 5.5",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "tasks": {
+    "pairs": {
+     "rows": 50,
+     "valid_both": 47,
+     "loss_repeat": 0.267336,
+     "loss_reverse": 0.37822,
+     "order_shift_tv": 0.107234,
+     "reverse_minus_repeat": 0.110884,
+     "interval": [
+      -0.010588,
+      0.268288
+     ],
+     "returned": 100,
+     "usd": 0.173876
+    },
+    "contrast": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.1939307,
+     "loss_reverse": 0.169076,
+     "order_shift_tv": 0.0826,
+     "reverse_minus_repeat": -0.0248547,
+     "interval": [
+      -0.10108,
+      0.0242587
+     ],
+     "returned": 100,
+     "usd": 0.17528
+    },
+    "cei": {
+     "rows": 60,
+     "valid_both": 60,
+     "loss_repeat": 0.9662444,
+     "loss_reverse": 0.9736,
+     "order_shift_tv": 0.1643333,
+     "reverse_minus_repeat": 0.0073556,
+     "interval": [
+      -0.0235667,
+      0.0388478
+     ],
+     "returned": 120,
+     "usd": 0.195664
+    },
+    "csc": {
+     "rows": 64,
+     "valid_both": 64,
+     "loss_repeat": 0.3856062,
+     "loss_reverse": 0.3792875,
+     "order_shift_tv": 0.05,
+     "reverse_minus_repeat": -0.0063187,
+     "interval": [
+      -0.02605,
+      0.0123875
+     ],
+     "returned": 128,
+     "usd": 0.237728
+    }
+   }
+  },
+  "carbon": {
+   "label": "Gemini 4 Carbon",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "tasks": {
+    "pairs": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.246084,
+     "loss_reverse": 0.24982,
+     "order_shift_tv": 0.0718,
+     "reverse_minus_repeat": 0.003736,
+     "interval": [
+      -0.010948,
+      0.017832
+     ],
+     "returned": 100,
+     "usd": 0.128084
+    },
+    "contrast": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.12212,
+     "loss_reverse": 0.151736,
+     "order_shift_tv": 0.0558,
+     "reverse_minus_repeat": 0.029616,
+     "interval": [
+      0.007192,
+      0.062376
+     ],
+     "returned": 100,
+     "usd": 0.130932
+    },
+    "cei": {
+     "rows": 60,
+     "valid_both": 60,
+     "loss_repeat": 1.0423122,
+     "loss_reverse": 1.0424144,
+     "order_shift_tv": 0.1121667,
+     "reverse_minus_repeat": 0.0001022,
+     "interval": [
+      -0.0215144,
+      0.0228489
+     ],
+     "returned": 120,
+     "usd": 0.160052
+    },
+    "csc": {
+     "rows": 64,
+     "valid_both": 64,
+     "loss_repeat": 0.4235125,
+     "loss_reverse": 0.4452406,
+     "order_shift_tv": 0.0654687,
+     "reverse_minus_repeat": 0.0217281,
+     "interval": [
+      -0.0170813,
+      0.0691594
+     ],
+     "returned": 128,
+     "usd": 0.128656
+    }
+   }
+  },
+  "fable52": {
+   "label": "Claude Fable 5.2",
+   "settings": "Lowest thinking setting, provider default sampling, up to 4,096 output tokens",
+   "tasks": {
+    "pairs": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.265208,
+     "loss_reverse": 0.256036,
+     "order_shift_tv": 0.062,
+     "reverse_minus_repeat": -0.009172,
+     "interval": [
+      -0.017544,
+      -0.001672
+     ],
+     "returned": 100,
+     "usd": 0.275952
+    },
+    "contrast": {
+     "rows": 50,
+     "valid_both": 50,
+     "loss_repeat": 0.1567813,
+     "loss_reverse": 0.1572947,
+     "order_shift_tv": 0.0546,
+     "reverse_minus_repeat": 0.0005133,
+     "interval": [
+      -0.0119373,
+      0.0127667
+     ],
+     "returned": 100,
+     "usd": 0.33532
+    },
+    "cei": {
+     "rows": 60,
+     "valid_both": 60,
+     "loss_repeat": 0.9823156,
+     "loss_reverse": 0.9612078,
+     "order_shift_tv": 0.0966667,
+     "reverse_minus_repeat": -0.0211078,
+     "interval": [
+      -0.0392667,
+      -0.0034456
+     ],
+     "returned": 120,
+     "usd": 0.370728
+    },
+    "csc": {
+     "rows": 64,
+     "valid_both": 64,
+     "loss_repeat": 0.3716062,
+     "loss_reverse": 0.3611437,
+     "order_shift_tv": 0.043125,
+     "reverse_minus_repeat": -0.0104625,
+     "interval": [
+      -0.0259406,
+      0.0036719
+     ],
+     "returned": 128,
+     "usd": 0.363016
+    }
+   }
+  }
+ },
+ "returned": 4928,
+ "usd": 4.7375703
+}

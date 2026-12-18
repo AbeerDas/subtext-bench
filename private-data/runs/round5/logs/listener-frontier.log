@@ -1,0 +1,8 @@
+cei opus55 listener 1 300 invalid 0 end_turn 282 19 0 0.00151
+cei astra listener 1 300 invalid 0 stop 192 20 0 0.00234
+cei opus55 listener 100 300 invalid 1 end_turn 278 19 0 0.00149
+cei astra listener 100 300 invalid 0 stop 174 20 0 0.00219
+cei opus55 listener 200 300 invalid 4 end_turn 339 82 0 0.003
+cei astra listener 200 300 invalid 0 stop 190 20 0 0.00232
+cei opus55 listener 300 300 invalid 8 end_turn 265 103 0 0.00312
+cei astra listener 300 300 invalid 0 stop 190 20 0 0.00232

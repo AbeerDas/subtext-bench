@@ -1160,12 +1160,13 @@ function noiseCard() {
 function listenerCard() {
   const d = diagFile('listener');
   if (!d || !Object.keys(d.models).length) return '';
-  const ms = Object.values(d.models), moved = ms.filter(m => Math.abs(m.listener_minus_speaker) >= .02 && (m.interval[0] > 0 || m.interval[1] < 0)), gate = ms.length >= 2 && moved.length === ms.length;
+  const ms = Object.values(d.models), moved = ms.filter(m => Math.abs(m.listener_minus_speaker) > .02 && (m.interval[0] > 0 || m.interval[1] < 0)), gate = moved.length >= 2;
   return '<div class="card"><h4>Speaker or listener, one word in the emotion question ' + eye('listener', 'lis') + '</h4>'
     + table(['Model', 'Asked about the speaker', 'Asked about the listener', 'Change ' + eye('interval', 'lis'), 'Unanimous scenarios matched'], ms.map(m => [esc(m.label), f3(m.loss_speaker), f3(m.loss_listener), signed(m.listener_minus_speaker) + ' <span class="small muted nowrap">(' + f3(m.interval[0]) + ' to ' + f3(m.interval[1]) + ')</span>', m.unanimous_hits_speaker + ' → ' + m.unanimous_hits_listener + ' of ' + m.unanimous]), [1, 2, 3, 4])
-    + '<p class="small muted">Lower scores are better. The speaker scores are each model\'s first-pilot answers, with one fixed answer order in both. Unanimous scenarios are the ones where all ' + word(readersPer('cei')) + ' readers picked the same emotion. '
-    + (gate ? 'Both models moved by .02 or more with the range clear of zero, so under the rule written beforehand the emotion test is reported as sensitive to this one word, and the main run asks every model both wordings.'
-      : 'Under the rule written beforehand, a move of .02 or more with the range clear of zero on both models would make the wording a main-run question. ' + (moved.length ? 'Only ' + names(moved.map(m => esc(m.label))) + ' moved that much, so' : 'Neither moved that much, so') + ' the main run keeps the speaker wording and this goes in the robustness table.') + '</p></div>';
+    + '<p class="small muted">Lower scores are better. The speaker scores are each model\'s own answers from a day earlier, with one fixed answer order in both, so drift between the days is part of any change. Unanimous scenarios are the ones where all ' + word(readersPer('cei')) + ' readers picked the same emotion. '
+    + 'Under the rule frozen beforehand, the wording matters when at least two of the four models move by more than .02 with the range clear of zero. '
+    + (gate ? names(moved.map(m => esc(m.label))) + ' did, so the emotion test is reported as sensitive to this one word, and the main run asks every model both wordings.'
+      : (moved.length ? 'Only ' + names(moved.map(m => esc(m.label))) + ' did' : 'None did') + (ms.length < 4 ? ', with ' + word(4 - ms.length) + ' still to run.' : ', so the main run keeps the speaker wording and this goes in the robustness table.')) + '</p></div>';
 }
 function shuffledSection() {
   const runs = TESTS.map(t => shuffledRun(t[0])).filter(Boolean);

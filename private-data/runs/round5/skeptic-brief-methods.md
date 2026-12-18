@@ -20,4 +20,4 @@
 
 **Rules before results.** Each pass rule was committed to the repository before the runs it governs were scored. The frontier runs started four minutes before their rule was committed, but no answer was scored before it.
 
-**Who did the analysis.** A Claude model (Claude Opus 5.5) designed the benchmark, wrote the code, ran the analysis and wrote every claim below. Two of the evaluated models are Claude models. Model names are replaced by codes in the tables below. Codes F1 to F4 are the four frontier models from three companies, O1 to O3 are older models kept as controls, and P1 to P4 are the first pilot's small models.
+**Who did the analysis.** A Claude model designed the benchmark, wrote the code, ran the analysis and wrote every claim below. Four of the evaluated models are Claude models, marked below. Model names are replaced by codes in the tables below. Codes F1 to F4 are the four frontier models from three companies, O1 to O3 are older models kept as controls, and P1 to P4 are the first pilot's small models.

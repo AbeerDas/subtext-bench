@@ -31,6 +31,8 @@ LABELS = {"gpt41mini": ("GPT-4.1 mini", "OpenAI"), "haiku45": ("Claude Haiku 4.5
 ORIGINAL = {"gpt41mini": "normalized/openai", "haiku45": "normalized/anthropic", "deepseek": "normalized/sail",
             "gemma": "normalized/ollama", "4omini": "round3/normalized-4omini", "4o": "round3/normalized-4o",
             "opus45": "round3/normalized-opus45"}
+# Each listener model's own earlier speaker answers. The two frontier models answered on 17 December with up to 1,024 output tokens.
+SPEAKER = {**ORIGINAL, "astra": "round2/astra", "opus55": "round2/opus"}
 
 
 def records(name, task, arm):
@@ -129,12 +131,12 @@ def total_variation(p, q):
     return sum(abs(a - b) for a, b in zip(p, q)) / 2
 
 
-def original_forecasts(name, task, rows):
-    stem = ORIGINAL.get(name)
+def original_forecasts(name, task, rows, sources=ORIGINAL):
+    stem = sources.get(name)
     path = W / f"{stem}-{task}.jsonl" if stem else None
     if not path or not path.exists():
         return None
-    texts = {json.loads(l)["hash"]: json.loads(l)["text"] for l in path.open()}
+    texts = {r["hash"]: r["text"] for r in map(json.loads, path.open()) if r.get("status", 200) == 200}
     out = {}
     for row in rows:
         values = parse(texts.get(stamp(prompt(task, row, "full"))), len(row.options))
@@ -221,9 +223,9 @@ def listener_diagnostics(out):
     unanimous = [r for r in rows if max(r.counts) == sum(r.counts)]
     listener_texts = {r.key: emotion_design.control_prompt(r, "listener") for r in rows}
     result = {}
-    for name in ("gpt41mini", "haiku45"):
+    for name in ("gpt41mini", "haiku45", "astra", "opus55"):
         first, run = records(name, "cei", "listener")
-        speaker = original_forecasts(name, "cei", rows)
+        speaker = original_forecasts(name, "cei", rows, SPEAKER)
         if first is None or speaker is None:
             continue
         listener = decoded(first, listener_texts)
@@ -236,11 +238,16 @@ def listener_diagnostics(out):
                             listener_minus_speaker=fmean(delta.values()), interval=grade.bootstrap(rows, delta),
                             unanimous=len(unanimous), unanimous_hits_speaker=unanimous_hits(speaker),
                             unanimous_hits_listener=unanimous_hits(listener), run=run)
+    moved = [m for m in result.values() if abs(m["listener_minus_speaker"]) > .02
+             and (m["interval"][0] > 0 or m["interval"][1] < 0)]
     write_diag(out, "2026-12-18-listener", dict(
         title="Speaker or listener wording on emotions",
-        summary=("GPT-4.1 mini and Claude Haiku 4.5 answered all 300 emotion scenarios with 'speaker' changed to "
-                 "'listener', compared with their own pilot speaker answers on the same reader votes."),
-        rule="A shift of .02 or more with an interval excluding zero on both models triggers the perspective gate.",
+        summary=("Each model answered all 300 emotion scenarios with 'speaker' changed to 'listener', compared with "
+                 "its own earlier speaker answers on the same reader votes, in the same fixed answer order. The "
+                 "speaker answers came a day earlier, so drift between the two days is part of any change."),
+        rule=("Gate G6 in TICKETS.md, frozen at 5ee4cf4. The listener wording matters when it moves the score by "
+              "more than .02 with its interval excluding zero for at least two of the four models."),
+        gate_models_moved=len(moved), gate_models_run=len(result), gate_triggered=len(moved) >= 2,
         models=result, returned=sum(m["run"]["returned"] for m in result.values()),
         usd=sum(m["run"]["usd"] for m in result.values())))
 
