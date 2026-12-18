@@ -25,6 +25,17 @@ python3 dashboard.py
 python3 dashboard.py --build subtext-dashboard.html
 ```
 
+## Be the data, the writer game
+
+![The writer game. A teammate asks for a ride to Sunday's game, and the owner is asked to answer as an irritated no.](docs/images/writer-game.webp)
+
+The owner answers invented texting situations in an assigned stance, such as a reluctant yes or a dodge, then labels what the reply actually meant. Those self-labels are the answer key for testing whether models read a real person correctly. Replies stay in a private folder outside git, then get saved to `private-data/` in this private repository. See [the writer game protocol](docs/writer-game.md).
+
+```sh
+python3.12 writer_game.py
+python3.12 writer_sync.py save
+```
+
 ## The motivating example
 
 

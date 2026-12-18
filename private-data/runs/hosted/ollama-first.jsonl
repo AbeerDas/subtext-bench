@@ -1,0 +1,1 @@
+{"provider": "ollama", "model": "gemma4:31b", "started": 1797573817.909612, "elapsed": 0.6128270626068115, "status": 200, "input_sha": "d6282b07b7f9d9386b5989a1eaaf259d581754506bc7b9fe612212a557fac8d8", "text": "```json\n[85, 10, 0, 0, 0, 0, 5, 0]\n```", "input": 155, "output": 32, "resolved": "gemma4:31b", "finish": "stop", "usd": 3.45e-05, "id": "circa-10706"}

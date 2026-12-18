@@ -1,0 +1,53 @@
+== References per task (mean over rows) ==
+pairs     k=8 votes/row={5: 200} uniform=0.875 oracle(empirical)=0.198 human_peer_LOO=0.309
+    openai    full=0.591 invalid=0
+    anthropic full=0.516 invalid=0
+    sail      full=0.534 invalid=0
+    ollama    full=0.464 invalid=0
+contrast  k=8 votes/row={3: 200} uniform=0.875 oracle(empirical)=0.089 human_peer_LOO=0.200
+    openai    full=0.635 invalid=0
+    anthropic full=0.444 invalid=0
+    sail      full=0.542 invalid=0
+    ollama    full=0.545 invalid=1
+cei       k=8 votes/row={3: 300} uniform=0.875 oracle(empirical)=0.450 human_peer_LOO=1.013
+    openai    full=0.997 invalid=0
+    anthropic full=0.920 invalid=5
+    sail      full=0.946 invalid=1
+    ollama    full=1.016 invalid=0
+csc       k=2 votes/row={4: 256} uniform=0.500 oracle(empirical)=0.259 human_peer_LOO=0.460
+    openai    full=0.572 invalid=0
+    anthropic full=0.512 invalid=0
+    sail      full=0.442 invalid=0
+    ollama    full=0.471 invalid=0
+
+== Word baseline (leave-one-situation-out naive Bayes from circa_baseline) on scored Circa rows ==
+pairs     prior=0.726 question=0.795 answer=0.441 both=0.499
+    openai    reply=0.820 qa=0.606 full=0.591
+    anthropic reply=0.696 qa=0.502 full=0.516
+    sail      reply=0.804 qa=0.474 full=0.534
+    ollama    reply=1.416 qa=0.480 full=0.464
+    openai    full minus word-both = +0.092 [+0.020, +0.168]
+    anthropic full minus word-both = +0.018 [-0.062, +0.099]
+    sail      full minus word-both = +0.035 [-0.029, +0.100]
+    ollama    full minus word-both = -0.034 [-0.121, +0.054]
+    openai    reply-only minus word-answer = +0.379 [+0.317, +0.438]
+    anthropic reply-only minus word-answer = +0.254 [+0.197, +0.314]
+    sail      reply-only minus word-answer = +0.362 [+0.283, +0.446]
+    ollama    reply-only minus word-answer = +0.975 [+0.847, +1.101]
+contrast  prior=0.596 question=0.649 answer=0.546 both=0.563
+    openai    full minus word-both = +0.072 [-0.022, +0.163]
+    anthropic full minus word-both = -0.118 [-0.215, -0.022]
+    sail      full minus word-both = -0.021 [-0.121, +0.079]
+    ollama    full minus word-both = -0.018 [-0.143, +0.108]
+
+== Contrast reversals: exact top label vs polarity (yes-side vs no-side) ==
+openai    reversals exact=14/46 polarity=22/46 (gained by polarity 10); stable yes/no exact=28 polarity=39 of 51 stable
+anthropic reversals exact=15/46 polarity=19/46 (gained by polarity 5); stable yes/no exact=42 polarity=43 of 51 stable
+sail      reversals exact=13/46 polarity=23/46 (gained by polarity 10); stable yes/no exact=35 polarity=39 of 51 stable
+ollama    reversals exact=19/46 polarity=21/46 (gained by polarity 2); stable yes/no exact=35 polarity=37 of 51 stable
+
+== Does forecast spread track reader disagreement? Spearman(model entropy, vote entropy), full view ==
+pairs     openai=+0.35 anthropic=+0.41 sail=+0.42 ollama=+0.47
+contrast  openai=+0.20 anthropic=+0.16 sail=+0.22 ollama=+0.30
+cei       openai=-0.06 anthropic=+0.05 sail=+0.06 ollama=+0.08
+csc       openai=+0.07 anthropic=+0.22 sail=+0.14 ollama=+0.22

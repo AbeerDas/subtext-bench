@@ -1,0 +1,90 @@
+pairs haiku45 1 invalid 0 end_turn 177 27 0 0.00031 0.6
+pairs fable52 1 invalid 0 end_turn 244 19 0 0.00339 0.8
+pairs opus55 1 invalid 0 end_turn 258 41 0 0.00185 1.1
+pairs astra 1 invalid 0 stop 161 20 0 0.00209 1.7
+pairs haiku45 5 invalid 0 end_turn 185 27 0 0.00032 0.6
+pairs fable52 5 invalid 0 end_turn 255 19 0 0.0035 0.8
+pairs opus55 5 invalid 0 end_turn 257 19 0 0.00141 0.6
+pairs carbon 1 invalid 0 STOP 204 27 0 0.00136 3.2
+pairs astra 5 invalid 0 stop 168 20 0 0.00214 1.5
+pairs haiku45 10 invalid 0 end_turn 181 20 0 0.00028 0.7
+pairs fable52 10 invalid 0 end_turn 255 19 0 0.0035 0.8
+pairs opus55 10 invalid 0 end_turn 255 43 0 0.00188 0.9
+pairs astra 10 invalid 0 stop 164 20 0 0.00211 2.0
+pairs carbon 5 invalid 0 STOP 204 19 0 0.0012 2.3
+pairs haiku45 20 invalid 0 end_turn 181 27 0 0.00032 0.6
+pairs fable52 20 invalid 0 end_turn 248 19 0 0.00343 0.7
+pairs opus55 20 invalid 0 end_turn 248 54 0 0.00207 1.1
+pairs astra 20 invalid 0 stop 164 20 0 0.00211 2.0
+pairs carbon 10 invalid 0 STOP 201 28 0 0.00136 2.6
+pairs haiku45 50 invalid 0 end_turn 173 27 0 0.00031 0.6
+pairs fable52 50 invalid 0 end_turn 240 19 0 0.00335 0.7
+pairs opus55 50 invalid 0 end_turn 248 71 0 0.00241 1.8
+pairs astra 50 invalid 0 stop 159 20 0 0.00207 1.3
+pairs carbon 20 invalid 0 STOP 198 19 0 0.00117 4.2
+pairs haiku45 100 invalid 0 end_turn 176 27 0 0.00031 0.6
+pairs fable52 100 invalid 0 end_turn 249 19 0 0.00344 0.9
+pairs astra 72 failed 503 {
+  "error": {
+    "message": "The server had an error while processing your request. Sorry about that!",
+    "type": "server_error",
+    "param": null,
+    "co
+pairs opus55 100 invalid 1 end_turn 249 19 0 0.00138 0.8
+pairs astra 100 invalid 0 stop 167 20 0 0.00214 1.8
+pairs haiku45 150 invalid 0 end_turn 176 27 0 0.00031 0.7
+pairs fable52 150 invalid 0 end_turn 248 19 0 0.00343 0.8
+pairs carbon 50 invalid 0 STOP 195 19 0 0.00116 3.9
+pairs opus55 150 invalid 2 end_turn 248 19 0 0.00137 1.0
+pairs haiku45 200 invalid 0 end_turn 179 27 0 0.00031 0.7
+pairs fable52 200 invalid 1 end_turn 245 19 0 0.0034 1.0
+contrast haiku45 1 invalid 0 end_turn 177 27 0 0.00031 0.6
+contrast fable52 1 invalid 0 end_turn 247 19 0 0.00342 0.7
+contrast haiku45 5 invalid 0 end_turn 185 27 0 0.00032 0.6
+contrast fable52 5 invalid 0 end_turn 256 19 0 0.00351 0.9
+pairs opus55 200 invalid 4 end_turn 245 79 0 0.00256 1.3
+contrast opus55 1 invalid 0 end_turn 247 19 0 0.00137 0.8
+contrast haiku45 10 invalid 0 end_turn 181 27 0 0.00032 0.6
+contrast opus55 5 invalid 0 end_turn 256 19 0 0.0014 0.9
+contrast fable52 10 invalid 0 end_turn 254 19 0 0.00349 1.0
+pairs astra 150 invalid 0 stop 163 20 0 0.0021 2.5
+contrast opus55 10 invalid 0 end_turn 256 19 0 0.0014 0.8
+contrast haiku45 20 invalid 1 end_turn 189 27 0 0.00032 0.7
+contrast fable52 20 invalid 0 end_turn 259 19 0 0.00354 0.8
+contrast opus55 20 invalid 0 end_turn 259 62 0 0.00228 1.1
+contrast haiku45 50 invalid 1 end_turn 177 27 0 0.00031 0.6
+contrast fable52 50 invalid 0 end_turn 255 19 0 0.0035 0.6
+contrast opus55 50 invalid 1 end_turn 255 51 0 0.00204 0.9
+pairs carbon 100 invalid 0 STOP 200 20 0 0.0012 3.0
+openai ConnectionResetError
+pairs astra 195 failed 0 
+pairs astra 200 invalid 0 stop 165 20 0 0.00212 2.6
+contrast astra 1 invalid 0 stop 163 20 0 0.0021 1.6
+contrast astra 5 invalid 0 stop 171 20 0 0.00217 1.9
+contrast haiku45 100 invalid 2 end_turn 181 27 0 0.00032 0.7
+contrast fable52 100 invalid 1 end_turn 253 19 0 0.00348 0.7
+contrast astra 10 invalid 0 stop 167 20 0 0.00214 1.9
+contrast opus55 100 invalid 1 end_turn 245 105 0 0.00308 1.4
+contrast astra 20 invalid 0 stop 169 20 0 0.00215 1.4
+contrast haiku45 150 invalid 2 end_turn 179 27 0 0.00031 0.6
+contrast fable52 150 invalid 1 end_turn 250 19 0 0.00345 0.7
+contrast opus55 150 invalid 2 end_turn 250 19 0 0.00138 0.8
+contrast astra 50 invalid 0 stop 163 20 0 0.0021 3.1
+pairs carbon 150 invalid 0 STOP 199 27 0 0.00134 2.9
+contrast haiku45 200 invalid 2 end_turn 183 27 0 0.00032 0.6
+contrast fable52 200 invalid 1 end_turn 257 19 0 0.00352 0.9
+contrast opus55 200 invalid 3 end_turn 257 19 0 0.00141 0.7
+contrast astra 100 invalid 0 stop 165 20 0 0.00212 2.0
+contrast astra 150 invalid 0 stop 162 20 0 0.0021 1.5
+pairs carbon 200 invalid 0 STOP 200 27 0 0.00134 2.6
+contrast carbon 1 invalid 0 STOP 203 19 0 0.00119 2.7
+contrast carbon 5 invalid 0 STOP 206 20 0 0.00122 3.5
+contrast carbon 10 invalid 0 STOP 204 26 0 0.00134 2.6
+contrast astra 200 invalid 0 stop 169 20 0 0.00215 1.8
+contrast carbon 20 invalid 0 STOP 205 19 0 0.0012 3.2
+contrast carbon 50 invalid 0 STOP 197 19 0 0.00117 2.1
+contrast carbon 100 invalid 0 STOP 202 27 0 0.00135 3.5
+contrast carbon 150 invalid 0 STOP 201 26 0 0.00132 3.2
+google TimeoutError
+contrast carbon 199 failed 0 
+contrast carbon 200 invalid 0 STOP 206 26 0 0.00134 2.8

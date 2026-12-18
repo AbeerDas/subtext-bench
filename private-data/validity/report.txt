@@ -1,0 +1,47 @@
+98454df6b716dd7ff5f83a3db298849f05414688e81c2ee21b8e5a548ed897aa
+Question components 3241
+Smoke hash c327588a6bf53ee8cb344df15e64261757e8dfa1c6dfb57d7187542cdc6b6b3e
+raw groups 1377 raw rows 3648
+Pair hash 5aa02d8ed0540240b7ce882f8040de07d09c91c2a811267c3ed777b49ce318c3
+Overlap ids, clusters, replies 0 0 0
+Repeated answers full-data frequencies Counter({2: 34, 3: 21, 4: 14, 6: 7, 5: 6, 7: 5, 8: 3, 11: 3, 10: 2, 13: 1, 17: 1, 18: 1, 12: 1, 9: 1})
+median full and pair answer word count 6.0 4.0
+Short answers, overall vs pairs 0.08693241508112524 0.2
+Mean lengths 6.0875452317030465 4.33
+cue hits Counter()
+circa
+100 10 500 Counter({'Old neighbors': 10, 'Coworkers': 10, 'Food preferences': 10, 'Music': 10, 'Weekend plans': 10, 'Reading': 10, 'New neighbors': 10, 'Job change': 10, 'Buying a home': 10, 'Visiting': 10})
+unique answer 98
+unique qa 98
+unique full 98
+all agree 50 vote frequencies [234, 136, 36, 32, 38, 15, 9, 0] empirical-votes loss 0.21679999999999996
+200 100 1000 Counter({'Old neighbors': 20, 'Coworkers': 20, 'Food preferences': 20, 'Music': 20, 'Weekend plans': 20, 'Reading': 20, 'New neighbors': 20, 'Job change': 20, 'Buying a home': 20, 'Visiting': 20})
+unique answer 100
+unique qa 200
+unique full 200
+all agree 110 vote frequencies [329, 415, 83, 62, 60, 45, 6, 0] empirical-votes loss 0.19799999999999995
+Pair shift Counter({'same': 81, 'unclear': 9, 'other change': 7, 'opposite binary': 3})
+Counts tied,TV Counter({0.0: 46, 0.2: 28, 0.4: 16, 0.6: 6, 1.0: 3, 0.8: 1})
+Pair drop bound empirical 0.0432
+Per setting Counter({'Coworkers': 1, 'New neighbors': 1, 'Food preferences': 1})
+passes
+300 300 900 Counter({'deflection-misdirection': 60, 'mixed-signals': 60, 'passive-aggression': 60, 'sarcasm-irony': 60, 'strategic-politeness': 60})
+unique answer 299
+unique full 300
+all agree 43 vote frequencies [161, 82, 34, 91, 83, 180, 175, 94] empirical-votes loss 0.45037037037037037
+cei
+data_deflection-misdirection.csv fd81867b7d73ccd515a57e823c0b009efb76f174278854fe7f06ede50fcc6eee votes Counter({3: 31, 2: 24, 1: 5}) gold disagrees w majority when known 0 gold outside split 0 quotes label 0
+data_mixed-signals.csv 88458510d2824be6d968960fc321343d5e4c2ba30c2549db7b9c8876ee6a0911 votes Counter({2: 32, 3: 20, 1: 8}) gold disagrees w majority when known 0 gold outside split 0 quotes label 0
+data_passive-aggression.csv ecf19d3f50e6cd867129f7bb096f9fb7edb899bec5164ea3cb176dba9d4b0028 votes Counter({2: 45, 3: 8, 1: 7}) gold disagrees w majority when known 0 gold outside split 0 quotes label 0
+data_sarcasm-irony.csv 366041db55f12bcd004a530e766fd12eea6840e4d6b1a34da0b9ed14e556b9f6 votes Counter({2: 32, 3: 16, 1: 12}) gold disagrees w majority when known 0 gold outside split 0 quotes label 2
+data_strategic-politeness.csv 76c270f9556e1b933394a5db48ec53f8ca87d538f24718cf12e789b86e13974b votes Counter({2: 30, 3: 19, 1: 11}) gold disagrees w majority when known 0 gold outside split 0 quotes label 0
+unanimous/2/3 Counter({2: 163, 3: 94, 1: 43}) unique annotators 15
+Kappa 0.20599911777679752
+CSC 612f37785daf7968cfa7cb62302af51d22c2856bcce249477bd579bdfb8904d7
+256 128 1024 Counter({'best_friend': 128, 'colleague': 128})
+unique answer 255
+unique full 256
+all agree 103 vote frequencies [412, 612] empirical-votes loss 0.2587890625
+Distinct context texts 45 24
+Tied 71
+by role [('best_friend', Counter({0: 36, 2: 31, 1: 26, 3: 21, 4: 14})), ('colleague', Counter({2: 40, 0: 38, 1: 20, 3: 15, 4: 15}))]

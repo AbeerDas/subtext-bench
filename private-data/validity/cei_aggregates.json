@@ -1,0 +1,541 @@
+{
+  "n": 300,
+  "votes": 900,
+  "vote_frequencies": [
+    0.17888888888888888,
+    0.09111111111111111,
+    0.03777777777777778,
+    0.10111111111111111,
+    0.09222222222222222,
+    0.2,
+    0.19444444444444445,
+    0.10444444444444445
+  ],
+  "distinct_labels_per_panel": {
+    "2": 163,
+    "3": 94,
+    "1": 43
+  },
+  "common_full": 294,
+  "balanced_integer_range_common": [
+    0.8717079365079364,
+    0.8786920634920635
+  ],
+  "project_crosscheck": true,
+  "systems": {
+    "anthropic-cei": {
+      "parsing": {
+        "ok": 593,
+        "count": 6
+      },
+      "answer": {
+        "n": 300,
+        "valid": 299,
+        "all_loss": 0.9650635555555556,
+        "valid_loss": 0.9616022296544036,
+        "concentration_cost": 0.14052642140468227,
+        "alignment_credit": 0.05392419175027871,
+        "ties": 4,
+        "peak_probability": 0.4116053511705685,
+        "top_vs_reader": 0.17892976588628762,
+        "top_vs_adjudicated": 0.18561872909698995,
+        "majority_n": 205,
+        "top_vs_majority": 0.2073170731707317
+      },
+      "full": {
+        "n": 300,
+        "valid": 295,
+        "all_loss": 0.9197717777777777,
+        "valid_loss": 0.9014628248587571,
+        "concentration_cost": 0.09492610169491525,
+        "alignment_credit": 0.06846327683615819,
+        "ties": 6,
+        "peak_probability": 0.34596610169491526,
+        "top_vs_reader": 0.21242937853107344,
+        "top_vs_adjudicated": 0.21016949152542372,
+        "majority_n": 204,
+        "top_vs_majority": 0.2426470588235294
+      },
+      "common_full": {
+        "n": 294,
+        "valid": 294,
+        "all_loss": 0.9024938775510203,
+        "valid_loss": 0.9024938775510203,
+        "concentration_cost": 0.09477278911564625,
+        "alignment_credit": 0.06727891156462586,
+        "ties": 6,
+        "peak_probability": 0.34561224489795916,
+        "top_vs_reader": 0.2108843537414966,
+        "top_vs_adjudicated": 0.20748299319727892,
+        "majority_n": 203,
+        "top_vs_majority": 0.23891625615763548
+      },
+      "crossfit_common_full": {
+        "heldout_means": {
+          "uniform": 0.875,
+          "prior": 0.868732939213456,
+          "raw": 0.9024938775510203,
+          "toward_uniform": 0.865069838941719,
+          "toward_prior": 0.8571741188901786
+        },
+        "folds": {
+          "deflection-misdirection": {
+            "n": 60,
+            "raw_weights": {
+              "uniform": 0.3610752017117693,
+              "prior": 0.2793558729911528
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8592434314656537,
+              "raw": 0.9058366666666667,
+              "toward_uniform": 0.8652552456490553,
+              "toward_prior": 0.8517822787197764
+            }
+          },
+          "mixed-signals": {
+            "n": 60,
+            "raw_weights": {
+              "uniform": 0.35581599230112937,
+              "prior": 0.258675328550173
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8980556164316849,
+              "raw": 0.8975188888888889,
+              "toward_uniform": 0.8657537586462228,
+              "toward_prior": 0.8768516350546125
+            }
+          },
+          "passive-aggression": {
+            "n": 58,
+            "raw_weights": {
+              "uniform": 0.4026624431591197,
+              "prior": 0.3155046285079689
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8592112243696212,
+              "raw": 0.9376494252873563,
+              "toward_uniform": 0.8794625934428347,
+              "toward_prior": 0.8654230996456034
+            }
+          },
+          "sarcasm-irony": {
+            "n": 57,
+            "raw_weights": {
+              "uniform": 0.39601807041158965,
+              "prior": 0.303874203301521
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8472126567910813,
+              "raw": 0.9457941520467836,
+              "toward_uniform": 0.8677929159984386,
+              "toward_prior": 0.8423857629026142
+            }
+          },
+          "strategic-politeness": {
+            "n": 59,
+            "raw_weights": {
+              "uniform": 0.2672678587740967,
+              "prior": 0.20299843301992976
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8787147254980694,
+              "raw": 0.827761581920904,
+              "toward_uniform": 0.8474061993144625,
+              "toward_prior": 0.8488242010568673
+            }
+          }
+        }
+      }
+    },
+    "ollama-cei": {
+      "parsing": {
+        "ok": 599
+      },
+      "answer": {
+        "n": 300,
+        "valid": 300,
+        "all_loss": 1.0831055555555555,
+        "valid_loss": 1.0831055555555555,
+        "concentration_cost": 0.30055,
+        "alignment_credit": 0.09244444444444445,
+        "ties": 14,
+        "peak_probability": 0.561,
+        "top_vs_reader": 0.205,
+        "top_vs_adjudicated": 0.2,
+        "majority_n": 206,
+        "top_vs_majority": 0.22815533980582525
+      },
+      "full": {
+        "n": 300,
+        "valid": 300,
+        "all_loss": 1.0156837777777776,
+        "valid_loss": 1.0156837777777776,
+        "concentration_cost": 0.26890600000000003,
+        "alignment_credit": 0.12822222222222224,
+        "ties": 16,
+        "peak_probability": 0.5356666666666666,
+        "top_vs_reader": 0.2261111111111111,
+        "top_vs_adjudicated": 0.23277777777777775,
+        "majority_n": 206,
+        "top_vs_majority": 0.2645631067961165
+      },
+      "common_full": {
+        "n": 294,
+        "valid": 294,
+        "all_loss": 1.0145469387755102,
+        "valid_loss": 1.0145469387755102,
+        "concentration_cost": 0.26947891156462583,
+        "alignment_credit": 0.12993197278911564,
+        "ties": 16,
+        "peak_probability": 0.5362244897959184,
+        "top_vs_reader": 0.2250566893424036,
+        "top_vs_adjudicated": 0.23072562358276644,
+        "majority_n": 203,
+        "top_vs_majority": 0.25862068965517243
+      },
+      "crossfit_common_full": {
+        "heldout_means": {
+          "uniform": 0.875,
+          "prior": 0.868732939213456,
+          "raw": 1.0145469387755102,
+          "toward_uniform": 0.8611027378942465,
+          "toward_prior": 0.8531022995509914
+        },
+        "folds": {
+          "deflection-misdirection": {
+            "n": 60,
+            "raw_weights": {
+              "uniform": 0.250815720552312,
+              "prior": 0.22315611361870444
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8592434314656537,
+              "raw": 1.0118055555555556,
+              "toward_uniform": 0.8674253384677539,
+              "toward_prior": 0.8527859139293456
+            }
+          },
+          "mixed-signals": {
+            "n": 60,
+            "raw_weights": {
+              "uniform": 0.2424412441149566,
+              "prior": 0.20673100488293006
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8980556164316849,
+              "raw": 1.0140277777777778,
+              "toward_uniform": 0.8604178755503803,
+              "toward_prior": 0.8746315107127995
+            }
+          },
+          "passive-aggression": {
+            "n": 58,
+            "raw_weights": {
+              "uniform": 0.23381752726849075,
+              "prior": 0.21189067618370822
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8592112243696212,
+              "raw": 0.9837068965517242,
+              "toward_uniform": 0.8571597810004178,
+              "toward_prior": 0.8451066706646404
+            }
+          },
+          "sarcasm-irony": {
+            "n": 57,
+            "raw_weights": {
+              "uniform": 0.28064951937251176,
+              "prior": 0.24542883358313466
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8472126567910813,
+              "raw": 1.1196491228070176,
+              "toward_uniform": 0.8816960185637605,
+              "toward_prior": 0.8566124893020001
+            }
+          },
+          "strategic-politeness": {
+            "n": 59,
+            "raw_weights": {
+              "uniform": 0.19661995053586181,
+              "prior": 0.17094718492890407
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8787147254980694,
+              "raw": 0.9466406779661017,
+              "toward_uniform": 0.8393503685366415,
+              "toward_prior": 0.8359988440796544
+            }
+          }
+        }
+      }
+    },
+    "openai-cei": {
+      "parsing": {
+        "ok": 599
+      },
+      "answer": {
+        "n": 300,
+        "valid": 300,
+        "all_loss": 1.0345006666666667,
+        "valid_loss": 1.0345006666666667,
+        "concentration_cost": 0.207834,
+        "alignment_credit": 0.04833333333333333,
+        "ties": 15,
+        "peak_probability": 0.47403333333333336,
+        "top_vs_reader": 0.15055555555555555,
+        "top_vs_adjudicated": 0.13,
+        "majority_n": 206,
+        "top_vs_majority": 0.16990291262135923
+      },
+      "full": {
+        "n": 300,
+        "valid": 300,
+        "all_loss": 0.9968440000000001,
+        "valid_loss": 0.9968440000000001,
+        "concentration_cost": 0.19771066666666667,
+        "alignment_credit": 0.07586666666666667,
+        "ties": 16,
+        "peak_probability": 0.4721666666666667,
+        "top_vs_reader": 0.175,
+        "top_vs_adjudicated": 0.17333333333333334,
+        "majority_n": 206,
+        "top_vs_majority": 0.22572815533980584
+      },
+      "common_full": {
+        "n": 294,
+        "valid": 294,
+        "all_loss": 0.9925562358276644,
+        "valid_loss": 0.9925562358276644,
+        "concentration_cost": 0.19723877551020408,
+        "alignment_credit": 0.07968253968253967,
+        "ties": 16,
+        "peak_probability": 0.4714285714285714,
+        "top_vs_reader": 0.177437641723356,
+        "top_vs_adjudicated": 0.17687074829931973,
+        "majority_n": 203,
+        "top_vs_majority": 0.229064039408867
+      },
+      "crossfit_common_full": {
+        "heldout_means": {
+          "uniform": 0.875,
+          "prior": 0.868732939213456,
+          "raw": 0.9925562358276644,
+          "toward_uniform": 0.8688895574211514,
+          "toward_prior": 0.8624933054141242
+        },
+        "folds": {
+          "deflection-misdirection": {
+            "n": 60,
+            "raw_weights": {
+              "uniform": 0.23078153385600692,
+              "prior": 0.17306463835642366
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8592434314656537,
+              "raw": 1.0545277777777777,
+              "toward_uniform": 0.8755869764518313,
+              "toward_prior": 0.8588848872950088
+            }
+          },
+          "mixed-signals": {
+            "n": 60,
+            "raw_weights": {
+              "uniform": 0.2083097174349011,
+              "prior": 0.14493737006221197
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8980556164316849,
+              "raw": 0.9878466666666667,
+              "toward_uniform": 0.8700567139690679,
+              "toward_prior": 0.8882759594392231
+            }
+          },
+          "passive-aggression": {
+            "n": 58,
+            "raw_weights": {
+              "uniform": 0.21331344084219064,
+              "prior": 0.16840635109511087
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8592112243696212,
+              "raw": 0.9991091954022988,
+              "toward_uniform": 0.8717745382280737,
+              "toward_prior": 0.8591588500814861
+            }
+          },
+          "sarcasm-irony": {
+            "n": 57,
+            "raw_weights": {
+              "uniform": 0.22043210302800229,
+              "prior": 0.18555906068741146
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8472126567910813,
+              "raw": 1.0267672514619883,
+              "toward_uniform": 0.873340162545785,
+              "toward_prior": 0.8525188548365465
+            }
+          },
+          "strategic-politeness": {
+            "n": 59,
+            "raw_weights": {
+              "uniform": 0.13758586906658746,
+              "prior": 0.11839957342579228
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8787147254980694,
+              "raw": 0.8948305084745763,
+              "toward_uniform": 0.8537558639699413,
+              "toward_prior": 0.8528575077506649
+            }
+          }
+        }
+      }
+    },
+    "sail-cei": {
+      "parsing": {
+        "ok": 598,
+        "count": 1
+      },
+      "answer": {
+        "n": 300,
+        "valid": 300,
+        "all_loss": 0.9605235555555555,
+        "valid_loss": 0.9605235555555555,
+        "concentration_cost": 0.150368,
+        "alignment_credit": 0.06484444444444444,
+        "ties": 10,
+        "peak_probability": 0.4149,
+        "top_vs_reader": 0.1822222222222222,
+        "top_vs_adjudicated": 0.19166666666666668,
+        "majority_n": 206,
+        "top_vs_majority": 0.21359223300970873
+      },
+      "full": {
+        "n": 300,
+        "valid": 299,
+        "all_loss": 0.9462268888888888,
+        "valid_loss": 0.9427025641025641,
+        "concentration_cost": 0.13654314381270902,
+        "alignment_credit": 0.06884057971014494,
+        "ties": 9,
+        "peak_probability": 0.4000334448160535,
+        "top_vs_reader": 0.15942028985507245,
+        "top_vs_adjudicated": 0.15217391304347827,
+        "majority_n": 205,
+        "top_vs_majority": 0.16341463414634147
+      },
+      "common_full": {
+        "n": 294,
+        "valid": 294,
+        "all_loss": 0.9406195011337868,
+        "valid_loss": 0.9406195011337868,
+        "concentration_cost": 0.13700272108843536,
+        "alignment_credit": 0.07138321995464852,
+        "ties": 9,
+        "peak_probability": 0.4004081632653061,
+        "top_vs_reader": 0.1621315192743764,
+        "top_vs_adjudicated": 0.15476190476190477,
+        "majority_n": 203,
+        "top_vs_majority": 0.16502463054187191
+      },
+      "crossfit_common_full": {
+        "heldout_means": {
+          "uniform": 0.875,
+          "prior": 0.868732939213456,
+          "raw": 0.9406195011337868,
+          "toward_uniform": 0.8700592931416754,
+          "toward_prior": 0.8616349838135937
+        },
+        "folds": {
+          "deflection-misdirection": {
+            "n": 60,
+            "raw_weights": {
+              "uniform": 0.2526869606808416,
+              "prior": 0.20285490343185997
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8592434314656537,
+              "raw": 0.9184666666666667,
+              "toward_uniform": 0.865375129319333,
+              "toward_prior": 0.8527850726456325
+            }
+          },
+          "mixed-signals": {
+            "n": 60,
+            "raw_weights": {
+              "uniform": 0.2697633633341047,
+              "prior": 0.20188473699719683
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8980556164316849,
+              "raw": 0.9444755555555556,
+              "toward_uniform": 0.8693308235225028,
+              "toward_prior": 0.8822292402736006
+            }
+          },
+          "passive-aggression": {
+            "n": 58,
+            "raw_weights": {
+              "uniform": 0.30119267867003646,
+              "prior": 0.23834533375269576
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8592112243696212,
+              "raw": 0.980848275862069,
+              "toward_uniform": 0.8807556172536883,
+              "toward_prior": 0.8646800849827917
+            }
+          },
+          "sarcasm-irony": {
+            "n": 57,
+            "raw_weights": {
+              "uniform": 0.31727688027663353,
+              "prior": 0.24925189858147964
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8472126567910813,
+              "raw": 1.0009777777777777,
+              "toward_uniform": 0.8878461809602782,
+              "toward_prior": 0.8621459901509971
+            }
+          },
+          "strategic-politeness": {
+            "n": 59,
+            "raw_weights": {
+              "uniform": 0.14518699520006043,
+              "prior": 0.1341506768050436
+            },
+            "losses": {
+              "uniform": 0.875,
+              "prior": 0.8787147254980694,
+              "raw": 0.8613672316384181,
+              "toward_uniform": 0.8478646931812313,
+              "toward_prior": 0.8462044084480304
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"provider": "openai", "model": "gpt-4.1-mini-2025-04-14", "started": 1797573819.275336, "elapsed": 1.1057569980621338, "status": 200, "input_sha": "d6282b07b7f9d9386b5989a1eaaf259d581754506bc7b9fe612212a557fac8d8", "text": "[40,10,15,5,10,10,5,5]", "input": 141, "output": 17, "resolved": "gpt-4.1-mini-2025-04-14", "finish": "stop", "usd": 8.36e-05, "id": "circa-10706"}

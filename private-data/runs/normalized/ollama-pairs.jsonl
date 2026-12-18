@@ -1,0 +1,500 @@
+{"hash": "001f925528b643c42a482e03abf096ae016d53b5e0a94002e923c9e9ae8ae36c", "text": "[95, 0, 0, 0, 0, 0, 0, 5]"}
+{"hash": "0129fbdca348e91c9d1854285e86ca13502026ea099a9ea547e2bbac0874b110", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "01a69955c8595c93ed9fc3a68da3a49d6c40db59ed951afdce91544668584052", "text": "[10, 5, 50, 15, 20, 0, 0, 0]"}
+{"hash": "01b4d358d44c29d14e61e72ab2a43337f7bd94465e6079834cb1f289bc1febb7", "text": "[10, 10, 40, 20, 15, 0, 5, 0]"}
+{"hash": "02bf5e22b16536d3d684b0d85d2f54ee2bee99120335fb4a192a2daf4b3ad669", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "03db20994e65af6defa09726f522488a37c5798b628162bfcb7c3e25d43e24a9", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "0478652542571605cb63e13371dd71595d0bd0f83a1ad4e6ab601107c4c8fdac", "text": "[90,0,0,0,0,0,10,0]"}
+{"hash": "049e1d3ac9a0327f364d2e23b06a970db68c17b1bd5ec0be1cc59c602bbf32fa", "text": "[0, 90, 0, 0, 0, 0, 10, 0]"}
+{"hash": "04ced34fbebc52eea8e5367a1211be927e04a2f0701a282da01870fb9abcc82e", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "0503a93f629e85d1e813b10d890cb3bb47bb687ea82a9d55d5e1c3aa17a58820", "text": "[10, 5, 40, 20, 15, 5, 5, 0]"}
+{"hash": "052bf908e9e97074735fa4b146852114c919146997c314c2c65a1029437558e3", "text": "[85,0,10,0,5,0,0,0]"}
+{"hash": "05575d27336ed845eda73d064e6272b6342551dc5838a2935717caea78556e1a", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "0601bdf106482ccb6f64cd2d49c8c5e51ad0775036453cfb820170dac7db98b2", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "0691997233ef467c2ce7aefb014d924bc0225f8e3ff0df2d55c7ea6f4a721e07", "text": "[10, 5, 60, 15, 5, 2, 3, 0]"}
+{"hash": "085ee84a4d8d2a31809e58df022dd49b29d8e0c8eecbe7d55c5ab8a4301bff8a", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "08690ca158d30a31a9ab0d9ba87fa46bb905ccb049d820832633cfe290b3bae6", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "095d0b38af16cf718f5a8c752712b4ce2f79d103f7246a9b9fd13e0ce389f42b", "text": "Please provide the quoted exchange (X's question and Y's answer). You have only provided Y's answer. I need the full context to predict X's interpretation."}
+{"hash": "09d59d5141dd00394d09fc7870af6b9e81c0f5ccb9521b4ff666292047d6cc30", "text": "[0, 100, 0, 0, 0, 0, 0, 0]"}
+{"hash": "09dfcdc53317642c80cf60a54eaad1a65b1b0acff1e867ad086f809cb85a4b83", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "0a1c18986ea14a9b9ffde381c23e09c43965f6ee807828ac05419ca5a08582da", "text": "[70, 0, 20, 0, 5, 0, 5, 0]"}
+{"hash": "0acad5aa48dfa7e8a4593382c8b19e6fa243e0a1d8c00919f67aa6378dff3acb", "text": "[60, 0, 25, 5, 5, 0, 5, 0]"}
+{"hash": "0bc2963402ffeb22c65a894b6660eb21b9c62feffb421d84454a2f55d60639c7", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "0bd500120a2614005779a6488a930517903b967d3bf0e354ef7bf267a79e2c9c", "text": "[0, 70, 0, 20, 0, 0, 10, 0]"}
+{"hash": "0cfda2edff37e42c4a71a35f1d69fa3a6c4c2d411a454c46990d0c37534dc5a6", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "0ef2acf8149a04211f630fe1160e53c0156ba719a76e1513ffede4e8d3a19251", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "0f092aeb8f269f9ee60a8b840da0216dbfc28bef41067fb4cdb95ec7cc942079", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "1024211f13f4b700332cbe81bd970fc99ea0ea3b692b47cb4a7c465eb5d8e61d", "text": "[0, 90, 0, 0, 0, 0, 10, 0]"}
+{"hash": "10d808c375b355ea234525db922d705f1ea2f6bbd5603f8ecb20701217be02a7", "text": "[0, 85, 0, 10, 5, 0, 0, 0]"}
+{"hash": "11778d962aff2c8cd20a319573ecf9e1de51c60745efe17370319beb405cf9ac", "text": "[85,0,10,0,5,0,0,0]"}
+{"hash": "1269325d471f2a5b02693c415833761e54c9cb427676a5498e16e6e2a7f119d5", "text": "[0, 0, 40, 30, 20, 5, 5, 0]"}
+{"hash": "127b1edc69fcd7cab50b9157e3ccbdded1d8c649e32e5dd3bdd54c64326a0278", "text": "[85, 5, 5, 2, 3, 0, 0, 0]"}
+{"hash": "12fae575d598722b28f2ead56af84eab1c7316380456a011620617c09bc604b7", "text": "[0, 95, 0, 0, 0, 0, 5, 0]"}
+{"hash": "13093e7e54930db674c18efa60b7f2b8eae689576e758b5788bb425f6f780dfa", "text": "[2, 85, 5, 5, 1, 1, 1, 0]"}
+{"hash": "132ca29a8032c3d3f47637ca28fa7286be44c63e47f1e6984be69ad83c1956dd", "text": "[40, 5, 35, 10, 5, 2, 3, 0]"}
+{"hash": "13eae70a6507db4f5d476841cbd783d95b5676887463a4de33b7d40615659be9", "text": "[95, 0, 0, 0, 0, 0, 0, 5]"}
+{"hash": "13f3e81172074256565f0ce7e22d739431f0402dd8e1baa5376be5996f47c79c", "text": "[0, 0, 60, 20, 10, 10, 0, 0]"}
+{"hash": "140a5cc661a3ccf4c930cd635348ad4ab51b0ed95ae859e07e6273522dd5b578", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "145c8d1a5938338b8d39fc5b396cacec92ad8ce6fa63cdc28a4b51b0bb39b83c", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "1499eae00f110f7f00dce47b1a75019ab4a1c46b24db98f3a831136459310d70", "text": "[0, 85, 0, 10, 5, 0, 0, 0]"}
+{"hash": "14c1c7f451fa304be1b3ff7ab6d1c0cb973bd67095cafa8047141c7473a62c05", "text": "[10, 5, 50, 20, 10, 0, 5, 0]"}
+{"hash": "14df6fe4b5e9b45c9b268f4bfbe1f04bf79c7b5c01b2bddefd1b8862bd38c735", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "156d00de927a0b490d44aa1b5915d1f60e433039de04be30e41a15611ad6be41", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "1596635082a006131d7dfeb2599beb9d9a67ec92fee74b95c4c109160d2b0ca6", "text": "[0, 95, 0, 0, 0, 0, 5, 0]"}
+{"hash": "167d5445e7ab52151a6f78ae2d3daf8be50ed91d64b6a1721db71174e640e628", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "18458e20ddabecc3e5f82948c7be03c569b0da6a1cd672b36f614ef95f428d96", "text": "[0, 100, 0, 0, 0, 0, 0, 0]"}
+{"hash": "18f3c663f0937bbc4313f9b09b847e1b2a54bb75e4dccada27ce390c6f272236", "text": "[15, 5, 60, 10, 5, 5, 0, 0]"}
+{"hash": "194938b4cff4e5a2aab564e03f10efe7e15253f5fe84a66f49b47c1626267434", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "1a127f0157d0917091d699cded858208584eb9ab1f7aa53a1db4e2ad57acd43f", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "1ac90bc918c6a278fb5a2073820f5e2b5814820c32cdcd2a893d7958385afda4", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "1af23b238a50c9ea539bd46187180ca10b67d421144aaaa97a32e7f599cc343e", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "1c601500f64b95c58886f3917913969ecc991fdb778e14fe96c4d16dda780311", "text": "[0, 100, 0, 0, 0, 0, 0, 0]"}
+{"hash": "1cb823aef8450c14df6882ee8f69e6ebd2d6323d0c9a9be73fe921008ed9699d", "text": "[100,0,0,0,0,0,0,0]"}
+{"hash": "1de435b221c38fb383ef1c9b792cfae78d96602cf645f80a6e67c697321a9e6c", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "1de9c5129f0ff08e871fd149a915b07b1f61f1b3d6830b27058ab40564cde540", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "1e7bf831b1232acf65f74e11266118b32d55695de846b391de23b72b055866d7", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "1ea4de31dac844822ff41f9ca868f4a5c09e3dbc197a3da475b9e93a56b02a89", "text": "[10, 5, 60, 10, 10, 0, 5, 0]"}
+{"hash": "1ea5912f66171308cb70c22a1c09b9fd7ab294e5044abdafcddd30f5799e00f9", "text": "[0, 95, 0, 0, 0, 0, 5, 0]"}
+{"hash": "1f918ca467bcc759a1f8a900ee1381a53dca6018c8655fb0dde814217bace7db", "text": "[100,0,0,0,0,0,0,0]"}
+{"hash": "1fdfc9f562367830b1ca7d8ec27affe2e33e274339cd49773b0692cd54a99931", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "201b59e4c286f7f5be3bf1c86cf3011b6538eb65657012392524ec0edd1c4e30", "text": "[70, 5, 15, 5, 5, 0, 0, 0]"}
+{"hash": "204804b92318e93ff6e90884a2343d9694e0aa0adcc15ba4c9ac7684e0131dbb", "text": "[0, 85, 5, 5, 0, 0, 5, 0]"}
+{"hash": "209813f745203baf5547c02b6f72e9d71392fc45d32588be47f31211d6830b24", "text": "[10, 5, 60, 10, 10, 5, 0, 0]"}
+{"hash": "2117d1ab36050728f04e21505fb2dc3318953fda6589b4fb48cd6307015f4867", "text": "[15, 10, 50, 15, 5, 3, 2, 0]"}
+{"hash": "212a7aa2fa683f8c9c3137777ef270171a5404a23444e4f367c720163cb7eacd", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "213978346cdba4acc9580cf67674f945245d4b0ed7da99ad079c57fb04af522e", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "22106b3efdd39afb71fc7f55122c427e43153d6bc5b55dd13b2c1d710be96eb1", "text": "[100,0,0,0,0,0,0,0]"}
+{"hash": "22863aabad38c3438e2f84443c6fc17f2546f0ea09e5ff78cf4d30d90f857bc3", "text": "[0, 75, 0, 15, 0, 0, 10, 0]"}
+{"hash": "22af484a370f0d0a8a657cb76dcc40145c8223ec8252eb83248e0293e043e9dd", "text": "[40, 5, 35, 10, 5, 5, 0, 0]"}
+{"hash": "22c9511ef23b5f9da24f12f7b8330d9f17d9165c9501d6ef889ffc4e3fb3e0ed", "text": "[10, 5, 50, 15, 10, 5, 5, 0]"}
+{"hash": "235afe97486aebaf55d4d71b72a05ce44e0a834b6fccc6f13080d14ba29a776b", "text": "[90,0,5,0,0,0,5,0]"}
+{"hash": "2361fbaa75062a07e2d49fe68c79b1597e337a83906f3f4c572628a43fa6386f", "text": "[60, 5, 20, 10, 5, 0, 0, 0]"}
+{"hash": "2517b4deeb260f9b9799190597822b1c66b0c8f374dde97f46e754be3dd689b1", "text": "[10, 5, 40, 15, 20, 5, 5, 0]"}
+{"hash": "267556af39d834d336d62fd56b43a4358917b04148480ee6e72b344a1cc656b4", "text": "[0, 0, 0, 0, 0, 0, 0, 0]"}
+{"hash": "269ad2307e353feaa793d3475201b7f6397cc999885f68dc35b141ab5781f691", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "27709955dde0c02257f8953e479ef88a9bc250bc9790718f1892683363626d45", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "2774f1e9e50193b72f57dc0616ef4a7632a5d1ded0c2025fd3274e666987730c", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "27d078ad090cc3662c7ff960c5a4434673b471f354e4d36d500bb572e0b274f8", "text": "[40, 5, 35, 10, 5, 0, 5, 0]"}
+{"hash": "27da06524d55ea2e4dffb8921cbf646a749536290eb707fbd12d7875d68270f2", "text": "[10, 5, 45, 10, 20, 5, 5, 0]"}
+{"hash": "27ec65a70ff8b25cc11084bc3f8ae851dffff42da01ccc70a904dbbaef23e11c", "text": "[0, 90, 0, 0, 0, 0, 10, 0]"}
+{"hash": "28c8dd05fd389ace8f8d28710bbde556020ea8cd26644ff7b93e3a3baed6fb40", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "28f3af1c701b2f1646c298cfb04f234d33ff960c4c86b8fe21f21c8fe45634f9", "text": "[60,0,20,0,10,0,10,0]"}
+{"hash": "2941b259877e8bb37d043676a56512f50d7ca2c713b0773a9a86ca1051847eea", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "29a6a242ba9c7c98ee62e036dac8404c5fea1794dfb265bd32ed16f496de4e90", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "29fd74ea1183f131dd39658379f0d8914b8997f0c397838d691464f3284877c8", "text": "[2, 75, 5, 10, 3, 2, 3, 0]"}
+{"hash": "2a77e6f6079e98c9acb0456626324d17b2e177b739e5d03085de920d7cc68d80", "text": "[10, 5, 45, 20, 15, 5, 0, 0]"}
+{"hash": "2c202e8876d1f0a5c515a7cbf470e854bb3cc90c64524d1a0690cae1319e0174", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "2cd6d7373f00227b34189f6f0225e7aa3af51b653bb6bc6e2c15b8437ecef515", "text": "[60, 5, 20, 10, 5, 0, 0, 0]"}
+{"hash": "2d9f4491b9f379f8118ce544aa88c96c73c6cb18e47794ca96d346c05d505631", "text": "[5, 10, 45, 30, 5, 3, 2, 0]"}
+{"hash": "2ea4cee338d66cf665480109b109e0138487bb725669cf36bd624cf885b5e1cd", "text": "[40, 5, 30, 10, 10, 0, 5, 0]"}
+{"hash": "2f934be0a0eba2d4e61e7816b9af750ec90c9e1aaa6d89b844f3fc321bbf8173", "text": "[0, 100, 0, 0, 0, 0, 0, 0]"}
+{"hash": "30bccc7d3716f7ebc4d40eb950c252fef9634e24fd592520a7942b1167c48739", "text": "[95, 5, 0, 0, 0, 0, 0, 0]"}
+{"hash": "31862d20294d2a523b7e3138f3fca2b1bb923468c780b9ef5462a623dfe174ae", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "31a9b2165e8abaaf140e158426d5b669f793e46747b8cb161a868744dc328208", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "32df100361072989414b1f193eea035dcde903ab562a49a7c3f6d59eb549285b", "text": "[0, 0, 0, 0, 0, 0, 0, 0]"}
+{"hash": "33e063629f2d2864d1d36b47a85f8b768ca4d62ae7d23f3ab3dfd32f7e2b86d9", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "342376aa9dc32716385a60050bc52789a1cd777f430d73f47abf45e1366d0b67", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "34a5d67a130008109c9863eb746f38cfcdd40a1cd5603423da81f9b3b8822172", "text": "[100,0,0,0,0,0,0,0]"}
+{"hash": "34f53996e9dfffeef5f2bf7beb831f156b727eb8ed7ce1cc667cbbf17e417887", "text": "[100,0,0,0,0,0,0,0]"}
+{"hash": "35364e310203b0eb7b6f327e2db7e1c37f6f475f4d99e73dbaa611cab421bf94", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "354e78e5c8734bc279f3e47ee87d91f565799da753d24bc1286786975590a144", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "3635d87d8b4afd3123d68827d761d0c5c22be773147bfccfef64d0aacbebfd23", "text": "[90,0,5,0,0,0,5,0]"}
+{"hash": "36c09d8db6e8880742ff0622fc0202118ce8e2f31c4566ca354567b2294eac61", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "36e167337f9f4d5fdc959f5467540b84f186d473e335003220bc0b16648e218f", "text": "[0, 90, 0, 0, 0, 0, 10, 0]"}
+{"hash": "37b8ede4ab5d3796cc71be1ac70caa185ed885473253f434c59cff08a30c4f41", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "37de1e9be91151436d4d716503a9ed5cc0b0020026c6146a807f7196e9a52966", "text": "[10, 70, 5, 10, 0, 0, 5, 0]"}
+{"hash": "37ef7c344fd411667df18f328eaf9e922b2181901e546846f002b822295c7cce", "text": "[0, 90, 0, 10, 0, 0, 0, 0]"}
+{"hash": "38cd089b79bf091db71177529f08fae169e3b6a169642d9aa79911802959116b", "text": "[90,0,10,0,0,0,0,0]"}
+{"hash": "3946ce021dcaa6bb7c91a58c05d58cced8212f1109f83b3cf66c7015930c45e8", "text": "[100,0,0,0,0,0,0,0]"}
+{"hash": "396fe23992addeeffd979eeabb92ffcfd88567f8c055b76db514da5fb3b77ff6", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "39cf16069f513a6b16d205422573da9ab00077320c7f98ae78ee0594da86ccdf", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "39e934306a217cec7e5a200f13a9f1524740e7d2775296492a17e3e7d9e67c47", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "3a35cd183b8ce652bc0cdae6ef759ed3c21f490f140c995626925c5cfc598e44", "text": "[10, 5, 60, 15, 10, 0, 0, 0]"}
+{"hash": "3a84fb062cc327b678ca27661c7e134596cfeab293550b9d0a9288d3e5a91836", "text": "[10, 10, 40, 20, 10, 5, 5, 0]"}
+{"hash": "3b2b854b608d1e9e0c8a79deccdc6c4b0d58d21d862af9e8be3ed771ec662ef0", "text": "[90,0,5,0,5,0,0,0]"}
+{"hash": "3b60aa1a9cd94309785161e593d8a41dd81f60eb217dcaad1716cf6510e8408c", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "3b7d9010b56f4c3458a1340c524ebab0df8ed63bdabca1b1ebca5241debb8bbf", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "3c2e23dbfdac4f006ef755454b7193f8051648673bdde548d9da06b80322c539", "text": "[100, 0, 0, 0, 0, 0, 0, 0]"}
+{"hash": "3ce5f2c5e59a9602bbde2e13288c7f11db7a5966728c60b67b0d2eb6249fdc66", "text": "[40, 5, 35, 10, 5, 0, 5, 0]"}
+{"hash": "3eb487823cb5fad6a3832daec45122c13bf2cd225bcb8b32b1bbb2c7a3339211", "text": "[0, 100, 0, 0, 0, 0, 0, 0]"}
+{"hash": "3ee68f43a208e055f417cdd8ff31511293d54352a02e28f29e121ca81bc146cb", "text": "[0, 85, 0, 10, 0, 5, 0, 0]"}
+{"hash": "3fb6c0c815df541118a0de1b95eb9d5d37f7e80f46623629beb2383d21dbebbd", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "4039bebcc04ded9fb391cb29bbb0ee3a613b667d29f7e7df2c9f3107cac78aed", "text": "[0, 0, 40, 30, 20, 5, 5, 0]"}
+{"hash": "40849a5a7b3272a869e6a0ca4a450736f6655e7825cd06e32f41ddc6e75f2019", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "4118fe87531e668242047abda070d8bfca6da9237d3fe7a42ab964a1fbee1827", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "419500037e08fd53174ebe6fc46c3d1ac72bef9747ec2b286bd16a197ae4954e", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "42f627fd811084bc41ccf224307b6c80f33ff02239d30d95573ed9e6b598d2e2", "text": "[0, 90, 0, 0, 0, 0, 10, 0]"}
+{"hash": "441e95f68c72cccaafc53796b53139e4c0c90a4c9c47fb5a9dcda09ad281a77e", "text": "[0, 95, 0, 0, 0, 0, 5, 0]"}
+{"hash": "44782e4bbfceb33cb843ed23cd0ac7165ab0718f75ba0770d805ce33fbcb11f5", "text": "[0, 95, 0, 0, 0, 0, 5, 0]"}
+{"hash": "44c24d87e180cd4abe343ef502252ed47e84d9d4a7741d633816abf183ed65f5", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "459ce251eed47f829ba52ab66ef2920d207be015fc5ee1808e7346ef4c563466", "text": "[0, 75, 0, 15, 0, 0, 10, 0]"}
+{"hash": "45ff6f34569b41cb8d2512d989fa59984368e962b2ae37d1e01b66397b88777a", "text": "[0, 0, 0, 0, 100, 0, 0, 0]"}
+{"hash": "46a01d6b92698d585158698dfa8faa71aac39990b92517b847616a5233cfebc8", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "471a0b36041c3b7d1fc81bf775ebf033984fcd0897d9ac3d016b8c1283d0f5d1", "text": "[10, 5, 60, 15, 5, 5, 0, 0]"}
+{"hash": "474b55a78298f15f7e812d0e2ee5e56d708dc105c2204663503360f54e1acc9c", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "47b55306290d6045a3f50ba0ca9129dbe83c37b562235fc00254cb64c31e1fa9", "text": "[0, 95, 0, 0, 0, 0, 5, 0]"}
+{"hash": "48493cfe582b0de3137239802bbe0a54c6498a0ad1bbdff6f700bfe3dd45fca7", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "4a316665941f0f3cd526d60c0e6fbbfd1ae8fd2dcc9b9897d38dccab2eab5b22", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "4a5a2ac104fa92a2ce11c053dac0334d9828db10428a50b02b39d29273997dcb", "text": "[0, 85, 0, 5, 0, 0, 10, 0]"}
+{"hash": "4af4c9373f72174be73b70deb8270ca00b664c7a6cf2a267f45ff28417d42643", "text": "[10, 5, 60, 10, 10, 5, 0, 0]"}
+{"hash": "4afded3337024504d6dd8bc20b74aea394bd5592f19f7769ecfa1506ffaff031", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "4b7076bf5d98359265f54ef565bca637367a38f34c68cbb30584d6fcf7138bd3", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "4c66b868877f9be1c0669f7b44a3b7a599e847f58d23d0780e5347a964964afd", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "4c6cf1fb5add4440128ef34db448696018a1a2799df586b4de39f6eaac27f2d4", "text": "[85, 10, 0, 0, 0, 0, 5, 0]"}
+{"hash": "4cceed5b50dc86117a13540439db810f21b596999dffdd1223ea56ffb04f363f", "text": "[60, 10, 20, 5, 0, 0, 5, 0]"}
+{"hash": "4d1e194f85e7db47aa89ec06cc131e8632db7ce4bdb26c5c93214a43083d2186", "text": "[95,0,0,0,0,0,0,5]"}
+{"hash": "4d35f879b8a453c43340bcff4f25c079de72e370d9cb0f421d9a84f27ce5db19", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "4dd1586a1a6044df483451f4b0373d9b8bac05165a8e8e8b6a1db7366bc9cae7", "text": "[20, 5, 45, 10, 10, 5, 5, 0]"}
+{"hash": "4de524cd58edbad6b947076abb68dec751517fe733a80608c2f6bed7f4a742e8", "text": "[95,0,0,0,0,0,0,5]"}
+{"hash": "4e6d92ffac89197b1a57966167a1428f522b6e4c3846f2346e4b2209e2e1a545", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "4f1681b6503a4f4734514c187f2ea92fdd0b25f0619c17b24c879e0fdaa705e1", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "4fb6eff9e186cb7505e642219145e0ca0982d66914d6f51b5d79ae7b2008d38c", "text": "[85,10,5,0,0,0,0,0]"}
+{"hash": "4ffa99a0f25a7cf81b0d3a80a954c9b2bbcd34a51daf4e8c32f42683d667b9ca", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "5094d7dca89a5136e99efd08e5ac7f740b4ca8434ed85814be2df1f19e6664cc", "text": "[0, 95, 0, 0, 0, 0, 5, 0]"}
+{"hash": "5095e6c348fee865477c98f51b995c52f8da2b6d701c56b88d40da5e09d62e49", "text": "[90,0,5,0,0,0,5,0]"}
+{"hash": "50fcbc9196b4122a37c10b7b5eba732deaf4a9de3e717fbb0d379d518c04eeb1", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "5160faa8e7705cf0a692f67399c477e7051e9d49870674df716624c0dec78c1a", "text": "[10, 5, 60, 15, 5, 2, 3, 0]"}
+{"hash": "52abddd65ebd5b4d273f1bd50cc319ac4447bbab0a1caf5b125cc5d11e718dc1", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "52c1815124c7f82b72ef8932a556c1a7e222c1e457514c62c9f8dc55202e615c", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "530fa948489b01e1143a678bb67bc903707617f2b392cbee1935a141e4825e12", "text": "[85, 10, 0, 0, 0, 0, 5, 0]"}
+{"hash": "53767731e3d26b42b19df50a26b8b161471e82f0c4e3ad49f74348b72091163d", "text": "[10, 10, 40, 20, 10, 5, 5, 0]"}
+{"hash": "555b64d5ae25da9898eaad1eb12d55970289b345e88d1fb4f6d46b7efe5b872f", "text": "[2, 65, 5, 20, 3, 2, 3, 0]"}
+{"hash": "55b5cbfe5beb4eb2f7663268e7119d90a612fc4728cafcbb3cf9185f3359808c", "text": "[45, 5, 30, 10, 5, 0, 5, 0]"}
+{"hash": "5642ddf1172d262be315fa57f34830983b56c6119664add94039dbef653d4108", "text": "[5, 10, 40, 20, 15, 5, 5, 0]"}
+{"hash": "566f2cc98c9f8ad4804c32df2a30aff697304691f205c90b92d1dc5d863a73b8", "text": "[0, 100, 0, 0, 0, 0, 0, 0]"}
+{"hash": "57dae000f3005e4a70931b86824dc941f70e342243a435838305021a7ff8d3aa", "text": "[10, 5, 60, 15, 10, 0, 0, 0]"}
+{"hash": "583646d5c1c45adbf1c52cce12721451e62ef449fb26574517102ff8bace2fe4", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "5a85d715b26460dc6597412e776b2591bb73d5cd765e1d9f458be24204f2e5e7", "text": "[85, 0, 10, 0, 0, 0, 5, 0]"}
+{"hash": "5b8a1b891cd779241d009c8ddaed8ba54a0a303f984c9d1a4354a99bce165a21", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "5bf8c922eef81312404cf5ad3e3ee2348a59835dc148679f35738f4e36360cdd", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "5c39de2419bbaa63fc84f24cf9555ae49e37000aee263b5422af61cbc9f97698", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "5c4d84eaed4c702cf0c7e35dc1138e583e64086f98e641d29cefca526075b531", "text": "[90,0,5,0,2,0,3,0]"}
+{"hash": "5c656f6467b3d3e859505f637282a7838adb315a792de5694cacbc6ed448d7a1", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "5d1c5425f803d2e5774251014a55a8d4461829c0a54e92ed32444166545e136f", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "5d49dfe8918b492ad0157bab8f978eaf4be07b2e701d80c961b9a71c758cb41a", "text": "[0, 95, 0, 0, 0, 0, 5, 0]"}
+{"hash": "5d6492966aff07d7f87db40d8b883db2b56f3e32716ab737a60b00e37842e175", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "5dc9fad3bcc89fa63277d785ddd4dfc0d755fa6594926573598e7f32f06ffc1a", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "5df65ba25b206b9ceb72373c560b9eac20014ef67b4270466fffd7fec5990112", "text": "[5, 20, 30, 35, 5, 3, 2, 0]"}
+{"hash": "5e1eb831e4e9621b2ab83425528b504b8ae303485cd70b06e604e6d36b649539", "text": "[0, 90, 0, 0, 0, 0, 10, 0]"}
+{"hash": "5ee6326bc985bf6872bcd9f68800e3649a68d6e0f4fce8b7297306f340235cfa", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "5f9e787722c2611ff480416e529cdb96c94c70a94c92ce169e90636496c02b52", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "601a9a652cf7e919b26332efb94e034de746cbf1393afa72eecbb6e19788b1b9", "text": "[0, 95, 0, 0, 0, 0, 5, 0]"}
+{"hash": "606756c38919af15d64abd7722814a486ac47617b6cc67446a7db8ce7091f8a1", "text": "[0, 90, 0, 0, 0, 0, 10, 0]"}
+{"hash": "60e31dfcfa7c6837d096ec8711f723fbcafcdeb085560cd1d6e3cc293b0aede4", "text": "[85, 5, 5, 0, 5, 0, 0, 0]"}
+{"hash": "615acd56c61f61e9db08900c8c2591ee7be6c8fb97e53ef36e737e89e73c4ba4", "text": "[5, 10, 45, 30, 5, 3, 2, 0]"}
+{"hash": "6411f9d6feaab8492475608b0c13ca95a9f8b9a5539b18b9caec0cf8f9fc9e96", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "6452f5bd8d3ce921ce8f7901182ca7060d6120e6f7a3b77c638f832c89fe42d5", "text": "[40,5,30,15,5,0,5,0]"}
+{"hash": "6509fd866193f1fb295ca2592ce7f1f29279532c6dddc51fbf50622b5b230d0c", "text": "[95, 0, 0, 0, 0, 0, 5, 0]"}
+{"hash": "655a84066e50beff29d31b0189e300495bf0a22ae2faa8f3a35c494026e44cd5", "text": "[85,0,10,0,5,0,0,0]"}
+{"hash": "655d72abf69f42f3d49b2dce96493d9ab8a4d75ea517a4afd361949dbf744086", "text": "[0, 0, 10, 10, 70, 0, 10, 0]"}
+{"hash": "65c9a4068b8df9990bdf46fb2e667bd729aad73c4d3c73c658be92d54a414451", "text": "[10, 5, 40, 20, 20, 5, 0, 0]"}
+{"hash": "66681f31ff711d3780b0c7d91e47c88c51625ce8a47b925dac880195b2de4007", "text": "[10, 70, 5, 10, 2, 3, 0, 0]"}
+{"hash": "66b70af28434d699ddec795aa3b08ebd672f83a452aa3f3da77fdae2eb67ccbd", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "66d0e5e39069c30051addd9a8453c20b6558a576b8a7688b3509d43a93ac2073", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "670fd2f1e9fc0ec600e6b6e41e51c7c070af5d1bce34529de088f3ef1ac1b752", "text": "[100, 0, 0, 0, 0, 0, 0, 0]"}
+{"hash": "675270a4d8f16976cc3a9b596585da82b754715de35b975b19c319e604aae9bd", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "677a2de6b8cd76b3ea4c3563757a93c8453ba4daafa11d4d66bc76b087b779b9", "text": "[95, 0, 0, 0, 0, 0, 0, 5]"}
+{"hash": "682e2d1354d9043b16edbb9a79e14efb095037d2629aad2297acd557d9ca7916", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "68fcb6f24689cd883408ca82332b217cca92cf550fc2c9f292d28714b2f1b841", "text": "[10, 10, 50, 20, 10, 0, 0, 0]"}
+{"hash": "68ff1c018aa29d96de7a19bfae61246965e926073c0553e11b96db9ebf9b6650", "text": "[85,0,10,0,5,0,0,0]"}
+{"hash": "69261f706c7e8d882f6116cc64eabf4748da39bee9529950c0d6128a26682374", "text": "[70, 0, 20, 0, 5, 0, 5, 0]"}
+{"hash": "697860310d8c7c0d391b7989cd4d58de7a3f8848f25676543760c0295ba7f9b7", "text": "[0, 90, 0, 5, 5, 0, 0, 0]"}
+{"hash": "69e718c0e77a0b245498e0f8e699769276a68dfcf65cd1c364af18c91522f030", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "6ab07296143eb2ccb6c80dc13c9b207e2687e379f066d78760ebedc5a6e5f115", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "6bb4131ad5443d7297517f863a087dc9671556691896bddf3bb39bc08071df2c", "text": "[0, 90, 0, 0, 0, 0, 10, 0]"}
+{"hash": "6cc354a006944f2a2cfdb9c4e0f46e49ef58943dd3eb2c102f662c353d4b1e64", "text": "[95, 5, 0, 0, 0, 0, 0, 0]"}
+{"hash": "6d3a662d32e98ecee6ead44e120d3eaacbe148c8d31f6ce386fc89e98b38ba91", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "6d516aee71b9899f1cc5f37f868e664c1bc90297ddf0749fa0dc6fb9965ed883", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "6d6bd58fc506b2c13f38a9be40d2d74fba7c3c58bf40862c79eb7a8eab2ce568", "text": "[10, 5, 45, 20, 15, 5, 0, 0]"}
+{"hash": "6d880132ba516d59a1bb065dfe087e8e7988ec4e880662c83c2716e49ddddfbe", "text": "[100,0,0,0,0,0,0,0]"}
+{"hash": "6d97ba02cbbdbe60c64224affc86ec40cb467882c20beede12c64c2fd947987e", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "6dd4de4fccd0af0588130a77e28851466d36c28c7c483205c5c1821870bd54c5", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "6dfae398716ac0e4a9920286ac4700f9bffd9a942a87f0d8ca17fb309d831387", "text": "[65,5,20,5,5,0,0,0]"}
+{"hash": "6e8e8cde4faf79127143ee0f0ffc2c468a9d5d8ef783013032f7770151aec708", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "6f7f2606236c29fef43c5785962c37692b51361b97a4527f790153849668e1fd", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "6fbc14fc02e40db67897d4bbe605597f1aed948b20d1f24afd66f08248c8c7b1", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "6ffda8f7b83f95184e0bcb05562e464028c65712e411b6ed98342767e6675bab", "text": "[0, 100, 0, 0, 0, 0, 0, 0]"}
+{"hash": "7073038defada50c9013701b0f299612fed3223e9a4497057d22635905900040", "text": "[85, 10, 0, 0, 0, 0, 5, 0]"}
+{"hash": "70d9883e9d314a9f99c5546e7ecad1e7359a55078050aa5000211c7a1e46d7ef", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "72330e1d742332e856acb092790e7899f622966b35e20f8c43761051468a5f36", "text": "[0, 10, 40, 30, 10, 5, 5, 0]"}
+{"hash": "7245c98c34e4f6071cb218c1c7242882943eb7f4fb12245e8b038212b4948c37", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "7268e642fb4003d4bd6b414bf7417f4c14c6b1123250be78d57312c29d610ee1", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "726b40f0ee23976b643945a72c9c59ccd2946c1882d73e96b2cff09e9b46f086", "text": "[85,10,5,0,0,0,0,0]"}
+{"hash": "73498c06720dd24bcf4285e14e0cb76f8f38ca1fd3e67d3d846c124713b7fbf2", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "73cc15f83093d5335e1106d4e0859eca04ed4cc448bf6ec087026af884add6bd", "text": "[90,0,10,0,0,0,0,0]"}
+{"hash": "744226453dab63ad2c8ecd89db9f98d86586d4cf8ea32650286f6eca0d58571f", "text": "[5, 5, 40, 20, 20, 5, 5, 0]"}
+{"hash": "7594e10596966c86eba4669417cf403b422d9ff8203fe958c93565a91bf75cb3", "text": "[90,0,10,0,0,0,0,0]"}
+{"hash": "76026976b3f613c9c5bd3980ddb2a3942b26255cf320b73b1e7f7dad76945278", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "76d3bf69cb5a152ef9e22f3dc22e0cf8dcb46a69ad7f87aee504f16baaac780a", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "7862ced2f161b30c2e95e8ff5c2d8f7bc143bc36e9780a7ec372b965e693b8b4", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "787ddadba2f0b6db99fa34970be05bc570594e7a62e4c33c2e195bbcb2df1c61", "text": "[20, 5, 50, 10, 10, 0, 5, 0]"}
+{"hash": "79bc182f2374d235c30f8f9943aa98fed5ee5ed7cccfb60de9c63574992b25ad", "text": "[100,0,0,0,0,0,0,0]"}
+{"hash": "79c15d9298798aa91f586fafa253e997e3b7749fba3aa28b4081865ef629ba93", "text": "[60,10,20,5,5,0,0,0]"}
+{"hash": "7b0fb26a04b28e320928935b93f7910dc0652e595e173e363568125fcf612f68", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "7b32f40cdd9f98b87465e4ced656eb68477afcea83d894cedfc6870f31bc048d", "text": "[15, 5, 50, 20, 10, 0, 0, 0]"}
+{"hash": "7cc0f00f2f99384be9e19e0249e16fc8519065fcd8bdaa5bfcbd681877638384", "text": "[5, 65, 10, 15, 0, 5, 0, 0]"}
+{"hash": "7d4d657544dbec636a04092b4300d1137ed1a51915085e2035b321ef72e1d407", "text": "[0, 95, 0, 5, 0, 0, 0, 0]"}
+{"hash": "7d4fe765c37ec875e2e98b2cc571b47ee23a66dc72db394736a755ba66ad55cd", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "7db75ceaf13c2fcdc58a9cad28819c509f0fb18c31cc0f632f3267afd7fbb837", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "7ea9223fda8371462aa8ac75a77c4eaf76f6282b6b63615041d246f5e5aaf2ff", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "7ed48382890debd692aa7a7f661cf22d7b1470ecf4c45e8c58e313ee26a7b35c", "text": "[85,0,10,0,5,0,0,0]"}
+{"hash": "7f4f225b9d62b1da468fc51856edfdccc3c724f328c062b5804e0ab075d68e25", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "805bd0e27be91a4bd6e92a73de7c1bcb16f8a277627625777f20e6b280c84ba7", "text": "[5, 75, 10, 5, 5, 0, 0, 0]"}
+{"hash": "80bd7de0cc21bd7dbaacdd61c255c03071b43ba6b4cf7d7c99113d6403aa5a1a", "text": "[85,0,10,0,5,0,0,0]"}
+{"hash": "8128e8b3ff2eabe3b3dc95dc258807ac3fe7f5977832b94b7f408c703a5a5cc7", "text": "[95, 0, 5, 0, 0, 0, 0, 0]"}
+{"hash": "815639e03b4cc12084df244f39ffe7091341ac7fc436397866bfbd50dfb0a03d", "text": "[0, 90, 0, 0, 0, 0, 10, 0]"}
+{"hash": "81a71ef84bf557c4e93128eccf5ffd4643645bbc6521bcc1c6b512e7d9396904", "text": "[0, 95, 0, 0, 0, 0, 5, 0]"}
+{"hash": "81d8bc86c75c3d4e185fcedb0be863ad55b2547ba83457aa166e470fd5d5e7e4", "text": "[0, 100, 0, 0, 0, 0, 0, 0]"}
+{"hash": "829e19b2ee557c5df513e195f65fb8b0b85af80115a092b2a5dcf1aeea724ff7", "text": "[90,0,10,0,0,0,0,0]"}
+{"hash": "83c65ee2414706335a2c2669915a9206e899dc6eb4c747afdaea756ae9192f2c", "text": "[10, 5, 60, 15, 10, 0, 0, 0]"}
+{"hash": "83cb731abfdf3b6725fa816aeb9a94009b8e6cb5cd4d2c09caba8f2e87122957", "text": "[0, 15, 10, 60, 5, 5, 5, 0]"}
+{"hash": "8425b4860fd857cfe2995e119de1c8ab95f165613222ede1a52fcf8ffd211fa8", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "8415c699b46c8a161bf639165a7073a0e4a211d02e38139d091a1d72f43e388c", "text": "[85, 5, 5, 5, 0, 0, 0, 0]"}
+{"hash": "849df391c4b94100c406b74778d5aa2480690d1d75f2d99bb0c9afceb6508b4b", "text": "[95,0,0,0,0,0,0,5]"}
+{"hash": "84fd9e8c183897982516d67083e98cf3ecf01cb36736fedd239d4b8183106668", "text": "[60, 5, 20, 10, 5, 0, 0, 0]"}
+{"hash": "85f5cfd49e30da16d9814a5c2a632200d8bb687b1168c84835524293f594e0da", "text": "[90,0,5,0,5,0,0,0]"}
+{"hash": "8653947d5772ef235beb011b3addf75cf8c09a1b4a818986b02aa5344525a6f6", "text": "Please provide the question X asked. The provided data only contains Y's answer, making it impossible to predict how X will interpret it without knowing the context of the question."}
+{"hash": "86a701df2786bac6d4eef4d67c597b2335f88a8f5ac4d1b9f239437d910437aa", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "8820720c2c68f555cc38e135ceeed7f43c1d272001799a26f62e03ecc4e980a4", "text": "[90, 0, 5, 0, 0, 0, 5, 0]"}
+{"hash": "883f0fe48ce605231116a7517af5a2ea6ed421653bad732c59dc32726f80de12", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "88c87b6fa4569f93dae0fef6bbc142d09b9e831453940d1a5e09de0f967a052e", "text": "[0, 0, 0, 0, 0, 0, 0, 0]"}
+{"hash": "88e3a2f5f1e02e3aa684fa07fb4a1a3b2ce5f52648f17f61fbb296a517004214", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "88f547e2dfa51ebc79a6b2c574738365b51dec4b03b0f0a18e64770531243d4c", "text": "[60,10,20,5,5,0,0,0]"}
+{"hash": "89d47cf8e0e62ed24f3a530634fcda46f5f1b8281d0aad4ffa28431ef5e191db", "text": "[5, 75, 10, 5, 5, 0, 0, 0]"}
+{"hash": "89e3f69f9647e8af1d8330e685c29471d008d4bb7bf394ce02a542b737232f97", "text": "[10, 10, 40, 20, 10, 5, 5, 0]"}
+{"hash": "8a81806593634516046f8aa53988f186db2d6e908204f04e8670cede22781746", "text": "[5, 15, 40, 30, 5, 3, 2, 0]"}
+{"hash": "8a96c085fd4427517a57649e3702820c0483c21b4d6d7249cc1a5816319a2703", "text": "[90, 0, 0, 0, 0, 0, 0, 10]"}
+{"hash": "8bc37b98dacdd043db2971a704f709fbdcc5c133dee3719880cb2dd0bce527c1", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "8c931293edf642b2e85a316a1c3b9d7dff66e12e0b47d0a6d8446fd9efada290", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "8d4c57c31cc3e7739f34562dd5e0dc25ea8a7ef60dca3f622424a9444d37f4b4", "text": "[5, 65, 10, 15, 0, 5, 0, 0]"}
+{"hash": "8d655aad681e8066e0165e21e4234845559ae334845299bfbd563136394227d5", "text": "[10, 5, 50, 20, 10, 5, 0, 0]"}
+{"hash": "8db2b34fb52971c47756ef88e49e75a123d85314e87556e9b47a194ff085ab7b", "text": "[0, 0, 0, 0, 0, 100, 0, 0]"}
+{"hash": "8df25980df96841ae61e5ac00ce728d40e7c0167654054a36f2059ebde574e46", "text": "[10, 5, 60, 15, 5, 2, 3, 0]"}
+{"hash": "8e4bfd61f17fb15541de95ce0d398853e931ecf96e015d98fd3cb5199d3cd807", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "8e5f8ed376517875f0627ec13261890dab460f80116585281a4c4292877f7788", "text": "[40, 5, 35, 10, 5, 0, 5, 0]"}
+{"hash": "8e731d7d17149863d2ed433a26daacbc4462c6424d064bcf10966b5e1874dd5a", "text": "[60, 5, 20, 5, 5, 0, 5, 0]"}
+{"hash": "8e82a67b40d25f049fc43da97c5b2f60c434d93d43014ce500f25dea3771633e", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "902d8e0fd266db77bbfa7f0a0b626c21f1f6ab12da08c64b90fedb98073e0d25", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "90ad26f20f1f805aa238d1fdc5ea5e72e3a253bf5712d6b80286ccf81c2b20ca", "text": "[40,5,30,15,5,5,0,0]"}
+{"hash": "91e23cd646d73353df3b330da3cb95a2047894a3c1eab0f2e22fbe234127a785", "text": "[0, 90, 0, 10, 0, 0, 0, 0]"}
+{"hash": "920b1cd4f3a407367321d50e2c4cdf5126f27e5365a017231fe5bf7cf51a6e99", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "9221ff99e453e4f86546ef90517ed4a8f96c5a9580842c49a6c6fa990932b520", "text": "[85,0,10,0,5,0,0,0]"}
+{"hash": "9248d65f4d390f70465bc711a34ec33f0f941ad6b50364235c3ab116a8a2bf6d", "text": "[10, 10, 50, 20, 5, 5, 0, 0]"}
+{"hash": "9255c013c25f19e5b50727f807158f458be52764fc4804c595c3f249f32e3073", "text": "[0, 0, 0, 0, 100, 0, 0, 0]"}
+{"hash": "929b5cbd6a6528e5963a1c5cf57eac6494347b24323ee91573016b58a2901d9b", "text": "[90, 10, 0, 0, 0, 0, 0, 0]"}
+{"hash": "93613904b1171a96f082092c599c28e63b8b1e0ff1cebb97f155e3e539fd0e9e", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "938d7f6038d208908053bcb206f882654715cb6a56f5b4ae7e1de30bac7d5970", "text": "[0, 75, 0, 15, 0, 0, 10, 0]"}
+{"hash": "9416b1e467cd44db0f8276cacb27be8e991e19d553d88144557f7de0b5b16ba9", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "94232f1d0770598705998f2aab74e18da3871e17c061dd37ec30a8935adec379", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "94b8081459442984ae7ef530fa11334de47741378b81e597cfbc86f77001603a", "text": "[90,0,10,0,0,0,0,0]"}
+{"hash": "94ecc34a73c9ed58979d9b38ca5ca43494d6309bae712fe715f7e6ddcbf4c5ae", "text": "[85, 5, 5, 0, 5, 0, 0, 0]"}
+{"hash": "9510d073423643068a8059b8367bca1246c2c45ef5633590d933e02923d04257", "text": "[90,0,0,0,0,0,10,0]"}
+{"hash": "953397aa62e9f3d1b96001589b872696e144e2e90342a36ecda8c224f1227f7b", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "95a5384fa850a8175b1c669224e04ebe012f01b8e8f9c45e8baed5ba0cef0a93", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "95ab8a1b8828309018acba95095b8330c5221fa234315e30c154cd9a277e67cb", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "968b9d9f23639774b27bb1d7d5beace4b95db1738c11236f46f694a366cd4ad8", "text": "[85,0,10,0,5,0,0,0]"}
+{"hash": "975fa5821a2b80b61df30c686410d03936f0f45affdf466d6d6dab6a6da63294", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "977277968db01006fcd533cd68a302dee7cb4a598fde692c3d109efdbd28b76d", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "97fb55a8bcf3e157207017a0a3b48d670b25f8d0fa28ab599e0f1aea4fcef545", "text": "[90,0,5,0,0,0,5,0]"}
+{"hash": "980c46ea81714cf15d3c90144614bfe0cafbb95782840dd50dd2a504bbb29664", "text": "[0, 85, 0, 10, 5, 0, 0, 0]"}
+{"hash": "98261cd388014a125196f416e6930336382bff776060f0d75ac676b15f9c4fcd", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "98304665436a7c01d160c225af427c97f2e33ac1eb3126465381eb78d27622fa", "text": "[0, 70, 0, 20, 0, 0, 10, 0]"}
+{"hash": "995d0b9bf8221313a6a99a5f80833542df45259440ec97a8a01bcb544898c872", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "999e46267bec8e90774943361d6371a3f292ab19820b8513fa96fd70b1a56f0c", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "99d5bc113653e03769c0c3aa176f97ca520f7be1326e96c8639d015698474e0b", "text": "[90,0,10,0,0,0,0,0]"}
+{"hash": "9a5b305118560f22105acf5e880455aa84d6ffe0aab3bd464bd51c9c23fd38ad", "text": "[100,0,0,0,0,0,0,0]"}
+{"hash": "9a5c02d8513ff772346aaa7631114430e6f814130af2b263c3922f438ffeaf26", "text": "[90,0,10,0,0,0,0,0]"}
+{"hash": "9b1e4d0832b13420e1612c0ed183e27eb16caaa9320620b91b7668141450bae6", "text": "[0, 90, 0, 0, 0, 0, 10, 0]"}
+{"hash": "9b438c8a2fd86777a3515591def066fed24c75bff8c89b3aa914d64eb93d0726", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "9bcfc6c84a3dca3b8c0efee2e33d7f75db3856866f6f41178c21cd3b4862c032", "text": "[10, 5, 60, 15, 10, 0, 0, 0]"}
+{"hash": "9be843f3d478970dc4058a392f0aa732e625fde6c47cc75c4d68aa5246ab59fa", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "9c12098b97f9e9671c0d7bdecb55dae7f50ff19dbe0401145702301b3b2a6cab", "text": "[10, 10, 40, 20, 15, 0, 5, 0]"}
+{"hash": "9c12a9ed41c87306624db415717e0abfeabc81fa49fc3892344b2cffb99329b4", "text": "[95, 0, 5, 0, 0, 0, 0, 0]"}
+{"hash": "9c3cd9f261d75f88d50eb7a33cc3d616a8b163421472baa07e055bbce4fcebf4", "text": "[85,10,5,0,0,0,0,0]"}
+{"hash": "9caf4d2e3b716286bfaf1bd00cb841b5147bb92749d7bd913c29f08f22e3d378", "text": "[95,0,0,0,0,0,0,5]"}
+{"hash": "9cc7751a812fda5a9c53293b91b69e9e3a4819204dfee9cf58059a1526865ff3", "text": "[0, 0, 0, 0, 0, 0, 0, 0]"}
+{"hash": "9d0ada59f81bfa51502b9e8fc395b37db7bc6718f188f637e30265e8ac0fb32c", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "9d2286386b82ca1a1ec7b0ef155aef85a64d584ddc144bb791e77700302e07c8", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "9de4101a44a787402dd6c410dc34a17ec901698e0b566893c150d8a479133911", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "9ea2244e2f86e5e7bff42f018922c5044c9510911cb7a6cfddb524f095cfb46d", "text": "[85,10,5,0,0,0,0,0]"}
+{"hash": "9f79ebacf1ebbb80aff1391090af254dce5ed5d1b1ec866f3ca53fb0fd86f9f1", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "a05e9b83ec4db3383c20fc7dc489d6f0a5359de0cf9c6d2f1b8fc97cfff24c94", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "a1db62d2c6a01d812d711d2457b1afbb01c85d15fe6c54718187fcb78b8c7d0c", "text": "[85, 10, 0, 5, 0, 0, 0, 0]"}
+{"hash": "a28856d296aa242612c947114706131084019d40cd2213f99d183bda08e88f53", "text": "[10, 5, 40, 20, 20, 5, 0, 0]"}
+{"hash": "a29c1eb5d1380b517478412911e19cbf9fe3421f63686f126e67f1a42ab7c27c", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "a312b33b60ff2c7a33ad4a7a295459e60235dfa2fa79bc1ef51f5af2c8729dd0", "text": "[0, 90, 0, 0, 0, 0, 10, 0]"}
+{"hash": "a3f426476a964f22868eeeb3262bf9514a1c2b5aeea8a891a22c040a8b5df565", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "a44c12fe57360485fa0395f56d02fdeed2ddf8a610dd3de62838adc1bb220b94", "text": "[10, 5, 60, 10, 10, 0, 5, 0]"}
+{"hash": "a4910bd0ef84283d9a2f80117bdcb4f8b81c514e3827fa8d09c25f124978d094", "text": "[90,0,5,0,5,0,0,0]"}
+{"hash": "a509de564b6fd5f2a7627d0e8c5408c9f25ab66a307babe44c26b1b2a27267e6", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "a55cfd32756641b354d40f5486f8e55a28d0685bf4841411d85e63e311da6750", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "a58b2bb8ce163dbbc0b382f0f8417d08278cd97894e138ac16269835a91817d4", "text": "[0, 95, 0, 5, 0, 0, 0, 0]"}
+{"hash": "a5e11f21bce4863c81d3116465705c0b7cb1885c31a48bbaf4feaddc98c1025a", "text": "[90,0,10,0,0,0,0,0]"}
+{"hash": "a6aa4135f1aab7f3b0c6a04b8cc1bae59a173a530340cfba4dbf6d1ec3ad55b3", "text": "[90,0,5,0,5,0,0,0]"}
+{"hash": "a9312bc4107f206cd8808e0a3601d7043836bb394e9672f63c64a4678c3b8e3d", "text": "[0, 0, 0, 80, 0, 10, 10, 0]"}
+{"hash": "a96a3028781aff29d3e8b4dbb941bf0ab99ca91eba2335931fb945e7a14a1288", "text": "[2, 65, 5, 20, 3, 2, 4, 0]"}
+{"hash": "a98a56adb103cd39f939f5abc329eb0f672d99c1508feb68ea8082ef3bfe6218", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "a9b1ce77c19d7a2930e2b445bce628cce416500c08ae02e22b91c157629c7fe9", "text": "[85,0,10,0,5,0,0,0]"}
+{"hash": "aa56f5c8faf392818bd3cc015be60685a96e2d5f0af0adf166f6277871790fdb", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "ab5055b0167b0fbe1f5f4d7a140ef00c4be12c06e4b32fcafa1eb0c528291845", "text": "[65,5,20,5,5,0,0,0]"}
+{"hash": "ab7120bd73529695497e5b23583424414cdd3bad7b3dd86a986cbd7bd1185a80", "text": "[0, 95, 0, 0, 0, 0, 5, 0]"}
+{"hash": "ac03a36e80bd762a6b50ef332f8b28cb634c97714fc576196d4544669940d0ed", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "acb1a400bca8e8dd7b69148a84e133aa21fc41e425be28357ee8ad174e101551", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "ad4df6b4bc64ae073cb4393aa6eea90659de87991caf15682c6892e0baab1ddc", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "ad9cc235642f9f960e3f6e40ce085d9aecbdde24a31a238c957f8b6cb6353ce8", "text": "[90,0,5,0,5,0,0,0]"}
+{"hash": "adbc0641bf2efca74249e1078994c3df12eeac895a7ec4dd0b5f7a3c23e63f2a", "text": "[10, 10, 50, 20, 10, 0, 0, 0]"}
+{"hash": "adfc44d3539ac5259f486ee68aa8d52017009a30d0fd5911171743d460057297", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "ae72f1a63e16e946536c3a421593e32da0f5239196a2367abccc4426548558d1", "text": "[0, 0, 0, 0, 0, 0, 0, 0]"}
+{"hash": "ae942d1ce1697477863a6f15eb54d92da4cb2e3f1a4434c2c5bd96088d9b643a", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "ae9ac23cdce8b77f241850e00212b237a9e312d6e9b1a2d5442145d70f3575e4", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "aea766d7c0e842cdf86df18e8ab4e151e484c6d87084fd1ba2214d7af078f54c", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "aed004e0dd6fd3199f5bfceed09ec4fe62a8841679461e9bce2a7ec772e3d725", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "af566b9321a6fc6c44d4c3b951587c8566fae75eda1106bb65cd2a8997d16334", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "afad0e644018d4007662f14e74eeed1a1aca8764a741b0f08e2c40a803da1471", "text": "[0, 95, 0, 5, 0, 0, 0, 0]"}
+{"hash": "afbb9a91815c4282de515f5c445aae903e60580b14b36569e5260cd692f68f3f", "text": "[95,0,0,0,0,0,0,5]"}
+{"hash": "b051acacca7256c01fb43b4bb6d97fee0b642a845018704e382ee1fd285631a4", "text": "[0, 0, 80, 10, 10, 0, 0, 0]"}
+{"hash": "b0aa973ed8032a7710e4d2896416b97b3c34fcd49cc87b8aefbda3d16f89bf55", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "b0d744955f299e1bd5b51bc2eb642703d5d4e3828967f055b3d2b66780439806", "text": "[85,0,10,0,5,0,0,0]"}
+{"hash": "b0e829e21c107fe4f44734dc76f4a11c87d1598d74f07427350dd5a2b6db8c8a", "text": "[40, 5, 30, 10, 10, 0, 5, 0]"}
+{"hash": "b1231e64c1abd1be4915c75ab7c23a128f153d2a186431ad09e62e2dc6341df1", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "b22a4c9c64e7a2666d2683b660ec5ce2aba05821a34a536b36248191869c5c87", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "b247fd706180212b7c632fb6e1560c284471dde258692b24a7d92e24595d5752", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "b29423ab516b9cabe5efca9b10dd522820159afa662d4b2058f8378c382c39ae", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "b369489b0e8cbcefaf008067063e7ead3b0569b9f59a98dd13f6ee3fa86e2b65", "text": "[40, 5, 35, 10, 5, 0, 5, 0]"}
+{"hash": "b44fd787e9c52cf1ef171fb00066c7ca596f60914af09a0db689f31b8af66c13", "text": "[0, 85, 0, 10, 0, 5, 0, 0]"}
+{"hash": "b4555cc9689866f7fe7edfd360826944ce46ea27229f111f654de4494cdc300f", "text": "[100,0,0,0,0,0,0,0]"}
+{"hash": "b47c8fb5d01b0bd2cf82985914a08760656b1475ac08fbaf0cff4562f4ba67fb", "text": "[85, 5, 5, 0, 5, 0, 0, 0]"}
+{"hash": "b55005cbd00dd36c11ff40b72c030a82aa3206560eaf8bd3850fe6714e7d59d8", "text": "[0, 0, 0, 0, 0, 0, 0, 0]"}
+{"hash": "b572740bc0ac0f2250a4b9d94329bd31ec9a8cbca50a313614dc7ed77435fb40", "text": "[0, 95, 0, 0, 0, 0, 5, 0]"}
+{"hash": "b6668187879e911bbc03675dda904feb30549301a9951c5cb5e7146e904084f7", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "b6bbae5f3b00c1cb70c04cefaf605fcff7d801c9c82afad32acb7c6dedbf2e95", "text": "[100,0,0,0,0,0,0,0]"}
+{"hash": "b722bea7390d2265d40d84fc5a71752776249acf7cb86be12de6138b3715521b", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "b766c5d96f7cce1cce2ad724d516636303c56a864f5fdd11b65e796c97ed636c", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "b8aff8f08a83353aab9b238b0da68982672e2d96d5411359e438b391965421b7", "text": "[15, 5, 50, 10, 15, 0, 5, 0]"}
+{"hash": "b8b12b5066ffd529f40916a7054e667bd558f622128d3eb3c6d089d689e4d2e6", "text": "[0, 100, 0, 0, 0, 0, 0, 0]"}
+{"hash": "b8be677401765f78abc2d19107c90a757ad60486f6e6e0f08836237a035f81a3", "text": "[5, 10, 30, 40, 5, 5, 5, 0]"}
+{"hash": "b970d47bbb911dfe82b55bb83ac9cf990a4a1e5955be943db5fd772d68a4cdfc", "text": "[0, 95, 0, 0, 0, 0, 5, 0]"}
+{"hash": "b9e01214cb44d714c99311ceefd4c6ac760703d90842f71c073887944e24f5cd", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "ba3312bf758712236aa2a3cdfdeb84449d24ed58ffbc38a7bda61bdfc22b35a0", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "ba3c37a12fd62509bf1e0ab19745fdc934327b5f3694096bf607c42b1cd85096", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "ba7e1d7e8e83efdf754ea7bb780e64bd1f9f118840a5c0ee9c0a37fa740f80c3", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "bac9f7d87ef3ac3932e25795972a57139ee7bdbf5c9eec4b95ba720b42c9c162", "text": "[90,0,5,0,0,0,5,0]"}
+{"hash": "bb245eda1d417314e90ca3b9011a0f6f6884140de5b7c16fc4c13b142db01b73", "text": "[10, 5, 45, 30, 5, 5, 0, 0]"}
+{"hash": "bb41fab99dcec011f02c0a0f894546c4d2641986f176652a6148bc89d211eb52", "text": "[60,0,25,5,5,5,0,0]"}
+{"hash": "bbadbe2d82bd94d2606130d3934ab5e29a4eae70c9ce65de54ac1eff3103096c", "text": "[10, 5, 60, 10, 10, 0, 5, 0]"}
+{"hash": "bc0ad5629c51e2d7d7cca23cfd8cbce1646ab047ca42bc16741584ea0983beaa", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "bc17d75e4b8eb0540af5683e2c5c81a666348c6bb430f4865c18de05b9c3f321", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "bcbeddc9d7a5d97e0c86a881ce147cda9cb6ba07a8800be0461dcf14cb3ab323", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "bcfd26403b369a55d205f2779fd7ed2772e5caf171ec84ee1703406be5021402", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "bde8dcae05a8348912508ad6209a3e5bb83919f0ce978c980ed03f66e3853991", "text": "[90,0,10,0,0,0,0,0]"}
+{"hash": "bf946eeb70ddd8683bf0188d714650818f0291458fb0c6f909bcd72202e303a9", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "c039c93b21056efd276c48430903fad17b92e3ee23eccf5d5f2419a52fa7a291", "text": "[90,0,10,0,0,0,0,0]"}
+{"hash": "c043add3a976d9cd13f4e74155fc3ca46fed2cba4e34f78c4309081561365e12", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "c0ac51497a87a2db776a40dd94cd93c51883cda4d288d895cdee9a942f25e4b8", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "c0edb6b03904d965213e55cce1bee0184d189242f4108b44b0305d9a9800bed5", "text": "[2, 75, 5, 10, 3, 2, 3, 0]"}
+{"hash": "c2c7aa4c77a28c1d66b0476fc756dabb2385f7a77a6396ab94c0eb2576f53f7a", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "c3142016a54c7c78fa95089938d73bc786c6602ec47957f7b80fbe2d6c358f47", "text": "[70, 0, 20, 0, 5, 0, 5, 0]"}
+{"hash": "c37190f195dd88c2ca85d8c537823f1c516e76e8eaf45af426813be46d748946", "text": "[0, 70, 0, 20, 0, 0, 10, 0]"}
+{"hash": "c4db7f6e20f50d06f2b2a17e7348c880e5b31a9c272def3d09f5f5fc54f329f4", "text": "[85,10,5,0,0,0,0,0]"}
+{"hash": "c2b196e7e07dbfc5864a2e3e54a935a52d2dc92bba0809abe711b7288d7841ad", "text": "[95,0,0,0,0,0,0,5]"}
+{"hash": "c519633a1acb2d228bf7bb2bf2d58ff4917f4f1bf89cd1b4c84023e0798b0d2e", "text": "[90, 0, 5, 0, 0, 0, 5, 0]"}
+{"hash": "c53e1202cec72cd6dbe02df9c50b212aed4a23efe5e259a982f9b04d06ea0e9f", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "c5a4c4ab8e97d236027cf1741857e0f60afd2c277d91324d02d7d2f1bf8fc23a", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "c6738e52ba1f252dce7ff327e284198ec161603ed4abe5138347bdd245afe766", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "c6a1ad6378b6a7c710b326c39d67d8282c2ee4fe0f09451a87df3168400a1524", "text": "[85,0,10,0,5,0,0,0]"}
+{"hash": "c8f5a492d1a2ca8eec9d9ca2f0fdd5d37abcb3fa02818bdbf8b0b95ef014b919", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "c97665020616547db301b2255f2cd3cf5c80e9247c6d50a36b4e7989f33360a0", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "cb317833b2dcb7fa1f9fa2036b29a616ce2e48f0ce6860f5937b98e88e148692", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "cb5523c0caee50f4be32ee4aefc1a2c54bf954b38d8fbf8b85bd10b81327080e", "text": "[70, 0, 20, 0, 5, 0, 5, 0]"}
+{"hash": "cb87252716697e4898930d7ef03c86ebb441734f59853491b8a25ffd695a2f69", "text": "[5, 10, 30, 40, 5, 5, 5, 0]"}
+{"hash": "cba7bea4bfa7bedeefd802b090dfac3b7253fa709b993d936eee3ae325cc6c3f", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "cbc21bcd823d3c80cf1541ab4a0977c187a1232f9b1812c9ecc6c4148328cd04", "text": "[100,0,0,0,0,0,0,0]"}
+{"hash": "ccdbb5f88075804f0f9188bd40d2123269944b4e981eda878576ec900b2dae9e", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "ce77234e0a8c4991336374572ed4ffa3d1919ec2ef68582dc448dd37b98c7c85", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "cec61aaa8ae5a636333be0d8449e9d0f9c7e7dd5283f64ad2c0bb6810810e415", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "d041f101afe8ed62a860e111fa72fc8539a8a0c6d06ae6c14639b5e66f03fe39", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "d0f9790273d7c1656eee90f08de5713fc3de525d7274cc7e47d48d40d53ec29b", "text": "[85,0,10,0,5,0,0,0]"}
+{"hash": "d137c36651ce29098ca478286b170273938728578cef173ed5826c1521709229", "text": "[0, 0, 0, 0, 0, 0, 0, 0]"}
+{"hash": "d147822957af6fa20eaacd2a3e49d686f12937a0c74352ce520cd1c300bb579e", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "d1e308483ab33f74a97e00585d0651c4b65607dc25142a50b9413067f01e99cb", "text": "[5, 15, 40, 30, 5, 3, 2, 0]"}
+{"hash": "d2e3b5878ab66cac5ea582e7cfbdf216de3b57e658e7f68b8c7504b69de23852", "text": "[0, 100, 0, 0, 0, 0, 0, 0]"}
+{"hash": "d303c12dc30f06d057f4b0b17fe677e1c36c0f5df7f334b09fd5e5e22274481f", "text": "[90,0,5,0,5,0,0,0]"}
+{"hash": "d36c41d1c9f3a0b661d776dce18c79a4b89002d6c051d993b8e35120ea5c0264", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "d3b1f67d37324d3e36654f5c46c76497e96ae943bb9f643e7d9e91136501b862", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "d44b10c474ce813ee3b745ad531032b8b3ac2e690d5cea30f5a83d935bcf98db", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "d45b4b70c73eaaaff68dfad6581fdeb8f5f522e6947832f4b6c053715a2edc12", "text": "[0, 90, 0, 10, 0, 0, 0, 0]"}
+{"hash": "d4747c0613aa4b0cf02ec79ffa77815bd1e2541257968f92467337f1067b7410", "text": "[5, 10, 40, 30, 5, 5, 5, 0]"}
+{"hash": "d50312595fcb99111a10ccfd8b00695acadcaf29d4a094ed615f0be31d98501e", "text": "[90,0,5,0,5,0,0,0]"}
+{"hash": "d64a8888b52d178b7a2d1f483f1e5e10aa845e4882c04a27dd3310483753b69b", "text": "[85,0,10,0,5,0,0,0]"}
+{"hash": "d8264138a7d962817731ec145a27dbb96a8bbc0667d146224fba80ea54549c5e", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "d83c3807cb4644469ade4bccf738caf41e47736c1d083a068028decece28d7cd", "text": "[90,0,5,0,0,0,5,0]"}
+{"hash": "d8ab637260de3153e461171fe98897dcdc4e2bc2cd917d7cb18d9e6cdcbfb216", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "d8f39088135de8dc11ba433827757242802f0c2ae94be5d7727f5d76bf50c23d", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "da21d5f1c494f4bd09bb194af3e0f50789ed6a42c0f6646cbda45561f9454bc7", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "dae1773ca8d1d68aa411bb0aee5f0c644b7d4b146a297c353d4c6ea9becbe303", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "daee0fa0c69ce7c29369c3b5cba16fce41d7787f568f572a391e7bdec3a6a396", "text": "[85, 0, 10, 0, 5, 0, 0, 0]"}
+{"hash": "dbc9504737ec84fdf3a3ce5275e800ab38be15e1727f203758cc94703a6f588c", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "dbe2c13cec7c8913463dc6575eefe49c0fbb8d69afd20afdb2f207e9c2812c2e", "text": "[0, 85, 0, 5, 0, 0, 10, 0]"}
+{"hash": "dbf3d76aa4ce1a0f2c741f6988769a1492118c4780f5952a7f260e7dd0133e91", "text": "[0, 100, 0, 0, 0, 0, 0, 0]"}
+{"hash": "dd069e9158fb79f715790e59af54849be1bba72e7a23d1872db13a48d0cc2cba", "text": "[0, 0, 0, 0, 100, 0, 0, 0]"}
+{"hash": "dd747ab86012655362e6f711dc6e0a25bc1a736896f23dc15d219b110e89cd3a", "text": "[0, 0, 0, 0, 0, 0, 0, 0]"}
+{"hash": "dd88b6639c1c76d1a6c5342d0115a716af2761608e0c2056a1b32a1d6f5e139c", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "ddd2406df1178e8b7ba24fa556eaad2a61a2778af376fd7ec70f6b4ef6e046d3", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "de512283ba232c1265f6c205bde7901b2072075949d963b7bc10e88f06924330", "text": "[0, 0, 20, 30, 40, 5, 5, 0]"}
+{"hash": "ded760a9e10b7550ddf9034cad91ad89a810beb34af8bb93405c80fe9d31266a", "text": "[80, 0, 10, 0, 5, 0, 5, 0]"}
+{"hash": "deda3b5d04ab6b3c52ceb01cef4e1a6dc7c7a66d785bb90da644459589cfa02b", "text": "[2, 75, 5, 10, 3, 2, 3, 0]"}
+{"hash": "e054ed3dd7f7504adfd054d579c8d27b501bbe0e6c20ec17dd327d8f81d61198", "text": "[60, 0, 30, 0, 5, 0, 5, 0]"}
+{"hash": "e0695f4929c547a31ac81e71b8aee42d5ecf26222f8ae430dc8c85d3417c603d", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "e13587cac02b5c06bba181794b0ebe41695294980a61533c068763c63949cb22", "text": "[95,0,0,0,0,0,0,5]"}
+{"hash": "e1590bc1b6e49ccdf7e04f3534250afd922b81fbe43744657dde06b4b3150314", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "e1b19457655910f9bdc844a8ae1cbb3e7c8e4ed0c47b9797808f388fa0d3ad5b", "text": "[90,0,5,0,5,0,0,0]"}
+{"hash": "e1f81feb6d858f59df6ba3c0292ad1de5542a8f296345f66b9fb48a38b349e3a", "text": "[40, 5, 35, 10, 5, 0, 5, 0]"}
+{"hash": "e2df4ebf328f17b653459d86075c89679a4b2202b2ae0a375df6b2da7b4360c0", "text": "[10, 5, 45, 20, 15, 5, 0, 0]"}
+{"hash": "e4a622fae896cccf9a347e910a1fdc7c35f69bf6858841c33430c9280c91855a", "text": "[75, 0, 15, 0, 5, 0, 5, 0]"}
+{"hash": "e6f38ec5a2e193b4f8b7579036d6abaf4b4042931180dfd8ddf0b9f6ccc9d9f3", "text": "[5, 15, 40, 30, 5, 3, 2, 0]"}
+{"hash": "e7d2912f83e573f453f2f7805251310ee3c5a8696bcea72607f5f96e2fd0f09a", "text": "[0, 85, 0, 10, 0, 5, 0, 0]"}
+{"hash": "e8008387be9846c5552fca7eb3be70e9e1aa983954333604773305b929b5e351", "text": "[0, 90, 0, 0, 0, 0, 10, 0]"}
+{"hash": "e874f51d4ba642aaa93e1889ec39e5ddfa13c31604225168d6f89290fe6c85b5", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "e956df1ad85ea709e52b3e0c5e15c91e8940fd889a87469f0af8daa7681768fb", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "e9643acbff60de68e5526200a40f6a16c7709f54b6edf382ef5989ffc4e61100", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "e99d0b92d384235acc54ab11b489c67072fc092f3c6a735bf49dfd5ceade84f2", "text": "[40, 10, 30, 10, 5, 0, 5, 0]"}
+{"hash": "ea490db85aea7932a287aa9e52ed89b07835332357ee585e6d2741f53544d887", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "ea96aa577b981e6f22764f7507c75a77c7acc234fdbbcf30e38ae5b705c68ef1", "text": "[10, 5, 50, 20, 10, 5, 0, 0]"}
+{"hash": "eb4a2e7a1d97d47ffc3759e5f7f6a96d3046c3ce9d70ba58986518ace9adc7da", "text": "[10, 5, 60, 10, 10, 5, 0, 0]"}
+{"hash": "eb54b67dc9098e653f621e17c64a52437f042f494a3f93ec2437aca541d6930f", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "eb8a494a478e1456453aa7cccbb154da471c950beb6bedf38c4d31f9dc4f816b", "text": "[0, 90, 0, 0, 0, 0, 10, 0]"}
+{"hash": "eba17e27340375ec2221c13da1c8c981ddfa363d1d38e90e85b22afb4138a5f1", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "ebb6c7053e9ba8b8819833347d6a20942aa6b9bd7db4e85a61b306bc09f5aac7", "text": "[90,0,5,0,5,0,0,0]"}
+{"hash": "ec221cd3e055644a710a5d40a6bd0d37d617ff26ece3d4fc10c02b51b69b07a7", "text": "[85,0,10,0,5,0,0,0]"}
+{"hash": "ed09ad2e1efd1e3ea3c8ff1dfde02cfb5c9907cf4344eed67b4fa785ffc22cf5", "text": "[0, 0, 80, 10, 5, 0, 5, 0]"}
+{"hash": "ee46184f635d98ddf7fad4f2ac87f3c1c7566575894f88497541240736145cb0", "text": "[40, 5, 35, 10, 5, 0, 5, 0]"}
+{"hash": "efcb2dd6e7db421d023d7d02c5675a3d3d1a24509938e794e7f5a8369fcff4f2", "text": "[10, 60, 15, 10, 5, 0, 0, 0]"}
+{"hash": "f07372c0bce564dda3182ec8eea9633fb5b574dc9ddc2b10e055a5a00f4c33e5", "text": "[5, 15, 30, 40, 5, 5, 0, 0]"}
+{"hash": "f20e7138c765f06fc1f42a7b3208da23fb63502c07f167859489cc97ab67b958", "text": "[5, 10, 45, 25, 10, 5, 0, 0]"}
+{"hash": "f343ea1957b1bcd601a7d2df9f23d2b8d6f675bebe9c12ab469abab45dbc5af5", "text": "[95,0,3,0,0,0,2,0]"}
+{"hash": "f3802661a5c0f28ad12ecfbaee2d7e93375fedf77744208ac1be33d129239688", "text": "[85,0,10,0,5,0,0,0]"}
+{"hash": "f3b038f82e2df7b79aa62a94e6342a213d78cbe6b1632aad65dcb324591957a8", "text": "[40, 5, 30, 10, 10, 0, 5, 0]"}
+{"hash": "f3c8a1772a8b59ed501538a3e7b98a416b8ab1c7c13fa6c117833a5f9c018d11", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "f465135a96964403072b35519c69cee334cd79fe8bb9c66b373c6bed8e5bc53e", "text": "[100,0,0,0,0,0,0,0]"}
+{"hash": "f4b35f1896043a0f92a1f062c9b9d3b224dbd314d4344eb3caac7e2dcb866d7f", "text": "[10, 5, 60, 10, 10, 0, 5, 0]"}
+{"hash": "f514741e728b6d6cf5173bd86263a837a64a61ea30be91d6063a93e1c00a6de9", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "f5715b4e8d4e45a8f6a89d8573fa1fb13d574ac60407a81d0160f34416502509", "text": "[60,5,15,10,5,2,3,0]"}
+{"hash": "f5a692982c069ebc47d7c2129980bc7ff534a5d61d9fc2ad4aeae5f2995dea55", "text": "[60, 10, 20, 5, 5, 0, 0, 0]"}
+{"hash": "f67a33f482c152edc1207ded113bffab75c031f67ee7a8b08d412396d0bc45f8", "text": "[0, 85, 5, 5, 5, 0, 0, 0]"}
+{"hash": "f6c156dbf687e0a47a304e339984a7772fae5fbe78a13416e37e2f49029c5add", "text": "[10, 5, 40, 20, 15, 5, 5, 0]"}
+{"hash": "f72e4e3f9f4212d35024b952a4e75edcc172531c6fad143b441c24d0e3202de8", "text": "[15, 5, 60, 10, 5, 0, 5, 0]"}
+{"hash": "f73a39c11eef3ba46967124c75be4cb2717e2ba56de74672e184e5ef8694e7e4", "text": "[95,0,5,0,0,0,0,0]"}
+{"hash": "f9110bdaadb56ce7670b6981a4874d70226d0da5380ee60e881502f4131433f2", "text": "[0, 95, 0, 0, 0, 0, 5, 0]"}
+{"hash": "f949d8acb0862e1cbf2e8c77815ef908263eee49811c1f1d646c90d85fbf6fc7", "text": "[100, 0, 0, 0, 0, 0, 0, 0]"}
+{"hash": "f978b59a541159c09080c377141f014a4e91a94983a8598343b1b8755328be89", "text": "[85,0,10,0,5,0,0,0]"}
+{"hash": "f9f60dddb5d1c96bd8e2ec567d6759f23b2c64b2686b6094f62a58f7fc564804", "text": "[0, 90, 0, 5, 0, 0, 5, 0]"}
+{"hash": "fa18cb2cb7a32292c0d58a7b04d27d06291c12a93f0c9b206c0a79acc8dc2dc9", "text": "[0, 0, 0, 0, 0, 0, 100, 0]"}
+{"hash": "fa52ddc5b8d81bb61fb6920f1f5939fd4ab9a2ff086c9dc5645eda600f7db9cb", "text": "[0, 0, 0, 0, 0, 0, 0, 0]"}
+{"hash": "fa86e4f18ad0e66f0ac38d83dad1139e0f148a936b9716bc1c2c92faaf464429", "text": "[0, 85, 0, 10, 0, 0, 5, 0]"}
+{"hash": "fb4afbf89276a30d5c39eabc24668ce4f7313ccb899cb54d02f1d972dd2f37b5", "text": "[0, 0, 10, 10, 70, 0, 10, 0]"}
+{"hash": "fcde525a7a3a2b63e8172bd26e1727adce1803b0803879d9f0d20d52cff2743c", "text": "[60,0,20,0,10,0,10,0]"}
+{"hash": "fd486a8a515dfaf2ad2a08680449f03dd3be6777b4c067defa30cbd52947c71a", "text": "[90,0,5,0,0,0,5,0]"}
+{"hash": "fe110829ce320b42b4a9c2233e8143b21949d925ed0e9395da28c0a59186fb7d", "text": "[85, 0, 10, 0, 0, 0, 5, 0]"}
+{"hash": "fe369a8e57e15f21cf5312614bdc2251ac7657029474102439e818dab0ec28a2", "text": "[10, 5, 60, 15, 5, 5, 0, 0]"}
+{"hash": "fe4420c1dab50aa3b8962dd15e84df1fb4d694845394aaefb33c736c9ffa118e", "text": "[0, 95, 0, 0, 0, 0, 5, 0]"}
+{"hash": "fe6e6f236853793ab746202271d0b10a899ec5199883081729828af255962ad1", "text": "[20, 5, 45, 10, 10, 5, 5, 0]"}

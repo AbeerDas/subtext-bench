@@ -1,0 +1,120 @@
+Independent aggregate check. Original input builder and v2 prompt text. No grade.py imports.
+One-hot loss via 1 + p dot p - 2 p dot reader frequencies. Invalid forecast costs 2. All matched diagnostics use complete valid pairs.
+
+pairs
+distinct forecasts 500 scored rows 200 uniform 0.875
+  pooled-minus-actual = (swap-minus-actual)/2 - spread. spread = squared distance between two predictions / 4
+  anthropic
+   answer valid=200/200 valid_loss=0.695564 all_loss=0.695564
+   qa valid=200/200 valid_loss=0.501870 all_loss=0.501870
+   full valid=200/200 valid_loss=0.516441 all_loss=0.516441
+    full-minus-answer: -0.179123
+    n=100 actual=0.516441 pooled=0.503251 swap-minus-actual=+0.019940 spread=0.023159 pooled-minus-actual=-0.013189 modelTV=0.166900 readerTV=0.194000
+  ollama
+   answer valid=178/200 valid_loss=1.343919 all_loss=1.416088
+   qa valid=199/200 valid_loss=0.472655 all_loss=0.480292
+   full valid=200/200 valid_loss=0.464451 all_loss=0.464451
+    full-minus-answer: -0.951637
+    n=100 actual=0.464451 pooled=0.439541 swap-minus-actual=+0.036340 spread=0.043080 pooled-minus-actual=-0.024910 modelTV=0.182400 readerTV=0.194000
+  openai
+   answer valid=200/200 valid_loss=0.820364 all_loss=0.820364
+   qa valid=200/200 valid_loss=0.606130 all_loss=0.606130
+   full valid=200/200 valid_loss=0.590919 all_loss=0.590919
+    full-minus-answer: -0.229445
+    n=100 actual=0.590919 pooled=0.580048 swap-minus-actual=+0.011740 spread=0.016740 pooled-minus-actual=-0.010870 modelTV=0.167400 readerTV=0.194000
+  sail
+   answer valid=200/200 valid_loss=0.803670 all_loss=0.803670
+   qa valid=200/200 valid_loss=0.474337 all_loss=0.474337
+   full valid=200/200 valid_loss=0.533808 all_loss=0.533808
+    full-minus-answer: -0.269862
+    n=100 actual=0.533808 pooled=0.519308 swap-minus-actual=+0.021480 spread=0.025240 pooled-minus-actual=-0.014500 modelTV=0.190900 readerTV=0.194000
+  Common valid complete full-view pair check
+   anthropic
+    n=100 actual=0.516441 pooled=0.503251 swap-minus-actual=+0.019940 spread=0.023159 pooled-minus-actual=-0.013189 modelTV=0.166900 readerTV=0.194000
+   ollama
+    n=100 actual=0.464451 pooled=0.439541 swap-minus-actual=+0.036340 spread=0.043080 pooled-minus-actual=-0.024910 modelTV=0.182400 readerTV=0.194000
+   openai
+    n=100 actual=0.590919 pooled=0.580048 swap-minus-actual=+0.011740 spread=0.016740 pooled-minus-actual=-0.010870 modelTV=0.167400 readerTV=0.194000
+   sail
+    n=100 actual=0.533808 pooled=0.519308 swap-minus-actual=+0.021480 spread=0.025240 pooled-minus-actual=-0.014500 modelTV=0.190900 readerTV=0.194000
+
+cei
+distinct forecasts 599 scored rows 300 uniform 0.875
+70 balanced integer reference forecasts: [0.871644,0.878756]
+  anthropic
+   answer valid=299/300 valid_loss=0.961602 all_loss=0.965064
+     against uniform on valid rows. concentration penalty 0.140526 - alignment credit 0.053924 = +0.086602. mean peak 0.412, observed vote share at that peak 0.179 (averaged for ties)
+   full valid=295/300 valid_loss=0.901463 all_loss=0.919772
+     against uniform on valid rows. concentration penalty 0.094926 - alignment credit 0.068463 = +0.026463. mean peak 0.346, observed vote share at that peak 0.212 (averaged for ties)
+    full-minus-answer: -0.045292
+  ollama
+   answer valid=300/300 valid_loss=1.083106 all_loss=1.083106
+     against uniform on valid rows. concentration penalty 0.300550 - alignment credit 0.092444 = +0.208106. mean peak 0.561, observed vote share at that peak 0.205 (averaged for ties)
+   full valid=300/300 valid_loss=1.015684 all_loss=1.015684
+     against uniform on valid rows. concentration penalty 0.268906 - alignment credit 0.128222 = +0.140684. mean peak 0.536, observed vote share at that peak 0.226 (averaged for ties)
+    full-minus-answer: -0.067422
+  openai
+   answer valid=300/300 valid_loss=1.034501 all_loss=1.034501
+     against uniform on valid rows. concentration penalty 0.207834 - alignment credit 0.048333 = +0.159501. mean peak 0.474, observed vote share at that peak 0.151 (averaged for ties)
+   full valid=300/300 valid_loss=0.996844 all_loss=0.996844
+     against uniform on valid rows. concentration penalty 0.197711 - alignment credit 0.075867 = +0.121844. mean peak 0.472, observed vote share at that peak 0.175 (averaged for ties)
+    full-minus-answer: -0.037657
+  sail
+   answer valid=300/300 valid_loss=0.960524 all_loss=0.960524
+     against uniform on valid rows. concentration penalty 0.150368 - alignment credit 0.064844 = +0.085524. mean peak 0.415, observed vote share at that peak 0.182 (averaged for ties)
+   full valid=299/300 valid_loss=0.942703 all_loss=0.946227
+     against uniform on valid rows. concentration penalty 0.136543 - alignment credit 0.068841 = +0.067703. mean peak 0.400, observed vote share at that peak 0.159 (averaged for ties)
+    full-minus-answer: -0.014297
+  Common valid full-view rows 294 {'anthropic': 0.902494, 'ollama': 1.014547, 'openai': 0.992556, 'sail': 0.94062}
+  Sensitivity by subtype. Mean full-view valid loss on common rows.
+   deflection-misdirection 60 {'anthropic': 0.905837, 'ollama': 1.011806, 'openai': 1.054528, 'sail': 0.918467}
+   mixed-signals 60 {'anthropic': 0.897519, 'ollama': 1.014028, 'openai': 0.987847, 'sail': 0.944476}
+   passive-aggression 58 {'anthropic': 0.937649, 'ollama': 0.983707, 'openai': 0.999109, 'sail': 0.980848}
+   sarcasm-irony 57 {'anthropic': 0.945794, 'ollama': 1.119649, 'openai': 1.026767, 'sail': 1.000978}
+   strategic-politeness 59 {'anthropic': 0.827762, 'ollama': 0.946641, 'openai': 0.894831, 'sail': 0.861367}
+
+csc
+distinct forecasts 511 scored rows 256 uniform 0.5
+  anthropic
+   answer valid=256/256 valid_loss=0.570140 all_loss=0.570140
+   full valid=256/256 valid_loss=0.511687 all_loss=0.511687
+    full-minus-answer: -0.058452
+  ollama
+   answer valid=256/256 valid_loss=0.587159 all_loss=0.587159
+   full valid=256/256 valid_loss=0.471463 all_loss=0.471463
+    full-minus-answer: -0.115696
+  openai
+   answer valid=256/256 valid_loss=0.608672 all_loss=0.608672
+   full valid=256/256 valid_loss=0.571628 all_loss=0.571628
+    full-minus-answer: -0.037044
+  sail
+   answer valid=256/256 valid_loss=0.543225 all_loss=0.543225
+   full valid=256/256 valid_loss=0.441580 all_loss=0.441580
+    full-minus-answer: -0.101645
+
+contrast
+distinct forecasts 200 scored rows 200 uniform 0.875
+  anthropic
+   full valid=200/200 valid_loss=0.444268 all_loss=0.444268
+   shift
+    n=50 actual=0.521376 pooled=0.688656 swap-minus-actual=+0.515667 spread=0.090553 pooled-minus-actual=+0.167280 modelTV=0.397200 readerTV=0.920000
+   stable
+    n=50 actual=0.367159 pooled=0.355128 swap-minus-actual=+0.002600 spread=0.013331 pooled-minus-actual=-0.012031 modelTV=0.121400 readerTV=0.080000
+  ollama
+   full valid=199/200 valid_loss=0.537449 all_loss=0.544762
+   shift
+    n=49 actual=0.537622 pooled=0.713292 swap-minus-actual=+0.720408 spread=0.184534 pooled-minus-actual=+0.175670 modelTV=0.518367 readerTV=0.925170
+   stable
+    n=50 actual=0.526354 pooled=0.509971 swap-minus-actual=+0.003533 spread=0.018150 pooled-minus-actual=-0.016383 modelTV=0.096800 readerTV=0.080000
+  openai
+   full valid=200/200 valid_loss=0.634698 all_loss=0.634698
+   shift
+    n=50 actual=0.675761 pooled=0.787121 swap-minus-actual=+0.325000 spread=0.051140 pooled-minus-actual=+0.111360 modelTV=0.375200 readerTV=0.920000
+   stable
+    n=50 actual=0.593636 pooled=0.576909 swap-minus-actual=-0.001000 spread=0.016227 pooled-minus-actual=-0.016727 modelTV=0.151000 readerTV=0.080000
+  sail
+   full valid=200/200 valid_loss=0.541976 all_loss=0.541976
+   shift
+    n=50 actual=0.593333 pooled=0.746223 swap-minus-actual=+0.510200 spread=0.102210 pooled-minus-actual=+0.152890 modelTV=0.489400 readerTV=0.920000
+   stable
+    n=50 actual=0.490619 pooled=0.477478 swap-minus-actual=-0.002667 spread=0.011807 pooled-minus-actual=-0.013140 modelTV=0.140800 readerTV=0.080000
