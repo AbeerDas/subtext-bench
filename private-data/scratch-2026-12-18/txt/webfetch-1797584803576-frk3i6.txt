@@ -1,0 +1,1917 @@
+Disentangling Codemixing in Chats: The NUS ABC Codemixed Corpus
+Svetlana Churina, Akshat Gupta, Insyirah Mujtahid and Kokil Jaidka
+Centre for Trusted Internet & Community,
+National University of Singapore,
+Singapore
+Abstract
+Code-mixing involves the seamless integration
+of linguistic elements from multiple languages
+within a single discourse, reflecting natural
+multilingual communication patterns. Despite
+its prominence in informal interactions such
+as social media, chat messages and instant-
+messaging exchanges, there has been a lack
+of publicly available corpora that are author-
+labeled and suitable for modeling human con-
+versations and relationships. This study intro-
+duces the first labeled and general-purpose cor-
+pus for understanding code-mixing in context
+while maintaining rigorous privacy and ethi-
+cal standards. Our live project will continu-
+ously gather, verify, and integrate code-mixed
+messages into a structured dataset released in
+JSON format, accompanied by detailed meta-
+data and linguistic statistics. To date, it includes
+over 355,641 messages spanning various code-
+mixing patterns, with a primary focus on En-
+glish, Mandarin, and other languages. We ex-
+pect the Codemix Corpus to serve as a foun-
+dational dataset for research in computational
+linguistics, sociolinguistics, and NLP applica-
+tions. Code and dataset sample can be found
+here.
+1 Introduction
+Instant messaging has become a primary mode of
+communication in the digital era, widely adopted
+across contexts—from personal interactions with
+family and friends to professional and educational
+exchanges. Unlike social media platforms, which
+often encourage performative and public-facing
+content, instant messaging offers a private, real-
+time, and often more intimate channel for interac-
+tion. While numerous studies have examined the
+role of emojis in digital communication (Boutet
+et al., 2021; Erle et al., 2022; Riordan, 2017), there
+is still a lack of research exploring how commu-
+nication—particularly code-mixing—varies with
+the depth of interpersonal relationships and levels
+Demographics & Motivations
+Gender
+Percentage (%)
+Motivations
+Information about the chat
+Note: Numbers represent factor loadings from a two-factor analysis
+Insights from participants’ personal reflections
+Figure 1: Top: Information collected about survey par-
+ticipants. Middle: Sample chat snippets illustrating
+varying tones and relational dynamics. Participants
+rated their chats on intimacy, using items grouped un-
+der two dimensions—Trust and Disclosure. Bottom:
+Insights from participants’ personal reflections on com-
+munication practices.
+of intimacy. Understanding this relationship is cru-
+cial for capturing the nuanced ways people express
+closeness, familiarity, or social distance in private
+conversations.
+In this study, we introduce the Air Batu Campur
+(ABC) Codemixed Corpus - a textured dessert con-
+sisting of Southeast Asian ingredients, and also a
+live, publicly available corpus of instant messages,
+written mostly in English and Southeast Asian lan-
+guages, collected through voluntary data donation.
+Participants were asked to share private conversa-
+tions with three different partners, each represent-
+ing varying levels of relational intimacy. Our data
+donation framework is inspired from previous ef-
+forts to collate an instant messaging dataset (Chen
+and Kan, 2013), which we extended by collecting
+donor responses to standard psychometric scales.
+It balances research value with participant privacy:
+it includes instructions to consenting donors to self-
+anonymize their sensitive content and affords them
+control over the data shared. This methodology
+sets a replicable standard for ethically collecting
+real-world, private conversational data at scale.
+This paper provides a descriptive analysis of
+the dataset, reporting the distribution of languages,
+message lengths, and code-mixing rates across
+different levels of relational intimacy. A key fo-
+cus of the dataset is the inclusion of code-mixed
+messages, enabling researchers to explore how
+language use—particularly code-mixing—varies
+across intimacy levels. It is also a valuable re-
+source for studying the nuanced dynamics of pri-
+vate communication and the sociolinguistic factors
+that influence code-mixing behavior.
+2 Background
+Southeast Asia is one of the most ethnically and
+linguistically diverse regions in the world (Leng,
+1980). Each country in the region is internally di-
+verse, varying in ethnicity, language, and religion
+(Takagi, 2009). Over centuries, cultural fluidity and
+migration patterns have shaped the region’s linguis-
+tic landscape, giving rise to multiracial and multi-
+cultural societies where multiple languages coexist.
+However, while linguistic diversity remains a defin-
+ing feature of the region, globalization has also
+contributed to the gradual assimilation of vernacu-
+lar languages, as dominant languages, such as En-
+glish, take center stage in everyday communication
+(Singh et al., 2012; Ramli et al., 2021).
+English has emerged as a key language in South-
+east Asia due to its association with upward mo-
+bility, economic opportunity, and global intercon-
+nectedness (Albury, 2016). Its dominance has been
+driven largely by education policies across the re-
+gion that position English as a critical tool for na-
+tional development (Sercombe, 2019).
+In Singapore, this linguistic shift was formalized
+in 1996, when the government introduced bilingual
+education policies, making English the primary
+language of instruction while requiring students to
+learn their respective mother tongues (Leimgruber,
+2013). These policies not only elevated English as
+a dominant language in formal communication but
+also contributed to a unique linguistic environment
+where diverse languages and dialects continued to
+thrive in informal settings (Gupta, 1989) . Given
+the country’s rich linguistic diversity, the practice
+of code-mixing emerged as a natural consequence,
+with speakers fluidly blending multiple languages
+in everyday conversations.
+As a result of this widespread code-mixing,
+Singlish, Singapore’s colloquial variety of English,
+emerged as a distinct vernacular, blending elements
+from Mandarin, Hokkien, Cantonese, Malay, and
+other languages. Widely used in informal settings,
+Singlish reflects the nation’s multicultural identity
+and serves as a linguistic marker of local belonging.
+This phenomenon arises from the tension between
+‘being global’ and ‘being local’ (Alsagoff, 2007),
+shaping distinctive communication styles that bal-
+ance global influences with cultural heritage. In
+Singapore, code-mixing serves several key com-
+municative functions, including signaling group
+identity (Kipchoge, 2024), facilitating communica-
+tion (Sumartono and Tan, 2018), and establishing
+rapport (Bolton and Botha, 2019). Across South-
+east Asia, similar patterns of code-mixing have
+emerged, reflecting its role as a strategic tool for
+various communicative functions.
+3 Prior Work
+While code-mixing has gained attention, few large-
+scale, high-quality datasets capture its real-world
+complexity. Existing resources often focus on a
+single language pair, lack speaker metadata, or are
+limited to scripted or social media content. For
+example, L3Cube-HingCorpus (Nayak and Joshi,
+2022) offers 52 million Hindi-English tweets but
+lacks conversational context. Bollywood Roman-
+ized Corpus (Khanuja et al., 2020) draws from
+movie scripts, not spontaneous speech. In South-
+east Asia, Singapore’s NSC (Koh et al., 2019) pro-
+vides read speech data with local lexical items
+but not code-mixing in personal communication.
+CoSEM (Gonzales et al., 2023) and the NUS-SMS
+Corpus (Chen and Kan, 2013) include demographic
+metadata, while (Foo and Ng, 2024) disambiguate
+codemixed ‘Singlish’ (Singaporean English) dis-
+course particles for machine translation. However,
+these studies and datasets are small in size and lack
+any annotation of relationship dynamics between
+participants. BOLT Phase 2 (Song et al., 2014) cap-
+Table 1: Corpus Composition and Message Statistics
+Part A: Overall Corpus Statistics
+Metric Value
+Total Messages Collected 355,641
+Unique Contributors 154
+Languages Represented Average Message Length 4.3 tokens
+Code-Mixed Messages (%) 22%
+English, Mandarin, Hokkien, Tamil, Malay, Japanese, Korean
+Part B: Message Statistics by Intimacy Level
+Statistic Acquaintances Frequent Chatting Daily Interactions
+Total Messages 14,166 Mean Length of Messages (Words) 6.82 4.59 4.12
+Median Length of Messages (Words) 5.0 Standard Deviation of Message Length 9.51 Code-Mixing (%) 7.42% Transliteration (%) 2.21% 44,590 3.0 33.42 12.26% 4.16% 280,745
+3.0
+5.36
+19.25%
+0.75%
+tures informal multilingual chat data, but primarily
+focuses on monolingual exchanges. TweetTaglish
+(Herrera et al., 2022) adds Tagalog-English tweets
+but with some collection noise.
+Our dataset fills this gap by providing authentic,
+multilingual private messages from Singaporeans
+across different relationship types. It includes de-
+mographics, relational context, and naturally oc-
+curring code-mixing involving English, Chinese,
+Malay, and Tamil—going beyond the typical two-
+language focus. This opens new challenges and
+opportunities for studying real-world multilingual
+communication.
+5 Corpus Statistics and Analysis
+4 Methodology
+Of the 166 contributors, 111 identified as female,
+53 as male, and 2 preferred not to disclose their
+gender (Figure 1). All participants were at least
+18 years old, with most (158) aged 18–24, and
+a smaller group (8) aged 25–34. Telegram and
+WhatsApp were the most used platforms, with 165
+and 163 users, respectively. Fewer participants
+reported using WeChat (18) or Discord (8), while
+Facebook and Snapchat were rarely used.
+The dataset comprises 355,641 messages, with
+an average length of 4.3 words (median: 3), re-
+flecting the brevity typical of digital messaging.
+Messages were categorized based on relationship
+type into three groups:
+We collected 477 chat threads over six months from
+Singaporean university students who responded
+to a university-wide recruitment call. Participants
+were provided with definitions and examples to
+distinguish code-mixing from code-switching and
+asked to submit relevant conversations, covering
+different levels of relationship intimacy. For each
+submission, participants provided metadata such as
+the closeness of the relationship, length of acquain-
+tance, and perceived intimacy. To contextualize
+code-mixing practices, participants also completed
+surveys on their demographics and social media
+use. To incentivize follow-up, participants could
+optionally provide an email address to receive a
+$5 food delivery voucher; these addresses were
+securely discarded after distribution. Participants
+under 18 were excluded. Out of 332 recruits, 166
+did not contribute any data.
+• Close Relationships: family members, close
+friends, partners
+• General Relationships: friends, acquain-
+tances, community members
+• Work Relationships: classmates, colleagues,
+coworkers
+As shown in Table 1, messages tended to be
+shorter in closer relationships. Messaging patterns
+also reflected social motivations: most participants
+used messaging apps to stay connected with friends
+and family (110) or maintain relationships (48),
+both offline and online. A smaller group (20) used
+them to meet new people with shared interests,
+while others used them for self-expression (4) or
+daily life documentation (6). These trends are sum-
+marized in Figure 1.
+Original Data
+"Me: That’s why I always
+think 用 力 过度的人生不等于能成功
+\r\nFriend: SO TRUEE\r\nFriend:
+sometimes it’s like 物 极 必
+反\r\n"
+Cleaned and broken into list of turns
+[
+"Me That s why I always think
+用力过度的人生不等于能成功",
+"Friend SO TRUEE",
+"Friend sometimes it s like 物极
+必反",
+]
+After Extracting Speakers
+[
+"That s why I always think 用 力
+过度的人生不等于能成功",
+"SO TRUEE",
+"sometimes it s like 物极必反",
+]
+Language Tagged and Post-processed
+[
+[(that, en), (s, en), (why, en),
+(i, en), (always, en), (think,
+en), (用 力 过 度 , zh), (的, zh),
+(人 生, zh), (不 等 于, zh), (能,
+zh), (成功, zh)],
+[(so, en), (truee, en)],
+[(sometimes, en), (it, en), (s,
+en), (like, en), (物, zh), (极,
+zh), (必, zh), (反, zh)],
+]
+Translation
+"That’s why I always think
+putting too much effort into
+life doesn’t necessarily mean
+success SO TRUE sometimes it’s
+like when things reach their
+extreme they must revert"
+Figure 2: Language tagging and translation pipeline (en
+= English, zh = Mandarin).
+6 Data Preprocessing, Language
+Identification, and Translation
+The dataset consists of user-generated messages
+collected from WhatsApp and Telegram, each con-
+taining metadata such as the sender ID, timestamp,
+and conversation ID. The messages are presented
+in chronological order within conversation threads.
+Each message is treated as a single text unit, which
+may contain code-mixed content spanning two or
+more languages.
+We applied several preprocessing steps to clean
+the chats, as illustrated in Figure 2, including the
+removal of URLs, emails, file extensions, times-
+tamps, and excess punctuation. Emojis, numbers,
+and casing were preserved to retain linguistic sig-
+nals useful for identifying proper nouns and code-
+mixing behavior. Conversations were segmented
+into message turns using newline or > characters as
+boundaries, and speaker names were extracted us-
+ing frequent word patterns where available. Some
+participants donated the same chats across multi-
+ple intimacy levels. To maintain data integrity, we
+excluded these repeated chats from the dataset due
+to the potential for data redundancy. The compre-
+hensive pre-processing details are provided in the
+Appendix.
+For language identification, we combined
+rule-based methods (NLTK’s WordNet and
+wordfreq) with model-based approaches, in-
+cluding fastText’s pretrained model (Joulin et al.,
+2017) and XLM-RoBERTa (Papluca, 2020). Given
+their limitations in handling informal Southeast
+Asian code-mixed texts, we further applied token-
+level tagging using Qwen2.5-14B-Instruct (Hui
+et al., 2024), prompting it specifically for South-
+east Asian languages and online texting patterns.
+Post-processing aligned tags with original words,
+normalized language labels, and identified scripts
+(e.g., Roman, Chinese). Full pipeline specifications
+and prompts are detailed in the Appendix.
+The entire code-mixed corpus was also trans-
+lated into English for downstream analysis using
+the Qwen2.5-14B-Instruct model, due to its con-
+textual understanding and multilingual capabili-
+ties (Hui et al., 2024). Initially, translations were
+attempted at the message level, but the model of-
+ten indicated insufficient context. Therefore, we
+translated at the conversation level instead, with
+longer threads chunked as needed to maintain con-
+text. The complete translation prompt is included
+in the Appendix. Post-processing steps corrected
+common issues such as repeated words, joined to-
+kens, and untranslated segments.
+6.1 Tagging Performance
+For evaluation purposes, we created a stratified ran-
+dom sample of 100 conversations, based on the
+presence of the most frequent languages, which
+together cover over 90% of all tokens. On this
+sample, we compare the language tags identified
+by our primary approach (Qwen2.5) to two refer-
+ence methods (fastText and papluca/xlm-r). We
+computed Cohen’s Kappa and Tag agreement rate
+between tags from our primary approach and the
+reference methods. As shown in Table 2, while
+there is a fair agreement in the output labels overall,
+the low Cohen’s Kappa indicates that the agreement
+Baseline Cohen’s Kappa Agreement Rate
+fastText papluca/XLM-RoBERTa 0.25 0.26 0.71
+0.65
+Table 2: Tag agreement – Qwen2.5 primary tags vs.
+baseline methods (on 43 conversations).
+Original Baseline_FT Baseline_XLMR Qwen2.5
+lemme try (lemme,sl),
+(try,en)
+(lemme,it),
+(try,en)
+(lemme,en),
+(try,en)
+nihao i just had
+dinner
+(nihao,en),
+(i,en),
+(just,en),
+(had,en),
+(dinner,eng)
+(nihao,sw),
+(i,en),
+(just,en),
+(had,en),
+(dinner,eng)
+(nihao,zh),
+(i,en),
+(just,en),
+(had,en),
+(dinner,eng)
+我 想 要 脱 离
+nus
+(我,zh),
+(想 要,zh),
+(脱 离,jp),
+(nus,vi)
+(我,zh),
+(想 要,zh),
+(脱 离,zh),
+(nus,hi)
+(我,zh),
+(想,zh),
+(要,zh),
+(脱 离,zh),
+(nus,propernoun
+Table 3: Token-level language tags from Qwen2.5
+compared to baseline methods.Codes: zh = Mandarin,
+jp = Japanese, en = English, sw = Swahili, sl =
+Slovenian, vi = Vietnamese, hi = Hindi, it = Italian.
+between labels might be only limited to the major-
+ity labels like English. Also, since LLMs are prone
+to paraphrasing, the number of output tokens are
+not the same as the baseline methods which have a
+determined number of tokens. Thus, the compari-
+son was done on cases where the number of output
+tokens was the same (n = 43).
+As shown in Table 6.1, LLM-based tagging showed
+superior performance compared to traditional meth-
+ods:
+• It outperformed other approaches at identify-
+ing irregular English words like abbreviation
+and slang, essential for our dataset.
+• It was better at identifying transliterated
+words, which are heavily used while texting.
+• It was able to identify proper nouns from the
+added context, something which the token-
+level baseline models are not capable of.
+In spite of these advantages, identifying languages
+within a code-mixed text is not trivial and our ap-
+proach was not foolproof. As can be seen from
+Figure 3, tagging within Asian languages still has
+some issues, which are discussed in the Limitations
+section.
+6.2 Translation Performance
+For evaluating translations, we used the same strat-
+ified sample employed for assessing language tags.
+We compared our translations to two baselines:
+one generated using the Google Translate API and
+the other using Facebook’s NLLB-200 MT model.
+(a) English (b) Singlish/Hokkien
+(c) Mandarin (d) Japanese
+)
+(e) Korean (f) Malay
+Figure 3: Top code-mixed words across six language
+communities.
+Baseline BLEU BERT_F1 ROUGE-1_F ROUGE-L_F
+Google Translate
+NLLB-200
+4.55
+4.47
+0.87
+0.81
+0.49
+0.40
+0.46
+0.35
+Table 4: Similarity scores of baseline translations com-
+pared to Qwen2.5 outputs.
+Both baseline translations were performed at the
+message level, and a single aggregated output was
+created for comparison. This was necessary due
+to the limited input handling capabilities of the
+two baseline models. The similarity scores for our
+LLM-based translations with the two baselines are
+shown in Table 4. We made the following observa-
+tions about the translation performance:
+• High BERT scores indicate strong semantic
+similarity with the baselines, while low BLEU
+scores reflect lexical divergence—likely due
+to paraphrasing, as seen in Table 5.
+• The LLM-based approach was much better
+at translating transliterated words, also high-
+lighted in red in Table 5.
+7 Content Analysis
+We conducted a three-level analysis to examine
+how code-mixing functions across different rela-
+tionship contexts in Singaporean digital conver-
+sations. The detailed analytical framework and
+our observations are reported in provided in the
+Appendix, while the following paragraphs offer a
+broad overview of the findings.
+At Level 1, we quantified the frequency of code-
+Original Baseline_NLLB Baseline_GT Qwen2.5
+Omg jiayouz he
+said that abt my
+prev article also I
+got his approval
+after the second
+article
+Omg Jiayouz he
+said that abt my
+preview article
+also i got his
+approval after the
+second article
+Omg jiayouz he
+said that abt my
+prev article also I
+got his approval
+after the second
+article
+Omg cheer up
+he mentioned that
+about my previ-
+ous article too I
+received his ap-
+proval after the
+second article
+Table 5: Comparison of Qwen2.5 translations with
+baselines. Red and blue highlight code-mixed and
+informal words.
+mixing by relationship type and message length.
+Nearly all participants used English, often com-
+bined with Chinese, Malay, or Tamil. Over 30%
+of messages contained code-mixing, with usage
+varying significantly across both relationship types
+and message lengths (Table 1). Our analysis re-
+veals that code-mixing is most prevalent in shorter
+messages and in close relationships. As shown in
+Figure 4, short messages (0–5 tokens) exhibit the
+highest rates of code-mixing, reaching 36.7% in
+intimate conversations. The rate decreases with in-
+creasing message length, reaching its lowest in the
+51–100 token range, before rising again for very
+long messages (100+ tokens). Interestingly, even
+in professional or work-related exchanges, short
+messages show non-trivial levels of code-mixing
+(about 13%), suggesting that brief conversational
+turns are more prone to stylistic mixing regardless
+of social distance.
+At Level 2, we examined linguistic features
+of code-mixed messages using principal compo-
+nent analysis and LIWC-22 (Boyd and Pennebaker,
+2022), a text-analysis software that quantifies psy-
+cholinguistic features from a text corpus. Code-
+mixing was positively associated with conversa-
+tional and relational language, including function
+words (r = .28), pronouns (r = .17), and dis-
+course markers. These features suggest code-
+mixing aligns with social and affective commu-
+nication goals (Figure 5). We found that structural
+markers (pronouns, function words), expressive
+devices (punctuation), and social references are re-
+liable linguistic correlates of code-mixed discourse.
+We also observed that:
+• Linguistic Structure: Features such as lin-
+guistic (r = 0.26, padj < .001), function
+words (r = 0.28, padj < .001), and auxil-
+iary verbs (r = 0.19, padj < .001) indicate
+that code-mixed messages tend to use highly
+interactive and relational language, character-
+ized by pronouns, auxiliary constructions, and
+discourse particles typical of casual, present-
+focused conversation.
+• Social Referencing: The positive associa-
+tions with pronoun usage (pronoun, r = 0.17,
+padj = .009) and female references (female,
+r = 0.17, padj = .005) suggest that code-
+mixing is more frequent in socially engaging
+discourse, particularly when referencing other
+people or relational identities.
+• Contextual Framing: The use of articles (ar-
+ticle, r = 0.16, padj < .01) and determin-
+ers (det, r = 0.23, padj < .001) highlights
+the role of referential framing, where speak-
+ers specify or differentiate entities in context,
+potentially to manage clarity in multilingual
+interaction.
+Together, these findings suggest that code-mixing
+is both, a structural feature of multilingual messag-
+ing, and a stylistic resource that aligns with con-
+versational goals such as managing social relation-
+ships, expressing affect, and negotiating meaning.
+In the next section, we extend this analysis by ap-
+plying the Systemic Functional Linguistics (SFL)
+framework to interpret how these linguistic patterns
+contribute to broader conversational strategies and
+social action.
+At Level 3, we applied the SFL framework (Hal-
+liday and Matthiessen, 2013) to map how code-
+mixing supports conversational strategies, sum-
+marized in Table 6. These include framing mes-
+sages (e.g., Actually ah, anyone looking for job?),
+expressing emotion (e.g., Wah I really cannot
+tahan), managing closeness (e.g., Sayang u so
+much, Paiseh we late), softening tone (e.g., U da
+best leh), and adding humor or emphasis (e.g.,
+Walao I walked the other way sia). These examples
+illustrate how code-mixing helps manage meaning,
+tone, and relationships in chat interactions.
+Building on Elena (2016)’s conceptualization
+of personal and functional tenor, we also found
+that speakers strategically modulate tone and style
+depending on the nature of the relationship and
+their communicative goals. We outline three tenor-
+based strategies—affective, interpersonal-social,
+and discourse-stylistic—that speakers use to man-
+age tone, emotion, and social alignment in digital
+conversations. These strategies reflect how lan-
+guage choices are shaped by relationship closeness,
+cultural background, and communicative goals (see
+Figure 1).
+• Affective Tenor: Speakers use emotionally
+SFL Dimension Strategy Indicators Caption Example Type of Relation-
+ship
+Field: What the discourse is
+about.
+• Topic, content, and activity.
+• Expressing stress, giving ex-
+planations
+• Referencing shared experi-
+ences.
+Framing, elaboration, and justifi-
+cation to guide interpretation, ex-
+plain reasoning, or clarify intent
+(e.g., hor, ah, leh)
+hor, ah, leh, meh,
+bah
+“Earlier clean better bah”,
+“Actually ah, since we’re
+talking - you know anyone
+looking for job?”
+Casual friendship
+or professional ac-
+quaintance
+Indexing emotional or situational
+context, including emotional in-
+tensity and mood (e.g., wah,
+jialat, pengsan, sian)
+wah, jialat,
+pengsan, relax
+lah, sian, nua,
+rabaak, kenna
+“Wah I really cannot tahan
+school already”, “I’m too
+nua sia”
+Casual and close
+friendships
+Tenor: Who is involved.
+• Participants and relation-
+ships.
+• Roles, social distance,
+power dynamics.
+Managing closeness, face, and
+solidarity, including affection
+and politeness (e.g., sayang, ji-
+ayou, paiseh)
+sayang, thanku
+syg, should be ok
+one, don’t worry
+la, jiayou, don’t
+pengsan, gamxia,
+paiseh
+“Sayang u so much”, “Ji-
+ayou, you can do this!”,
+“Should be okay one la”,
+“Hehe paiseh we a bit late”,
+“Gam xia for letting me
+know”
+Close friendship
+Constructing identity and rela-
+tional softening (e.g., leh, laa,
+bah, eh)
+leh, laa, liao, bah,
+eh
+“U da best leh”, “Thanks
+so much eh”, “U update
+me bah”, “can liao”
+Casual friendship
+Mode: How the conversation un-
+folds.
+• Medium, channel, and orga-
+nization.
+• Written, spoken, or multi-
+modal means.
+Managing turns, coherence, and
+topic shifts (e.g., ah, hor, eh,
+liao)
+ah, hor, eh, liao “Wait ah I think I know
+why”, “Actually hor, I also
+wanted to check with you”
+Casual friendship
+Typographic play and exagger-
+ated expressions for humor or
+alignment (e.g., walao, nani,
+gwenchana, siao ah?)
+walao, nani, gwen-
+chana, siao ah?
+“HAHAH WALAO I
+walked the other way
+sia”, “wait nani”, “its
+gwenchana!”
+Casual and close
+friendships
+Table 6: Message-based conversation strategies categorized by SFL dimensions: Field, Tenor, and Mode.
+Figure 4: Average percentage of code-mixing across
+message length buckets (based on valid token count),
+grouped by relationship type. n indicates the number of
+messages in each bucket per dataset.
+charged expressions (e.g., sayang, jiayou,
+wah, sian) to convey care, dramatize feelings,
+or lighten the mood, especially in close rela-
+tionships where emotional disclosure is com-
+mon.
+• Interpersonal-Social Tenor: Speakers main-
+tain rapport and manage social distance
+through politeness markers (e.g., don’t worry
+la, paiseh) and discourse particles (e.g., leh,
+liao), softening interaction while signaling
+cultural familiarity and group belonging.
+• Discourse-Stylistic Tenor: Speakers coordi-
+nate conversation flow and frame utterances
+using particles (e.g., ah, hor, meh) and stylized
+expressions (e.g., walao, siao ah) to manage
+topic shifts, dramatize reactions, and express
+in-group identity through playful language.
+8 Discussion and Conclusion
+While social media data is increasingly accessible
+through public APIs or web scraping mechanisms,
+instant message data remains largely private and
+inaccessible. Due to the inherently personal nature
+of instant messaging, such data can only be ob-
+tained through voluntary donation by users, posing
+significant challenges for large-scale research and
+raising important ethical considerations.
+Given these considerations, we believe that the
+ABC Codemixed Corpus can strengthen multilin-
+gual NLP systems, improving both retrieval and
+classification tasks. For example, Lee et al. (2024)
+demonstrate that dictionary-guided code-mixed
+fine-tuning turns an English-centric LLAMA-7B
+into a stronger multilingual QA model, boosting
+accuracy by 6–8 percentage points (pp) on low-
+resource benchmarks like MLQA and XQuAD.
+Correlation of LIWC Features with Code−Mixing Percentage Across Categories
+Linguistic Structures
+0.5
+0.4
+0.2
+0.0
+−0.2
+p < 0.05
+Not Significant
+Significant
+conj i Analytic focuspresent verb auxverb ppron Linguistic function All correlations
+are p-corrected.
+Expressive Emotions
+Correlation with % Codemixing in the conversation
+0.4
+0.2
+0.0
+−0.2
+emo_pos Lifestyle emotion leisure filler AllPunc
+Social Referencing
+0.4
+0.2
+0.0
+−0.2
+Clout you Social male socrefs family shehe pronoun female
+Cognitive Processes
+0.4
+0.2
+0.0
+−0.2
+negate Drives cogproc differ affiliation discrep
+Contextual Framing
+0.4
+0.2
+0.0
+−0.2
+motion space time Perception prep BigWords article det
+LIWC Feature
+Figure 5: Correlation of LIWC features with the percentage of code-mixed tokens, grouped by five latent linguistic
+categories derived from principal component analysis. Orange points mark statistically significant p-corrected
+correlations (p < .05).
+Similarly, A. Fondekar et al. (2024) introduce
+FauxHate, a 14,000-tweet Hinglish corpus for hate
+speech detection. A HingRoBERTa model fine-
+tuned on this data achieves macro-F1 scores of
+0.82 (fake/real) and 0.77 (hate/non-hate), outper-
+forming multilingual RoBERTa and zero-shot LLM
+prompting by over 6 pp.
+Prompt-based methods also benefit from light
+in-context code-mixing. Shankar et al. (2024) show
+that inserting code-mixed tokens into few-shot ex-
+emplars improves GPT-4’s performance by 1.5–6.7
+pp on tasks like Telugu disfluency correction and
+Turkish grammatical-error correction.
+However, generation quality and evaluation re-
+main open challenges. Yong et al. (2023) find that
+while ChatGPT produces more natural mixtures
+than other LLMs across seven Southeast Asian
+language pairs, the output remains inconsistent
+and heavily prompt-dependent. Human ratings
+of naturalness show wide variability (Fleiss’ =
+0.216–0.827), reflecting unresolved evaluation is-
+sues. Similarly, Zhang et al. (2023) report that
+prompt-only approaches underperform on several
+code-switched tasks, including translation, senti-
+ment analysis, and language ID—achieving BLEU
+scores up to 9 pp lower than supervised baselines.
+Taken together, these findings suggest that while
+code-mixed training and prompting can improve
+model performance, advances in generation con-
+trol, evaluation methods, and curated resources are
+needed to realize their full potential.
+9 Limitations
+This study offers an in-depth look at code-mixing
+in digitally mediated conversations, but several
+methodological and analytical constraints should
+be noted.
+A primary limitation lies in the scope and repre-
+sentativeness of the dataset. All data were sourced
+from university students in Singapore, a demo-
+graphically narrow group whose linguistic prac-
+tices may differ from those of older adults, work-
+ing professionals, or speakers in other multilingual
+communities. Consequently, the findings may not
+generalize beyond the specific sociolinguistic and
+cultural context of our participants.
+Second, participants submitted selected excerpts
+rather than full-length conversations. While this
+approach was necessary to protect privacy and re-
+duce data volume, it limits our ability to analyze
+turn-taking, conversational flow, or shifts in tone
+over extended interactions. Some pragmatic or re-
+lational cues may therefore be misinterpreted or
+missed entirely.
+Third, although our linguistic analyses captured
+meaningful associations between code-mixing and
+communicative strategies, we cannot assume inten-
+tionality behind every instance of mixing. Habitual
+or stylistic language use may not always reflect
+deliberate social signaling. Future studies incor-
+porating interviews or follow-up elicitation could
+help clarify user intent.
+Fourth, while we used state-of-the-art tools for
+language identification and tagging, our analysis re-
+mains limited by the capabilities of existing models.
+Complex or low-resource language varieties, such
+as Singlish or dialectal insertions, may still be mis-
+classified or underrepresented. We plan to explore
+more targeted approaches in future work, includ-
+ing lexicon-guided correction and dialect-specific
+adaptation.
+10 Ethical Considerations
+Designing a study involving human subjects, partic-
+ularly undergraduate student participants, required
+us to be especially considerate of the ethical impli-
+cations of our work. To protect personally identi-
+fiable information (PII), we implemented a multi-
+step anonymization process. Messages were pre-
+screened to remove metadata such as names, email
+addresses, phone numbers, and file attachments.
+Nonetheless, due to the informal and varied nature
+of chat language, we acknowledge the possibility
+that some PII may persist. We advise dataset users
+to conduct additional anonymization as needed and
+to report any identified issues to the authors. Op-
+tional email addresses were collected solely for
+participant compensation (via food delivery vouch-
+ers) and securely discarded after disbursement. No
+personally identifying metadata is included in the
+released dataset.
+We also recognize that participants’ self-reported
+information (e.g., relationship closeness or emo-
+tional tone) may be subject to bias or inaccuracy.
+Furthermore, because participants contributed se-
+lected chat excerpts rather than full conversations,
+some messages may lack context, potentially af-
+fecting the interpretation of tone, intent, or social
+dynamics.
+Finally, our dataset reflects the linguis-
+tic behavior of a relatively homogeneous
+group—Singaporean university students—which
+may limit generalizability. However, the inclusion
+of participants’ personal reflections, alongside
+linguistic data, provides valuable insight into
+motivations and communication strategies in mul-
+tilingual digital settings. This corpus is intended
+strictly for academic use under a research-only
+license.
+Acknowledgment: AI was used to proofread a
+draft of this paper and format the tables.
+References
+Ashweta A. Fondekar, Milind M. Shivolkar, and Jy-
+oti D. Pawar. 2024. Unpacking faux-hate: Address-
+ing faux-hate detection and severity prediction in
+code-mixed Hinglish text with HingRoBERTa and
+class weighting techniques. In Proceedings of the
+21st International Conference on Natural Language
+Processing (ICON): Shared Task on Decoding Fake
+Narratives in Spreading Hateful Stories (Faux-Hate),
+pages 6–11, AU-KBC Research Centre, Chennai, In-
+dia. NLP Association of India (NLPAI).
+Nathan John Albury. 2016. National language policy
+theory: Exploring spolsky’s model in the case of
+iceland. Language policy, 15:355–372.
+Lubna Alsagoff. 2007. Singlish: Negotiating culture,
+capital and identity. In Language, capital, culture,
+pages 23–46. Brill.
+Jannis Androutsopoulos. 2006. Multilingualism, di-
+aspora, and the internet: Codes and identities on
+german-based diaspora websites 1. Journal of Soci-
+olinguistics, 10(4):520–547.
+Kingsley Bolton and Werner Botha. 2019. Multilingual-
+ism and language mixing among singapore univer-
+sity students. Multilingual education yearbook 2019:
+Media of instruction & multilingual settings, pages
+43–61.
+Isabelle Boutet, Megan LeBlanc, Justin A Chamber-
+land, and Charles A Collin. 2021. Emojis influence
+emotional communication, social attributions, and
+information processing. Computers in Human Be-
+havior, 119:106722.
+Ryan L. Boyd and James W. Pennebaker. 2022. Liwc-
+22: Linguistic inquiry and word count. https:
+//www.liwc.app. Software developed by Recep-
+tiviti and the University of Texas at Austin.
+Penelope Brown. 1987. Politeness: Some universals
+in language usage, volume 4. Cambridge university
+press.
+Tao Chen and Min-Yen Kan. 2013. Creating a live, pub-
+lic short message service corpus: the nus sms corpus.
+Language Resources and Evaluation, 47(2):299–335.
+Suzanne Eggins. 2004. Introduction to systemic func-
+tional linguistics. A&c Black.
+Freydina Elena. 2016. On tenor and its prosodic mark-
+ers in rhetorical discourse. Journal of Language and
+Education, 2(4):31–38.
+Thorsten M Erle, Karoline Schmid, Simon H Goslar,
+and Jared D Martin. 2022. Emojis as social informa-
+tion in digital communication. Emotion, 22(7):1529.
+Linus Tze En Foo and Lynnette Hui Xian Ng. 2024.
+Disentangling singlish discourse particles with task-
+driven representation. In Proceedings of the 6th
+ACM International Conference on Multimedia in Asia
+Workshops, pages 1–6.
+Wilkinson Daniel Wong Gonzales, Mie Hiramoto,
+Jakob R.E. Leimgruber, and Jun Jie Lim. 2023. The
+Corpus of Singapore English Messages (CoSEM).
+World Englishes, 42(2):371–388.
+John J Gumperz. 1982. Discourse strategies. 1. Cam-
+bridge University Press.
+Anthea Fraser Gupta. 1989. Singapore colloquial en-
+glish and standard english.
+Michael Alexander Kirkwood Halliday and Chris-
+tian MIM Matthiessen. 2013. Halliday’s introduction
+to functional grammar. Routledge.
+Megan Herrera, Ankit Aich, and Natalie Parde. 2022.
+TweetTaglish: A dataset for investigating Tagalog-
+English code-switching. In Proceedings of the Thir-
+teenth Language Resources and Evaluation Confer-
+ence, pages 2090–2097, Marseille, France. European
+Language Resources Association.
+Binyuan Hui et al. 2024. Qwen2.5 technical report.
+arXiv preprint arXiv:2412.15115.
+Armand Joulin, Edouard Grave, Piotr Bojanowski, and
+Tomas Mikolov. 2017. Bag of tricks for efficient
+text classification. In Proceedings of the 15th Con-
+ference of the European Chapter of the Association
+for Computational Linguistics: Volume 2, Short Pa-
+pers, pages 427–431. Association for Computational
+Linguistics.
+Simran Khanuja, Sandipan Dandapat, Sunayana
+Sitaram, and Monojit Choudhury. 2020. A new
+dataset for natural language inference from code-
+mixed conversations. In Proceedings of the 4th Work-
+shop on Computational Approaches to Code Switch-
+ing, pages 9–16, Marseille, France. European Lan-
+guage Resources Association.
+Ruben Kipchoge. 2024. Language and identity: Code-
+switching practices among multilingual communities.
+European Journal of Linguistics, 3(3):40–53.
+Jia Xin Koh, Aqilah Mislan, Kevin Khoo, Brian Ang,
+Wilson Ang, Charmaine Ng, and Ying-Ying Tan.
+2019. Building the singapore english national speech
+corpus. In Proceedings of Interspeech 2019, pages
+321–325. ISCA.
+Jaeseong Lee, YeonJoon Jung, and Seung-won Hwang.
+2024. COMMIT: Code-mixing English-centric large
+language model for multilingual instruction tuning.
+In Findings of the Association for Computational Lin-
+guistics: NAACL 2024, pages 3130–3137, Mexico
+City, Mexico. Association for Computational Lin-
+guistics.
+Jakob RE Leimgruber. 2013. The management of mul-
+tilingualism in a city-state: Language policy in sin-
+gapore. Multilingualism and language diversity in
+urban areas: Acquisition, identities, space, educa-
+tion, 1:227.
+Lee Yong Leng. 1980. Race, language, and national co-
+hesion in southeast asia. Journal of Southeast Asian
+Studies, 11(1):122–138.
+Miriam A Locher and Sage L Graham. 2010. Interper-
+sonal pragmatics, volume 6. De Gruyter Mouton
+Berlin.
+Nina Malovana and Andrii Yusiuk. 2020. Face sav-
+ing aspects in intercultural communication. Vìs-
+nik Marìupolskogo deržavnogo unìversitetu. Serìâ:
+Fìlologìâ, 13:189–196.
+Christian Matthiessen, Kazuhiro Teruya, and Marvin
+Lam. 2010. Key terms in systemic functional linguis-
+tics.
+Ravindra Nayak and Raviraj Joshi. 2022. L3Cube-
+HingCorpus and HingBERT: A code mixed Hindi-
+English dataset and BERT language models. In
+Proceedings of the WILDRE-6 Workshop within the
+13th Language Resources and Evaluation Confer-
+ence, pages 7–12, Marseille, France. European Lan-
+guage Resources Association.
+Papluca. 2020. xlm-roberta-base-language-
+detection: A multilingual xlm-roberta-based
+classifier fine-tuned for language detection.
+https://huggingface.co/papluca/
+xlm-roberta-base-language-detection.
+Accessed: 20 May 2025.
+Ramli Ramli, Farid Helmi Setyawan, and Rampeng
+Rampeng. 2021. The threat of lingua globalization
+towards vernaculars in south sulawesi. ETNOSIA:
+Jurnal Etnografi Indonesia, 6(2):230–240.
+Monica A Riordan. 2017. Emojis as tools for emotion
+work: Communicating affect in text messages. Jour-
+nal of Language and Social Psychology, 36(5):549–
+567.
+Peter Sercombe. 2019. Minorities, languages, educa-
+tion, and assimilation in southeast asia. The Palgrave
+Handbook of Minority Languages and Communities,
+pages 383–403.
+Bhavani Shankar, Preethi Jyothi, and Pushpak Bhat-
+tacharyya. 2024. In-context mixing (ICM): Code-
+mixed prompts for multilingual LLMs. In Proceed-
+ings of the 62nd Annual Meeting of the Association
+for Computational Linguistics (Volume 1: Long Pa-
+pers), pages 4162–4176, Bangkok, Thailand. Associ-
+ation for Computational Linguistics.
+Navin Kumar Singh, Shaoan Zhang, and Parwez Be-
+smel. 2012. Globalization and language policies of
+multilingual societies: Some case studies of south
+east asia. Revista Brasileira de Linguística Aplicada,
+12:349–380.
+Zhiyi Song, Stephanie Strassel, Haejoong Lee, Kevin
+Walker, Jonathan Wright, Jennifer Garland, Dana
+Fore, Brian Gainor, Preston Cabe, Thomas Thomas,
+Brendan Callahan, and Ann Sawyer. 2014. Collect-
+ing natural SMS and chat conversations in multiple
+languages: The BOLT phase 2 corpus. In Proceed-
+ings of the Ninth International Conference on Lan-
+guage Resources and Evaluation (LREC‘14), pages
+1699–1704, Reykjavik, Iceland. European Language
+Resources Association (ELRA).
+Firqin Sumartono and Ying-Ying Tan. 2018. Jug-
+gling two languages: Malay-english bilinguals’ code-
+switching behavior in singapore. Linguistics Journal,
+12(1).
+Isao Takagi. 2009. The alliance of civilisations:
+diversity and creativity of southeast asia. In
+SUPRI/TIGPPR Symposium on The Alliance of Civil-
+isations, Soka University Peace Research, pages 33–
+41.
+Zheng Xin Yong, Ruochen Zhang, Jessica Forde, Skyler
+Wang, Arjun Subramonian, Holy Lovenia, Samuel
+Cahyawijaya, Genta Winata, Lintang Sutawika, Jan
+Christian Blaise Cruz, Yin Lin Tan, Long Phan,
+Long Phan, Rowena Garcia, Thamar Solorio, and
+Alham Fikri Aji. 2023. Prompting multilingual large
+language models to generate code-mixed texts: The
+case of south East Asian languages. In Proceedings
+of the 6th Workshop on Computational Approaches to
+Linguistic Code-Switching, pages 43–63, Singapore.
+Association for Computational Linguistics.
+Michele Zappavigna. 2012. Discourse of twitter and
+social media.
+Ruochen Zhang, Samuel Cahyawijaya, Jan Chris-
+tian Blaise Cruz, Genta Winata, and Alham Fikri
+Aji. 2023. Multilingual large language models are
+not (yet) code-switchers. In Proceedings of the 2023
+Conference on Empirical Methods in Natural Lan-
+guage Processing, pages 12567–12582, Singapore.
+Association for Computational Linguistics.
+A Datasheet for the ABC Codemix
+Dataset
+A.1 Motivation
+For what purpose was the dataset created?
+The ABC Codemix Dataset have been created with
+purpose to study how private message communica-
+tion varies across different levels of interpersonal
+intimacy, with a particular focus on the use of code-
+mixing.
+Who created the dataset?
+The dataset was curated and annotated by Anony-
+mous.
+Who funded the creation of the dataset?
+This work was supported by Anonymous.
+A.2 Composition
+What do the instances that comprise the dataset
+represent?
+The dataset consists of individual messages
+taken from private instant messaging conversations.
+Each row is enriched with information about the
+participants, including their demographics and the
+type of relationship they share.
+How many instances are there in total?
+The dataset consists of 477 donated chats.
+Does the dataset contain all possible in-
+stances?
+No, dataset does not contain all possible messages
+exchanged between participants. Instead, partici-
+pants voluntarily donated selected portions of their
+private messages that they felt comfortable to share.
+What data does each instance consist of?
+Each instance consists of a message (or set of mes-
+sages) from a private instant messaging conversa-
+tion, along with metadata about the participants and
+their relationship. This includes the message text,
+code-mixing information, participant demograph-
+ics (age and gender), self-reported intimacy scores,
+relationship category, and details about their mes-
+saging app usage and communication motivations.
+Is there a label or target associated with each
+instance?
+Yes, each instance is associated with a relationship
+category level, as well as self-reported intimacy
+scores.
+Is any information missing from individual
+instances?
+Instances are complete as per the defined scope,
+though annotation limitations apply.
+Are relationships between individual in-
+stances made explicit?
+Yes, instances that come from the same participant
+are linked through a shared ResponseId.
+Are there recommended data splits?
+No.
+Are there any errors, sources of noise, or re-
+dundancies?
+Yes, since the dataset is based on voluntarily do-
+nated private chats, the format and structure of the
+messages vary across participants.
+Is the dataset self-contained, or does it link to
+external resources?
+The dataset is self-contained.
+Does the dataset contain data that might be
+considered confidential?
+The dataset has been anonymized to remove iden-
+tifiable information; however, due to the unstruc-
+tured and varied nature of the donated chats, there
+remains a small possibility that some private or
+sensitive details could be unintentionally retained.
+Does the dataset contain data that might be
+offensive, insulting, or threatening?
+Some chats may include uncivil or offensive lan-
+guage.
+A.3 Collection Process
+How was the data associated with each instance
+acquired?
+The data was collected through voluntary donations
+from participants, who shared segments of their
+private instant messaging conversations.
+What mechanisms were used to collect the
+data?
+The data was collected via an online survey, where
+participants were asked to upload excerpts from
+their private instant messaging conversations and
+answer questions about their demographics, rela-
+tionship with each chat partner, and messaging
+habits.
+If the dataset is a sample, what was the sam-
+pling strategy?
+The dataset is not a sample
+Who was involved in the data collection pro-
+cess?
+Researchers at <Anonymous university> in Singa-
+pore.
+Over what timeframe was the data collected?
+January - April 2025
+Were any ethical review processes conducted?
+Yes, with anonymization and responsible data han-
+dling protocols.
+A.4 Preprocessing/Cleaning/Labeling
+Was any preprocessing/cleaning/labeling of the
+data done?
+Yes, we applied standard cleaning steps (e.g., re-
+moving URLs, timestamps, normalizing punctua-
+tion) and labeled each word with its language and
+script. Post-processing was used to correct tagging
+errors and ensure alignment between the original
+and tagged text.
+Was the raw data saved in addition to the
+preprocessed data?
+Yes.
+Is the software that was used to preprocess
+the data available?
+The code for annotation and analysis is documented
+but not publicly shared.
+A.5 Uses
+Has the dataset been used for any tasks already?
+Yes, the dataset has been used to analyze how code-
+mixing varies across different levels of relationship
+intimacy in private instant messaging conversations,
+as well as language tagging performance.
+Is there a repository linking to papers or sys-
+tems that use the dataset?
+Yes, available at Anonymous.
+What (other) tasks could the dataset be used
+for?
+• Studying of code-mixing
+• Sociolinguistic analysis of digital communi-
+cation
+• Relationship classification based on the mes-
+sage content
+Is there anything about the composition of the
+dataset that might impact future uses?
+No.
+Are there tasks for which the dataset should
+not be used?
+It is unsuitable for personal identification or user
+profiling.
+A.6 Distribution
+How will the dataset be distributed?
+Publicly accessible at Anonymous.
+What license is the dataset distributed under?
+Creative Commons Attribution 4.0 International
+(CC BY 4.0).
+A.7 Maintenance
+Who will be supporting/maintaining the
+dataset?
+The authors.
+Will the dataset be updated?
+Yes, we are planning to release yearly updates.
+B Supplementary Data
+B.1 Data preprocessing
+We processed our code-mixed chats by first per-
+forming standard cleaning steps, including:
+• Removing urls, emails, file_extensions
+• Removing dates and timestamps
+• Expanding common contractions
+• Removing extra spaces and punctuations (ex-
+cept !, ?, and >)
+In addition, we added spaces between words in
+different scripts for cleaner language identification.
+We also did not lowercase text or remove emojis
+and numbers to facilitate better identification of
+proper nouns.
+B.1.1 Identifying Different Turns in a
+Conversation
+After cleaning each conversation, we break it down
+into a list of message turns. Since conversations
+were sourced from different platforms, there were
+differences in how messages were demarcated, but
+most instances were covered by the following two
+methods:
+• Splitting messages after the newline character.
+• Splitting messages after the > character.
+For the few cases where there were no discernible
+patterns to demarcate messages, the newline char-
+acter was taken as a proxy measure.
+B.1.2 Identifying Speaker Names
+From these lists of messages, we identified and
+extracted the speaker names associated with each
+message in a conversation. This was done by de-
+tecting frequently-occurring words and phrases for
+each conversation, which were used to detect pos-
+sible usernames occurring at the start of each mes-
+sage. Slight modifications were made to this tech-
+nique depending on the conversation length. For
+example, common phrases would need to satisfy
+stricter criteria if there are limited messages in the
+conversation. Finally, some conversations had no
+mention of the usernames, so these methods were
+not applicable.
+B.1.3 Language Identification
+Language identification in code-mixing contexts,
+where multiple languages occured in a single sen-
+tence, is a non-trivial problem.
+We began with rule-based methods to classify
+words as either English or non-English. These
+included:
+• NLTK’s WordNet interface, which provides
+access to a large lexical database of English
+words and their relationships
+• wordfreq Python library, which offers fre-
+quency statistics
+We also evaluated model-based approaches that
+allowed us to tag languages beyond just English
+and non-English, including:
+• FastText’s pretrained language identification
+model
+• papluca/xlm-roberta-base-language-
+detection model, a multilingual XLM-
+RoBERTa-based classifier fune-tuned for
+language detection (Papluca, 2020).
+While rule-based and pretrained model-based meth-
+ods provided a useful baseline, their lack of flex-
+ibility and accuracy in capturing the nuances of
+informal, code-mixed texts—particularly in South-
+east Asian online communication—motivated our
+next approach. Given these limitations, our next
+step involved applying token-level language iden-
+tification of the cleaned data. We employed the
+Qwen2.5-14B-Instruct large-language model for
+this task due to its open source nature, large con-
+text window, and the ability to work with Singlish
+languages (Hui et al., 2024).
+• The input pipeline was a list of messages
+across conversations, with excessively long
+messages chunked into smaller messages.
+• The model was prompted to focus on South-
+east Asian languages, and account for online
+texting patterns. The complete prompt has
+been provided in the Appendix.
+• The output was formatted as a list of tuples
+for each input message, with the tuple being
+(word, language).
+The process was performed for all conversations in
+the corpus on a NVIDIA H100 80GB HBM3 GPU,
+with model parameters set as (max_new_tokens =
+2048, temperature = 0.2, batch_size = 16, ran-
+dom_seed = 42).
+B.1.4 Cleaning Tags & Script Identification
+Certain post-processing steps were applied to re-
+duce any noise in the output generated. Alignment
+between input words and the words tagged was
+checked using functions to detect whether:
+• certain words were tagged repeatedly
+• certain words were not tagged
+• certain tagged words were spelled differently
+• certain additional words were tagged
+These errors were fixed in post-processing for
+most cases. For a small number of instances
+where post-processing was not viable (like large
+number of words untagged), the messages were
+LLM-tagged again.
+The language tags were also analyzed and
+mapped to a concise list of language tags. For
+example, this included mapping tags like (english,
+eng, en) –> english. Finally, the script of each
+word was also detected using regex patterns
+to detect scripts like Roman, Chinese, Korean,
+Devanagari, etc. The final output for each input
+word was a triplet containing (word, language,
+script).
+B.2 Translation
+The entire code-mixed corpus was also translated
+to English for further analysis. This was also done
+through the Qwen2.5-14B-Instruct model because
+of the advantages outlined before. For translation:
+• The input pipeline consisted of entire conver-
+sations as opposed to messages.
+• Initially, translation was attempted at the mes-
+sage level, but many outputs explicitly men-
+tioned lack of sufficient context.
+• Finally the corpus was translated at the
+conversation level to provide extensive con-
+text (Larger conversations were chunked into
+smaller pieces).
+The complete prompt can be referred to in the Ap-
+pendix. The translations were checked and post-
+processed in case of possible issues. This included
+correcting cases where certain words were repeated
+excessively, multiple words were joined together,
+or certain words were left untranslated.
+C LLM Prompts
+The computations were performed on a NVIDIA
+H100 80GB HBM3 GPU, with model parameters
+set as (max_new_tokens = 2048, temperature =
+0.05, repetition_penalty=1.2, stop_strings=["\n"],
+random_seed = 42).
+The following are the prompts passed to Qwen2.5-
+14B-Instruct :
+Context passed for Language Tagging
+You are a helpful assistant. You are a
+language-annotater for text which contains
+words from English/Hokkien/Mandarin/-
+Malay/Tamil/ Korean/Japanese/Vietname-
+se/Hindi. You will serve as an annotator for
+a dataset. You will be given text and your
+goal is to tag the specific langauge of each
+word in it. The text might contain words
+from English, Hokkien, Mandarin, Malay,
+Vietnamese, Japanese, Korean, Hindi and
+Tamil. You will need to tag each word
+with the language it belongs to. The text
+might contain lingo or abbreviations from
+English, Hokkien, Mandarin, Malay, Viet-
+namese, Japanese, Korean, Hindi and Tamil.
+You have to tag them in the language they
+belong to. If you feel the word is an ex-
+plicit profanity, still tag it in the language
+it belongs to. Your main goal should be
+to tag the words in the specified languages,
+but you can also tag the words in other lan-
+guages if you feel they are present. This
+should be done with caution.
+The text may contain personal details like
+names, locations, online usernames, and
+other proper nouns. Make sure you tag them
+using the following tuple format: (’word’,
+’PROPERNOUN’). I do not want any ex-
+planations. I want you to simply tag the
+text without any additional information. In
+case you encounter any emojis, you can
+tag them as (’word’, ’EMOJI’). In case
+you encounter any numbers or punctua-
+tions, you can tag them as (’word’, ’NU-
+MERIC’) or (’word’, ’PUNCTUATION’)
+respectively. Make sure you tag proper
+nouns, speaker names, and other ’names’
+as (’word’, ’PROPERNOUN’). Anonymiza-
+tion is key. You should return the output
+as a list of tuples where each tuple con-
+tains the original word and the language
+it belongs to. The output format should be
+like this: [ (’word1’, ’language1’), (’word2’,
+’language2’), ... ]. It should be strictly in
+this format. Be very careful when decid-
+ing the tag between Hokkien, Mandarin or
+Malay. If you are not sure about the lan-
+guage, give your best guess from English,
+Hokkien, Mandarin, Malay, Tamil, Viet-
+namese, Japanese, Korean, European, Latin,
+Bengali, Hindi, Urdu, PROPERNOUN or
+Other. Strictly tag each and every word in
+the text. Each word should be outputted in
+its original form.
+Tag the words of the following text and re-
+turn the list of tuples. Remember the tuples
+should contain strings only. Do not generate
+any additional output.
+Context passed for Translation
+You are a helpful assistant. You are a transla-
+tor from Singlish (a mixture of English/Chi-
+nese/Malay/Tamil) to English. You will
+serve as an annotator for a dataset.
+RULES:
+You will be given text in Singlish and your
+goal is to translate it into English. If the
+entire text is already in English, then keep
+it in English. If the entire text is partly in
+English, translate the non-English parts and
+convert the whole text into English while
+retaining the meaning. If the entire text is
+fully in Chinese, Malay, or Tamil, then con-
+vert the entire text into English. If some
+parts of the text are English lingo or ab-
+breviations, convert them into standard En-
+glish. In case you are unable to translate
+a word or phrase, return it as it is, but do
+not leave it blank. The text may contain
+dates, times, names, locations, online user-
+names, and other proper nouns. Make sure
+you anonymize them using the following
+format: [NAME], [LOCATION], [DATE],
+[TIME] etc. The text may contain words
+from other languages like Hindi, Korean,
+Japanese, etc. Translate them into English
+also. Make sure to retain the meaning and
+the nuance of the entire text for all cases.
+Retain the the tone. Retain incivility. I do
+not want any explanations. Give a single
+translation for each word or phrase. I want
+you to simply translate the text without any
+additional information. If the entire text is
+already in English, do not try to make it
+better. Strictly do not return any notes or
+comments. Do not leave it blank.
+OUTPUT FORMAT:
+Translate the following text From Singlish
+to English and return in string format. Do
+not return the prompt or any other informa-
+tion, just return strictly translated text. In
+case of empty string, return empty string.
+The final prompts were created in the
+chat_template format by using the following
+method:
+Prompt Creation
+1 def build_qwen_prompt(
+input_sentence, context,
+tokenizer):
+2 messages = [
+3 {"role": "system", "
+content": context},
+4 {"role": "user", "content"
+: f"Text: {
+input_sentence}"}
+5 ]
+6 prompt = tokenizer.
+apply_chat_template(
+7 messages, tokenize=False,
+8 add_generation_prompt=True
+9 )
+10 return prompt
+D Content Analysis
+In this section, we examine the role of code-mixing
+as a conversational resource for managing social in-
+teraction. While our previous analyses documented
+the prevalence of code-mixing in the Singaporean
+student context (Androutsopoulos, 2006; Zappavi-
+gna, 2012), less is known about how it operates
+across different levels of relational intimacy and
+conversational goals in everyday messaging. To
+address this, we present a three-level analysis that
+moves from statistical patterns to linguistic features
+and finally to social functions:
+• Level 1: Statistical Patterns. We begin by
+quantifying how the frequency of code-mixing
+varies across different levels of relationship
+intimacy and message lengths. This provides
+a descriptive foundation for understanding
+where code-mixing tends to occur.
+• Level 2: Linguistic Associations. We then
+analyze how code-mixing correlates with lin-
+guistic features captured by LIWC categories,
+revealing associations with affect, social pro-
+cesses, and cognitive functions.
+• Level 3: Social Functions. Finally, we draw
+on Systemic Functional Linguistics (SFL) to
+interpret how code-mixing contributes to con-
+versational strategies such as expressing close-
+ness, providing support, or managing affect in
+context.
+D.1 Level 1 - Statistical Patterns
+We begin by characterizing the general structural
+and stylistic patterns observed in our message-
+based corpus. Singapore has four official lan-
+guages: English, Chinese, Malay, and Tamil. 100%
+of participants used English, either alone or in com-
+bination with other languages. While Chinese was
+the second most commonly used language, Malay
+and Tamil were used by only 19.88% and 2.4% of
+participants, respectively. More than half of the
+participants (51.8%) reported using a combination
+of just English and Chinese, while Chinese being
+paired with other languages (such as Malay and
+others) by nearly 81% of participants. Only 9% of
+participants communicated exclusively in English,
+highlighting the widespread use of code-mixing in
+Singapore. The most frequently used tokens are
+reported in Figure 3, where words are sized accord-
+ing to their term frequency relative to the others
+tagged with the same language, and shaded accord-
+ing to their popularity across the chats. The most
+frequent words in our dataset are dominated by
+personal pronouns, discourse particles, and collo-
+quial expressions, reflecting the interpersonal and
+informal nature of everyday messaging. For in-
+stance, English tokens such as ok, like, and lol are
+more prevalent than formal content words typically
+found in news or academic corpora.
+D.2 Level 2 - Linguistic Associations
+Having established where code-mixing is most
+prevalent across relationship types and message
+lengths, we next examine how code-mixing relates
+to the linguistic style and content of conversational
+messages. Specifically, we investigate whether
+code-mixed messages tend to co-occur with partic-
+ular psycholinguistic features that characterize in-
+formal, expressive, or socially-oriented discourse.
+To do this, we computed Pearson correlations
+between the percentage of code-mixed tokens and
+linguistic features derived from the Linguistic In-
+quiry and Word Count (LIWC) framework. To
+reduce dimensionality and group related features
+meaningfully, we performed a principal component
+analysis (PCA) on the LIWC features and retained
+five broad categories: Linguistic Structures, Ex-
+pressive Emotions, Social Referencing, Cognitive
+Processes, and Contextual Framing. We report
+correlation estimates with 95 confidence intervals,
+assessed using Fisher’s r-to-z transformation. Full
+definitions of the LIWC categories and PCA out-
+comes are provided in the supplementary materials.
+As shown in Figure 5, code-mixing co-occurs
+with conversational, expressive, and socially-
+referential language styles, particularly in informal,
+personal, or emotionally charged contexts. Struc-
+tural markers (pronouns, function words), expres-
+sive devices (punctuation), and social references
+are reliable linguistic correlates of code-mixed dis-
+course. Key findings include:
+• Linguistic Structure: Features such as lin-
+guistic (r = 0.26, padj < .001), function
+words (r = 0.28, padj < .001), and auxil-
+iary verbs (r = 0.19, padj < .001) indicate
+that code-mixed messages tend to use highly
+interactive and relational language, character-
+ized by pronouns, auxiliary constructions, and
+discourse particles typical of casual, present-
+focused conversation.
+• Social Referencing: The positive associa-
+tions with pronoun usage (pronoun, r = 0.17,
+padj = .009) and female references (female,
+r = 0.17, padj = .005) suggest that code-
+mixing is more frequent in socially engaging
+discourse, particularly when referencing other
+people or relational identities.
+• Contextual Framing: The use of articles (ar-
+ticle, r = 0.16, padj < .01) and determin-
+ers (det, r = 0.23, padj < .001) highlights
+the role of referential framing, where speak-
+ers specify or differentiate entities in context,
+potentially to manage clarity in multilingual
+interaction.
+Together, these findings suggest that code-mixing is
+both, a structural feature of multilingual messaging,
+and a stylistic resource that aligns with conversa-
+tional goals such as managing social relationships,
+expressing affect, and negotiating meaning. In the
+next section, we extend this analysis by applying
+the SFL framework to interpret how these linguis-
+tic patterns contribute to broader conversational
+strategies and social action.
+D.3 Level 3 - Social Functions
+We further apply Halliday’s Systemic Functional
+Linguistics (SFL) framework to interpret how code-
+mixing functions within the social dynamics of con-
+versation (Halliday and Matthiessen, 2013; Eggins,
+2004). SFL describes communication in terms of
+field, tenor, and mode, which together situate lin-
+guistic choices concerning social action. Here, field
+refers to the type of activity being performed—such
+Table 7: Latent Factors, Descriptions, and Dominant LIWC Features
+Label Definition Dominant LIWC Features (Loading)
+Linguistic Structures Features reflecting struc-
+tural and grammatical
+complexity of language.
+Analytic (−0.83), Linguistic (0.84), function (0.86),
+pronoun (0.69), ppron (0.60), i (0.60), auxverb
+(0.67), verb (0.62), focuspresent (0.60), conj (0.35)
+Expressive Emotions Features reflecting emo-
+tional expression and af-
+fective engagement.
+emotion (0.85), emo_pos (0.81), filler (0.81),
+AllPunc (0.68), leisure (0.77), Lifestyle (0.50)
+Social Referencing Features reflecting refer-
+ences to social actors and
+interpersonal relations.
+Clout (0.62), pronoun (0.43), ppron (0.55), you
+(0.46), shehe (0.50), Social (0.72), socrefs (0.81),
+family (0.43), female (0.53), male (0.37)
+Cognitive Processes Features reflecting cogni-
+tive mechanisms and refer-
+ences to relational or tem-
+poral elements.
+Drives (0.65), affiliation (0.60), cogproc (0.53),
+negate (0.48), cogproc (0.47), differ (0.41)
+Contextual Framing Features reflecting con-
+textual elaboration, speci-
+ficity, and framing of infor-
+mation.
+BigWords (0.38), det (−0.52), article (−0.49), Per-
+ception (0.55), prep (0.41), motion (0.61), space
+(0.68), time (0.46)
+as coordinating plans, offering support, or engag-
+ing in humor.Tenor captures the relationship be-
+tween speakers, including their level of intimacy
+and affective stance. Mode describes the medium
+and style of interaction, in this case, informal
+text-based messaging between friends (Matthiessen
+et al., 2010). Therefore, this framework comple-
+ments our earlier statistical and linguistic findings
+by explaining how code-mixing supports specific
+conversational strategies, accounting for the pres-
+ence of code-mixing across intimacy levels (Level
+1) and its association with linguistic features (Level
+2) in how these patterns function socially to manage
+relationships and actions in everyday conversation
+(Level 3).
+While field and mode are useful for capturing the
+activity type and medium-specific features of digi-
+tal chat, tenor offers the most analytically rich lens
+for unpacking the social meaning of code-mixed
+expression in our data. This is particularly impor-
+tant in computer-mediated communication (CMC),
+where paralinguistic cues such as intonation, facial
+expression, and gesture are absent, and relational
+tone must instead be constructed through text and
+style.
+In our study, we explicitly gathered information
+about the chat participants, their relationship to
+each other, and the context of their interaction. Par-
+ticipants were asked how they knew the person they
+were chatting with, how long they had known them,
+and to rate their level of intimacy using a set of
+statements related to trust and emotional disclosure
+(see Figure 1). This data provides a foundation
+for analyzing how speakers manage relational inti-
+macy. In this context, tenor is particularly useful.
+Tenor, as conceptualized by Elena (2016), consists
+of two interrelated dimensions: personal tenor
+and functional tenor. Personal tenor refers to
+the speaker’s subjective orientation toward the ad-
+dressee - whether formal or informal, distant or
+intimate, polite or direct. It reflects how relation-
+ships feel. Functional tenor concerns the commu-
+nicative role or the goal of the speaker in a given
+interaction. It governs how language is used to
+do something socially, such as softening a request,
+dramatizing a situation, or managing turn-taking.
+In what follows, we outline three tenor-based
+strategies – (a) affective, (b) interpersonal-social,
+and (c) discourse-stylistic – that speakers deploy to
+navigate varying levels of closeness, perform emo-
+tional or cultural belonging, and construct the tone
+of interaction in digitally mediated conversation.
+These strategies are consistent with insights drawn
+from participants’ personal reflections, which re-
+veal how intimacy, social belonging, and cultural
+background shape their communicative choices
+(see Table ??):
+• Affective Tenor: Affective tenor refers to
+how speakers express and manage emotions.
+This strategy was most evident in close,
+emotionally-invested friendships, where par-
+ticipants were more open in disclosing emo-
+Table 8: Descriptions of Dominant LIWC-22 Features Grouped by Latent Category
+Category Feature LIWC-22 Definition
+Linguistic Structure Analytic
+Linguistic
+function
+ppron
+i
+auxverb
+verb
+focuspresent
+conj
+Degree to which language reflects formal, logical, and hierarchical
+thinking.
+Proportion of dictionary words in the text that match any LIWC
+dictionary category.
+Function words such as articles, pronouns, prepositions, auxiliary
+verbs, etc.
+Personal pronouns (I, you, he, she, we, they).
+First-person singular pronouns (I, me, my).
+Auxiliary verbs (am, will, have, been, etc.).
+All verb forms excluding auxiliary verbs.
+Words referencing the present (is, now, today).
+Conjunctions (and, but, whereas).
+Expressive Emotion emotion
+emo_pos
+filler
+AllPunc
+leisure
+Lifestyle
+All affective or emotional words.
+Positive emotion words (happy, love, excellent).
+Filler words or hesitation markers (uh, um).
+Total punctuation marks (periods, commas, etc.).
+Leisure-related words (music, movie, party).
+Lifestyle-related words referring to habits or daily activities.
+Social Referencing Clout
+pronoun
+you
+shehe
+Social
+socrefs
+family
+female
+male
+Relative social status, confidence, or leadership conveyed in the
+text.
+All pronouns (I, you, he, she, it, we, they).
+Second-person pronouns (you, your, yours).
+Third-person singular pronouns (he, she, him, her).
+Words referring to social processes and relationships (mate, friend,
+talk).
+Social references such as friend, buddy, coworker.
+Family-related words (mother, brother, cousin).
+Female references (woman, girl, she).
+Male references (man, boy, he).
+Cognitive and Rela-
+tional Processes
+Drives
+affiliation
+negate
+cogproc
+differ
+discrep
+Motivational and drive-related words (want, need, desire).
+Words related to affiliation and belonging (ally, friend).
+Negations (no, not, never).
+Cognitive process words (cause, know, ought).
+Words reflecting differentiation or contrast (but, else, although).
+Discrepancy words indicating inconsistency (should, would,
+could).
+Contextual Framing BigWords
+det
+article
+Perception
+motion
+space
+time
+prep
+Words with more than six letters.
+Determiners (a, an, the).
+Articles (a, an, the).
+Words related to sensory and perceptual processes (see, hear, feel).
+Words describing movement (go, move, run).
+Spatial references (up, down, above).
+Temporal references (hour, day, year).
+Prepositions (to, with, above).
+tions. Within our data, affective tenor served
+two core functions. The first involves the ex-
+pression of affection and care, drawing on
+personal tenor to reflect the speaker’s emo-
+tional stance toward the addressee and the
+perceived closeness of the relationship. Code-
+mixed affection markers such as sayang, ji-
+ayou, thanku were commonly used to comfort,
+encourage, or acknowledge shared difficulties.
+These expressions functioned as clear indica-
+tors of relational closeness and were used to
+signal emotional availability, mutual under-
+standing, and trust. The second function of
+affective tenor relates more closely to func-
+tional tenor, where speakers used code-mixed
+expressions to modulate emotional intensity
+and shape the affective tone of the interac-
+tion. Expressions such as wah, jialat, pengsan,
+or sian were used to dramatize emotional re-
+sponses, express fatigue, or inject levity. For
+example, "Wah I really cannot than school
+already" amplifies stress for effect, while "re-
+lax lah" serve to downplay frustration. These
+expressions act as contextualization cues that
+guide how the utterance is emotionally inter-
+preted by the recipient(Gumperz, 1982). In
+this way, affective tenor helps regulate emo-
+tional meaning in interaction.
+• Interpersonal-Social Tenor: Interpersonal-
+social tenor refers to how speakers manage
+interpersonal relationships and social distance.
+This was most commonly observed in ca-
+sual or moderately close relationships, where
+speakers aimed to maintain rapport without
+explicitly expressing strong emotion. This
+strategy draws on both personal and func-
+tional tenor: personal, in how speakers po-
+sition themselves in relation to others; and
+functional, in how language is used to per-
+form politeness, maintain harmony, or soften
+interaction. The first core function involves
+managing closeness, face, and solidarity, of-
+ten through expressions like should be ok one,
+don’t worry la, paiseh. These phrases helped
+maintain a supportive tone without invoking
+strong emotion, and reflected culturally fa-
+miliar politeness strategies aimed at reducing
+imposition and affirming goodwill (Brown,
+1987; Locher and Graham, 2010). This aligns
+with what prior studies describe as interper-
+sonal and relational dynamics, where rela-
+tional bonds are managed through small, af-
+filiative moves (Malovana and Yusiuk, 2020).
+The second function centres on constructing
+identity and relational softening, achieved
+through code-mixed discourse particles such
+as leh, bah, eh, and liao. These stylistic
+markers were used to shape the interactional
+rhythm, create informality, and soften state-
+ments. Utterances like “U da best leh” or
+“Can liao” helped speakers express friendli-
+ness while keeping the tone light and non-
+intrusive. Beyond tone management, these
+expressions also functioned as indexical cues,
+signalling social identity and peer group af-
+filiation through shared cultural vocabulary.
+In this way, interpersonal-social tenor enables
+speakers to fine-tune tone and social align-
+ment, especially in relationships where rap-
+port exists but emotional closeness is low.
+• Discourse-Stylistic Tenor: Discourse-
+stylistic tenor refers to how speakers manage
+the structure and style of conversation.
+This was observed in both casual and close
+friendships. This strategy draws primarily on
+functional tenor, as speakers use linguistic
+features to coordinate interaction, clarify
+intent, and maintain conversational flow. It
+also intersects with personal tenor when style
+is used to signal peer alignment, cultural
+familiarity, or in-group belonging. The first
+core function of discourse-stylistic tenor
+relates to discourse management. This
+includes framing, elaboration, justification,
+and signaling turn-taking or topic shifts —
+often achieved through discourse particles
+like hor, ah, meh, or bah to guide inter-
+pretation or clarify intent. For example,
+“Actually ah, since we’re talking – you
+know, anyone looking for job?” uses ah
+to frame an upcoming request as a casual
+continuation to the conversation, subtly
+providing justification for the topic shift.
+Such markers reflect what (Gumperz, 1982)
+describes as cognitive and content-related
+dimensions of discourse, helping speakers
+build shared understanding, manage relational
+tone, and justify communicative intent.
+The second function — typographic play and
+stylistic expression, was particularly salient
+in both casual and close friendships, where
+speakers used exaggerated phrases like walao,
+nani, or siao ah to dramatise reactions, in-
+ject humour, or align affectively with their
+peers. These expressions reflect what (An-
+droutsopoulos, 2006; Zappavigna, 2012) iden-
+tify as interactional routines specific to CMC -
+the patterned, repetitive ways of performing
+stance and managing interaction. Simultane-
+ously, they function as stylistic identity mark-
+ers, drawing on pop culture, regional slang, or
+youth vernacular to stylize voice and signal
+in-group belonging. Through such choices,
+speakers construct identity and peer align-
+ment, using stylistic and linguistic features
+to shape tone and manage the conversation
+in ways that reflect the social closeness and
+character of the interaction.

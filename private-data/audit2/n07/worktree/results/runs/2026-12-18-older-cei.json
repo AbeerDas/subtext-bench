@@ -1,0 +1,358 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-older-cei",
+ "date": "2026-12-18",
+ "task": "cei",
+ "title": "Older hosted models",
+ "summary": "GPT-4o mini and GPT-4o from 2024 and Claude Opus 4.5 from November 2025, the oldest models the providers still serve, on the pilot's exact prompts and settings.",
+ "protocol": "docs/followup-protocol.md, older models, fixed before their runs",
+ "comparable_to_pilot": true,
+ "caveat": "Same prompts, settings and fixed answer order as the first pilot.",
+ "models": {
+  "4omini": {
+   "label": "GPT-4o mini",
+   "provider": "OpenAI",
+   "settings": "Pilot settings. Prompt version 2, thinking off, temperature 0, 128 output tokens, fixed answer order",
+   "views": {
+    "answer": {
+     "n": 300,
+     "invalid": 0,
+     "valid_only": 0.912344,
+     "loss": 0.912344
+    },
+    "full": {
+     "n": 300,
+     "invalid": 0,
+     "valid_only": 0.8915176,
+     "loss": 0.8915176
+    }
+   },
+   "groups": {
+    "deflection-misdirection": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.94068,
+      "loss": 0.94068
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9267833,
+      "loss": 0.9267833
+     }
+    },
+    "mixed-signals": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.93358,
+      "loss": 0.93358
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.8991489,
+      "loss": 0.8991489
+     }
+    },
+    "passive-aggression": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9407067,
+      "loss": 0.9407067
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9186322,
+      "loss": 0.9186322
+     }
+    },
+    "sarcasm-irony": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9258167,
+      "loss": 0.9258167
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.8907933,
+      "loss": 0.8907933
+     }
+    },
+    "strategic-politeness": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.8209367,
+      "loss": 0.8209367
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.82223,
+      "loss": 0.82223
+     }
+    }
+   },
+   "delta": -0.0208264,
+   "valid_delta": -0.0208264,
+   "common_valid": 300,
+   "interval": [
+    -0.0332096,
+    -0.0088791
+   ],
+   "confidence": {
+    "valid": 300,
+    "predicted": 0.2697667,
+    "observed": 0.1866667
+   },
+   "run": {
+    "model": "gpt-4o-mini-2024-07-18",
+    "returned": 599,
+    "failed": 0,
+    "input": 92261,
+    "output": 14376,
+    "usd": 0.0224647,
+    "cut": 0,
+    "stops": {
+     "stop": 599
+    }
+   }
+  },
+  "4o": {
+   "label": "GPT-4o",
+   "provider": "OpenAI",
+   "settings": "Pilot settings. Prompt version 2, thinking off, temperature 0, 128 output tokens, fixed answer order",
+   "views": {
+    "answer": {
+     "n": 300,
+     "invalid": 0,
+     "valid_only": 1.0016336,
+     "loss": 1.0016336
+    },
+    "full": {
+     "n": 300,
+     "invalid": 0,
+     "valid_only": 0.8943727,
+     "loss": 0.8943727
+    }
+   },
+   "groups": {
+    "deflection-misdirection": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.05325,
+      "loss": 1.05325
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9407778,
+      "loss": 0.9407778
+     }
+    },
+    "mixed-signals": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.96175,
+      "loss": 0.96175
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.8690556,
+      "loss": 0.8690556
+     }
+    },
+    "passive-aggression": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.02614,
+      "loss": 1.02614
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9052222,
+      "loss": 0.9052222
+     }
+    },
+    "sarcasm-irony": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0300278,
+      "loss": 1.0300278
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.8825833,
+      "loss": 0.8825833
+     }
+    },
+    "strategic-politeness": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.937,
+      "loss": 0.937
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.8742244,
+      "loss": 0.8742244
+     }
+    }
+   },
+   "delta": -0.1072609,
+   "valid_delta": -0.1072609,
+   "common_valid": 300,
+   "interval": [
+    -0.1332393,
+    -0.0819493
+   ],
+   "confidence": {
+    "valid": 300,
+    "predicted": 0.3306,
+    "observed": 0.1838889
+   },
+   "run": {
+    "model": "gpt-4o-2024-08-06",
+    "returned": 599,
+    "failed": 0,
+    "input": 92261,
+    "output": 13494,
+    "usd": 0.3655925,
+    "cut": 0,
+    "stops": {
+     "stop": 599
+    }
+   }
+  },
+  "opus45": {
+   "label": "Claude Opus 4.5",
+   "provider": "Anthropic",
+   "settings": "Pilot settings. Prompt version 2, thinking off, temperature 0, 128 output tokens, fixed answer order",
+   "views": {
+    "answer": {
+     "n": 300,
+     "invalid": 0,
+     "valid_only": 1.0543944,
+     "loss": 1.0543944
+    },
+    "full": {
+     "n": 300,
+     "invalid": 6,
+     "valid_only": 1.0040252,
+     "loss": 1.0239447
+    }
+   },
+   "groups": {
+    "deflection-misdirection": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0739678,
+      "loss": 1.0739678
+     },
+     "full": {
+      "n": 60,
+      "invalid": 1,
+      "valid_only": 1.0069763,
+      "loss": 1.0235267
+     }
+    },
+    "mixed-signals": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.06594,
+      "loss": 1.06594
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.00547,
+      "loss": 1.00547
+     }
+    },
+    "passive-aggression": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0245711,
+      "loss": 1.0245711
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.96006,
+      "loss": 0.96006
+     }
+    },
+    "sarcasm-irony": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0695956,
+      "loss": 1.0695956
+     },
+     "full": {
+      "n": 60,
+      "invalid": 5,
+      "valid_only": 1.0065527,
+      "loss": 1.08934
+     }
+    },
+    "strategic-politeness": {
+     "answer": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0378978,
+      "loss": 1.0378978
+     },
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0413267,
+      "loss": 1.0413267
+     }
+    }
+   },
+   "delta": -0.0304498,
+   "valid_delta": -0.053934,
+   "common_valid": 294,
+   "interval": [
+    -0.0609453,
+    0.0004211
+   ],
+   "confidence": {
+    "valid": 294,
+    "predicted": 0.4728912,
+    "observed": 0.1774376
+   },
+   "run": {
+    "model": "claude-opus-4-5-20251101",
+    "returned": 599,
+    "failed": 0,
+    "input": 103713,
+    "output": 16173,
+    "usd": 0.92289,
+    "cut": 0,
+    "stops": {
+     "end_turn": 599
+    }
+   }
+  }
+ }
+}

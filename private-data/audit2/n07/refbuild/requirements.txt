@@ -1,0 +1,2 @@
+# Optional. Python 3.11 or later. No model provider is needed for the demo.
+inspect-ai==0.3.298

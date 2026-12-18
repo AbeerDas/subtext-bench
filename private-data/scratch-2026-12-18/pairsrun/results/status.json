@@ -1,0 +1,131 @@
+{
+ "updated": "2026-12-18",
+ "stage": "Planning the full model lineup",
+ "budget_usd": 100,
+ "findings": [
+  {
+   "headline": "Seeing the question helps every model read an indirect answer.",
+   "detail": "All four pilot models forecast readers better with the question and setting than with the reply alone.",
+   "test": "pairs"
+  },
+  {
+   "headline": "When the same reply flips meaning, models rarely get both sides right.",
+   "detail": "Readers flipped between yes and no on 46 pairs. The four pilot models got both sides right on only 13 to 19 of them.",
+   "test": "contrast"
+  },
+  {
+   "headline": "On emotions, guessing evenly beats every model tested, including the two strongest.",
+   "detail": "Models bet too heavily on their favourite emotion. Softened by one shared rule, all six beat the even split and land within about 0.01 of each other, so this test as scored can barely tell models apart.",
+   "test": "cei"
+  },
+  {
+   "headline": "Sarcasm errors go both ways.",
+   "detail": "Models put 23% to 38% on sarcasm where readers saw none, and 27% to 39% on no sarcasm where most readers saw it.",
+   "test": "csc"
+  }
+ ],
+ "roadmap": [
+  {
+   "step": "First pilot",
+   "status": "done",
+   "cost": "$0.81",
+   "detail": "Four inexpensive models on indirect answers, flipped meanings, emotions and sarcasm from public human-rated datasets."
+  },
+  {
+   "step": "Two stronger models on the emotion test",
+   "status": "done",
+   "cost": "$1.18",
+   "detail": "GPT-6.3 Astra and Claude Opus 5.5. Both still lost to guessing evenly."
+  },
+  {
+   "step": "Save results and build this dashboard",
+   "status": "now",
+   "cost": "Free",
+   "detail": "Every run gets its own results file in the repo so changes stay visible over time."
+  },
+  {
+   "step": "Fix the tests before the big run",
+   "status": "next",
+   "cost": "About $5",
+   "detail": "Shuffle answer order, check speaker versus listener wording, try named emotions, add a score for picking what readers picked."
+  },
+  {
+   "step": "Freeze version 3 of the tests",
+   "status": "next",
+   "cost": "Free",
+   "detail": "Write the rules and the comparisons down before seeing new results."
+  },
+  {
+   "step": "Full model lineup",
+   "status": "next",
+   "cost": "About $30 to $60",
+   "detail": "Around 15 of the most popular and newest models, including Gemini once its key is saved."
+  },
+  {
+   "step": "Write the paper",
+   "status": "later",
+   "cost": "Free",
+   "detail": "Draft in the repo with every number traced to a saved results file."
+  },
+  {
+   "step": "The original texting question",
+   "status": "on-hold",
+   "cost": "Needs people",
+   "detail": "No public dataset rates agreement, reluctance and irritation separately, so this needs new human ratings."
+  }
+ ],
+ "checks": [
+  {
+   "name": "Answer order",
+   "status": "open",
+   "severity": "major",
+   "what": "Reversing the order of the choices moved a model's forecast by 20 to 30 percentage points, far more than asking twice.",
+   "next": "Shuffle choice order across questions and undo it before scoring."
+  },
+  {
+   "name": "Emotion test rewards hedging",
+   "status": "open",
+   "severity": "critical",
+   "what": "The score mostly tracks how confident a model sounds. After softening, models differ by about 0.01.",
+   "next": "Report a separate score for picking what readers picked, and the softened score, beside the raw one."
+  },
+  {
+   "name": "Speaker or listener",
+   "status": "open",
+   "severity": "major",
+   "what": "The emotion dataset's written instructions say speaker, but its sample screen says listener.",
+   "next": "Run the same scenarios with the one word changed and compare."
+  },
+  {
+   "name": "Thinking on or off",
+   "status": "open",
+   "severity": "major",
+   "what": "The pilot ran with thinking off. The two stronger models ran with a little thinking on.",
+   "next": "Run every model at its lowest thinking setting, then a second pass with thinking on for the top few."
+  },
+  {
+   "name": "Models may have seen the datasets",
+   "status": "open",
+   "severity": "major",
+   "what": "All three datasets are public, from 2020 to 2025, so newer models could have trained on them.",
+   "next": "Add a contamination check and note it as a limit."
+  },
+  {
+   "name": "Small reversal sample",
+   "status": "open",
+   "severity": "minor",
+   "what": "The flipped-meaning test has 46 flips and 49 stable controls, so close results can't be ranked.",
+   "next": "Report intervals and consider building a larger flipped set from the same dataset."
+  }
+ ],
+ "lineup": [
+  {"label": "GPT-4.1 mini", "provider": "OpenAI", "status": "tested"},
+  {"label": "Claude Haiku 4.5", "provider": "Anthropic", "status": "tested"},
+  {"label": "DeepSeek V4.1 Flash", "provider": "Sail", "status": "tested"},
+  {"label": "Gemma 4 31B", "provider": "Ollama", "status": "tested"},
+  {"label": "GPT-6.3 Astra", "provider": "OpenAI", "status": "emotion test only"},
+  {"label": "Claude Opus 5.5", "provider": "Anthropic", "status": "emotion test only"},
+  {"label": "Gemini", "provider": "Google", "status": "waiting for key"},
+  {"label": "Grok", "provider": "xAI", "status": "no key"}
+ ]
+}

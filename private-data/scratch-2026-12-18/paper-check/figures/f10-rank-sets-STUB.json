@@ -1,0 +1,8 @@
+{
+  "id": "F10",
+  "title": "F10. Rank sets",
+  "caption": "PENDING. Simultaneous rank sets need the version 3 per-row scores",
+  "stub": true,
+  "waits_on": "T-045",
+  "data": null
+}

@@ -1,0 +1,8 @@
+{
+  "id": "F5",
+  "title": "F5. Score split",
+  "caption": "PENDING. Concentration cost against alignment credit needs per-row forecasts",
+  "stub": true,
+  "waits_on": "T-032, T-045",
+  "data": null
+}

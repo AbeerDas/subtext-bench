@@ -1,0 +1,341 @@
+{
+  "id": "F4",
+  "title": "F4. Emotion calibration ladder",
+  "caption": "Raw emotion loss per model, and in grey the loss after softening toward an even split by one weight shared by six systems. Dashed lines mark the even split, the same-subtype mix, readers predicting each other and the noise floor, the last two references no model can reach. Never a ranking.",
+  "stub": false,
+  "waits_on": null,
+  "data": {
+    "rows": [
+      {
+        "label": "GPT-4.1 mini (fixed)",
+        "points": [
+          {
+            "value": 0.996844,
+            "interval": null,
+            "order": "fixed",
+            "what": "raw"
+          },
+          {
+            "value": 0.8693516,
+            "interval": null,
+            "order": "reference",
+            "what": "softened, one weight"
+          }
+        ],
+        "source": "results/pilot.json"
+      },
+      {
+        "label": "Claude Haiku 4.5 (fixed)",
+        "points": [
+          {
+            "value": 0.9197718,
+            "interval": null,
+            "order": "fixed",
+            "what": "raw"
+          },
+          {
+            "value": 0.8647656,
+            "interval": null,
+            "order": "reference",
+            "what": "softened, one weight"
+          }
+        ],
+        "source": "results/pilot.json"
+      },
+      {
+        "label": "DeepSeek V4.1 Flash (fixed)",
+        "points": [
+          {
+            "value": 0.9462269,
+            "interval": null,
+            "order": "fixed",
+            "what": "raw"
+          },
+          {
+            "value": 0.8673698,
+            "interval": null,
+            "order": "reference",
+            "what": "softened, one weight"
+          }
+        ],
+        "source": "results/pilot.json"
+      },
+      {
+        "label": "Gemma 4 31B (fixed)",
+        "points": [
+          {
+            "value": 1.0156838,
+            "interval": null,
+            "order": "fixed",
+            "what": "raw"
+          },
+          {
+            "value": 0.8605891,
+            "interval": null,
+            "order": "reference",
+            "what": "softened, one weight"
+          }
+        ],
+        "source": "results/pilot.json"
+      },
+      {
+        "label": "GPT-6.3 Astra (fixed)",
+        "points": [
+          {
+            "value": 1.010492,
+            "interval": null,
+            "order": "fixed",
+            "what": "raw"
+          },
+          {
+            "value": 0.8624429,
+            "interval": null,
+            "order": "reference",
+            "what": "softened, one weight"
+          }
+        ],
+        "source": "results/runs/2026-12-17-strong-emotion.json"
+      },
+      {
+        "label": "Claude Opus 5.5 (fixed)",
+        "points": [
+          {
+            "value": 0.9370371,
+            "interval": null,
+            "order": "fixed",
+            "what": "raw"
+          },
+          {
+            "value": 0.8579226,
+            "interval": null,
+            "order": "reference",
+            "what": "softened, one weight"
+          }
+        ],
+        "source": "results/runs/2026-12-17-strong-emotion.json"
+      },
+      {
+        "label": "GPT-4o mini (fixed)",
+        "points": [
+          {
+            "value": 0.8915176,
+            "interval": null,
+            "order": "fixed",
+            "what": "raw"
+          }
+        ],
+        "source": "results/runs/2026-12-18-older-cei.json"
+      },
+      {
+        "label": "GPT-4o (fixed)",
+        "points": [
+          {
+            "value": 0.8943727,
+            "interval": null,
+            "order": "fixed",
+            "what": "raw"
+          }
+        ],
+        "source": "results/runs/2026-12-18-older-cei.json"
+      },
+      {
+        "label": "Claude Opus 4.5 (fixed)",
+        "points": [
+          {
+            "value": 1.0239447,
+            "interval": null,
+            "order": "fixed",
+            "what": "raw"
+          }
+        ],
+        "source": "results/runs/2026-12-18-older-cei.json"
+      },
+      {
+        "label": "GPT-4.1 mini (shuffled)",
+        "points": [
+          {
+            "value": 0.9868118,
+            "interval": null,
+            "order": "shuffled",
+            "what": "raw"
+          },
+          {
+            "value": 0.8693516,
+            "interval": null,
+            "order": "reference",
+            "what": "softened, one weight"
+          }
+        ],
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "Claude Haiku 4.5 (shuffled)",
+        "points": [
+          {
+            "value": 0.9336616,
+            "interval": null,
+            "order": "shuffled",
+            "what": "raw"
+          },
+          {
+            "value": 0.8647656,
+            "interval": null,
+            "order": "reference",
+            "what": "softened, one weight"
+          }
+        ],
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "DeepSeek V4.1 Flash (shuffled)",
+        "points": [
+          {
+            "value": 0.8865809,
+            "interval": null,
+            "order": "shuffled",
+            "what": "raw"
+          },
+          {
+            "value": 0.8673698,
+            "interval": null,
+            "order": "reference",
+            "what": "softened, one weight"
+          }
+        ],
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "Gemma 4 31B (shuffled)",
+        "points": [
+          {
+            "value": 1.0624298,
+            "interval": null,
+            "order": "shuffled",
+            "what": "raw"
+          },
+          {
+            "value": 0.8605891,
+            "interval": null,
+            "order": "reference",
+            "what": "softened, one weight"
+          }
+        ],
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "GPT-4o mini (shuffled)",
+        "points": [
+          {
+            "value": 0.8924484,
+            "interval": null,
+            "order": "shuffled",
+            "what": "raw"
+          }
+        ],
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "GPT-4o (shuffled)",
+        "points": [
+          {
+            "value": 0.9037504,
+            "interval": null,
+            "order": "shuffled",
+            "what": "raw"
+          }
+        ],
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "Claude Opus 4.5 (shuffled)",
+        "points": [
+          {
+            "value": 1.0325871,
+            "interval": null,
+            "order": "shuffled",
+            "what": "raw"
+          }
+        ],
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "GPT-6.3 Astra (shuffled)",
+        "points": [
+          {
+            "value": 1.0092687,
+            "interval": null,
+            "order": "shuffled",
+            "what": "raw"
+          },
+          {
+            "value": 0.8624429,
+            "interval": null,
+            "order": "reference",
+            "what": "softened, one weight"
+          }
+        ],
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "Claude Opus 5.5 (shuffled)",
+        "points": [
+          {
+            "value": 0.9489947,
+            "interval": null,
+            "order": "shuffled",
+            "what": "raw"
+          },
+          {
+            "value": 0.8579226,
+            "interval": null,
+            "order": "reference",
+            "what": "softened, one weight"
+          }
+        ],
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "Gemini 4 Carbon (shuffled)",
+        "points": [
+          {
+            "value": 1.011988,
+            "interval": null,
+            "order": "shuffled",
+            "what": "raw"
+          }
+        ],
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "Claude Fable 5.2 (shuffled)",
+        "points": [
+          {
+            "value": 0.9520609,
+            "interval": null,
+            "order": "shuffled",
+            "what": "raw"
+          }
+        ],
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      }
+    ],
+    "references": [
+      {
+        "value": 0.875,
+        "label": "Even split"
+      },
+      {
+        "value": 0.8342192,
+        "label": "Usual mix in the same type"
+      },
+      {
+        "value": 0.8098611,
+        "label": "Readers predicting each other"
+      },
+      {
+        "value": 0.676,
+        "label": "Noise floor"
+      }
+    ]
+  }
+}

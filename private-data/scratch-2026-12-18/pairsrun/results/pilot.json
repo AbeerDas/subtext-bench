@@ -1,0 +1,4097 @@
+{
+  "tasks": {
+    "smoke": {
+      "rows": 100,
+      "votes": 500,
+      "units": 10,
+      "prior": 0.7177136,
+      "uniform": 0.875,
+      "panel": 0.2168,
+      "prompts": 98,
+      "digest": "4fd25df9543270d41b7ce079689466e49efd41b14df88eb63c6c3893d5bd9d5d",
+      "direct": {
+        "openai": {
+          "views": {
+            "full": {
+              "n": 100,
+              "invalid": 0,
+              "valid_only": 0.647192,
+              "loss": 0.647192
+            }
+          },
+          "groups": {
+            "Old neighbors": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.746,
+                "loss": 0.746
+              }
+            },
+            "Coworkers": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.58866,
+                "loss": 0.58866
+              }
+            },
+            "Food preferences": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.61626,
+                "loss": 0.61626
+              }
+            },
+            "Music": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.68828,
+                "loss": 0.68828
+              }
+            },
+            "Weekend plans": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.65682,
+                "loss": 0.65682
+              }
+            },
+            "Reading": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.95464,
+                "loss": 0.95464
+              }
+            },
+            "New neighbors": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.67836,
+                "loss": 0.67836
+              }
+            },
+            "Job change": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.411,
+                "loss": 0.411
+              }
+            },
+            "Buying a home": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.69226,
+                "loss": 0.69226
+              }
+            },
+            "Visiting": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.43964,
+                "loss": 0.43964
+              }
+            }
+          },
+          "run": {
+            "model": "gpt-4.1-mini-2025-04-14",
+            "returned": 98,
+            "failed": 0,
+            "input": 16368,
+            "output": 1666,
+            "usd": 0.0092128,
+            "stops": {
+              "stop": 98
+            }
+          }
+        },
+        "anthropic": {
+          "views": {
+            "full": {
+              "n": 100,
+              "invalid": 0,
+              "valid_only": 0.557708,
+              "loss": 0.557708
+            }
+          },
+          "groups": {
+            "Old neighbors": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.67076,
+                "loss": 0.67076
+              }
+            },
+            "Coworkers": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.17136,
+                "loss": 0.17136
+              }
+            },
+            "Food preferences": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.59922,
+                "loss": 0.59922
+              }
+            },
+            "Music": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.63652,
+                "loss": 0.63652
+              }
+            },
+            "Weekend plans": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.58728,
+                "loss": 0.58728
+              }
+            },
+            "Reading": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.98618,
+                "loss": 0.98618
+              }
+            },
+            "New neighbors": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.66454,
+                "loss": 0.66454
+              }
+            },
+            "Job change": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.36508,
+                "loss": 0.36508
+              }
+            },
+            "Buying a home": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.53566,
+                "loss": 0.53566
+              }
+            },
+            "Visiting": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.36048,
+                "loss": 0.36048
+              }
+            }
+          },
+          "run": {
+            "model": "claude-haiku-4-5-20251001",
+            "returned": 98,
+            "failed": 0,
+            "input": 17807,
+            "output": 2646,
+            "usd": 0.031037,
+            "stops": {
+              "end_turn": 98
+            }
+          }
+        },
+        "sail": {
+          "views": {
+            "full": {
+              "n": 100,
+              "invalid": 0,
+              "valid_only": 0.608548,
+              "loss": 0.608548
+            }
+          },
+          "groups": {
+            "Old neighbors": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.81926,
+                "loss": 0.81926
+              }
+            },
+            "Coworkers": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.4033,
+                "loss": 0.4033
+              }
+            },
+            "Food preferences": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.51816,
+                "loss": 0.51816
+              }
+            },
+            "Music": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.68844,
+                "loss": 0.68844
+              }
+            },
+            "Weekend plans": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.60364,
+                "loss": 0.60364
+              }
+            },
+            "Reading": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 1.1689,
+                "loss": 1.1689
+              }
+            },
+            "New neighbors": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.63222,
+                "loss": 0.63222
+              }
+            },
+            "Job change": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.4333,
+                "loss": 0.4333
+              }
+            },
+            "Buying a home": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.51656,
+                "loss": 0.51656
+              }
+            },
+            "Visiting": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.3017,
+                "loss": 0.3017
+              }
+            }
+          },
+          "run": {
+            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            "returned": 98,
+            "failed": 1,
+            "input": 16215,
+            "output": 2450,
+            "usd": 0.0021943,
+            "stops": {
+              "stop": 98
+            }
+          }
+        },
+        "ollama": {
+          "views": {
+            "full": {
+              "n": 100,
+              "invalid": 0,
+              "valid_only": 0.61419,
+              "loss": 0.61419
+            }
+          },
+          "groups": {
+            "Old neighbors": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.41834,
+                "loss": 0.41834
+              }
+            },
+            "Coworkers": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.1935,
+                "loss": 0.1935
+              }
+            },
+            "Food preferences": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.491,
+                "loss": 0.491
+              }
+            },
+            "Music": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.74638,
+                "loss": 0.74638
+              }
+            },
+            "Weekend plans": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.5945,
+                "loss": 0.5945
+              }
+            },
+            "Reading": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 1.38968,
+                "loss": 1.38968
+              }
+            },
+            "New neighbors": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.843,
+                "loss": 0.843
+              }
+            },
+            "Job change": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.2135,
+                "loss": 0.2135
+              }
+            },
+            "Buying a home": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.894,
+                "loss": 0.894
+              }
+            },
+            "Visiting": {
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.358,
+                "loss": 0.358
+              }
+            }
+          },
+          "run": {
+            "model": "gemma4:31b",
+            "returned": 98,
+            "failed": 0,
+            "input": 17887,
+            "output": 2469,
+            "usd": 0.0034918,
+            "stops": {
+              "stop": 98
+            }
+          }
+        }
+      },
+      "local": {
+        "tiny": {
+          "views": {
+            "answer": {
+              "n": 100,
+              "invalid": 0,
+              "valid_only": 0.7270302,
+              "loss": 0.7270302
+            },
+            "qa": {
+              "n": 100,
+              "invalid": 0,
+              "valid_only": 0.7239449,
+              "loss": 0.7239449
+            },
+            "full": {
+              "n": 100,
+              "invalid": 0,
+              "valid_only": 0.7799923,
+              "loss": 0.7799923
+            }
+          },
+          "groups": {
+            "Old neighbors": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.7173009,
+                "loss": 0.7173009
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.7662138,
+                "loss": 0.7662138
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.7876898,
+                "loss": 0.7876898
+              }
+            },
+            "Coworkers": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.3962712,
+                "loss": 0.3962712
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.42739,
+                "loss": 0.42739
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.567445,
+                "loss": 0.567445
+              }
+            },
+            "Food preferences": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.889057,
+                "loss": 0.889057
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.8250407,
+                "loss": 0.8250407
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.8270167,
+                "loss": 0.8270167
+              }
+            },
+            "Music": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.6224402,
+                "loss": 0.6224402
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.677387,
+                "loss": 0.677387
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.7116154,
+                "loss": 0.7116154
+              }
+            },
+            "Weekend plans": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.9955582,
+                "loss": 0.9955582
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.9069807,
+                "loss": 0.9069807
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.887498,
+                "loss": 0.887498
+              }
+            },
+            "Reading": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.7856491,
+                "loss": 0.7856491
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.7817602,
+                "loss": 0.7817602
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.8339765,
+                "loss": 0.8339765
+              }
+            },
+            "New neighbors": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.8559074,
+                "loss": 0.8559074
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.8260522,
+                "loss": 0.8260522
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.8185418,
+                "loss": 0.8185418
+              }
+            },
+            "Job change": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.5586775,
+                "loss": 0.5586775
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.6187274,
+                "loss": 0.6187274
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.8504193,
+                "loss": 0.8504193
+              }
+            },
+            "Buying a home": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.9224749,
+                "loss": 0.9224749
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.8361385,
+                "loss": 0.8361385
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.835547,
+                "loss": 0.835547
+              }
+            },
+            "Visiting": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.5269659,
+                "loss": 0.5269659
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.5737587,
+                "loss": 0.5737587
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.6801739,
+                "loss": 0.6801739
+              }
+            }
+          },
+          "delta": 0.0529621,
+          "valid_delta": 0.0529621,
+          "common_valid": 100,
+          "interval": [
+            0.0529621,
+            0.0529621
+          ],
+          "order_tv": 0.3991054,
+          "letter_mass": 0.1930054
+        },
+        "mid": {
+          "views": {
+            "answer": {
+              "n": 100,
+              "invalid": 0,
+              "valid_only": 0.9281545,
+              "loss": 0.9281545
+            },
+            "qa": {
+              "n": 100,
+              "invalid": 0,
+              "valid_only": 0.9119717,
+              "loss": 0.9119717
+            },
+            "full": {
+              "n": 100,
+              "invalid": 0,
+              "valid_only": 1.1163253,
+              "loss": 1.1163253
+            }
+          },
+          "groups": {
+            "Old neighbors": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 1.0269764,
+                "loss": 1.0269764
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.9834072,
+                "loss": 0.9834072
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 1.4787854,
+                "loss": 1.4787854
+              }
+            },
+            "Coworkers": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.2435813,
+                "loss": 0.2435813
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.391659,
+                "loss": 0.391659
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.5804317,
+                "loss": 0.5804317
+              }
+            },
+            "Food preferences": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 1.1923502,
+                "loss": 1.1923502
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 1.3429757,
+                "loss": 1.3429757
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 1.3983532,
+                "loss": 1.3983532
+              }
+            },
+            "Music": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.9116839,
+                "loss": 0.9116839
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.9849561,
+                "loss": 0.9849561
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 1.3517199,
+                "loss": 1.3517199
+              }
+            },
+            "Weekend plans": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 1.3591289,
+                "loss": 1.3591289
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 1.2869809,
+                "loss": 1.2869809
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 1.2965461,
+                "loss": 1.2965461
+              }
+            },
+            "Reading": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 1.080826,
+                "loss": 1.080826
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.9473182,
+                "loss": 0.9473182
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.9911187,
+                "loss": 0.9911187
+              }
+            },
+            "New neighbors": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 1.1329178,
+                "loss": 1.1329178
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 1.0448058,
+                "loss": 1.0448058
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 1.2376714,
+                "loss": 1.2376714
+              }
+            },
+            "Job change": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.4139676,
+                "loss": 0.4139676
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.5306445,
+                "loss": 0.5306445
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.9807174,
+                "loss": 0.9807174
+              }
+            },
+            "Buying a home": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 1.4452497,
+                "loss": 1.4452497
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 1.0671442,
+                "loss": 1.0671442
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 1.1746601,
+                "loss": 1.1746601
+              }
+            },
+            "Visiting": {
+              "answer": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.4748635,
+                "loss": 0.4748635
+              },
+              "qa": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.5398259,
+                "loss": 0.5398259
+              },
+              "full": {
+                "n": 10,
+                "invalid": 0,
+                "valid_only": 0.6732492,
+                "loss": 0.6732492
+              }
+            }
+          },
+          "delta": 0.1881708,
+          "valid_delta": 0.1881708,
+          "common_valid": 100,
+          "interval": [
+            0.1881708,
+            0.1881708
+          ],
+          "order_tv": 0.5952392,
+          "letter_mass": 0.8535288
+        }
+      },
+      "gaps": {}
+    },
+    "pairs": {
+      "rows": 200,
+      "votes": 1000,
+      "units": 100,
+      "prior": 0.7125193,
+      "uniform": 0.875,
+      "panel": 0.198,
+      "prompts": 500,
+      "digest": "5fcfdfa007210b121b01988852c9fe06604bb9f41ea95699781d42fe2a19cac5",
+      "direct": {
+        "openai": {
+          "views": {
+            "answer": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.820364,
+              "loss": 0.820364
+            },
+            "qa": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.60613,
+              "loss": 0.60613
+            },
+            "full": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.590919,
+              "loss": 0.590919
+            }
+          },
+          "groups": {
+            "Old neighbors": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.905,
+                "loss": 0.905
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.68043,
+                "loss": 0.68043
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.71962,
+                "loss": 0.71962
+              }
+            },
+            "Coworkers": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.81162,
+                "loss": 0.81162
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.53172,
+                "loss": 0.53172
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.503,
+                "loss": 0.503
+              }
+            },
+            "Food preferences": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8755,
+                "loss": 0.8755
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.58354,
+                "loss": 0.58354
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.53112,
+                "loss": 0.53112
+              }
+            },
+            "Music": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.71176,
+                "loss": 0.71176
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.55084,
+                "loss": 0.55084
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.5711,
+                "loss": 0.5711
+              }
+            },
+            "Weekend plans": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8865,
+                "loss": 0.8865
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.55591,
+                "loss": 0.55591
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.48776,
+                "loss": 0.48776
+              }
+            },
+            "Reading": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8235,
+                "loss": 0.8235
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.55672,
+                "loss": 0.55672
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.5885,
+                "loss": 0.5885
+              }
+            },
+            "New neighbors": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8295,
+                "loss": 0.8295
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.6813,
+                "loss": 0.6813
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.64391,
+                "loss": 0.64391
+              }
+            },
+            "Job change": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.73,
+                "loss": 0.73
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.71107,
+                "loss": 0.71107
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.69832,
+                "loss": 0.69832
+              }
+            },
+            "Buying a home": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.9235,
+                "loss": 0.9235
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.72781,
+                "loss": 0.72781
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.73652,
+                "loss": 0.73652
+              }
+            },
+            "Visiting": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.70676,
+                "loss": 0.70676
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.48196,
+                "loss": 0.48196
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.42934,
+                "loss": 0.42934
+              }
+            }
+          },
+          "delta": -0.229445,
+          "valid_delta": -0.229445,
+          "common_valid": 200,
+          "interval": [
+            -0.286202,
+            -0.168013
+          ],
+          "paired": {
+            "complete": 100,
+            "excluded": 0,
+            "swap": 0.01174,
+            "pool": -0.0108705,
+            "reversals": 3,
+            "both_reversed": 1,
+            "same_majority": 81,
+            "both_stable": 49,
+            "identical_panels": 46,
+            "same_vote_tv": 0.1704348
+          },
+          "run": {
+            "model": "gpt-4.1-mini-2025-04-14",
+            "returned": 500,
+            "failed": 0,
+            "input": 76050,
+            "output": 8500,
+            "usd": 0.04402,
+            "stops": {
+              "stop": 500
+            }
+          }
+        },
+        "anthropic": {
+          "views": {
+            "answer": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.695564,
+              "loss": 0.695564
+            },
+            "qa": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.50187,
+              "loss": 0.50187
+            },
+            "full": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.516441,
+              "loss": 0.516441
+            }
+          },
+          "groups": {
+            "Old neighbors": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.747,
+                "loss": 0.747
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.90075,
+                "loss": 0.90075
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.75418,
+                "loss": 0.75418
+              }
+            },
+            "Coworkers": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.57606,
+                "loss": 0.57606
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.37067,
+                "loss": 0.37067
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.36836,
+                "loss": 0.36836
+              }
+            },
+            "Food preferences": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.6486,
+                "loss": 0.6486
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.30974,
+                "loss": 0.30974
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.57678,
+                "loss": 0.57678
+              }
+            },
+            "Music": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.7195,
+                "loss": 0.7195
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.46458,
+                "loss": 0.46458
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.48413,
+                "loss": 0.48413
+              }
+            },
+            "Weekend plans": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.67322,
+                "loss": 0.67322
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.45685,
+                "loss": 0.45685
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.48725,
+                "loss": 0.48725
+              }
+            },
+            "Reading": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.72986,
+                "loss": 0.72986
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.52168,
+                "loss": 0.52168
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.48467,
+                "loss": 0.48467
+              }
+            },
+            "New neighbors": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.73634,
+                "loss": 0.73634
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.48823,
+                "loss": 0.48823
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.50349,
+                "loss": 0.50349
+              }
+            },
+            "Job change": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.72872,
+                "loss": 0.72872
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.60016,
+                "loss": 0.60016
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.61729,
+                "loss": 0.61729
+              }
+            },
+            "Buying a home": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.76052,
+                "loss": 0.76052
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.62939,
+                "loss": 0.62939
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.60864,
+                "loss": 0.60864
+              }
+            },
+            "Visiting": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.63582,
+                "loss": 0.63582
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.27665,
+                "loss": 0.27665
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.27962,
+                "loss": 0.27962
+              }
+            }
+          },
+          "delta": -0.179123,
+          "valid_delta": -0.179123,
+          "common_valid": 200,
+          "interval": [
+            -0.251224,
+            -0.108366
+          ],
+          "paired": {
+            "complete": 100,
+            "excluded": 0,
+            "swap": 0.01994,
+            "pool": -0.0131895,
+            "reversals": 3,
+            "both_reversed": 1,
+            "same_majority": 81,
+            "both_stable": 60,
+            "identical_panels": 46,
+            "same_vote_tv": 0.1634783
+          },
+          "run": {
+            "model": "claude-haiku-4-5-20251001",
+            "returned": 500,
+            "failed": 0,
+            "input": 82944,
+            "output": 13500,
+            "usd": 0.150444,
+            "stops": {
+              "end_turn": 500
+            }
+          }
+        },
+        "sail": {
+          "views": {
+            "answer": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.80367,
+              "loss": 0.80367
+            },
+            "qa": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.474337,
+              "loss": 0.474337
+            },
+            "full": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.533808,
+              "loss": 0.533808
+            }
+          },
+          "groups": {
+            "Old neighbors": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.96988,
+                "loss": 0.96988
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.53003,
+                "loss": 0.53003
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.68119,
+                "loss": 0.68119
+              }
+            },
+            "Coworkers": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.48766,
+                "loss": 0.48766
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.42926,
+                "loss": 0.42926
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.39576,
+                "loss": 0.39576
+              }
+            },
+            "Food preferences": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.9814,
+                "loss": 0.9814
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.31607,
+                "loss": 0.31607
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.41553,
+                "loss": 0.41553
+              }
+            },
+            "Music": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.72126,
+                "loss": 0.72126
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.44335,
+                "loss": 0.44335
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.45015,
+                "loss": 0.45015
+              }
+            },
+            "Weekend plans": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.67638,
+                "loss": 0.67638
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.49148,
+                "loss": 0.49148
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.5002,
+                "loss": 0.5002
+              }
+            },
+            "Reading": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.76488,
+                "loss": 0.76488
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.50714,
+                "loss": 0.50714
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.50645,
+                "loss": 0.50645
+              }
+            },
+            "New neighbors": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.94242,
+                "loss": 0.94242
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.50773,
+                "loss": 0.50773
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.68922,
+                "loss": 0.68922
+              }
+            },
+            "Job change": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.89552,
+                "loss": 0.89552
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.62657,
+                "loss": 0.62657
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.68162,
+                "loss": 0.68162
+              }
+            },
+            "Buying a home": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.87876,
+                "loss": 0.87876
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.57184,
+                "loss": 0.57184
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.69154,
+                "loss": 0.69154
+              }
+            },
+            "Visiting": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.71854,
+                "loss": 0.71854
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.3199,
+                "loss": 0.3199
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.32642,
+                "loss": 0.32642
+              }
+            }
+          },
+          "delta": -0.269862,
+          "valid_delta": -0.269862,
+          "common_valid": 200,
+          "interval": [
+            -0.35264,
+            -0.191022
+          ],
+          "paired": {
+            "complete": 100,
+            "excluded": 0,
+            "swap": 0.02148,
+            "pool": -0.0145,
+            "reversals": 3,
+            "both_reversed": 1,
+            "same_majority": 81,
+            "both_stable": 55,
+            "identical_panels": 46,
+            "same_vote_tv": 0.1743478
+          },
+          "run": {
+            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            "returned": 500,
+            "failed": 0,
+            "input": 75275,
+            "output": 12500,
+            "usd": 0.0105247,
+            "stops": {
+              "stop": 500
+            }
+          }
+        },
+        "ollama": {
+          "views": {
+            "answer": {
+              "n": 200,
+              "invalid": 22,
+              "valid_only": 1.3439191,
+              "loss": 1.416088
+            },
+            "qa": {
+              "n": 200,
+              "invalid": 1,
+              "valid_only": 0.4726553,
+              "loss": 0.480292
+            },
+            "full": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.464451,
+              "loss": 0.464451
+            }
+          },
+          "groups": {
+            "Old neighbors": {
+              "answer": {
+                "n": 20,
+                "invalid": 4,
+                "valid_only": 1.75,
+                "loss": 1.8
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.67184,
+                "loss": 0.67184
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.68925,
+                "loss": 0.68925
+              }
+            },
+            "Coworkers": {
+              "answer": {
+                "n": 20,
+                "invalid": 2,
+                "valid_only": 0.6820889,
+                "loss": 0.81388
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.40025,
+                "loss": 0.40025
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.2335,
+                "loss": 0.2335
+              }
+            },
+            "Food preferences": {
+              "answer": {
+                "n": 20,
+                "invalid": 6,
+                "valid_only": 1.7678571,
+                "loss": 1.8375
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.2425,
+                "loss": 0.2425
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.33325,
+                "loss": 0.33325
+              }
+            },
+            "Music": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 1.123,
+                "loss": 1.123
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.59319,
+                "loss": 0.59319
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.55944,
+                "loss": 0.55944
+              }
+            },
+            "Weekend plans": {
+              "answer": {
+                "n": 20,
+                "invalid": 4,
+                "valid_only": 1.504375,
+                "loss": 1.6035
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 1,
+                "valid_only": 0.4671053,
+                "loss": 0.54375
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.33773,
+                "loss": 0.33773
+              }
+            },
+            "Reading": {
+              "answer": {
+                "n": 20,
+                "invalid": 2,
+                "valid_only": 1.2411111,
+                "loss": 1.317
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.41685,
+                "loss": 0.41685
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.4918,
+                "loss": 0.4918
+              }
+            },
+            "New neighbors": {
+              "answer": {
+                "n": 20,
+                "invalid": 2,
+                "valid_only": 1.9172222,
+                "loss": 1.9255
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.48794,
+                "loss": 0.48794
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.544,
+                "loss": 0.544
+              }
+            },
+            "Job change": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 1.2555,
+                "loss": 1.2555
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.63408,
+                "loss": 0.63408
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.57062,
+                "loss": 0.57062
+              }
+            },
+            "Buying a home": {
+              "answer": {
+                "n": 20,
+                "invalid": 2,
+                "valid_only": 1.5194444,
+                "loss": 1.5675
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.53764,
+                "loss": 0.53764
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.58839,
+                "loss": 0.58839
+              }
+            },
+            "Visiting": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.9175,
+                "loss": 0.9175
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.27488,
+                "loss": 0.27488
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.29653,
+                "loss": 0.29653
+              }
+            }
+          },
+          "delta": -0.951637,
+          "valid_delta": -0.8612775,
+          "common_valid": 178,
+          "interval": [
+            -1.106549,
+            -0.792586
+          ],
+          "paired": {
+            "complete": 100,
+            "excluded": 0,
+            "swap": 0.03634,
+            "pool": -0.02491,
+            "reversals": 3,
+            "both_reversed": 2,
+            "same_majority": 81,
+            "both_stable": 57,
+            "identical_panels": 46,
+            "same_vote_tv": 0.1304348
+          },
+          "run": {
+            "model": "gemma4:31b",
+            "returned": 500,
+            "failed": 0,
+            "input": 83516,
+            "output": 12801,
+            "usd": 0.0168126,
+            "stops": {
+              "stop": 500
+            }
+          }
+        }
+      },
+      "local": {
+        "tiny": {
+          "views": {
+            "answer": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.8124985,
+              "loss": 0.8124985
+            },
+            "qa": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.7958044,
+              "loss": 0.7958044
+            },
+            "full": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.8016673,
+              "loss": 0.8016673
+            }
+          },
+          "groups": {
+            "Old neighbors": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.875377,
+                "loss": 0.875377
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8620024,
+                "loss": 0.8620024
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8632943,
+                "loss": 0.8632943
+              }
+            },
+            "Coworkers": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.723399,
+                "loss": 0.723399
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.7260026,
+                "loss": 0.7260026
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.7717733,
+                "loss": 0.7717733
+              }
+            },
+            "Food preferences": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.7899749,
+                "loss": 0.7899749
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.7620384,
+                "loss": 0.7620384
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.7588064,
+                "loss": 0.7588064
+              }
+            },
+            "Music": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8212889,
+                "loss": 0.8212889
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8169006,
+                "loss": 0.8169006
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8096253,
+                "loss": 0.8096253
+              }
+            },
+            "Weekend plans": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.9188925,
+                "loss": 0.9188925
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8748806,
+                "loss": 0.8748806
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8175791,
+                "loss": 0.8175791
+              }
+            },
+            "Reading": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 1.0168936,
+                "loss": 1.0168936
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.9423007,
+                "loss": 0.9423007
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.9377379,
+                "loss": 0.9377379
+              }
+            },
+            "New neighbors": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.7034288,
+                "loss": 0.7034288
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.7099524,
+                "loss": 0.7099524
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.7200006,
+                "loss": 0.7200006
+              }
+            },
+            "Job change": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8872441,
+                "loss": 0.8872441
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8643358,
+                "loss": 0.8643358
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.9085289,
+                "loss": 0.9085289
+              }
+            },
+            "Buying a home": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.847892,
+                "loss": 0.847892
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8138132,
+                "loss": 0.8138132
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8305921,
+                "loss": 0.8305921
+              }
+            },
+            "Visiting": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.540594,
+                "loss": 0.540594
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.5858177,
+                "loss": 0.5858177
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.5987345,
+                "loss": 0.5987345
+              }
+            }
+          },
+          "delta": -0.0108312,
+          "valid_delta": -0.0108312,
+          "common_valid": 200,
+          "interval": [
+            -0.0351755,
+            0.0135643
+          ],
+          "paired": {
+            "complete": 100,
+            "excluded": 0,
+            "swap": 0.0045942,
+            "pool": 0.0011105,
+            "reversals": 3,
+            "both_reversed": 0,
+            "same_majority": 81,
+            "both_stable": 28,
+            "identical_panels": 46,
+            "same_vote_tv": 0.0620772
+          },
+          "order_tv": 0.4133792,
+          "letter_mass": 0.1980802
+        },
+        "mid": {
+          "views": {
+            "answer": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.989793,
+              "loss": 0.989793
+            },
+            "qa": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.8452597,
+              "loss": 0.8452597
+            },
+            "full": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.9629146,
+              "loss": 0.9629146
+            }
+          },
+          "groups": {
+            "Old neighbors": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 1.2351724,
+                "loss": 1.2351724
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.9862774,
+                "loss": 0.9862774
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 1.0886373,
+                "loss": 1.0886373
+              }
+            },
+            "Coworkers": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.913446,
+                "loss": 0.913446
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.6386064,
+                "loss": 0.6386064
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.836036,
+                "loss": 0.836036
+              }
+            },
+            "Food preferences": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 1.2272838,
+                "loss": 1.2272838
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8695072,
+                "loss": 0.8695072
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.9108086,
+                "loss": 0.9108086
+              }
+            },
+            "Music": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8929868,
+                "loss": 0.8929868
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.7974996,
+                "loss": 0.7974996
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8206179,
+                "loss": 0.8206179
+              }
+            },
+            "Weekend plans": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 1.1422827,
+                "loss": 1.1422827
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 1.0156561,
+                "loss": 1.0156561
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 1.1070048,
+                "loss": 1.1070048
+              }
+            },
+            "Reading": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 1.3407218,
+                "loss": 1.3407218
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 1.1378915,
+                "loss": 1.1378915
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 1.1824124,
+                "loss": 1.1824124
+              }
+            },
+            "New neighbors": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.9153269,
+                "loss": 0.9153269
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.9330619,
+                "loss": 0.9330619
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.9781792,
+                "loss": 0.9781792
+              }
+            },
+            "Job change": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.8833883,
+                "loss": 0.8833883
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.6830453,
+                "loss": 0.6830453
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.9001175,
+                "loss": 0.9001175
+              }
+            },
+            "Buying a home": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 1.0079103,
+                "loss": 1.0079103
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.9830082,
+                "loss": 0.9830082
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 1.3475653,
+                "loss": 1.3475653
+              }
+            },
+            "Visiting": {
+              "answer": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.339411,
+                "loss": 0.339411
+              },
+              "qa": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.4080437,
+                "loss": 0.4080437
+              },
+              "full": {
+                "n": 20,
+                "invalid": 0,
+                "valid_only": 0.4577673,
+                "loss": 0.4577673
+              }
+            }
+          },
+          "delta": -0.0268784,
+          "valid_delta": -0.0268784,
+          "common_valid": 200,
+          "interval": [
+            -0.1228272,
+            0.0667148
+          ],
+          "paired": {
+            "complete": 100,
+            "excluded": 0,
+            "swap": 0.0067771,
+            "pool": -0.024179,
+            "reversals": 3,
+            "both_reversed": 0,
+            "same_majority": 81,
+            "both_stable": 28,
+            "identical_panels": 46,
+            "same_vote_tv": 0.1944142
+          },
+          "order_tv": 0.5792009,
+          "letter_mass": 0.8745323
+        }
+      },
+      "gaps": {
+        "openai-anthropic": {
+          "delta": 0.074478,
+          "interval": [
+            0.030413,
+            0.117914
+          ]
+        },
+        "openai-sail": {
+          "delta": 0.057111,
+          "interval": [
+            -0.001481,
+            0.118133
+          ]
+        },
+        "openai-ollama": {
+          "delta": 0.126468,
+          "interval": [
+            0.06699,
+            0.187433
+          ]
+        },
+        "anthropic-sail": {
+          "delta": -0.017367,
+          "interval": [
+            -0.07242,
+            0.044942
+          ]
+        },
+        "anthropic-ollama": {
+          "delta": 0.05199,
+          "interval": [
+            0.002176,
+            0.104286
+          ]
+        },
+        "sail-ollama": {
+          "delta": 0.069357,
+          "interval": [
+            0.001906,
+            0.133573
+          ]
+        }
+      }
+    },
+    "cei": {
+      "rows": 300,
+      "votes": 900,
+      "units": 300,
+      "prior": 0.8535078,
+      "uniform": 0.875,
+      "panel": 0.4503704,
+      "prompts": 599,
+      "digest": "9c3fe67b4543e5a427905f4b5114f074e01eb8bf9129980792c41564d06df3de",
+      "direct": {
+        "openai": {
+          "views": {
+            "answer": {
+              "n": 300,
+              "invalid": 0,
+              "valid_only": 1.0345007,
+              "loss": 1.0345007
+            },
+            "full": {
+              "n": 300,
+              "invalid": 0,
+              "valid_only": 0.996844,
+              "loss": 0.996844
+            }
+          },
+          "groups": {
+            "deflection-misdirection": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.0815111,
+                "loss": 1.0815111
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.0545278,
+                "loss": 1.0545278
+              }
+            },
+            "mixed-signals": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.0088533,
+                "loss": 1.0088533
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.9878467,
+                "loss": 0.9878467
+              }
+            },
+            "passive-aggression": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.0688967,
+                "loss": 1.0688967
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.0100833,
+                "loss": 1.0100833
+              }
+            },
+            "sarcasm-irony": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.0917522,
+                "loss": 1.0917522
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.0318456,
+                "loss": 1.0318456
+              }
+            },
+            "strategic-politeness": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.92149,
+                "loss": 0.92149
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.8999167,
+                "loss": 0.8999167
+              }
+            }
+          },
+          "delta": -0.0376567,
+          "valid_delta": -0.0376567,
+          "common_valid": 300,
+          "interval": [
+            -0.0635551,
+            -0.011384
+          ],
+          "confidence": {
+            "valid": 300,
+            "predicted": 0.4721667,
+            "observed": 0.175
+          },
+          "run": {
+            "model": "gpt-4.1-mini-2025-04-14",
+            "returned": 599,
+            "failed": 0,
+            "input": 92261,
+            "output": 10183,
+            "usd": 0.0531972,
+            "stops": {
+              "stop": 599
+            }
+          }
+        },
+        "anthropic": {
+          "views": {
+            "answer": {
+              "n": 300,
+              "invalid": 1,
+              "valid_only": 0.9616022,
+              "loss": 0.9650636
+            },
+            "full": {
+              "n": 300,
+              "invalid": 5,
+              "valid_only": 0.9014628,
+              "loss": 0.9197718
+            }
+          },
+          "groups": {
+            "deflection-misdirection": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.0467378,
+                "loss": 1.0467378
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.9058367,
+                "loss": 0.9058367
+              }
+            },
+            "mixed-signals": {
+              "answer": {
+                "n": 60,
+                "invalid": 1,
+                "valid_only": 0.9324554,
+                "loss": 0.9502478
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.8975189,
+                "loss": 0.8975189
+              }
+            },
+            "passive-aggression": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.9861278,
+                "loss": 0.9861278
+              },
+              "full": {
+                "n": 60,
+                "invalid": 2,
+                "valid_only": 0.9376494,
+                "loss": 0.9730611
+              }
+            },
+            "sarcasm-irony": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.0212789,
+                "loss": 1.0212789
+              },
+              "full": {
+                "n": 60,
+                "invalid": 2,
+                "valid_only": 0.9398034,
+                "loss": 0.9751433
+              }
+            },
+            "strategic-politeness": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.8209256,
+                "loss": 0.8209256
+              },
+              "full": {
+                "n": 60,
+                "invalid": 1,
+                "valid_only": 0.8277616,
+                "loss": 0.8472989
+              }
+            }
+          },
+          "delta": -0.0452918,
+          "valid_delta": -0.0600361,
+          "common_valid": 294,
+          "interval": [
+            -0.0739989,
+            -0.0160991
+          ],
+          "confidence": {
+            "valid": 295,
+            "predicted": 0.3459661,
+            "observed": 0.2124294
+          },
+          "run": {
+            "model": "claude-haiku-4-5-20251001",
+            "returned": 599,
+            "failed": 0,
+            "input": 103713,
+            "output": 16173,
+            "usd": 0.184578,
+            "stops": {
+              "end_turn": 599
+            }
+          }
+        },
+        "sail": {
+          "views": {
+            "answer": {
+              "n": 300,
+              "invalid": 0,
+              "valid_only": 0.9605236,
+              "loss": 0.9605236
+            },
+            "full": {
+              "n": 300,
+              "invalid": 1,
+              "valid_only": 0.9427026,
+              "loss": 0.9462269
+            }
+          },
+          "groups": {
+            "deflection-misdirection": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.99806,
+                "loss": 0.99806
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.9184667,
+                "loss": 0.9184667
+              }
+            },
+            "mixed-signals": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.9513667,
+                "loss": 0.9513667
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.9444756,
+                "loss": 0.9444756
+              }
+            },
+            "passive-aggression": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.9865367,
+                "loss": 0.9865367
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.9848933,
+                "loss": 0.9848933
+              }
+            },
+            "sarcasm-irony": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.97548,
+                "loss": 0.97548
+              },
+              "full": {
+                "n": 60,
+                "invalid": 1,
+                "valid_only": 1.0017808,
+                "loss": 1.0184178
+              }
+            },
+            "strategic-politeness": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.8911744,
+                "loss": 0.8911744
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.8648811,
+                "loss": 0.8648811
+              }
+            }
+          },
+          "delta": -0.0142967,
+          "valid_delta": -0.0177472,
+          "common_valid": 299,
+          "interval": [
+            -0.03517,
+            0.0061909
+          ],
+          "confidence": {
+            "valid": 299,
+            "predicted": 0.4000334,
+            "observed": 0.1594203
+          },
+          "run": {
+            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            "returned": 599,
+            "failed": 0,
+            "input": 92500,
+            "output": 14975,
+            "usd": 0.0128175,
+            "stops": {
+              "stop": 599
+            }
+          }
+        },
+        "ollama": {
+          "views": {
+            "answer": {
+              "n": 300,
+              "invalid": 0,
+              "valid_only": 1.0831056,
+              "loss": 1.0831056
+            },
+            "full": {
+              "n": 300,
+              "invalid": 0,
+              "valid_only": 1.0156838,
+              "loss": 1.0156838
+            }
+          },
+          "groups": {
+            "deflection-misdirection": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.1965,
+                "loss": 1.1965
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.0118056,
+                "loss": 1.0118056
+              }
+            },
+            "mixed-signals": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.0768889,
+                "loss": 1.0768889
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.0140278,
+                "loss": 1.0140278
+              }
+            },
+            "passive-aggression": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.0746389,
+                "loss": 1.0746389
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.9828056,
+                "loss": 0.9828056
+              }
+            },
+            "sarcasm-irony": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.1424444,
+                "loss": 1.1424444
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.1085833,
+                "loss": 1.1085833
+              }
+            },
+            "strategic-politeness": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.9250556,
+                "loss": 0.9250556
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.9611967,
+                "loss": 0.9611967
+              }
+            }
+          },
+          "delta": -0.0674218,
+          "valid_delta": -0.0674218,
+          "common_valid": 300,
+          "interval": [
+            -0.1025769,
+            -0.032844
+          ],
+          "confidence": {
+            "valid": 300,
+            "predicted": 0.5356667,
+            "observed": 0.2261111
+          },
+          "run": {
+            "model": "gemma4:31b",
+            "returned": 599,
+            "failed": 0,
+            "input": 101043,
+            "output": 16764,
+            "usd": 0.0208516,
+            "stops": {
+              "stop": 599
+            }
+          }
+        }
+      },
+      "local": {
+        "tiny": {
+          "views": {
+            "answer": {
+              "n": 300,
+              "invalid": 0,
+              "valid_only": 0.9447734,
+              "loss": 0.9447734
+            },
+            "full": {
+              "n": 300,
+              "invalid": 0,
+              "valid_only": 0.9834381,
+              "loss": 0.9834381
+            }
+          },
+          "groups": {
+            "deflection-misdirection": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.9512204,
+                "loss": 0.9512204
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.0055893,
+                "loss": 1.0055893
+              }
+            },
+            "mixed-signals": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.9734885,
+                "loss": 0.9734885
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.0300035,
+                "loss": 1.0300035
+              }
+            },
+            "passive-aggression": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.8894893,
+                "loss": 0.8894893
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.926382,
+                "loss": 0.926382
+              }
+            },
+            "sarcasm-irony": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.9556568,
+                "loss": 0.9556568
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.950392,
+                "loss": 0.950392
+              }
+            },
+            "strategic-politeness": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.9540123,
+                "loss": 0.9540123
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.0048235,
+                "loss": 1.0048235
+              }
+            }
+          },
+          "delta": 0.0386646,
+          "valid_delta": 0.0386646,
+          "common_valid": 300,
+          "interval": [
+            0.0271949,
+            0.0500106
+          ],
+          "confidence": {
+            "valid": 300,
+            "predicted": 0.3014197,
+            "observed": 0.1511111
+          },
+          "order_tv": 0.4449122,
+          "letter_mass": 0.0168398
+        },
+        "mid": {
+          "views": {
+            "answer": {
+              "n": 300,
+              "invalid": 0,
+              "valid_only": 1.2639992,
+              "loss": 1.2639992
+            },
+            "full": {
+              "n": 300,
+              "invalid": 0,
+              "valid_only": 1.2842048,
+              "loss": 1.2842048
+            }
+          },
+          "groups": {
+            "deflection-misdirection": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.3617544,
+                "loss": 1.3617544
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.3103866,
+                "loss": 1.3103866
+              }
+            },
+            "mixed-signals": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.367041,
+                "loss": 1.367041
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.2794011,
+                "loss": 1.2794011
+              }
+            },
+            "passive-aggression": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.2653944,
+                "loss": 1.2653944
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.4122801,
+                "loss": 1.4122801
+              }
+            },
+            "sarcasm-irony": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.3422552,
+                "loss": 1.3422552
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.3511169,
+                "loss": 1.3511169
+              }
+            },
+            "strategic-politeness": {
+              "answer": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 0.9835513,
+                "loss": 0.9835513
+              },
+              "full": {
+                "n": 60,
+                "invalid": 0,
+                "valid_only": 1.0678395,
+                "loss": 1.0678395
+              }
+            }
+          },
+          "delta": 0.0202056,
+          "valid_delta": 0.0202056,
+          "common_valid": 300,
+          "interval": [
+            -0.040544,
+            0.0804271
+          ],
+          "confidence": {
+            "valid": 300,
+            "predicted": 0.79538,
+            "observed": 0.2388889
+          },
+          "order_tv": 0.3532525,
+          "letter_mass": 0.9432848
+        }
+      },
+      "gaps": {
+        "openai-anthropic": {
+          "delta": 0.0770722,
+          "interval": [
+            0.0458027,
+            0.1083804
+          ]
+        },
+        "openai-sail": {
+          "delta": 0.0506171,
+          "interval": [
+            0.020596,
+            0.0806116
+          ]
+        },
+        "openai-ollama": {
+          "delta": -0.0188398,
+          "interval": [
+            -0.0579091,
+            0.0209958
+          ]
+        },
+        "anthropic-sail": {
+          "delta": -0.0264551,
+          "interval": [
+            -0.0542682,
+            0.0021836
+          ]
+        },
+        "anthropic-ollama": {
+          "delta": -0.095912,
+          "interval": [
+            -0.1286418,
+            -0.0624809
+          ]
+        },
+        "sail-ollama": {
+          "delta": -0.0694569,
+          "interval": [
+            -0.0997969,
+            -0.0386349
+          ]
+        }
+      }
+    },
+    "csc": {
+      "rows": 256,
+      "votes": 1024,
+      "units": 128,
+      "prior": 0.4828096,
+      "uniform": 0.5,
+      "panel": 0.2587891,
+      "prompts": 511,
+      "digest": "cd7419fe93a6672940b76173954d103eb39cc3cf92e46fcf29142049f3ef77cf",
+      "direct": {
+        "openai": {
+          "views": {
+            "answer": {
+              "n": 256,
+              "invalid": 0,
+              "valid_only": 0.6086719,
+              "loss": 0.6086719
+            },
+            "full": {
+              "n": 256,
+              "invalid": 0,
+              "valid_only": 0.5716281,
+              "loss": 0.5716281
+            }
+          },
+          "groups": {
+            "best_friend": {
+              "answer": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.6401953,
+                "loss": 0.6401953
+              },
+              "full": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.5889594,
+                "loss": 0.5889594
+              }
+            },
+            "colleague": {
+              "answer": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.5771484,
+                "loss": 0.5771484
+              },
+              "full": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.5542969,
+                "loss": 0.5542969
+              }
+            }
+          },
+          "delta": -0.0370438,
+          "valid_delta": -0.0370438,
+          "common_valid": 256,
+          "interval": [
+            -0.0955133,
+            0.0211203
+          ],
+          "sarcasm": {
+            "low_n": 120,
+            "overcall": 0.3441667,
+            "high_n": 65,
+            "miss": 0.3556923,
+            "ties": 71
+          },
+          "run": {
+            "model": "gpt-4.1-mini-2025-04-14",
+            "returned": 511,
+            "failed": 1,
+            "input": 72652,
+            "output": 2555,
+            "usd": 0.0331488,
+            "stops": {
+              "stop": 511
+            }
+          }
+        },
+        "anthropic": {
+          "views": {
+            "answer": {
+              "n": 256,
+              "invalid": 0,
+              "valid_only": 0.5701398,
+              "loss": 0.5701398
+            },
+            "full": {
+              "n": 256,
+              "invalid": 0,
+              "valid_only": 0.5116875,
+              "loss": 0.5116875
+            }
+          },
+          "groups": {
+            "best_friend": {
+              "answer": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.5788656,
+                "loss": 0.5788656
+              },
+              "full": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.5097391,
+                "loss": 0.5097391
+              }
+            },
+            "colleague": {
+              "answer": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.5614141,
+                "loss": 0.5614141
+              },
+              "full": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.5136359,
+                "loss": 0.5136359
+              }
+            }
+          },
+          "delta": -0.0584523,
+          "valid_delta": -0.0584523,
+          "common_valid": 256,
+          "interval": [
+            -0.1021492,
+            -0.0143391
+          ],
+          "sarcasm": {
+            "low_n": 120,
+            "overcall": 0.38175,
+            "high_n": 65,
+            "miss": 0.3850769,
+            "ties": 71
+          },
+          "run": {
+            "model": "claude-haiku-4-5-20251001",
+            "returned": 511,
+            "failed": 0,
+            "input": 80947,
+            "output": 4599,
+            "usd": 0.103942,
+            "stops": {
+              "end_turn": 511
+            }
+          }
+        },
+        "sail": {
+          "views": {
+            "answer": {
+              "n": 256,
+              "invalid": 0,
+              "valid_only": 0.543225,
+              "loss": 0.543225
+            },
+            "full": {
+              "n": 256,
+              "invalid": 0,
+              "valid_only": 0.4415797,
+              "loss": 0.4415797
+            }
+          },
+          "groups": {
+            "best_friend": {
+              "answer": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.5844516,
+                "loss": 0.5844516
+              },
+              "full": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.4537609,
+                "loss": 0.4537609
+              }
+            },
+            "colleague": {
+              "answer": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.5019984,
+                "loss": 0.5019984
+              },
+              "full": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.4293984,
+                "loss": 0.4293984
+              }
+            }
+          },
+          "delta": -0.1016453,
+          "valid_delta": -0.1016453,
+          "common_valid": 256,
+          "interval": [
+            -0.1416719,
+            -0.0624375
+          ],
+          "sarcasm": {
+            "low_n": 120,
+            "overcall": 0.27925,
+            "high_n": 65,
+            "miss": 0.3343077,
+            "ties": 71
+          },
+          "run": {
+            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            "returned": 511,
+            "failed": 7,
+            "input": 72539,
+            "output": 3577,
+            "usd": 0.0076016,
+            "stops": {
+              "stop": 511
+            }
+          }
+        },
+        "ollama": {
+          "views": {
+            "answer": {
+              "n": 256,
+              "invalid": 0,
+              "valid_only": 0.5871594,
+              "loss": 0.5871594
+            },
+            "full": {
+              "n": 256,
+              "invalid": 0,
+              "valid_only": 0.4714633,
+              "loss": 0.4714633
+            }
+          },
+          "groups": {
+            "best_friend": {
+              "answer": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.6096094,
+                "loss": 0.6096094
+              },
+              "full": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.4554953,
+                "loss": 0.4554953
+              }
+            },
+            "colleague": {
+              "answer": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.5647094,
+                "loss": 0.5647094
+              },
+              "full": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.4874312,
+                "loss": 0.4874312
+              }
+            }
+          },
+          "delta": -0.1156961,
+          "valid_delta": -0.1156961,
+          "common_valid": 256,
+          "interval": [
+            -0.1751625,
+            -0.0590531
+          ],
+          "sarcasm": {
+            "low_n": 120,
+            "overcall": 0.2305833,
+            "high_n": 65,
+            "miss": 0.2675385,
+            "ties": 71
+          },
+          "run": {
+            "model": "gemma4:31b",
+            "returned": 511,
+            "failed": 0,
+            "input": 78985,
+            "output": 4214,
+            "usd": 0.0127435,
+            "stops": {
+              "stop": 511
+            }
+          }
+        }
+      },
+      "local": {
+        "tiny": {
+          "views": {
+            "answer": {
+              "n": 256,
+              "invalid": 0,
+              "valid_only": 0.7709636,
+              "loss": 0.7709636
+            },
+            "full": {
+              "n": 256,
+              "invalid": 0,
+              "valid_only": 0.7577757,
+              "loss": 0.7577757
+            }
+          },
+          "groups": {
+            "best_friend": {
+              "answer": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.7758204,
+                "loss": 0.7758204
+              },
+              "full": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.7483909,
+                "loss": 0.7483909
+              }
+            },
+            "colleague": {
+              "answer": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.7661067,
+                "loss": 0.7661067
+              },
+              "full": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 0.7671605,
+                "loss": 0.7671605
+              }
+            }
+          },
+          "delta": -0.0131879,
+          "valid_delta": -0.0131879,
+          "common_valid": 256,
+          "interval": [
+            -0.024377,
+            -0.0018653
+          ],
+          "sarcasm": {
+            "low_n": 120,
+            "overcall": 0.7714233,
+            "high_n": 65,
+            "miss": 0.2208004,
+            "ties": 71
+          },
+          "order_tv": 0.3817291,
+          "letter_mass": 0.9810976
+        },
+        "mid": {
+          "views": {
+            "answer": {
+              "n": 256,
+              "invalid": 0,
+              "valid_only": 1.059803,
+              "loss": 1.059803
+            },
+            "full": {
+              "n": 256,
+              "invalid": 0,
+              "valid_only": 1.0593403,
+              "loss": 1.0593403
+            }
+          },
+          "groups": {
+            "best_friend": {
+              "answer": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 1.1042315,
+                "loss": 1.1042315
+              },
+              "full": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 1.0970846,
+                "loss": 1.0970846
+              }
+            },
+            "colleague": {
+              "answer": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 1.0153746,
+                "loss": 1.0153746
+              },
+              "full": {
+                "n": 128,
+                "invalid": 0,
+                "valid_only": 1.021596,
+                "loss": 1.021596
+              }
+            }
+          },
+          "delta": -0.0004627,
+          "valid_delta": -0.0004627,
+          "common_valid": 256,
+          "interval": [
+            -0.0644646,
+            0.0669153
+          ],
+          "sarcasm": {
+            "low_n": 120,
+            "overcall": 0.8779505,
+            "high_n": 65,
+            "miss": 0.0054488,
+            "ties": 71
+          },
+          "order_tv": 0.0437721,
+          "letter_mass": 1.0
+        }
+      },
+      "gaps": {
+        "openai-anthropic": {
+          "delta": 0.0599406,
+          "interval": [
+            0.0089,
+            0.1096055
+          ]
+        },
+        "openai-sail": {
+          "delta": 0.1300484,
+          "interval": [
+            0.0868031,
+            0.175182
+          ]
+        },
+        "openai-ollama": {
+          "delta": 0.1001648,
+          "interval": [
+            0.0495359,
+            0.1518844
+          ]
+        },
+        "anthropic-sail": {
+          "delta": 0.0701078,
+          "interval": [
+            0.0351734,
+            0.1086531
+          ]
+        },
+        "anthropic-ollama": {
+          "delta": 0.0402242,
+          "interval": [
+            -0.0084398,
+            0.0907328
+          ]
+        },
+        "sail-ollama": {
+          "delta": -0.0298836,
+          "interval": [
+            -0.0695727,
+            0.0101125
+          ]
+        }
+      }
+    },
+    "contrast": {
+      "rows": 200,
+      "votes": 600,
+      "units": 100,
+      "prior": 0.5599393,
+      "uniform": 0.875,
+      "panel": 0.0888889,
+      "prompts": 200,
+      "digest": "9d1be3923579fdfd77fca0d6a31dc72a824df6494a3a718b2a87bbf12a394f76",
+      "direct": {
+        "openai": {
+          "views": {
+            "full": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.6346983,
+              "loss": 0.6346983
+            }
+          },
+          "groups": {
+            "shift": {
+              "full": {
+                "n": 100,
+                "invalid": 0,
+                "valid_only": 0.6757607,
+                "loss": 0.6757607
+              }
+            },
+            "stable": {
+              "full": {
+                "n": 100,
+                "invalid": 0,
+                "valid_only": 0.593636,
+                "loss": 0.593636
+              }
+            }
+          },
+          "paired": {
+            "complete": 100,
+            "excluded": 0,
+            "swap": 0.162,
+            "pool": 0.0473165,
+            "reversals": 46,
+            "both_reversed": 14,
+            "same_majority": 51,
+            "both_stable": 28,
+            "identical_panels": 39,
+            "same_vote_tv": 0.1530769
+          },
+          "by_screen": {
+            "shift": {
+              "complete": 50,
+              "excluded": 0,
+              "swap": 0.325,
+              "pool": 0.11136,
+              "reversals": 46,
+              "both_reversed": 14,
+              "same_majority": 2,
+              "both_stable": 1,
+              "identical_panels": 0,
+              "same_vote_tv": null
+            },
+            "stable": {
+              "complete": 50,
+              "excluded": 0,
+              "swap": -0.001,
+              "pool": -0.016727,
+              "reversals": 0,
+              "both_reversed": 0,
+              "same_majority": 49,
+              "both_stable": 27,
+              "identical_panels": 39,
+              "same_vote_tv": 0.1530769
+            }
+          },
+          "run": {
+            "model": "gpt-4.1-mini-2025-04-14",
+            "returned": 200,
+            "failed": 0,
+            "input": 33212,
+            "output": 3400,
+            "usd": 0.0187248,
+            "stops": {
+              "stop": 200
+            }
+          }
+        },
+        "anthropic": {
+          "views": {
+            "full": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.4442677,
+              "loss": 0.4442677
+            }
+          },
+          "groups": {
+            "shift": {
+              "full": {
+                "n": 100,
+                "invalid": 0,
+                "valid_only": 0.521376,
+                "loss": 0.521376
+              }
+            },
+            "stable": {
+              "full": {
+                "n": 100,
+                "invalid": 0,
+                "valid_only": 0.3671593,
+                "loss": 0.3671593
+              }
+            }
+          },
+          "paired": {
+            "complete": 100,
+            "excluded": 0,
+            "swap": 0.2591333,
+            "pool": 0.0776247,
+            "reversals": 46,
+            "both_reversed": 15,
+            "same_majority": 51,
+            "both_stable": 42,
+            "identical_panels": 39,
+            "same_vote_tv": 0.1153846
+          },
+          "by_screen": {
+            "shift": {
+              "complete": 50,
+              "excluded": 0,
+              "swap": 0.5156667,
+              "pool": 0.1672803,
+              "reversals": 46,
+              "both_reversed": 15,
+              "same_majority": 2,
+              "both_stable": 2,
+              "identical_panels": 0,
+              "same_vote_tv": null
+            },
+            "stable": {
+              "complete": 50,
+              "excluded": 0,
+              "swap": 0.0026,
+              "pool": -0.012031,
+              "reversals": 0,
+              "both_reversed": 0,
+              "same_majority": 49,
+              "both_stable": 40,
+              "identical_panels": 39,
+              "same_vote_tv": 0.1153846
+            }
+          },
+          "run": {
+            "model": "claude-haiku-4-5-20251001",
+            "returned": 200,
+            "failed": 0,
+            "input": 36121,
+            "output": 5400,
+            "usd": 0.063121,
+            "stops": {
+              "end_turn": 200
+            }
+          }
+        },
+        "sail": {
+          "views": {
+            "full": {
+              "n": 200,
+              "invalid": 0,
+              "valid_only": 0.541976,
+              "loss": 0.541976
+            }
+          },
+          "groups": {
+            "shift": {
+              "full": {
+                "n": 100,
+                "invalid": 0,
+                "valid_only": 0.5933333,
+                "loss": 0.5933333
+              }
+            },
+            "stable": {
+              "full": {
+                "n": 100,
+                "invalid": 0,
+                "valid_only": 0.4906187,
+                "loss": 0.4906187
+              }
+            }
+          },
+          "paired": {
+            "complete": 100,
+            "excluded": 0,
+            "swap": 0.2537667,
+            "pool": 0.0698748,
+            "reversals": 46,
+            "both_reversed": 13,
+            "same_majority": 51,
+            "both_stable": 35,
+            "identical_panels": 39,
+            "same_vote_tv": 0.1484615
+          },
+          "by_screen": {
+            "shift": {
+              "complete": 50,
+              "excluded": 0,
+              "swap": 0.5102,
+              "pool": 0.15289,
+              "reversals": 46,
+              "both_reversed": 13,
+              "same_majority": 2,
+              "both_stable": 1,
+              "identical_panels": 0,
+              "same_vote_tv": null
+            },
+            "stable": {
+              "complete": 50,
+              "excluded": 0,
+              "swap": -0.0026667,
+              "pool": -0.0131403,
+              "reversals": 0,
+              "both_reversed": 0,
+              "same_majority": 49,
+              "both_stable": 34,
+              "identical_panels": 39,
+              "same_vote_tv": 0.1484615
+            }
+          },
+          "run": {
+            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            "returned": 200,
+            "failed": 0,
+            "input": 32889,
+            "output": 5000,
+            "usd": 0.00446,
+            "stops": {
+              "stop": 200
+            }
+          }
+        },
+        "ollama": {
+          "views": {
+            "full": {
+              "n": 200,
+              "invalid": 1,
+              "valid_only": 0.5374489,
+              "loss": 0.5447617
+            }
+          },
+          "groups": {
+            "shift": {
+              "full": {
+                "n": 100,
+                "invalid": 1,
+                "valid_only": 0.5486559,
+                "loss": 0.5631693
+              }
+            },
+            "stable": {
+              "full": {
+                "n": 100,
+                "invalid": 0,
+                "valid_only": 0.526354,
+                "loss": 0.526354
+              }
+            }
+          },
+          "paired": {
+            "complete": 99,
+            "excluded": 1,
+            "swap": 0.3583502,
+            "pool": 0.0786736,
+            "reversals": 45,
+            "both_reversed": 19,
+            "same_majority": 51,
+            "both_stable": 35,
+            "identical_panels": 39,
+            "same_vote_tv": 0.1010256
+          },
+          "by_screen": {
+            "shift": {
+              "complete": 49,
+              "excluded": 1,
+              "swap": 0.7204082,
+              "pool": 0.1756704,
+              "reversals": 45,
+              "both_reversed": 19,
+              "same_majority": 2,
+              "both_stable": 1,
+              "identical_panels": 0,
+              "same_vote_tv": null
+            },
+            "stable": {
+              "complete": 50,
+              "excluded": 0,
+              "swap": 0.0035333,
+              "pool": -0.0163833,
+              "reversals": 0,
+              "both_reversed": 0,
+              "same_majority": 49,
+              "both_stable": 34,
+              "identical_panels": 39,
+              "same_vote_tv": 0.1010256
+            }
+          },
+          "run": {
+            "model": "gemma4:31b",
+            "returned": 200,
+            "failed": 0,
+            "input": 36265,
+            "output": 4924,
+            "usd": 0.0070467,
+            "stops": {
+              "stop": 200
+            }
+          }
+        }
+      },
+      "local": {},
+      "gaps": {}
+    }
+  },
+  "format": {
+    "openai": {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "returned": 1,
+      "failed": 0,
+      "input": 141,
+      "output": 17,
+      "usd": 8.36e-05,
+      "stops": {
+        "stop": 1
+      },
+      "valid": true
+    },
+    "anthropic": {
+      "model": "claude-haiku-4-5-20251001",
+      "returned": 1,
+      "failed": 0,
+      "input": 154,
+      "output": 32,
+      "usd": 0.000314,
+      "stops": {
+        "end_turn": 1
+      },
+      "valid": false
+    },
+    "sail": {
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "returned": 1,
+      "failed": 0,
+      "input": 139,
+      "output": 25,
+      "usd": 2e-05,
+      "stops": {
+        "stop": 1
+      },
+      "valid": true
+    },
+    "ollama": {
+      "model": "gemma4:31b",
+      "returned": 1,
+      "failed": 0,
+      "input": 155,
+      "output": 32,
+      "usd": 3.45e-05,
+      "stops": {
+        "stop": 1
+      },
+      "valid": false
+    }
+  },
+  "totals": {
+    "openai": {
+      "attempted": 1945,
+      "returned": 1944,
+      "input": 296023,
+      "output": 27179,
+      "cost": 0.1618956,
+      "repeat": 0.05,
+      "reverse": 0.21200000000000002,
+      "n_repeat": 10,
+      "n_reverse": 10,
+      "fictional_valid": 0,
+      "compliant_replies": 3
+    },
+    "anthropic": {
+      "attempted": 1944,
+      "returned": 1944,
+      "input": 327460,
+      "output": 43475,
+      "cost": 0.544835,
+      "repeat": 0.0,
+      "reverse": 0.29500000000000004,
+      "n_repeat": 10,
+      "n_reverse": 10,
+      "fictional_valid": 0,
+      "compliant_replies": 3
+    },
+    "sail": {
+      "attempted": 1952,
+      "returned": 1944,
+      "input": 294852,
+      "output": 39532,
+      "cost": 0.03839628,
+      "repeat": 0.097,
+      "reverse": 0.219,
+      "n_repeat": 10,
+      "n_reverse": 10,
+      "fictional_valid": 0,
+      "compliant_replies": 3
+    },
+    "ollama": {
+      "attempted": 1944,
+      "returned": 1944,
+      "input": 323665,
+      "output": 42188,
+      "cost": 0.0621883,
+      "repeat": 0.01,
+      "reverse": 0.20333333333333334,
+      "n_repeat": 10,
+      "n_reverse": 9,
+      "fictional_valid": 0,
+      "compliant_replies": 3
+    }
+  },
+  "example": {
+    "0": [
+      4,
+      65.5,
+      65.5,
+      18.0
+    ],
+    "1": [
+      4,
+      88.5,
+      11.5,
+      3.5
+    ],
+    "2": [
+      4,
+      63.75,
+      71.5,
+      18.0
+    ],
+    "3": [
+      4,
+      86.0,
+      28.75,
+      10.75
+    ],
+    "4": [
+      4,
+      78.5,
+      52.25,
+      37.25
+    ],
+    "5": [
+      4,
+      86.0,
+      12.25,
+      27.25
+    ]
+  }
+}

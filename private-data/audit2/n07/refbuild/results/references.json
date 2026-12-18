@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "tests": {
+    "pairs": {
+      "rows": 200,
+      "references": [
+        {
+          "key": "even_split",
+          "label": "Even split",
+          "description": "Puts the same probability on every answer option.",
+          "loss": 0.875
+        },
+        {
+          "key": "usual_mix",
+          "label": "Usual mix",
+          "description": "Forecasts the mix of reader votes on every other scored pair, as the pilot does.",
+          "loss": 0.7125193
+        },
+        {
+          "key": "setting_mix",
+          "label": "Usual mix in the same setting",
+          "description": "Forecasts the mix of reader votes on the other scored pairs from the same Circa setting.",
+          "loss": 0.682558
+        },
+        {
+          "key": "word_counter_reply",
+          "label": "Word counter, reply only",
+          "description": "A naive Bayes word count trained on the other nine Circa settings, minus rows asking the same question, reads only the reply.",
+          "loss": 0.4412372
+        },
+        {
+          "key": "word_counter_question_reply",
+          "label": "Word counter, question and reply",
+          "description": "The same word count reads the question and the reply.",
+          "loss": 0.4985291
+        },
+        {
+          "key": "word_counter_reply_blocked",
+          "label": "Word counter, reply only, repeat replies removed",
+          "description": "A naive Bayes word count trained on the other nine Circa settings, minus rows asking the same question, reads only the reply. Training also drops every row whose reply matches a scored reply word for word.",
+          "loss": 0.4565996
+        },
+        {
+          "key": "word_counter_question_reply_blocked",
+          "label": "Word counter, question and reply, repeat replies removed",
+          "description": "The same word count reads the question and the reply. Training also drops every row whose reply matches a scored reply word for word.",
+          "loss": 0.5167982
+        }
+      ]
+    },
+    "contrast": {
+      "rows": 200,
+      "references": [
+        {
+          "key": "even_split",
+          "label": "Even split",
+          "description": "Puts the same probability on every answer option.",
+          "loss": 0.875,
+          "by_screen": {
+            "shift": {
+              "reversals": 46,
+              "both_reversed": 0
+            },
+            "stable": {
+              "same_majority": 49,
+              "both_stable": 0
+            }
+          }
+        },
+        {
+          "key": "usual_mix",
+          "label": "Usual mix",
+          "description": "Forecasts the mix of reader votes on every other scored pair, as the pilot does.",
+          "loss": 0.5599393,
+          "by_screen": {
+            "shift": {
+              "reversals": 46,
+              "both_reversed": 0
+            },
+            "stable": {
+              "same_majority": 49,
+              "both_stable": 27
+            }
+          }
+        },
+        {
+          "key": "setting_mix",
+          "label": "Usual mix in the same setting",
+          "description": "Forecasts the mix of reader votes on the other scored pairs from the same Circa setting.",
+          "loss": 0.5525411,
+          "by_screen": {
+            "shift": {
+              "reversals": 46,
+              "both_reversed": 0
+            },
+            "stable": {
+              "same_majority": 49,
+              "both_stable": 32
+            }
+          }
+        },
+        {
+          "key": "half_yes_no",
+          "label": "Half yes, half no",
+          "description": "Puts half on Yes and half on No, which needs no votes because the challenge screened every row to a Yes or No.",
+          "loss": 0.5583333,
+          "by_screen": {
+            "shift": {
+              "reversals": 46,
+              "both_reversed": 0
+            },
+            "stable": {
+              "same_majority": 49,
+              "both_stable": 0
+            }
+          }
+        },
+        {
+          "key": "word_counter_reply",
+          "label": "Word counter, reply only",
+          "description": "A naive Bayes word count trained on the other nine Circa settings, minus rows asking the same question, reads only the reply.",
+          "loss": 0.5458718,
+          "by_screen": {
+            "shift": {
+              "reversals": 46,
+              "both_reversed": 0
+            },
+            "stable": {
+              "same_majority": 49,
+              "both_stable": 41
+            }
+          }
+        },
+        {
+          "key": "word_counter_question_reply",
+          "label": "Word counter, question and reply",
+          "description": "The same word count reads the question and the reply.",
+          "loss": 0.562705,
+          "by_screen": {
+            "shift": {
+              "reversals": 46,
+              "both_reversed": 9
+            },
+            "stable": {
+              "same_majority": 49,
+              "both_stable": 37
+            }
+          }
+        },
+        {
+          "key": "word_counter_reply_blocked",
+          "label": "Word counter, reply only, repeat replies removed",
+          "description": "A naive Bayes word count trained on the other nine Circa settings, minus rows asking the same question, reads only the reply. Training also drops every row whose reply matches a scored reply word for word.",
+          "loss": 0.5510521,
+          "by_screen": {
+            "shift": {
+              "reversals": 46,
+              "both_reversed": 0
+            },
+            "stable": {
+              "same_majority": 49,
+              "both_stable": 40
+            }
+          }
+        },
+        {
+          "key": "word_counter_question_reply_blocked",
+          "label": "Word counter, question and reply, repeat replies removed",
+          "description": "The same word count reads the question and the reply. Training also drops every row whose reply matches a scored reply word for word.",
+          "loss": 0.5690227,
+          "by_screen": {
+            "shift": {
+              "reversals": 46,
+              "both_reversed": 9
+            },
+            "stable": {
+              "same_majority": 49,
+              "both_stable": 35
+            }
+          }
+        }
+      ]
+    },
+    "cei": {
+      "rows": 300,
+      "references": [
+        {
+          "key": "even_split",
+          "label": "Even split",
+          "description": "Puts the same probability on every answer option.",
+          "loss": 0.875,
+          "favorite_vote_share": 0.125
+        },
+        {
+          "key": "usual_mix",
+          "label": "Usual mix",
+          "description": "Forecasts the mix of reader votes on every other scored scenario, as the pilot does.",
+          "loss": 0.8535078,
+          "favorite_vote_share": 0.2
+        },
+        {
+          "key": "type_mix",
+          "label": "Usual mix in the same type",
+          "description": "Forecasts the emotion mix of the other 59 scenarios of the same type, which the same three readers judged, so it carries their habits.",
+          "loss": 0.8342192,
+          "favorite_vote_share": 0.2722222
+        },
+        {
+          "key": "other_types_mix",
+          "label": "Usual mix of the other four types",
+          "description": "Forecasts the emotion mix of the 240 scenarios in the other four types, which other readers judged.",
+          "loss": 0.8673025,
+          "favorite_vote_share": 0.1422222
+        },
+        {
+          "key": "commonest_emotion",
+          "label": "Always the commonest emotion",
+          "description": "Names with full certainty the emotion readers chose most on every other scenario.",
+          "loss": 1.6,
+          "favorite_vote_share": 0.2
+        },
+        {
+          "key": "commonest_emotion_in_type",
+          "label": "Always the type's commonest emotion",
+          "description": "Names with full certainty the emotion the same three readers chose most on the other 59 scenarios of the same type.",
+          "loss": 1.4555556,
+          "favorite_vote_share": 0.2722222
+        },
+        {
+          "key": "readers_each_other",
+          "label": "Readers predicting each other",
+          "description": "Forecasts each reader's vote from the same scenario's other two votes, blended half and half with the even split, so it uses votes no model sees.",
+          "loss": 0.8098611,
+          "favorite_vote_share": 0.3244444
+        }
+      ]
+    },
+    "csc": {
+      "rows": 256,
+      "references": [
+        {
+          "key": "even_split",
+          "label": "Even split",
+          "description": "Puts the same probability on every answer option.",
+          "loss": 0.5
+        },
+        {
+          "key": "usual_mix",
+          "label": "Usual mix",
+          "description": "Forecasts the mix of reader votes on every other scored writer, as the pilot does.",
+          "loss": 0.4828096
+        },
+        {
+          "key": "situation_mix",
+          "label": "Usual rate in the same situation",
+          "description": "Forecasts the share of sarcastic votes on other writers' replies to the same situation, without reading the reply.",
+          "loss": 0.4618185
+        },
+        {
+          "key": "situation_rate",
+          "label": "Situation rate pulled toward the usual mix",
+          "description": "Pulls the same-situation rate toward the usual mix by a number of pseudo-votes chosen on the other situations, never on the row's own.",
+          "loss": 0.4482798,
+          "pseudo_votes": {
+            "min": 10,
+            "max": 13
+          }
+        }
+      ]
+    }
+  }
+}

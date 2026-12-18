@@ -1,0 +1,158 @@
+{
+  "id": "F3",
+  "title": "F3. Setting effect on indirect answers",
+  "caption": "Full view minus a reduced view, negative favouring more context. Coloured points with intervals are full minus reply only from the run files. Grey points are full minus question and reply, point estimates only. The version 2.1 rerun (T-027) and recalibrated gains (T-049) are PENDING.",
+  "stub": false,
+  "waits_on": null,
+  "data": {
+    "rows": [
+      {
+        "label": "GPT-4.1 mini (fixed)",
+        "points": [
+          {
+            "value": -0.229445,
+            "interval": [
+              -0.286202,
+              -0.168013
+            ],
+            "order": "fixed",
+            "what": "full minus reply only"
+          },
+          {
+            "value": -0.015210999999999975,
+            "interval": null,
+            "order": "reference",
+            "what": "full minus question and reply"
+          }
+        ],
+        "source": "results/pilot.json"
+      },
+      {
+        "label": "Claude Haiku 4.5 (fixed)",
+        "points": [
+          {
+            "value": -0.179123,
+            "interval": [
+              -0.251224,
+              -0.108366
+            ],
+            "order": "fixed",
+            "what": "full minus reply only"
+          },
+          {
+            "value": 0.014571,
+            "interval": null,
+            "order": "reference",
+            "what": "full minus question and reply"
+          }
+        ],
+        "source": "results/pilot.json"
+      },
+      {
+        "label": "DeepSeek V4.1 Flash (fixed)",
+        "points": [
+          {
+            "value": -0.269862,
+            "interval": [
+              -0.35264,
+              -0.191022
+            ],
+            "order": "fixed",
+            "what": "full minus reply only"
+          },
+          {
+            "value": 0.05947099999999994,
+            "interval": null,
+            "order": "reference",
+            "what": "full minus question and reply"
+          }
+        ],
+        "source": "results/pilot.json"
+      },
+      {
+        "label": "Gemma 4 31B (fixed)",
+        "points": [
+          {
+            "value": -0.951637,
+            "interval": [
+              -1.106549,
+              -0.792586
+            ],
+            "order": "fixed",
+            "what": "full minus reply only"
+          },
+          {
+            "value": -0.015840999999999994,
+            "interval": null,
+            "order": "reference",
+            "what": "full minus question and reply"
+          }
+        ],
+        "source": "results/pilot.json"
+      },
+      {
+        "label": "GPT-4o mini (fixed)",
+        "points": [
+          {
+            "value": -0.171813,
+            "interval": [
+              -0.206308,
+              -0.138873
+            ],
+            "order": "fixed",
+            "what": "full minus reply only"
+          },
+          {
+            "value": 0.02261000000000002,
+            "interval": null,
+            "order": "reference",
+            "what": "full minus question and reply"
+          }
+        ],
+        "source": "results/runs/2026-12-18-older-pairs.json"
+      },
+      {
+        "label": "GPT-4o (fixed)",
+        "points": [
+          {
+            "value": -0.296505,
+            "interval": [
+              -0.348751,
+              -0.240505
+            ],
+            "order": "fixed",
+            "what": "full minus reply only"
+          },
+          {
+            "value": 0.019959000000000005,
+            "interval": null,
+            "order": "reference",
+            "what": "full minus question and reply"
+          }
+        ],
+        "source": "results/runs/2026-12-18-older-pairs.json"
+      },
+      {
+        "label": "Claude Opus 4.5 (fixed)",
+        "points": [
+          {
+            "value": -0.194682,
+            "interval": [
+              -0.315344,
+              -0.076218
+            ],
+            "order": "fixed",
+            "what": "full minus reply only"
+          },
+          {
+            "value": 0.025372000000000006,
+            "interval": null,
+            "order": "reference",
+            "what": "full minus question and reply"
+          }
+        ],
+        "source": "results/runs/2026-12-18-older-pairs.json"
+      }
+    ]
+  }
+}

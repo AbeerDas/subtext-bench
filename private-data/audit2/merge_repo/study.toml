@@ -1,0 +1,69 @@
+schema = 1
+name = "Subtext Bench"
+stage = "exploratory public-data pilot"
+start = "HANDOFF.md"
+scope = "docs/scope.md"
+protocol = "docs/pilot-protocol.md"
+input_builder = "study_cases.py"
+forecast_contract = "forecast_task.py"
+language = "English"
+prompt_version = "2.0"
+sources = "SOURCES.md"
+data_policy = "Keep third-party text, row outputs, personal identifiers and provider credentials outside Git. No recruitment or private messages."
+primary_outcome = "Mean individual-reader multiclass Brier loss within each row, then equal weight across rows. Lower is better."
+invalid = "Strict JSON only. Report valid-only and charge 2 for invalid returned forecasts. Stop on coverage gaps or transport errors."
+combine_tasks = false
+hosted = ["gpt-4.1-mini-2025-04-14", "claude-haiku-4-5-20251001", "deepseek-ai/DeepSeek-V4.1-Flash-1214", "gemma4:31b"]
+
+[tasks.smoke]
+source = "https://github.com/google-research-datasets/circa/tree/eaeeea4bcfbe38d1a66aa4028b31e06a8c366c7f"
+input = "circa-data.tsv"
+id_digest = "c327588a6bf53ee8cb344df15e64261757e8dfa1c6dfb57d7187542cdc6b6b3e"
+cases = 100
+unit = "10 question families"
+target = "Eight categories of indirect answer interpretation"
+views = ["full"]
+purpose = "Development and formatting checks only"
+
+[tasks.pairs]
+source = "https://github.com/google-research-datasets/circa/tree/eaeeea4bcfbe38d1a66aa4028b31e06a8c366c7f"
+input = "circa-data.tsv"
+id_digest = "5aa02d8ed0540240b7ce882f8040de07d09c91c2a811267c3ed777b49ce318c3"
+cases = 200
+unit = "100 same-reply pairs, 10 per situation"
+target = "Eight categories of indirect answer interpretation"
+views = ["answer","qa","full"]
+purpose = "Primary context contrast. Keep each pair together."
+
+[tasks.cei]
+source = "https://github.com/jon-chun/cei-tom-dataset-base/tree/ef39daebccc0012cef7fc6970c96fbaac7808050/data/human-gold"
+input = "human-gold/"
+cases = 300
+unit = "Scenario, grouped by five subtypes"
+target = "Distribution of three human emotion judgments across eight categories"
+views = ["answer","full"]
+purpose = "Emotion attribution on constructed scenarios. No claim to detect subtype."
+
+[tasks.csc]
+source = "https://github.com/CoPsyN/CSC/tree/3a57046acc10ddc82d9992f7f858b72e8f266ced"
+input = "data_part2.csv"
+cases = 256
+unit = "128 paired writers with repeated situations"
+target = "Four outside observers at or above 4 on a six-point sarcasm scale, versus below"
+views = ["answer","full"]
+purpose = "Sensitivity to implied sarcasm, including overcalling and missed cues"
+
+[local]
+method = "Separate diagnostic. Normalize single-token A..H logits within options. Undo reversal before averaging."
+runner = "local_probe.py"
+models = ["mlx-community/Qwen3-0.6B-4bit@73e3e38d981303bc594367cd910ea6eb48349da8", "mlx-community/Qwen3-4B-Instruct-2507-4bit@50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b"]
+
+[tasks.contrast]
+source = "https://github.com/google-research-datasets/circa/tree/eaeeea4bcfbe38d1a66aa4028b31e06a8c366c7f"
+input = "circa-data.tsv"
+cases = 200
+unit = "50 screened shifts paired to 50 potentially stable controls"
+target = "Eight-way answer interpretation, three held-back votes per case"
+id_digest = "7706da5f6531aa114d7cabaf3af0f4c01eb3487732c8cfe06c4e13272e792afa"
+views = ["full"]
+purpose = "Exploratory challenge only. Selection uses two other votes per case."

@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "date": "2026-12-17",
+ "summary": "GPT-6.3 Astra and Claude Opus 5.5 forecast how three readers split across eight emotions in 300 constructed scenarios. Both lost to an even 12.5% split, like the four pilot models. Softening every model's confidence with a rule learned on the other scenario types put all six ahead of the even split and within about 0.01 of each other.",
+ "comparable_to_pilot": false,
+ "caveat": "The pilot models ran with reasoning off at temperature 0. These two ran at low reasoning effort with provider default sampling, so differences can come from the setting as well as the model.",
+ "id": "2026-12-18-pairs-full",
+ "task": "pairs",
+ "title": "Pairs, full view only",
+ "models": {
+  "astra": {
+   "label": "GPT-6.3 Astra",
+   "provider": "OpenAI",
+   "settings": "Reasoning effort low, up to 1,024 output tokens, provider default sampling",
+   "views": {
+    "full": {
+     "n": 300,
+     "invalid": 0,
+     "valid_only": 1.010492,
+     "loss": 1.010492
+    }
+   },
+   "run": {
+    "model": "gpt-6.3-astra",
+    "returned": 300,
+    "failed": 0,
+    "input": 53964,
+    "output": 6013,
+    "usd": 0.672232,
+    "stops": {
+     "stop": 300
+    }
+   }
+  }
+ }
+}

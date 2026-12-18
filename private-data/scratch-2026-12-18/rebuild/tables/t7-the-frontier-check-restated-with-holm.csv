@@ -1,0 +1,9 @@
+Comparison,Approximate p,Holm-adjusted p,Passes at .05
+claude-fable-5.2 vs half_yes_no,<.001,<.001,yes
+claude-fable-5.2 vs word_counter_reply,<.001,<.001,yes
+claude-opus-5.5 vs half_yes_no,<.001,<.001,yes
+claude-opus-5.5 vs word_counter_reply,<.001,<.001,yes
+gemini-4-carbon vs half_yes_no,<.001,<.001,yes
+gemini-4-carbon vs word_counter_reply,<.001,<.001,yes
+gpt-6.3-astra vs half_yes_no,<.001,<.001,yes
+gpt-6.3-astra vs word_counter_reply,<.001,<.001,yes

@@ -1,0 +1,168 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-frontier-pairs",
+ "date": "2026-12-18",
+ "task": "pairs",
+ "views": [
+  "full"
+ ],
+ "title": "Frontier check, indirect answers",
+ "summary": "Four frontier models and one pilot model forecast how readers split on the same Circa rows the pilot scored, full view only, with each pair's answer list shown in one of 16 balanced orders and the order undone before scoring. Each model is compared row by row with yardsticks that never use a language model.",
+ "protocol": "Frontier check, answer_order.py answer-order-v1, prompt version 2",
+ "comparable_to_pilot": false,
+ "setting_note": "shuffled order",
+ "caveat": "The pilot ran every model with one fixed answer order. Here each pair gets one of 16 orders. Claude Haiku 4.5 ran both ways, which shows how much the order change alone moves a score. The frontier models also ran with their lowest thinking setting and provider default sampling.",
+ "yardsticks": [
+  "word_counter_reply",
+  "setting_mix",
+  "usual_mix"
+ ],
+ "models": {
+  "astra": {
+   "label": "GPT-6.3 Astra",
+   "provider": "OpenAI",
+   "settings": "Reasoning effort low, up to 4,096 output tokens, provider default sampling",
+   "views": {
+    "full": {
+     "n": 200,
+     "invalid": 2,
+     "valid_only": 0.2,
+     "loss": 0.218
+    }
+   },
+   "groups": {
+    "Old neighbors": {
+     "full": {
+      "n": 20,
+      "invalid": 1,
+      "valid_only": 0.1473684,
+      "loss": 0.24
+     }
+    },
+    "Coworkers": {
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.084,
+      "loss": 0.084
+     }
+    },
+    "Food preferences": {
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.112,
+      "loss": 0.112
+     }
+    },
+    "Music": {
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.236,
+      "loss": 0.236
+     }
+    },
+    "Weekend plans": {
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.256,
+      "loss": 0.256
+     }
+    },
+    "Reading": {
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.268,
+      "loss": 0.268
+     }
+    },
+    "New neighbors": {
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.084,
+      "loss": 0.084
+     }
+    },
+    "Job change": {
+     "full": {
+      "n": 20,
+      "invalid": 1,
+      "valid_only": 0.3873684,
+      "loss": 0.468
+     }
+    },
+    "Buying a home": {
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.3,
+      "loss": 0.3
+     }
+    },
+    "Visiting": {
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.132,
+      "loss": 0.132
+     }
+    }
+   },
+   "paired": {
+    "complete": 98,
+    "excluded": 2,
+    "swap": 0.1730612,
+    "pool": 0.0432653,
+    "reversals": 3,
+    "both_reversed": 3,
+    "same_majority": 79,
+    "both_stable": 79,
+    "identical_panels": 46,
+    "same_vote_tv": 0.0
+   },
+   "run": {
+    "model": "fake",
+    "returned": 200,
+    "failed": 0,
+    "input": 200,
+    "output": 200,
+    "reasoning": 0,
+    "usd": 0.0,
+    "cut": 1,
+    "stops": {
+     "stop": 199,
+     "length": 1
+    }
+   }
+  }
+ },
+ "comparison": {
+  "astra": {
+   "word_counter_reply": {
+    "delta": -0.2232372,
+    "interval": [
+     -0.2753734,
+     -0.1691736
+    ]
+   },
+   "setting_mix": {
+    "delta": -0.464558,
+    "interval": [
+     -0.5368296,
+     -0.3951951
+    ]
+   },
+   "usual_mix": {
+    "delta": -0.4945193,
+    "interval": [
+     -0.5357711,
+     -0.4519079
+    ]
+   }
+  }
+ }
+}

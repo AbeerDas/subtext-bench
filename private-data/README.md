@@ -10,5 +10,7 @@ The owner asked on 18 December 2026 for everything that existed only on one lapt
 | `runs/*/ledger`, `runs/hosted/reservations` | The spending ledgers. |
 | `audit`, `validity` | The two audits' analysis scripts and verified results. |
 | `scripts` | Every script from the private workspace, including the early Codex ones. |
+| `audit2` | The second audit's scripts and full verified result, `audit2_result.json`, which the paper draft's lead-number intervals come from. |
+| `scratch-2026-12-18` | Working notes from 18 December's checks, kept so nothing lives only on the old laptop. Copies of published papers and web pages were left out. |
 
 The public datasets are not here. Re-download them with the hashes in [the data card](../docs/data-card.md). Provider keys are never stored anywhere in git.

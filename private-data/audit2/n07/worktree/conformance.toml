@@ -1,0 +1,100 @@
+# Synthetic. Forecasts are raw JSON strings. An omitted raw field means no answer.
+# Brier = sum of squared errors across classes, averaged over actual votes per case.
+# Invalid and missing each cost 2 in penalized loss and drop out of valid_only.
+version = 1
+categories = ["yes", "no", "probably_yes", "probably_no", "conditional", "middle", "unsure", "other"]
+tolerance = 1e-10
+
+[expected]
+total = 8
+valid = 6
+malformed = 1
+missing = 1
+invalid = 2
+valid_only = 0.6633333333333333
+penalized = 0.9975
+
+[[cases]]
+id = "exact"
+votes = [5,0,0,0,0,0,0,0]
+raw = "[100,0,0,0,0,0,0,0]"
+valid = true
+loss = 0.0
+
+[[cases]]
+id = "exact_no"
+votes = [0,5,0,0,0,0,0,0]
+raw = "[0,100,0,0,0,0,0,0]"
+valid = true
+loss = 0.0
+
+[[cases]]
+id = "minority"
+votes = [3,1,0,0,0,0,0,0]
+raw = "[0,100,0,0,0,0,0,0]"
+valid = true
+loss = 1.5
+
+[[cases]]
+id = "split"
+votes = [3,2,0,0,0,0,0,0]
+raw = "[60,40,0,0,0,0,0,0]"
+valid = true
+loss = 0.48
+
+[[cases]]
+id = "unsure"
+votes = [0,0,0,0,0,0,4,0]
+raw = "[0,0,0,0,0,0,100,0]"
+valid = true
+loss = 0.0
+
+[[cases]]
+id = "wrong"
+votes = [0,5,0,0,0,0,0,0]
+raw = "[100,0,0,0,0,0,0,0]"
+valid = true
+loss = 2.0
+
+[[cases]]
+id = "invalid"
+votes = [0,5,0,0,0,0,0,0]
+raw = "[50,49,0,0,0,0,0,0]"
+valid = false
+loss = 2.0
+
+[[cases]]
+id = "missing"
+votes = [0,0,0,0,0,0,4,0]
+valid = false
+loss = 2.0
+
+# Each synthetic pair references case IDs above. Swap only the two forecasts.
+# Both means weight the two cases equally. Gain = swapped minus matched.
+[[pairs]]
+left = "exact"
+right = "exact_no"
+matched = 0.0
+swapped = 2.0
+gain = 2.0
+
+[[pairs]]
+left = "exact"
+right = "split"
+matched = 0.24
+swapped = 0.56
+gain = 0.32
+
+[[pairs]]
+left = "exact"
+right = "wrong"
+matched = 1.0
+swapped = 1.0
+gain = 0.0
+
+[[pairs]]
+left = "minority"
+right = "wrong"
+matched = 1.75
+swapped = 0.25
+gain = -1.5

@@ -1,0 +1,787 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-older-pairs",
+ "date": "2026-12-18",
+ "task": "pairs",
+ "title": "Older hosted models",
+ "summary": "GPT-4o mini and GPT-4o from 2024 and Claude Opus 4.5 from November 2025, the oldest models the providers still serve, on the pilot's exact prompts and settings.",
+ "protocol": "docs/followup-protocol.md, older models, fixed before their runs",
+ "comparable_to_pilot": true,
+ "caveat": "Same prompts, settings and fixed answer order as the first pilot.",
+ "models": {
+  "4omini": {
+   "label": "GPT-4o mini",
+   "provider": "OpenAI",
+   "settings": "Pilot settings. Prompt version 2, thinking off, temperature 0, 128 output tokens, fixed answer order",
+   "views": {
+    "answer": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 0.743354,
+     "loss": 0.743354
+    },
+    "qa": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 0.548931,
+     "loss": 0.548931
+    },
+    "full": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 0.571541,
+     "loss": 0.571541
+    }
+   },
+   "groups": {
+    "Old neighbors": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.886,
+      "loss": 0.886
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.46997,
+      "loss": 0.46997
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.58591,
+      "loss": 0.58591
+     }
+    },
+    "Coworkers": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.63568,
+      "loss": 0.63568
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.50918,
+      "loss": 0.50918
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.4688,
+      "loss": 0.4688
+     }
+    },
+    "Food preferences": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.756,
+      "loss": 0.756
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.39312,
+      "loss": 0.39312
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.40203,
+      "loss": 0.40203
+     }
+    },
+    "Music": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.79184,
+      "loss": 0.79184
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.56775,
+      "loss": 0.56775
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.59153,
+      "loss": 0.59153
+     }
+    },
+    "Weekend plans": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.813,
+      "loss": 0.813
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.56897,
+      "loss": 0.56897
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.6039,
+      "loss": 0.6039
+     }
+    },
+    "Reading": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.8615,
+      "loss": 0.8615
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.67208,
+      "loss": 0.67208
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.68485,
+      "loss": 0.68485
+     }
+    },
+    "New neighbors": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.706,
+      "loss": 0.706
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.61154,
+      "loss": 0.61154
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.62038,
+      "loss": 0.62038
+     }
+    },
+    "Job change": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.722,
+      "loss": 0.722
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.67404,
+      "loss": 0.67404
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.72326,
+      "loss": 0.72326
+     }
+    },
+    "Buying a home": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.756,
+      "loss": 0.756
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.66267,
+      "loss": 0.66267
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.67035,
+      "loss": 0.67035
+     }
+    },
+    "Visiting": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.50552,
+      "loss": 0.50552
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.35999,
+      "loss": 0.35999
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.3644,
+      "loss": 0.3644
+     }
+    }
+   },
+   "delta": -0.171813,
+   "valid_delta": -0.171813,
+   "common_valid": 200,
+   "interval": [
+    -0.206308,
+    -0.138873
+   ],
+   "paired": {
+    "complete": 100,
+    "excluded": 0,
+    "swap": 0.0082,
+    "pool": -0.0032705,
+    "reversals": 3,
+    "both_reversed": 1,
+    "same_majority": 81,
+    "both_stable": 57,
+    "identical_panels": 46,
+    "same_vote_tv": 0.0934783
+   },
+   "run": {
+    "model": "gpt-4o-mini-2024-07-18",
+    "returned": 500,
+    "failed": 0,
+    "input": 76050,
+    "output": 12000,
+    "usd": 0.0186075,
+    "cut": 0,
+    "stops": {
+     "stop": 500
+    }
+   }
+  },
+  "4o": {
+   "label": "GPT-4o",
+   "provider": "OpenAI",
+   "settings": "Pilot settings. Prompt version 2, thinking off, temperature 0, 128 output tokens, fixed answer order",
+   "views": {
+    "answer": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 0.787188,
+     "loss": 0.787188
+    },
+    "qa": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 0.470724,
+     "loss": 0.470724
+    },
+    "full": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 0.490683,
+     "loss": 0.490683
+    }
+   },
+   "groups": {
+    "Old neighbors": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.771,
+      "loss": 0.771
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.28638,
+      "loss": 0.28638
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.30568,
+      "loss": 0.30568
+     }
+    },
+    "Coworkers": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.71888,
+      "loss": 0.71888
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.39199,
+      "loss": 0.39199
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.33213,
+      "loss": 0.33213
+     }
+    },
+    "Food preferences": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.7785,
+      "loss": 0.7785
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.27403,
+      "loss": 0.27403
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.30729,
+      "loss": 0.30729
+     }
+    },
+    "Music": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.82,
+      "loss": 0.82
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.47832,
+      "loss": 0.47832
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.65701,
+      "loss": 0.65701
+     }
+    },
+    "Weekend plans": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.771,
+      "loss": 0.771
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.42707,
+      "loss": 0.42707
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.45294,
+      "loss": 0.45294
+     }
+    },
+    "Reading": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.7495,
+      "loss": 0.7495
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.4645,
+      "loss": 0.4645
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.464,
+      "loss": 0.464
+     }
+    },
+    "New neighbors": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.832,
+      "loss": 0.832
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.65715,
+      "loss": 0.65715
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.64921,
+      "loss": 0.64921
+     }
+    },
+    "Job change": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.801,
+      "loss": 0.801
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.63975,
+      "loss": 0.63975
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.725,
+      "loss": 0.725
+     }
+    },
+    "Buying a home": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.843,
+      "loss": 0.843
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.7065,
+      "loss": 0.7065
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.67881,
+      "loss": 0.67881
+     }
+    },
+    "Visiting": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.787,
+      "loss": 0.787
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.38155,
+      "loss": 0.38155
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.33476,
+      "loss": 0.33476
+     }
+    }
+   },
+   "delta": -0.296505,
+   "valid_delta": -0.296505,
+   "common_valid": 200,
+   "interval": [
+    -0.348751,
+    -0.240505
+   ],
+   "paired": {
+    "complete": 100,
+    "excluded": 0,
+    "swap": 0.03616,
+    "pool": -0.008023,
+    "reversals": 3,
+    "both_reversed": 1,
+    "same_majority": 81,
+    "both_stable": 61,
+    "identical_panels": 46,
+    "same_vote_tv": 0.1445652
+   },
+   "run": {
+    "model": "gpt-4o-2024-08-06",
+    "returned": 500,
+    "failed": 0,
+    "input": 76050,
+    "output": 11783,
+    "usd": 0.307955,
+    "cut": 0,
+    "stops": {
+     "stop": 500
+    }
+   }
+  },
+  "opus45": {
+   "label": "Claude Opus 4.5",
+   "provider": "Anthropic",
+   "settings": "Pilot settings. Prompt version 2, thinking off, temperature 0, 128 output tokens, fixed answer order",
+   "views": {
+    "answer": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 0.62339,
+     "loss": 0.62339
+    },
+    "qa": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 0.403336,
+     "loss": 0.403336
+    },
+    "full": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 0.428708,
+     "loss": 0.428708
+    }
+   },
+   "groups": {
+    "Old neighbors": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.68788,
+      "loss": 0.68788
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.52516,
+      "loss": 0.52516
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.53991,
+      "loss": 0.53991
+     }
+    },
+    "Coworkers": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.3029,
+      "loss": 0.3029
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.3136,
+      "loss": 0.3136
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.25833,
+      "loss": 0.25833
+     }
+    },
+    "Food preferences": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.39758,
+      "loss": 0.39758
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.19092,
+      "loss": 0.19092
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.35874,
+      "loss": 0.35874
+     }
+    },
+    "Music": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.61228,
+      "loss": 0.61228
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.43204,
+      "loss": 0.43204
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.40127,
+      "loss": 0.40127
+     }
+    },
+    "Weekend plans": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.67104,
+      "loss": 0.67104
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.32954,
+      "loss": 0.32954
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.33712,
+      "loss": 0.33712
+     }
+    },
+    "Reading": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.77702,
+      "loss": 0.77702
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.5651,
+      "loss": 0.5651
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.49064,
+      "loss": 0.49064
+     }
+    },
+    "New neighbors": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.8251,
+      "loss": 0.8251
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.46149,
+      "loss": 0.46149
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.58821,
+      "loss": 0.58821
+     }
+    },
+    "Job change": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.69386,
+      "loss": 0.69386
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.51714,
+      "loss": 0.51714
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.55148,
+      "loss": 0.55148
+     }
+    },
+    "Buying a home": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.94748,
+      "loss": 0.94748
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.47998,
+      "loss": 0.47998
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.53719,
+      "loss": 0.53719
+     }
+    },
+    "Visiting": {
+     "answer": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.31876,
+      "loss": 0.31876
+     },
+     "qa": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.21839,
+      "loss": 0.21839
+     },
+     "full": {
+      "n": 20,
+      "invalid": 0,
+      "valid_only": 0.22419,
+      "loss": 0.22419
+     }
+    }
+   },
+   "delta": -0.194682,
+   "valid_delta": -0.194682,
+   "common_valid": 200,
+   "interval": [
+    -0.315344,
+    -0.076218
+   ],
+   "paired": {
+    "complete": 100,
+    "excluded": 0,
+    "swap": 0.0577,
+    "pool": -0.001884,
+    "reversals": 3,
+    "both_reversed": 3,
+    "same_majority": 81,
+    "both_stable": 62,
+    "identical_panels": 46,
+    "same_vote_tv": 0.1180435
+   },
+   "run": {
+    "model": "claude-opus-4-5-20251101",
+    "returned": 500,
+    "failed": 0,
+    "input": 82944,
+    "output": 12051,
+    "usd": 0.715995,
+    "cut": 0,
+    "stops": {
+     "end_turn": 500
+    }
+   }
+  }
+ }
+}

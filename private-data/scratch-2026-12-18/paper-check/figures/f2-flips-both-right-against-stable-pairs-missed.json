@@ -1,0 +1,112 @@
+{
+  "id": "F2",
+  "title": "F2 (proxy). Flips both right against stable pairs missed",
+  "caption": "A proxy from saved exact-label counts. The x axis is the share of confirmed flips with both rows' top answers matching readers, and the y axis the share of stable pairs not both right. The planned axes, flips followed and stable pairs broken by the sides rule, need per-pair records (T-033). Far right and low is best. Fixed and shuffled rows sit together here only with their order named.",
+  "stub": false,
+  "waits_on": null,
+  "data": {
+    "points": [
+      {
+        "label": "GPT-4.1 mini",
+        "order": "fixed",
+        "source": "results/pilot.json",
+        "x": 0.30434782608695654,
+        "y": 0.44897959183673475
+      },
+      {
+        "label": "Claude Haiku 4.5",
+        "order": "fixed",
+        "source": "results/pilot.json",
+        "x": 0.32608695652173914,
+        "y": 0.18367346938775508
+      },
+      {
+        "label": "DeepSeek V4.1 Flash",
+        "order": "fixed",
+        "source": "results/pilot.json",
+        "x": 0.2826086956521739,
+        "y": 0.30612244897959184
+      },
+      {
+        "label": "Gemma 4 31B",
+        "order": "fixed",
+        "source": "results/pilot.json",
+        "x": 0.4222222222222222,
+        "y": 0.30612244897959184
+      },
+      {
+        "label": "GPT-6.3 Astra",
+        "order": "shuffled",
+        "source": "results/runs/2026-12-18-frontier-contrast.json",
+        "x": 0.9347826086956522,
+        "y": 0.04081632653061229
+      },
+      {
+        "label": "Claude Opus 5.5",
+        "order": "shuffled",
+        "source": "results/runs/2026-12-18-frontier-contrast.json",
+        "x": 0.9111111111111111,
+        "y": 0.04255319148936165
+      },
+      {
+        "label": "Gemini 4 Carbon",
+        "order": "shuffled",
+        "source": "results/runs/2026-12-18-frontier-contrast.json",
+        "x": 0.8695652173913043,
+        "y": 0.08163265306122447
+      },
+      {
+        "label": "Claude Fable 5.2",
+        "order": "shuffled",
+        "source": "results/runs/2026-12-18-frontier-contrast.json",
+        "x": 0.9347826086956522,
+        "y": 0.02083333333333337
+      },
+      {
+        "label": "Claude Haiku 4.5",
+        "order": "shuffled",
+        "source": "results/runs/2026-12-18-frontier-contrast.json",
+        "x": 0.15555555555555556,
+        "y": 0.44897959183673475
+      },
+      {
+        "label": "GPT-4o mini",
+        "order": "fixed",
+        "source": "results/runs/2026-12-18-older-contrast.json",
+        "x": 0.30434782608695654,
+        "y": 0.30612244897959184
+      },
+      {
+        "label": "GPT-4o",
+        "order": "fixed",
+        "source": "results/runs/2026-12-18-older-contrast.json",
+        "x": 0.41304347826086957,
+        "y": 0.3877551020408163
+      },
+      {
+        "label": "Claude Opus 4.5",
+        "order": "fixed",
+        "source": "results/runs/2026-12-18-older-contrast.json",
+        "x": 0.6956521739130435,
+        "y": 0.1428571428571429
+      }
+    ],
+    "references": [
+      {
+        "label": "Usual mix",
+        "x": 0.0,
+        "y": 0.44897959183673475
+      },
+      {
+        "label": "Word counter, reply only",
+        "x": 0.0,
+        "y": 0.16326530612244894
+      },
+      {
+        "label": "Word counter, question and reply",
+        "x": 0.1956521739130435,
+        "y": 0.24489795918367352
+      }
+    ]
+  }
+}

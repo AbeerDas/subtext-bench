@@ -1,0 +1,151 @@
+{
+  "id": "F6",
+  "title": "F6. Confidence on emotion",
+  "caption": "Each model's mean probability on its favourite emotion against the share of reader votes that emotion got. Points under the diagonal are overconfident. A full reliability diagram by bins needs per-row forecasts (T-045).",
+  "stub": false,
+  "waits_on": null,
+  "data": {
+    "points": [
+      {
+        "label": "GPT-4.1 mini",
+        "order": "fixed",
+        "x": 0.4721667,
+        "y": 0.175,
+        "source": "results/pilot.json"
+      },
+      {
+        "label": "Claude Haiku 4.5",
+        "order": "fixed",
+        "x": 0.3459661,
+        "y": 0.2124294,
+        "source": "results/pilot.json"
+      },
+      {
+        "label": "DeepSeek V4.1 Flash",
+        "order": "fixed",
+        "x": 0.4000334,
+        "y": 0.1594203,
+        "source": "results/pilot.json"
+      },
+      {
+        "label": "Gemma 4 31B",
+        "order": "fixed",
+        "x": 0.5356667,
+        "y": 0.2261111,
+        "source": "results/pilot.json"
+      },
+      {
+        "label": "GPT-6.3 Astra",
+        "order": "fixed",
+        "x": 0.5329333,
+        "y": 0.225,
+        "source": "results/runs/2026-12-17-strong-emotion.json"
+      },
+      {
+        "label": "Claude Opus 5.5",
+        "order": "fixed",
+        "x": 0.4277365,
+        "y": 0.2387387,
+        "source": "results/runs/2026-12-17-strong-emotion.json"
+      },
+      {
+        "label": "GPT-4o mini",
+        "order": "fixed",
+        "x": 0.2697667,
+        "y": 0.1866667,
+        "source": "results/runs/2026-12-18-older-cei.json"
+      },
+      {
+        "label": "GPT-4o",
+        "order": "fixed",
+        "x": 0.3306,
+        "y": 0.1838889,
+        "source": "results/runs/2026-12-18-older-cei.json"
+      },
+      {
+        "label": "Claude Opus 4.5",
+        "order": "fixed",
+        "x": 0.4728912,
+        "y": 0.1774376,
+        "source": "results/runs/2026-12-18-older-cei.json"
+      },
+      {
+        "label": "GPT-4.1 mini",
+        "order": "shuffled",
+        "x": 0.4295,
+        "y": 0.1794444,
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "Claude Haiku 4.5",
+        "order": "shuffled",
+        "x": 0.36,
+        "y": 0.1966102,
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "DeepSeek V4.1 Flash",
+        "order": "shuffled",
+        "x": 0.3469,
+        "y": 0.2277778,
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "Gemma 4 31B",
+        "order": "shuffled",
+        "x": 0.55625,
+        "y": 0.214527,
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "GPT-4o mini",
+        "order": "shuffled",
+        "x": 0.2765,
+        "y": 0.1727778,
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "GPT-4o",
+        "order": "shuffled",
+        "x": 0.3443333,
+        "y": 0.1974074,
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "Claude Opus 4.5",
+        "order": "shuffled",
+        "x": 0.4636552,
+        "y": 0.1706897,
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "GPT-6.3 Astra",
+        "order": "shuffled",
+        "x": 0.5292977,
+        "y": 0.2296544,
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "Claude Opus 5.5",
+        "order": "shuffled",
+        "x": 0.4363636,
+        "y": 0.2401796,
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "Gemini 4 Carbon",
+        "order": "shuffled",
+        "x": 0.5061,
+        "y": 0.2216667,
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      },
+      {
+        "label": "Claude Fable 5.2",
+        "order": "shuffled",
+        "x": 0.4714667,
+        "y": 0.2316667,
+        "source": "results/runs/2026-12-18-shuffled-cei.json"
+      }
+    ]
+  }
+}

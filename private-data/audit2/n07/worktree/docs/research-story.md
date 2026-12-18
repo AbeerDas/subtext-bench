@@ -1,0 +1,140 @@
+# The research story so far
+
+This is the running story of Subtext Bench. It records what we expected, what we found, and every pivot, with the reason and the evidence behind each. It is written for a reader who was not there. Add a new dated entry at each checkpoint and never rewrite an old one, except to correct a fact, which gets a note. Times are Pacific (PST).
+
+## How to read this file
+
+Each chapter follows the same shape. **What we thought** before the step. **What we did.** **What we found**, with numbers. **What changed**, meaning the pivot and why. The [tickets](../TICKETS.md) hold what comes next, and the [context file](../CONTEXT.md) holds the current state.
+
+## 1. Where it started, 17 December
+
+**What we thought.** The owner wanted to know whether AI models have the social sense to read situations like university politics, passive aggression and status games. The sharpest example was ordinary texting. Someone asks "Can you pick up the cake?" and gets back "Oh I can do it I guess." A literal reader hears a yes. A socially aware reader also hears reluctance, and a good one does not invent anger that isn't there.
+
+**What we did.** A planning conversation looked for existing work and wrote an eight-page research plan, [Reading Between the Lines](Reading_Between_the_Lines.pdf). It found close relatives. Circa collects human readings of indirect answers. DRInQ varies context around the same question. CEI rates emotions in passive aggression, mixed signals and politeness. EmoBench, EQ-Bench and SOTOPIA test emotional intelligence in other ways.
+
+**What changed.** Three early decisions came out of that plan.
+- **Public data first, no recruiting.** Writing realistic texts with AI risks circular, unnatural material, and recruiting people needs time and consent. So the first study uses data people have already rated.
+- **Score against people, not a judge model.** A model forecasts how 100 readers would split, and the forecast is scored against real readers' votes with a Brier score. This avoids asking one AI to grade another.
+- **Keep agreement, willingness and irritation apart.** Saying yes, sounding reluctant and being annoyed are separate judgments, so the motivating example needs all three rated.
+
+The private repository was created at 21:46 (commit `741ac13`).
+
+## 2. The first test in Codex, 17 December evening
+
+**What we thought.** Circa would let us test the "I guess" style of reply directly.
+
+**What we found.** In 34,268 Circa answers only 12 contain "I guess" and 24 contain "whatever." The motivating phrases are far too rare to test. So the question broadened from particular phrases to the general skill of reading between the lines. Does a model change its reading when people change theirs, and hold steady when they hold?
+
+**What we did.**
+- **Reproduced the public baselines first.** Five public-data commands matched their archived outputs exactly before any model ran.
+- **Built a same-reply comparison.** 100 Circa pairs keep the reply and the setting fixed and change only the question. They were picked by hash, without looking at the votes, so the selection cannot favour any result.
+- **Added two more human-rated sources.** CEI for emotions (300 scenarios, three readers each) and CSC for sarcasm (256 replies, four readers each).
+- **Tried a tiny local model first.** Qwen3 0.6B failed the answer format on all 100 practice items, so local models got a separate letter-probability method instead.
+- **Ran four inexpensive hosted models.** GPT-4.1 mini, Claude Haiku 4.5, DeepSeek V4.1 Flash and Gemma 4 31B, with thinking off at temperature 0. Two providers wrapped their first answer in Markdown, so every model got the same stricter format instruction (prompt version 2). Total $0.81.
+
+**What we found.**
+- Seeing the question helped all four models read an indirect answer.
+- A harder challenge looked for replies whose meaning flips between two questions, confirmed by readers whose votes the screening never used. On 46 confirmed flips the models got both sides right only 13 to 19 times.
+- On emotions, every model scored worse than simply giving every emotion an equal 12.5%.
+- Reversing the order of the answer list on 10 items moved forecasts by 20 to 30 percentage points, far more than asking the same question twice.
+
+## 3. Why does guessing evenly win on emotions? 17 December night
+
+**What we thought.** Either the scoring had a bug, or the models were bad at emotions.
+
+**What we found.** No bug. An independent recalculation reproduced every score. The models were overconfident. They bet heavily on one emotion when the three readers often disagreed. The source dataset also contradicts itself, with written instructions that say "speaker" and a sample screen that says "listener."
+
+**What we did.** Froze a set of controls before running them (commit `5ee4cf4`). These were speaker versus listener wording, the source's own guidance, answer order, and named emotions. We also ran two stronger models, GPT-6.3 Astra and Claude Opus 5.5, on the emotion test for $1.18. The Codex session ran out before scoring them.
+
+## 4. Picking up in Claude Code, 18 December after midnight
+
+**What we found.** Both stronger models also lost to the even split (1.010 and .937 against .875). So the problem was not model strength.
+
+**A correction we made.** We first said that softening every model's confidence "by the same rule" let all six beat the even split. An independent review of the new dashboard caught that the softening amount had actually been fitted separately for each model. We reran it with one amount shared by all six. The result held. All six beat the even split, within about 0.01 of each other. The review also found something sharper. None of them beat always predicting the usual mix of emotions (.854). The lesson, kept since, is to have every claim checked by a separate skeptic before it goes on a page.
+
+**What we did.** Built a local dashboard that redraws as results arrive, and saved one results file per run so earlier numbers stay visible after methods change.
+
+## 5. The audit that changed the plan, 18 December
+
+**What we thought.** The tests were basically sound and the next step was to run about 15 newer models.
+
+**What we did.** Before spending on the big run, the owner asked for a hunt for cracks. Seven independent reviewers each looked from a different angle. Every serious finding then went to a skeptic who tried to disprove it with the code and data. In total 45 agents worked on it, and 36 serious findings survived in some form. See the [methods audit](methods-audit.md).
+
+**What we found.**
+- **Simple rules matched or beat the pilot models.** A word-counting program that reads only the reply, trained on Circa's other settings, scored .441 on indirect answers. Three of the four pilot models scored worse even with the question and setting in view (.464 to .591). On the flipped challenge, always guessing half yes and half no tied or beat three of four.
+- **The emotion test mostly measured the raters.** Each emotion type was rated by the same three students, and each had strong personal habits. Always guessing that type's usual mix scored .834 and beat every model.
+- **The context gain was partly an artifact.** The reply-only question mentioned a question it did not show. Gemma mostly declined to answer, which made its gain look huge.
+- **Ranking 15 to 20 models was out of reach.** With these sizes two models must differ by a lot before the gap means anything.
+- **Answer order mattered.** DeepSeek put 36% on "trust" because it was the last option listed, against readers' 10%.
+
+**What changed. Why we added yardsticks.** A yardstick is a simple guesser that never uses a language model, scored exactly like a model. Without one, a score of .5 means nothing. With one, we can say whether a model reads better than a rule that barely reads. This follows an old practice in NLP of testing against shallow baselines, such as hypothesis-only and majority-class baselines, which exposed tests that rewarded shortcuts. We built `references.py` to compute them on exactly the rows each chart uses, and the dashboard now draws them on every chart.
+
+## 6. Older models, and why GPT-3 was impossible, 18 December
+
+**What we thought.** Testing GPT-3 would show how far models have come.
+
+**What we found.** GPT-3, GPT-3.5, the original GPT-4 and the Claude 1, 2 and 3 models are switched off and cannot be tested by anyone. The oldest callable models are GPT-4o mini and GPT-4o from 2024 and Claude Opus 4.5 from November 2025. Google silently routes its retired Gemini 2.5 names to newer models, so those names cannot be trusted as old.
+
+**What we did.**
+- **Wrote the rules down first.** The older-model protocol was committed before any request (commit `0d78489`, 00:46). It included a test for whether newer models had seen the emotion data, since CEI went public in February 2026, after every older model's snapshot.
+- **Ran the three older hosted models** on the pilot's exact settings for $3.75.
+- **Ran two old open models locally for free.** GPT-2 (2019) and Mistral 7B Instruct (2023) were downloaded with the owner's approval and checked against their published file fingerprints. They cannot follow the answer format, so they are scored by which answer letter they lean toward, in a separate table that is never ranked with the hosted models. The audit showed this method can flatter a model, since averaging two letter orders pushes a two-option forecast to 50/50.
+
+## 7. The frontier check, 18 December
+
+**What we thought.** If even the strongest models could not beat the yardsticks, the public datasets themselves could not tell good readers from bad ones, and the money should go into a new dataset instead.
+
+**Guardrails.**
+- **The rule came before the results.** The pass rule was committed before any frontier answer was scored (commit `fb93ad2`, 00:58). A model passes a yardstick when its loss minus the yardstick's, row by row, has a 95% bootstrap interval entirely below zero. Outcome A needed at least two of four frontier models to pass on both tests.
+- **Shuffled answer orders.** Each pair saw one of 16 balanced answer orders (`answer_order.py`), undone before scoring, so no model could lean on position.
+- **A bridge model.** Claude Haiku 4.5 ran again under the new orders, linking the new run to the pilot.
+- **Budget stops.** Each round has a dollar ceiling and a stop file. A one-question trial per model came before the full run.
+
+**What we found. Outcome A.** All four frontier models passed every yardstick on both tests, for $3.80 in total.
+
+| Model | Indirect answers, loss | Gap to word counter [95%] | Flipped pairs both right |
+| --- | ---: | ---: | ---: |
+| GPT-6.3 Astra | .281 | −.161 [−.206, −.117] | 43 of 46 |
+| Gemini 4 Carbon | .283 | −.158 [−.206, −.112] | 40 of 46 |
+| Claude Fable 5.2 | .293 | −.148 [−.195, −.103] | 43 of 46 |
+| Claude Opus 5.5 | .334 | −.107 [−.160, −.053] | 41 of 45 |
+
+**A surprise.** Under shuffled orders Claude Haiku 4.5 fell from .516 to .671 on indirect answers, worse than the word counter, and its flipped pairs fell from 15 to 7. The pilot's small models had been leaning on where the answers sat in the list. Every earlier model must be rerun with shuffled orders before it is compared with these.
+
+**How we decided it was valid.** The gaps are large, with intervals far from zero. The answer orders were shuffled and undone. The yardsticks were computed on the same rows. The rule was fixed in advance. One model ran both ways as a bridge. So "weak yardstick gaps" turned out to be mostly a problem with the older, smaller models, not with the tests.
+
+## 8. Realising the original question was untested
+
+**How we found out.** Three signals added up.
+- **The phrases are too rare.** 12 "I guess" answers in 34,268.
+- **No label for it.** Circa has no label for a firm but reluctant yes, so it scores the owner's reading of "I guess" as partly wrong.
+- **Nothing public separates the three judgments.** A search of related work found no public dataset that rates agreement, reluctance and irritation separately on the same message under different histories.
+
+**What changed.** The public tests answer "does a model follow how readers read indirect answers, flips, emotions and sarcasm." The owner's question needs a new set. The plan is to take real messages from sources whose senders agreed to share them, write a few different earlier histories for each, have people check those read naturally, and pay readers to rate agreement, reluctance and irritation separately. Private chats without consent, including screenshots posted online, are out. A search for usable consented sources is under way.
+
+## 9. How we test whether something is valid
+
+These are the checks used throughout, in the order a new result meets them.
+1. **Reproduce first.** Rebuild every number from saved records before believing it.
+2. **Beat a yardstick.** Compare every score with simple forecasts that never use a language model, on the same rows.
+3. **Hold back votes.** Pick hard cases with some readers' votes and score them with other readers' votes, so selection cannot leak into the score.
+4. **Shuffle and repeat.** Shuffle answer orders and undo them. Re-ask a fixed subset to measure each model's run-to-run noise.
+5. **Write the rule first.** Commit the protocol and pass rule before the results exist.
+6. **Separate skeptics.** Give every serious claim to an independent reviewer whose job is to refute it.
+7. **Honest uncertainty.** Report intervals that resample whole pairs, scenarios or writers, and report groups rather than a strict ranking when gaps are small.
+8. **Invented examples only.** Nothing on a public page quotes the datasets, and every example is checked against them.
+
+## Running ledger
+
+| When (PST) | Step | Cost | Commit |
+| --- | --- | ---: | --- |
+| 17 Dec 21:46 | Repository created | $0 | `741ac13` |
+| 17 Dec 23:34 | Pilot scored, four models | $0.81 | `629309f` |
+| 17 Dec 23:55 | Emotion controls frozen | $0 | `5ee4cf4` |
+| 18 Dec 00:20 | Newer models on emotion, dashboard | $1.18 | `569707c` |
+| 18 Dec 00:46 | Older-model protocol fixed before running | $0 | `0d78489` |
+| 18 Dec 00:58 | Frontier pass rule fixed before scoring | $0 | `fb93ad2` |
+| 18 Dec 01:07 | Yardsticks, answer orders, frontier results | $3.80 | `df6fb0e` |
+| 18 Dec 01:14 | Older and local model results | $3.75 | `fe56224` |
+
+Spent so far, about $9.54 of the $100 budget.

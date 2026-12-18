@@ -1,0 +1,8 @@
+{
+  "id": "F8",
+  "title": "F8. Settings and thinking",
+  "caption": "PENDING. The settings bridge and the thinking check haven't run",
+  "stub": true,
+  "waits_on": "T-026, T-043",
+  "data": null
+}

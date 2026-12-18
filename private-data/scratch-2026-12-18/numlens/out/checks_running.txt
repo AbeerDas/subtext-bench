@@ -1,0 +1,1 @@
+ All 22 Open 17 Running 1 Fixed 4 Showing 1 of 22, most severe first. Answer order ! Major ● Running Reversing or shuffling the answer list moves small models a lot. Claude Haiku 4.5 went from .516 to .671 on indirect answers once orders were shuffled. Next. The frontier check already shuffles and undoes the order. Rerun the pilot and older models the same way, about $5. 

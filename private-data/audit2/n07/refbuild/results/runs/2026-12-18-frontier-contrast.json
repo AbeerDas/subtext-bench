@@ -1,0 +1,549 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-frontier-contrast",
+ "date": "2026-12-18",
+ "task": "contrast",
+ "views": [
+  "full"
+ ],
+ "title": "Frontier check, flipped meaning",
+ "summary": "Four frontier models and one pilot model forecast how readers split on the same Circa rows the pilot scored, full view only, with each pair's answer list shown in one of 16 balanced orders and the order undone before scoring. Each model is compared row by row with yardsticks that never use a language model.",
+ "protocol": "Frontier check, answer_order.py answer-order-v1, prompt version 2",
+ "comparable_to_pilot": false,
+ "setting_note": "shuffled order",
+ "caveat": "The pilot ran every model with one fixed answer order. Here each pair gets one of 16 orders. Claude Haiku 4.5 ran both ways, which shows how much the order change alone moves a score. The frontier models also ran with their lowest thinking setting and provider default sampling.",
+ "yardsticks": [
+  "word_counter_reply",
+  "half_yes_no",
+  "usual_mix"
+ ],
+ "models": {
+  "astra": {
+   "label": "GPT-6.3 Astra",
+   "provider": "OpenAI",
+   "settings": "Reasoning effort low, up to 4,096 output tokens, provider default sampling",
+   "views": {
+    "full": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 0.1557723,
+     "loss": 0.1557723
+    }
+   },
+   "groups": {
+    "shift": {
+     "full": {
+      "n": 100,
+      "invalid": 0,
+      "valid_only": 0.2033333,
+      "loss": 0.2033333
+     }
+    },
+    "stable": {
+     "full": {
+      "n": 100,
+      "invalid": 0,
+      "valid_only": 0.1082113,
+      "loss": 0.1082113
+     }
+    }
+   },
+   "paired": {
+    "complete": 100,
+    "excluded": 0,
+    "swap": 0.7302667,
+    "pool": 0.1815693,
+    "reversals": 46,
+    "both_reversed": 43,
+    "same_majority": 51,
+    "both_stable": 48,
+    "identical_panels": 39,
+    "same_vote_tv": 0.0282051
+   },
+   "by_screen": {
+    "shift": {
+     "complete": 50,
+     "excluded": 0,
+     "swap": 1.4530667,
+     "pool": 0.3624693,
+     "reversals": 46,
+     "both_reversed": 43,
+     "same_majority": 2,
+     "both_stable": 1,
+     "identical_panels": 0,
+     "same_vote_tv": null
+    },
+    "stable": {
+     "complete": 50,
+     "excluded": 0,
+     "swap": 0.0074667,
+     "pool": 0.0006693,
+     "reversals": 0,
+     "both_reversed": 0,
+     "same_majority": 49,
+     "both_stable": 47,
+     "identical_panels": 39,
+     "same_vote_tv": 0.0282051
+    }
+   },
+   "run": {
+    "model": "gpt-6.3-astra",
+    "returned": 200,
+    "failed": 0,
+    "input": 33012,
+    "output": 4000,
+    "reasoning": 0,
+    "usd": 0.424096,
+    "cut": 0,
+    "stops": {
+     "stop": 200
+    }
+   }
+  },
+  "opus55": {
+   "label": "Claude Opus 5.5",
+   "provider": "Anthropic",
+   "settings": "Effort low, thinking always on, up to 4,096 output tokens, provider default sampling",
+   "views": {
+    "full": {
+     "n": 200,
+     "invalid": 3,
+     "valid_only": 0.1813455,
+     "loss": 0.2086253
+    }
+   },
+   "groups": {
+    "shift": {
+     "full": {
+      "n": 100,
+      "invalid": 1,
+      "valid_only": 0.2386929,
+      "loss": 0.256306
+     }
+    },
+    "stable": {
+     "full": {
+      "n": 100,
+      "invalid": 2,
+      "valid_only": 0.1234129,
+      "loss": 0.1609447
+     }
+    }
+   },
+   "paired": {
+    "complete": 97,
+    "excluded": 3,
+    "swap": 0.6323024,
+    "pool": 0.1701146,
+    "reversals": 45,
+    "both_reversed": 41,
+    "same_majority": 49,
+    "both_stable": 47,
+    "identical_panels": 38,
+    "same_vote_tv": 0.0639474
+   },
+   "by_screen": {
+    "shift": {
+     "complete": 49,
+     "excluded": 1,
+     "swap": 1.2471429,
+     "pool": 0.3388837,
+     "reversals": 45,
+     "both_reversed": 41,
+     "same_majority": 2,
+     "both_stable": 2,
+     "identical_panels": 0,
+     "same_vote_tv": null
+    },
+    "stable": {
+     "complete": 48,
+     "excluded": 2,
+     "swap": 0.0046528,
+     "pool": -0.0021705,
+     "reversals": 0,
+     "both_reversed": 0,
+     "same_majority": 47,
+     "both_stable": 45,
+     "identical_panels": 38,
+     "same_vote_tv": 0.0639474
+    }
+   },
+   "run": {
+    "model": "claude-opus-5-5",
+    "returned": 200,
+    "failed": 0,
+    "input": 50156,
+    "output": 7421,
+    "reasoning": 0,
+    "usd": 0.349044,
+    "cut": 0,
+    "stops": {
+     "end_turn": 200
+    }
+   }
+  },
+  "carbon": {
+   "label": "Gemini 4 Carbon",
+   "provider": "Google",
+   "settings": "Thinking level low, its lowest, up to 4,096 output tokens, temperature not sent",
+   "views": {
+    "full": {
+     "n": 200,
+     "invalid": 0,
+     "valid_only": 0.16766,
+     "loss": 0.16766
+    }
+   },
+   "groups": {
+    "shift": {
+     "full": {
+      "n": 100,
+      "invalid": 0,
+      "valid_only": 0.2212127,
+      "loss": 0.2212127
+     }
+    },
+    "stable": {
+     "full": {
+      "n": 100,
+      "invalid": 0,
+      "valid_only": 0.1141073,
+      "loss": 0.1141073
+     }
+    }
+   },
+   "paired": {
+    "complete": 100,
+    "excluded": 0,
+    "swap": 0.7057,
+    "pool": 0.1726995,
+    "reversals": 46,
+    "both_reversed": 40,
+    "same_majority": 51,
+    "both_stable": 47,
+    "identical_panels": 39,
+    "same_vote_tv": 0.0287179
+   },
+   "by_screen": {
+    "shift": {
+     "complete": 50,
+     "excluded": 0,
+     "swap": 1.3998667,
+     "pool": 0.3500393,
+     "reversals": 46,
+     "both_reversed": 40,
+     "same_majority": 2,
+     "both_stable": 2,
+     "identical_panels": 0,
+     "same_vote_tv": null
+    },
+    "stable": {
+     "complete": 50,
+     "excluded": 0,
+     "swap": 0.0115333,
+     "pool": -0.0046403,
+     "reversals": 0,
+     "both_reversed": 0,
+     "same_majority": 49,
+     "both_stable": 45,
+     "identical_panels": 39,
+     "same_vote_tv": 0.0287179
+    }
+   },
+   "run": {
+    "model": "gemini-4-carbon",
+    "returned": 200,
+    "failed": 1,
+    "input": 40302,
+    "output": 4322,
+    "reasoning": 101,
+    "usd": 0.249668,
+    "cut": 0,
+    "stops": {
+     "STOP": 200
+    }
+   }
+  },
+  "fable52": {
+   "label": "Claude Fable 5.2",
+   "provider": "Anthropic",
+   "settings": "Effort low, thinking always on, up to 4,096 output tokens, provider default sampling. Price assumed equal to Claude Fable 5.1",
+   "views": {
+    "full": {
+     "n": 200,
+     "invalid": 1,
+     "valid_only": 0.1570044,
+     "loss": 0.1662193
+    }
+   },
+   "groups": {
+    "shift": {
+     "full": {
+      "n": 100,
+      "invalid": 0,
+      "valid_only": 0.201044,
+      "loss": 0.201044
+     }
+    },
+    "stable": {
+     "full": {
+      "n": 100,
+      "invalid": 1,
+      "valid_only": 0.1125199,
+      "loss": 0.1313947
+     }
+    }
+   },
+   "paired": {
+    "complete": 99,
+    "excluded": 1,
+    "swap": 0.6782155,
+    "pool": 0.1824431,
+    "reversals": 46,
+    "both_reversed": 43,
+    "same_majority": 50,
+    "both_stable": 49,
+    "identical_panels": 39,
+    "same_vote_tv": 0.0328205
+   },
+   "by_screen": {
+    "shift": {
+     "complete": 50,
+     "excluded": 0,
+     "swap": 1.3376,
+     "pool": 0.360382,
+     "reversals": 46,
+     "both_reversed": 43,
+     "same_majority": 2,
+     "both_stable": 2,
+     "identical_panels": 0,
+     "same_vote_tv": null
+    },
+    "stable": {
+     "complete": 49,
+     "excluded": 1,
+     "swap": 0.0053741,
+     "pool": 0.0008728,
+     "reversals": 0,
+     "both_reversed": 0,
+     "same_majority": 48,
+     "both_stable": 47,
+     "identical_panels": 39,
+     "same_vote_tv": 0.0328205
+    }
+   },
+   "run": {
+    "model": "claude-fable-5-2",
+    "returned": 200,
+    "failed": 0,
+    "input": 50156,
+    "output": 6065,
+    "reasoning": 0,
+    "usd": 0.80481,
+    "cut": 0,
+    "stops": {
+     "end_turn": 200
+    }
+   }
+  },
+  "haiku45": {
+   "label": "Claude Haiku 4.5",
+   "provider": "Anthropic",
+   "settings": "Pilot settings. Thinking off, temperature 0, 128 output tokens",
+   "views": {
+    "full": {
+     "n": 200,
+     "invalid": 2,
+     "valid_only": 0.6887084,
+     "loss": 0.7018213
+    }
+   },
+   "groups": {
+    "shift": {
+     "full": {
+      "n": 100,
+      "invalid": 2,
+      "valid_only": 0.745368,
+      "loss": 0.7704607
+     }
+    },
+    "stable": {
+     "full": {
+      "n": 100,
+      "invalid": 0,
+      "valid_only": 0.633182,
+      "loss": 0.633182
+     }
+    }
+   },
+   "paired": {
+    "complete": 99,
+    "excluded": 1,
+    "swap": 0.1045455,
+    "pool": 0.0209086,
+    "reversals": 45,
+    "both_reversed": 7,
+    "same_majority": 51,
+    "both_stable": 27,
+    "identical_panels": 39,
+    "same_vote_tv": 0.0920513
+   },
+   "by_screen": {
+    "shift": {
+     "complete": 49,
+     "excluded": 1,
+     "swap": 0.2102041,
+     "pool": 0.0502694,
+     "reversals": 45,
+     "both_reversed": 7,
+     "same_majority": 2,
+     "both_stable": 0,
+     "identical_panels": 0,
+     "same_vote_tv": null
+    },
+    "stable": {
+     "complete": 50,
+     "excluded": 0,
+     "swap": 0.001,
+     "pool": -0.007865,
+     "reversals": 0,
+     "both_reversed": 0,
+     "same_majority": 49,
+     "both_stable": 27,
+     "identical_panels": 39,
+     "same_vote_tv": 0.0920513
+    }
+   },
+   "run": {
+    "model": "claude-haiku-4-5-20251001",
+    "returned": 200,
+    "failed": 0,
+    "input": 36121,
+    "output": 5379,
+    "reasoning": 0,
+    "usd": 0.063016,
+    "cut": 0,
+    "stops": {
+     "end_turn": 200
+    }
+   }
+  }
+ },
+ "comparison": {
+  "astra": {
+   "word_counter_reply": {
+    "delta": -0.3900995,
+    "interval": [
+     -0.4544762,
+     -0.3317993
+    ]
+   },
+   "half_yes_no": {
+    "delta": -0.402561,
+    "interval": [
+     -0.430208,
+     -0.3731593
+    ]
+   },
+   "usual_mix": {
+    "delta": -0.404167,
+    "interval": [
+     -0.4328203,
+     -0.373325
+    ]
+   }
+  },
+  "opus55": {
+   "word_counter_reply": {
+    "delta": -0.3372465,
+    "interval": [
+     -0.4086156,
+     -0.270531
+    ]
+   },
+   "half_yes_no": {
+    "delta": -0.349708,
+    "interval": [
+     -0.3900487,
+     -0.3035807
+    ]
+   },
+   "usual_mix": {
+    "delta": -0.351314,
+    "interval": [
+     -0.3912672,
+     -0.3054481
+    ]
+   }
+  },
+  "carbon": {
+   "word_counter_reply": {
+    "delta": -0.3782118,
+    "interval": [
+     -0.4433322,
+     -0.3172065
+    ]
+   },
+   "half_yes_no": {
+    "delta": -0.3906733,
+    "interval": [
+     -0.4205703,
+     -0.3592333
+    ]
+   },
+   "usual_mix": {
+    "delta": -0.3922793,
+    "interval": [
+     -0.4232535,
+     -0.3595854
+    ]
+   }
+  },
+  "fable52": {
+   "word_counter_reply": {
+    "delta": -0.3796525,
+    "interval": [
+     -0.4462198,
+     -0.3183516
+    ]
+   },
+   "half_yes_no": {
+    "delta": -0.392114,
+    "interval": [
+     -0.4193463,
+     -0.3598063
+    ]
+   },
+   "usual_mix": {
+    "delta": -0.39372,
+    "interval": [
+     -0.4220651,
+     -0.3601579
+    ]
+   }
+  },
+  "haiku45": {
+   "word_counter_reply": {
+    "delta": 0.1559495,
+    "interval": [
+     0.0550846,
+     0.2565797
+    ]
+   },
+   "half_yes_no": {
+    "delta": 0.143488,
+    "interval": [
+     0.0684003,
+     0.222363
+    ]
+   },
+   "usual_mix": {
+    "delta": 0.141882,
+    "interval": [
+     0.0698379,
+     0.2179509
+    ]
+   }
+  }
+ }
+}

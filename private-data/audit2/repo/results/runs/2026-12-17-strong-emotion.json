@@ -1,0 +1,254 @@
+{
+ "schema": 1,
+ "id": "2026-12-17-strong-emotion",
+ "date": "2026-12-17",
+ "task": "cei",
+ "view": "full",
+ "title": "Two newer models on the emotion test",
+ "summary": "GPT-6.3 Astra and Claude Opus 5.5 forecast how three readers split across eight emotions in 300 constructed scenarios. Both lost to an even 12.5% split, like the four pilot models. Pulling every model's forecasts toward the even split by one shared amount, learned on the other scenario types, put all six ahead of the even split and within about 0.01 of each other, but none beat always forecasting the usual mix of emotions.",
+ "softening": {
+  "method": "One weight for all six systems, fitted on four scenario types and scored on the fifth",
+  "kept_share_of_lean": {
+   "deflection-misdirection": 0.2811766,
+   "mixed-signals": 0.2678021,
+   "passive-aggression": 0.2830002,
+   "sarcasm-irony": 0.2982475,
+   "strategic-politeness": 0.2005425
+  }
+ },
+ "setting_note": "low thinking",
+ "protocol": "docs/followup-protocol.md at 13c5f4f",
+ "comparable_to_pilot": false,
+ "caveat": "The pilot models ran with reasoning off at temperature 0. These two ran at low reasoning effort with provider default sampling, so differences can come from the setting as well as the model.",
+ "references": {
+  "even_split": 0.875,
+  "usual_mix": 0.85415,
+  "prior_from_other_subtypes": 0.8689212,
+  "human_two_votes_blended": 0.8099
+ },
+ "shared_rows": 290,
+ "models": {
+  "astra": {
+   "label": "GPT-6.3 Astra",
+   "provider": "OpenAI",
+   "settings": "Reasoning effort low, up to 1,024 output tokens, provider default sampling",
+   "views": {
+    "full": {
+     "n": 300,
+     "invalid": 0,
+     "valid_only": 1.010492,
+     "loss": 1.010492
+    }
+   },
+   "groups": {
+    "deflection-misdirection": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0316722,
+      "loss": 1.0316722
+     }
+    },
+    "mixed-signals": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9793678,
+      "loss": 0.9793678
+     }
+    },
+    "passive-aggression": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.0688511,
+      "loss": 1.0688511
+     }
+    },
+    "sarcasm-irony": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 1.10183,
+      "loss": 1.10183
+     }
+    },
+    "strategic-politeness": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.8707389,
+      "loss": 0.8707389
+     }
+    }
+   },
+   "confidence": {
+    "valid": 300,
+    "predicted": 0.5329333,
+    "observed": 0.225
+   },
+   "run": {
+    "model": "gpt-6.3-astra",
+    "returned": 300,
+    "failed": 0,
+    "input": 53964,
+    "output": 6013,
+    "usd": 0.672232,
+    "stops": {
+     "stop": 300
+    }
+   }
+  },
+  "opus": {
+   "label": "Claude Opus 5.5",
+   "provider": "Anthropic",
+   "settings": "Effort low, up to 1,024 output tokens, provider default sampling",
+   "views": {
+    "full": {
+     "n": 300,
+     "invalid": 4,
+     "valid_only": 0.9226727,
+     "loss": 0.9370371
+    }
+   },
+   "groups": {
+    "deflection-misdirection": {
+     "full": {
+      "n": 60,
+      "invalid": 1,
+      "valid_only": 0.9290554,
+      "loss": 0.9469044
+     }
+    },
+    "mixed-signals": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9260011,
+      "loss": 0.9260011
+     }
+    },
+    "passive-aggression": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.9568978,
+      "loss": 0.9568978
+     }
+    },
+    "sarcasm-irony": {
+     "full": {
+      "n": 60,
+      "invalid": 3,
+      "valid_only": 0.9714643,
+      "loss": 1.0228911
+     }
+    },
+    "strategic-politeness": {
+     "full": {
+      "n": 60,
+      "invalid": 0,
+      "valid_only": 0.8324911,
+      "loss": 0.8324911
+     }
+    }
+   },
+   "confidence": {
+    "valid": 296,
+    "predicted": 0.4277365,
+    "observed": 0.2387387
+   },
+   "run": {
+    "model": "claude-opus-5-5",
+    "returned": 300,
+    "failed": 0,
+    "input": 84400,
+    "output": 8545,
+    "usd": 0.5085,
+    "stops": {
+     "end_turn": 300
+    }
+   }
+  }
+ },
+ "comparison": {
+  "astra": {
+   "label": "GPT-6.3 Astra",
+   "pilot": false,
+   "all_rows": 1.010492,
+   "valid": 300,
+   "shared_rows": 1.0057301,
+   "favorite_probability": 0.5336897,
+   "favorite_vote_share": 0.2293103,
+   "favorite_matches_adjudicated": 0.2448276,
+   "softened_one_weight": 0.8624429,
+   "softened_own_weight": 0.862092,
+   "softened_toward_prior": 0.8552821
+  },
+  "opus": {
+   "label": "Claude Opus 5.5",
+   "pilot": false,
+   "all_rows": 0.9370371,
+   "valid": 296,
+   "shared_rows": 0.9214299,
+   "favorite_probability": 0.4284138,
+   "favorite_vote_share": 0.237931,
+   "favorite_matches_adjudicated": 0.2465517,
+   "softened_one_weight": 0.8579226,
+   "softened_own_weight": 0.8569254,
+   "softened_toward_prior": 0.8503913
+  },
+  "openai": {
+   "label": "GPT-4.1 mini",
+   "pilot": true,
+   "all_rows": 0.996844,
+   "valid": 300,
+   "shared_rows": 0.9920915,
+   "favorite_probability": 0.472069,
+   "favorite_vote_share": 0.1764368,
+   "favorite_matches_adjudicated": 0.1758621,
+   "softened_one_weight": 0.8693516,
+   "softened_own_weight": 0.8686941,
+   "softened_toward_prior": 0.8618184
+  },
+  "anthropic": {
+   "label": "Claude Haiku 4.5",
+   "pilot": true,
+   "all_rows": 0.9197718,
+   "valid": 295,
+   "shared_rows": 0.9014186,
+   "favorite_probability": 0.3452069,
+   "favorite_vote_share": 0.2103448,
+   "favorite_matches_adjudicated": 0.2068966,
+   "softened_one_weight": 0.8647656,
+   "softened_own_weight": 0.8646507,
+   "softened_toward_prior": 0.8566813
+  },
+  "sail": {
+   "label": "DeepSeek V4.1 Flash",
+   "pilot": true,
+   "all_rows": 0.9462269,
+   "valid": 299,
+   "shared_rows": 0.9393874,
+   "favorite_probability": 0.4018966,
+   "favorite_vote_share": 0.1643678,
+   "favorite_matches_adjudicated": 0.1568966,
+   "softened_one_weight": 0.8673698,
+   "softened_own_weight": 0.8693664,
+   "softened_toward_prior": 0.8610441
+  },
+  "ollama": {
+   "label": "Gemma 4 31B",
+   "pilot": true,
+   "all_rows": 1.0156838,
+   "valid": 300,
+   "shared_rows": 1.0119487,
+   "favorite_probability": 0.5372414,
+   "favorite_vote_share": 0.2281609,
+   "favorite_matches_adjudicated": 0.233908,
+   "softened_one_weight": 0.8605891,
+   "softened_own_weight": 0.8600284,
+   "softened_toward_prior": 0.852061
+  }
+ }
+}
