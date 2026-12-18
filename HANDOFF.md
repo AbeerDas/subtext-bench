@@ -1,5 +1,9 @@
 # Continue Subtext Bench
 
+**Current checkpoint · private pilot using public data.** Read [scope](docs/scope.md), [machine-readable manifest](study.toml) and [protocol](docs/pilot-protocol.md) first. The original checkout matched the GitHub tree. All five original data commands reproduced. Python 3.12 and Inspect 0.3.298 passed all 52 original tests, including the four optional checks. The fictional 0.445 replay and a 100-row always-yes mock log (1.064) round-tripped. Hosted testing began after separate authorization. Credentials and logs must stay outside the checkout. Never launch a new chargeable run just because this file mentions one.
+
+## Archived starting point
+
 **Current decision, 17 December 2026.** Study ordinary text messages using public data. No recruitment. Keep the repository private. The central question is whether a model can read a reluctant yes while recognizing agreement and avoiding an unsupported inference of irritation. “Oh I can do it I guess” and “oh whatever yeah” motivated the project. University politics is one setting among many.
 
 ## First session in this checkout

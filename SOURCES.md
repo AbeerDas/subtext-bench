@@ -1,6 +1,6 @@
 # Source directory
 
-251 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
+257 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
 
 Follow a section heading for context, limitations and reuse notes. Entries are grouped by the first detailed note that cites the address. The script checks local file targets and regenerates this list offline. It does not download content or check HTTP status.
 
@@ -58,7 +58,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | --- | --- |
 | [paper’s 3,431 questions](https://aclanthology.org/2020.emnlp-main.601.pdf#page=2) | — |
 | [README](https://github.com/google-research-datasets/circa#readme) | — |
-| [Table 5](https://aclanthology.org/2020.emnlp-main.601.pdf#page=4) | — |
 
 ## [Compare reader forecasts on 100 public Circa examples](docs/circa-inspect.md)
 
@@ -144,6 +143,12 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [SOTOPIA, ICLR 2024, pp. 3–4](https://maartensap.com/pdfs/zhou2024sotopia.pdf) | — |
 | [Workplace requests](https://www.sciencedirect.com/science/article/abs/pii/S0378216625001213) | — |
 
+## [Public pilot protocol](docs/pilot-protocol.md)
+
+| Source | Also cited in |
+| --- | --- |
+| [CEI release](https://github.com/jon-chun/cei-tom-dataset-base/tree/ef39daebccc0012cef7fc6970c96fbaac7808050/data/human-gold) | — |
+
 ## [Reporting and release checks](docs/standards.md)
 
 | Source | Also cited in |
@@ -221,8 +226,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | Source | Also cited in |
 | --- | --- |
 | [ACL Rolling Review responsible NLP checklist](https://aclrollingreview.org/responsibleNLPresearch/) | [standards](docs/standards.md) |
-| [AERA, APA and NCME Standard 1.1](https://www.testingstandards.net/uploads/7/6/6/4/76643089/standards_2014edition.pdf#page=33) | — |
-| [CheckList](https://aclanthology.org/2020.acl-main.442/) | — |
 | [Gneiting and Raftery, Example 1](https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf#page=5) | — |
 | [Krumm et al.](https://pubmed.ncbi.nlm.nih.gov/25111248/) | [study-design](docs/study-design.md) |
 | [Miller, sections 4–5](https://arxiv.org/html/2411.00640v1) | [study-design](docs/study-design.md) |
@@ -237,7 +240,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | --- | --- |
 | [DRInQ](https://aclanthology.org/2026.acl-long.1597/) | [study-design](docs/study-design.md) |
 | [Fuse](https://arxiv.org/abs/2609.17496) | — |
-| [Jang and Frassinelli (2025)](https://aclanthology.org/2025.iwcs-main.23/) | — |
 | [Jang et al. (2024)](https://aclanthology.org/2024.figlang-1.1/) | — |
 | [Lombardi and Lenci](https://aclanthology.org/2026.lrec-1.389/) | [roadmap](docs/roadmap.md) |
 | [Plepi and Flek (2021)](https://aclanthology.org/2021.findings-emnlp.408/) | — |
@@ -261,6 +263,28 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [official description](https://github.com/google-research-datasets/circa#the-10-social-situations) | — |
 | [official release revision](https://github.com/google-research-datasets/circa/tree/eaeeea4bcfbe38d1a66aa4028b31e06a8c366c7f) | — |
 | [published field order](https://github.com/google-research-datasets/circa#corpus-format) | [relationships](docs/relationships.md) |
+
+## [What counts as reading between the lines?](docs/constructs.md)
+
+| Source | Also cited in |
+| --- | --- |
+| [AERA, APA and NCME Standards 1.0–1.1](https://www.testingstandards.net/uploads/7/6/6/4/76643089/standards_2014edition.pdf#page=33) | [measurement](docs/measurement.md) |
+| [Attribution research](https://pubmed.ncbi.nlm.nih.gov/30832486/) | — |
+| [CheckList](https://aclanthology.org/2020.acl-main.442/) | [measurement](docs/measurement.md) |
+| [Circa, Table 5](https://aclanthology.org/2020.emnlp-main.601.pdf#page=4) | [replication-audit](docs/replication-audit.md) |
+| [corpus documentation](https://github.com/CoPsyN/CSC#4-scale-descriptions) | [public-csc](docs/public-csc.md) |
+| [DisCo, Findings of ACL 2023](https://aclanthology.org/2023.findings-acl.287/) | [evidence-eq](docs/evidence-eq.md), [related-work](docs/related-work.md) |
+| [first-token letter probabilities](https://aclanthology.org/2024.findings-acl.441/) | — |
+| [option reordering](https://aclanthology.org/2024.findings-naacl.130/) | — |
+| [Rockstuhl et al., Study 2](https://culturalq.com/wp-content/uploads/2019/03/JAP-2015-Rockstuhl-et-al-SJT.pdf#page=5) | — |
+| [v1 paper, especially Tables 3–4 and §5](https://arxiv.org/html/2603.09993v1) | [evidence-eq](docs/evidence-eq.md), [relationships](docs/relationships.md) |
+| [Writer and observer judgments can diverge](https://aclanthology.org/2025.iwcs-main.23/) | [related-work](docs/related-work.md) |
+
+## [What does it mean to read between the lines?](docs/scope.md)
+
+| Source | Also cited in |
+| --- | --- |
+| [CEI](https://github.com/jon-chun/cei-tom-dataset-base/blob/ef39daebccc0012cef7fc6970c96fbaac7808050/DATASHEET.md) | — |
 
 ## [What people can hear in a text](docs/evidence-human-text.md)
 
@@ -306,7 +330,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Caprario, *Contrastive Pragmatics*, vol. 4, §§5.2.1–5.2.2](https://doi.org/10.1163/26660393-bja10066) | [evidence-pragmatics](docs/evidence-pragmatics.md), [related-work](docs/related-work.md) |
 | [data and runner, MIT repository](https://github.com/Sahandfer/EmoBench) | — |
 | [dataset card](https://huggingface.co/datasets/jonc/cei-benchmark/blob/main/README.md) | [evidence-pragmatics](docs/evidence-pragmatics.md), [relationships](docs/relationships.md) |
-| [DisCo, Findings of ACL 2023](https://aclanthology.org/2023.findings-acl.287/) | [related-work](docs/related-work.md) |
 | [EmoBench, ACL 2024, §§3–5](https://aclanthology.org/2024.acl-long.326.pdf) | [relationships](docs/relationships.md) |
 | [empathic accuracy research](https://pubmed.ncbi.nlm.nih.gov/1403614/) | — |
 | [EQ-Bench 4 runner and 120 personas](https://github.com/EQ-bench/eqbench4) | [evidence-interaction](docs/evidence-interaction.md) |
@@ -324,7 +347,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [SI-Bench, preprint, §§3.2–3.3 and Table 1](https://arxiv.org/pdf/2510.23182#page=7) | [evidence-interaction](docs/evidence-interaction.md) |
 | [SocialIQA, EMNLP-IJCNLP 2019, Tables 1–2](https://aclanthology.org/D19-1454.pdf) | — |
 | [Sycophantic AI decreases prosocial intentions and promotes dependence, Science 2026, abstract](https://pubmed.ncbi.nlm.nih.gov/41886588/) | [evidence-interaction](docs/evidence-interaction.md) |
-| [v1 paper, especially Tables 3–4 and §5](https://arxiv.org/html/2603.09993v1) | [relationships](docs/relationships.md) |
 | [v1 paper, §§3–6 and Appendix D](https://arxiv.org/html/2610.20785v1) | — |
 | [v2 paper, §§4–5 and Table 19](https://arxiv.org/html/2605.21739v2) | — |
 | [Version 3 methodology](https://eqbench.com/about.html) | [evidence-interaction](docs/evidence-interaction.md) |
@@ -342,7 +364,6 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | Source | Also cited in |
 | --- | --- |
 | [corpus authors](https://github.com/CoPsyN/CSC#5-citations---if-you-use-this-dataset-please-cite-the-following-papers) | — |
-| [corpus documentation](https://github.com/CoPsyN/CSC#4-scale-descriptions) | — |
 | [field descriptions](https://github.com/CoPsyN/CSC#3-column-descriptions) | — |
 | [Jang, Braun and Frassinelli’s 2023 study of close friends](https://escholarship.org/uc/item/1cw1m8bm) | — |
 | [Table 3 in Jang and Frassinelli’s NAACL 2024 paper](https://aclanthology.org/2024.naacl-long.238.pdf#page=5) | — |

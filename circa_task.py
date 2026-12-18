@@ -9,7 +9,9 @@ from statistics import mean
 
 from public_circa import LABELS, iter_circa
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
+SPLITS = ("smoke", "pairs")
+FIELDS = {"answer": ("Y",), "qa": ("X", "Y"), "full": ("context", "X", "Y")}
 ORDER = tuple(LABELS.values())
 INSTRUCTION = (
     "How will X interpret Y's answer to X's question? Predict how 100 independent "
@@ -50,16 +52,40 @@ def select(stream):
             raise ValueError("No complete ten-row question in a situation")
         key = min(candidates, key=family_hash)
         for row, votes in sorted(groups[key], key=lambda pair: pair[0]["id"]):
-            exchange = {"context": context, "X": key[1], "Y": row["answer-Y"]}
-            prompt = INSTRUCTION + "\n\n" + json.dumps(exchange, ensure_ascii=False)
-            items.append(Item("circa-" + row["id"].strip(), prompt,
-                              tuple(votes.count(label) for label in ORDER)))
+            items.append(make_item(row, votes))
     return items
 
 
-def load_items(tsv):
+def make_item(row, votes):
+    exchange = {"context": row["context"], "X": row["question-X"], "Y": row["answer-Y"]}
+    prompt = INSTRUCTION + "\n\n" + json.dumps(exchange, ensure_ascii=False)
+    return Item("circa-" + row["id"].strip(), prompt, tuple(votes.count(label) for label in ORDER))
+
+
+def body(item):
+    return json.loads(item.prompt.split("\n\n", 1)[1])
+
+
+def project(item, view):
+    """Remove fields only. Preserve original instruction, case ID and target."""
+    if view not in FIELDS:
+        raise ValueError("Unknown view")
+    data = body(item)
+    visible = {k: data[k] for k in FIELDS[view]}
+    return Item(item.case_id, INSTRUCTION + "\n\n" + json.dumps(visible, ensure_ascii=False),
+                item.counts)
+
+
+def load_items(tsv, split="smoke", view="full"):
+    if split not in SPLITS:
+        raise ValueError("Unknown split")
     with Path(tsv).expanduser().open(encoding="utf-8-sig", newline="") as stream:
-        return select(stream)
+        items = select(stream)
+        if split == "pairs":
+            from circa_pairs import select_pairs
+            stream.seek(0)
+            items = [make_item(*row) for row in select_pairs(stream, items)]
+    return [project(x, view) for x in items]
 
 
 def valid(value):
@@ -125,7 +151,7 @@ def read_log(path, items):
 
 def summarize(items, predictions):
     if set(predictions) != {item.case_id for item in items}:
-        raise ValueError("Supply all 100 selected IDs once. Record absent answers as null.")
+        raise ValueError("Supply all selected IDs once. Record absent answers as null.")
     losses = [loss(predictions[x.case_id], x.counts) for x in items if valid(predictions[x.case_id])]
     invalid = len(items) - len(losses)
     return {"invalid": invalid, "valid_only": mean(losses) if losses else None,
@@ -155,28 +181,31 @@ if __name__ != "__main__":
             return score
 
         @task
-        def circa_votes(tsv: str):
+        def circa_votes(tsv: str, split: str = "smoke", view: str = "full"):
             """Predict all eight reader categories on the fixed Circa sample."""
             dataset = [Sample(id=i.case_id, input=i.prompt, target=json.dumps(i.counts))
-                       for i in load_items(tsv)]
+                       for i in load_items(tsv, split, view)]
             return Task(dataset=dataset, solver=generate(), scorer=penalized_brier(), version=VERSION)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tsv", type=Path)
+    parser.add_argument("--split", choices=SPLITS, default="smoke")
+    parser.add_argument("--view", choices=FIELDS, default="full")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--predictions", type=Path, help="One JSONL file with case_id, forecast")
     mode.add_argument("--log", type=Path, help="One complete saved Inspect .eval run")
     mode.add_argument("--ids", action="store_true", help="Print only the selected case IDs")
     args = parser.parse_args()
     try:
-        items = load_items(args.tsv)
+        items = load_items(args.tsv, args.split, args.view)
         if args.ids:
             for item in items:
                 print(item.case_id)
             return
-        print(f"10 situations, 10 question families, {len(items)} answers, "
+        group = "10 question families" if args.split == "smoke" else "100 matched pairs"
+        print(f"10 situations, {group}, {len(items)} answers, "
               f"{sum(sum(i.counts) for i in items)} reader votes")
         for name, values in [("Always yes", [100] + [0] * 7), ("Always no", [0, 100] + [0] * 6)]:
             print(f"{name} Brier loss: {mean(loss(values, i.counts) for i in items):.4f}")
