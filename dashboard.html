@@ -1168,13 +1168,26 @@ function listenerCard() {
     + (gate ? names(moved.map(m => esc(m.label))) + ' did, so the emotion test is reported as sensitive to this one word, and the main run asks every model both wordings.'
       : (moved.length ? 'Only ' + names(moved.map(m => esc(m.label))) + ' did' : 'None did') + (ms.length < 4 ? ', with ' + word(4 - ms.length) + ' still to run.' : ', so the main run keeps the speaker wording and this goes in the robustness table.')) + '</p></div>';
 }
+// The same-day check, every model's listener answers against its own shuffled speaker answers from that morning.
+function sameDayCard() {
+  const d = diagFile('listener-same-day');
+  if (!d || !Object.keys(d.models).length) return '';
+  const ms = Object.values(d.models).sort((a, b) => a.loss_listener - b.loss_listener), clear = ms.filter(m => m.same_day_interval[1] < 0);
+  const beat = ms.filter(m => m.listener_vs_type_mix.interval[1] < 0), mix = refByKey('cei', 'type_mix');
+  const rows = [...ms.map(m => ({label: m.label, sub: m.settings.startsWith('Pilot') ? 'thinking off' : 'low thinking', points: [{v: m.loss_speaker, filled: false, tip: m.label + '. Speaker ' + f3(m.loss_speaker)}, {v: m.loss_listener, filled: true, tip: m.label + '. Listener ' + f3(m.loss_listener)}]})),
+    ...(mix ? [refRow(mix, mix.loss, 'Score ' + f3(mix.loss), true)] : [])];
+  return '<div class="card"><h4>Speaker or listener, the same day and the same shuffled orders ' + eye('listener', 'same') + '</h4>'
+    + legend([[false, 'Asked about the speaker'], [true, 'Asked about the listener']], !!mix)
+    + dotPlot(rows, {title: 'Emotion scores asking about the speaker and the listener, every model, same day'})
+    + '<p class="small muted">Lower is better. The listener wording scored clearly better for ' + clear.length + ' of ' + ms.length + ' models. ' + (beat.length ? names(beat.map(m => esc(m.label))) + ' then clearly beat ' + (mix ? named(mix.label) + ', the dashed line' : 'the within-type mix') + ', the first time any model beat an emotion yardstick.' : 'No model then clearly beat the within-type mix.') + ' Morning and afternoon answers still differ in time, and the scenarios, votes and models are the same ones, so this checks the first result rather than repeating it fresh. No wording is ever chosen because it fits readers better.</p></div>';
+}
 function shuffledSection() {
   const runs = TESTS.map(t => shuffledRun(t[0])).filter(Boolean);
   if (!runs.length && !diags().length) return '';
   let s = '<h3 id="shuffled" tabindex="-1">Every model with shuffled answer orders ' + eye('shuffled_rerun', 'sh') + '</h3><p>Every model tested so far answered the items again with the answer list shuffled, so answer order no longer differs between groups. Each kept its own group\'s call settings ' + eye('thinking', 'sh') + ', so the first pilot and older models still ran with thinking off and the frontier models with a little thinking. The frontier models\' indirect-answer and flipped-meaning scores are their frontier-check answers, which already used these orders.</p>';
   s += bridgeCard();
   for (const run of runs) s += shuffledTestCard(run);
-  return s + noiseCard() + listenerCard();
+  return s + noiseCard() + listenerCard() + sameDayCard();
 }
 function frontierSection() {
   const out = outcome();
@@ -1303,7 +1316,7 @@ function emoSentence() {
   return bold > ev ? 'The bold forecast scores ' + f3(bold) + ' and the even one ' + f3(ev) + '. When readers split, betting on one emotion loses, even though one reader did pick it.' : 'The bold forecast scores ' + f3(bold) + ' and the even one still ' + f3(ev) + '. When readers agree, betting on their emotion pays off.';
 }
 function viewEmotion() {
-  let s = head('emotion', 'On the emotion test every model loses to a forecast that spreads its bets evenly. Here is why, and what the test can still show.');
+  let s = head('emotion', 'Asked how the speaker felt, every model loses to a forecast that spreads its bets evenly. Here is why, and what the test can still show.' + (diagFile('listener-same-day') ? ' Asked how the listener felt instead, the frontier models beat every emotion yardstick, which the Results chapter shows. This chapter uses the speaker wording throughout.' : ''));
   s += '<div class="card"><h3>Bold bets and split readers</h3><div class="example">' + exampleTag + esc(ROOMMATE.line) + '</div>' + '<div id="emo-demo">' + emoDemoHTML() + '</div></div>';
   const run = emotionRun();
   if (!run) return s + '<p>No comparison saved yet.</p>';
