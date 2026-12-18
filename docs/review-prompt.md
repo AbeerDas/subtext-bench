@@ -32,7 +32,7 @@ WHERE TO LOOK
 Start with docs/handoff.md, docs/repo-map.md, CONTEXT.md and TICKETS.md, which is the plan of record with its decision gates. The repo map and docs/benchmark-landscape.md were still being written on 18 December, so pull again if they're missing. Then docs/research-story.md for what happened and why, docs/followup-protocol.md for every rule written before results, docs/precedents.md and docs/benchmark-landscape.md for prior work, and docs/methods-audit.md for two earlier audits. Code is in grade.py, references.py, answer_order.py, order_subset.py, study_cases.py and forecast_task.py, with the provider runners in runners/. Scores are in results/runs and the order and wording checks in results/diagnostics. The dashboard runs with python3.12 dashboard.py. Raw model answers and my writer replies are in private-data/.
 
 WHAT I WANT FROM YOU
-Do a full run-through and tell me if everything's going right. Be adversarial. A Claude model designed this, ran it and wrote every claim, and two of the models tested are Claude models, so look hard for framing that flatters Claude or flatters the project. In particular,
+Do a full run-through and tell me if everything's going right. Be adversarial. A Claude model designed this, ran it and wrote every claim, and four of the eleven models tested are Claude models, so look hard for framing that flatters Claude or flatters the project. In particular,
 1. Is the scoring code correct, including how shuffled orders are undone? Rescore something from the saved answers if you can.
 2. Do the results support each claim in the story, the dashboard and the handoff? Check the numbers against the files.
 3. Are the yardsticks fair and strong enough? Is anything missing that a reviewer would expect?
