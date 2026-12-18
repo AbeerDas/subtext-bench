@@ -15,7 +15,7 @@ import answer_order
 import grade
 from forecast_task import parse
 from lineup import SOURCES
-from lineup_aggregate import LABELS, write_diag
+from lineup_aggregate import LABELS, ORIGINAL_ELEVEN, write_diag
 from study_cases import cases, stamp
 
 W = Path(__file__).resolve().parent
@@ -42,7 +42,7 @@ def main(out):
         assigned = answer_order.assign(task, rows)
         plans[task] = (rows, {stamp(answer_order.ordered_prompt(task, r, "full", assigned[r.key])): r for r in rows}, assigned)
     result, mismatches = {}, []
-    for name in LABELS:
+    for name in ORIGINAL_ELEVEN:
         excess, sources, checked = {}, set(), 0
         for task in TASKS:
             first, source = saved(name, task)

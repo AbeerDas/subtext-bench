@@ -1097,9 +1097,12 @@ function orderCard() {
     + (shufLoss > fixedLoss ? 'Shuffling made ' + esc(b.m.label) + ' worse, so the fixed order may flatter the pilot and older models. The frontier models were all scored the harder, shuffled way. ' : 'Shuffling did not make ' + esc(b.m.label) + ' worse. ') + (shuffledRun('pairs') ? 'The shuffled reruns below put every model on the same footing for order.' : 'Until the pilot and older models are rerun with shuffled orders, read the fixed-order groups and the shuffled groups as separate tables.') + '</p></div>';
 }
 // Where a model in the shuffled reruns first ran, and how it was called.
+const thinkingOf = settings => /^Pilot|Thinking off|effort none/i.test(settings) ? 'thinking off' : /minimal/i.test(settings) ? 'minimal thinking' : 'low thinking';
+const GROUP_WORDS = {pilot: 'first pilot', older: 'older control', frontier: 'frontier', lineup: 'current lineup, before the freeze'};
 function originOf(m) {
   const id = m.run.model, inGroup = g => data.runs.some(r => groupOf(r) === g && Object.values(r.models).some(x => x.run.model === id));
-  return (pilotIds().has(id) ? 'first pilot' : inGroup('older') ? 'older control' : 'frontier') + (m.settings.startsWith('Pilot') ? ', thinking off' : ', low thinking');
+  const where = Object.hasOwn(GROUP_WORDS, m.group || '') ? GROUP_WORDS[m.group] : pilotIds().has(id) ? 'first pilot' : inGroup('older') ? 'older control' : 'frontier';
+  return where + ', ' + thinkingOf(m.settings);
 }
 const signed = x => (x > 0 ? '+' : '') + f3(x);
 const whole = x => x == null ? 'n/a' : Math.round(100 * x) + '%';
@@ -1154,7 +1157,7 @@ function noiseCard() {
     + '<p>On a fixed set of ' + items + ' items, chosen without looking at the votes, each model answered once more in the fixed order and once with the answer list reversed. '
     + (noise.length ? 'Asked the identical question again, the fixed-order models moved ' + span(noise, whole) + ' of their forecast. ' : '') + (shift.length ? 'Reversing the list moved ' + span(shift, whole) + '. ' : '')
     + (paired.length ? 'Reversing moved the forecast more than asking again in ' + bigger + ' of ' + paired.length + ' model and test pairs.' : '') + '</p>'
-    + table(['Model'].concat(tests.map(t => esc(t[1]))), ms.map(m => [esc(m.label) + '<div class="small muted">' + esc(m.settings.startsWith('Pilot') ? 'thinking off' : 'low thinking') + '</div>'].concat(tests.map(t => cell(m.tasks[t[0]])))), tests.map((_, i) => i + 1))
+    + table(['Model'].concat(tests.map(t => esc(t[1]))), ms.map(m => [esc(m.label) + '<div class="small muted">' + esc(thinkingOf(m.settings)) + '</div>'].concat(tests.map(t => cell(m.tasks[t[0]])))), tests.map((_, i) => i + 1))
     + '<p class="small muted">Again is the fixed-order question asked a second time, against the answer the model gave first. Only models first run in a fixed order have one. Reversed is the same question with the list reversed. Score is the reversed score minus the fixed one on this set, where positive means reversing made it worse. No model is ranked on this set.</p></div>';
 }
 function listenerCard() {
@@ -1174,7 +1177,7 @@ function sameDayCard() {
   if (!d || !Object.keys(d.models).length) return '';
   const ms = Object.values(d.models).sort((a, b) => a.loss_listener - b.loss_listener), clear = ms.filter(m => m.same_day_interval[1] < 0);
   const beat = ms.filter(m => m.listener_vs_type_mix.interval[1] < 0), mix = refByKey('cei', 'type_mix');
-  const rows = [...ms.map(m => ({label: m.label, sub: m.settings.startsWith('Pilot') ? 'thinking off' : 'low thinking', points: [{v: m.loss_speaker, filled: false, tip: m.label + '. Speaker ' + f3(m.loss_speaker)}, {v: m.loss_listener, filled: true, tip: m.label + '. Listener ' + f3(m.loss_listener)}]})),
+  const rows = [...ms.map(m => ({label: m.label, sub: thinkingOf(m.settings), points: [{v: m.loss_speaker, filled: false, tip: m.label + '. Speaker ' + f3(m.loss_speaker)}, {v: m.loss_listener, filled: true, tip: m.label + '. Listener ' + f3(m.loss_listener)}]})),
     ...(mix ? [refRow(mix, mix.loss, 'Score ' + f3(mix.loss), true)] : [])];
   return '<div class="card"><h4>Speaker or listener, the same day and the same shuffled orders ' + eye('listener', 'same') + '</h4>'
     + legend([[false, 'Asked about the speaker'], [true, 'Asked about the listener']], !!mix)
@@ -1184,7 +1187,7 @@ function sameDayCard() {
 function shuffledSection() {
   const runs = TESTS.map(t => shuffledRun(t[0])).filter(Boolean);
   if (!runs.length && !diags().length) return '';
-  let s = '<h3 id="shuffled" tabindex="-1">Every model with shuffled answer orders ' + eye('shuffled_rerun', 'sh') + '</h3><p>Every model tested so far answered the items again with the answer list shuffled, so answer order no longer differs between groups. Each kept its own group\'s call settings ' + eye('thinking', 'sh') + ', so the first pilot and older models still ran with thinking off and the frontier models with a little thinking. The frontier models\' indirect-answer and flipped-meaning scores are their frontier-check answers, which already used these orders.</p>';
+  let s = '<h3 id="shuffled" tabindex="-1">Every model with shuffled answer orders ' + eye('shuffled_rerun', 'sh') + '</h3><p>Every model tested so far answered the items with the answer list shuffled, so answer order no longer differs between groups. The current-lineup models joined on the evening of 18 December, before the protocol freeze, so their results are exploratory. Each kept its own group\'s call settings ' + eye('thinking', 'sh') + ', so the first pilot and older models still ran with thinking off and the frontier models with a little thinking. The frontier models\' indirect-answer and flipped-meaning scores are their frontier-check answers, which already used these orders.</p>';
   s += bridgeCard();
   for (const run of runs) s += shuffledTestCard(run);
   return s + noiseCard() + listenerCard() + sameDayCard();

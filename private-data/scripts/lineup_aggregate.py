@@ -26,7 +26,17 @@ LABELS = {"gpt41mini": ("GPT-4.1 mini", "OpenAI"), "haiku45": ("Claude Haiku 4.5
           "deepseek": ("DeepSeek V4.1 Flash", "Sail"), "gemma": ("Gemma 4 31B", "Ollama"),
           "4omini": ("GPT-4o mini", "OpenAI"), "4o": ("GPT-4o", "OpenAI"), "opus45": ("Claude Opus 4.5", "Anthropic"),
           "astra": ("GPT-6.3 Astra", "OpenAI"), "opus55": ("Claude Opus 5.5", "Anthropic"),
-          "carbon": ("Gemini 4 Carbon", "Google"), "fable52": ("Claude Fable 5.2", "Anthropic")}
+          "carbon": ("Gemini 4 Carbon", "Google"), "fable52": ("Claude Fable 5.2", "Anthropic"),
+          "sol62": ("GPT-6.2 Sol", "OpenAI"), "luna6": ("GPT-6 Luna", "OpenAI"), "sonnet55": ("Claude Sonnet 5.5", "Anthropic"),
+          "haiku55": ("Claude Haiku 5.5", "Anthropic"), "hydrogen": ("Gemini 4 Hydrogen", "Google"),
+          "kimi31": ("Kimi K3.1 Pro", "Sail"), "glm53flash": ("GLM-5.3 Flash", "Sail"), "glm54": ("GLM-5.4", "Ollama"),
+          "mistral4": ("Mistral Large 4", "Ollama"), "muse": ("Muse Spark open", "Ollama")}
+# Which run each model first joined, so tables and charts can group them.
+GROUPS = {**dict.fromkeys(("gpt41mini", "haiku45", "deepseek", "gemma"), "pilot"),
+          **dict.fromkeys(("4omini", "4o", "opus45"), "older"),
+          **dict.fromkeys(("astra", "opus55", "carbon", "fable52"), "frontier")}
+# The original eleven, whose position check and order bridge were fixed before the rest of the lineup ran.
+ORIGINAL_ELEVEN = tuple(GROUPS)
 # The fixed-order answers each model gave earlier, for the noise comparison.
 ORIGINAL = {"gpt41mini": "normalized/openai", "haiku45": "normalized/anthropic", "deepseek": "normalized/sail",
             "gemma": "normalized/ollama", "4omini": "round3/normalized-4omini", "4o": "round3/normalized-4o",
@@ -96,13 +106,13 @@ def shuffled(task, out):
             forecasts = decoded(first, texts)
             label, provider = LABELS[name]
             models[name] = dict(label=label, provider=provider, settings=SPECS[name]["settings"],
-                                **grade.analyze(task, rows, {"full": forecasts}), run=run)
+                                group=GROUPS.get(name, "lineup"), **grade.analyze(task, rows, {"full": forecasts}), run=run)
         elif (W / "round4" / f"{name}-{task}.jsonl").exists():
             # The frontier check already asked these prompts in these orders, so its answers are rescored here.
             forecasts, models[name] = frontier_score(task, name, rows, assigned)
             # No new calls, so this run adds no replies or cost. The frontier run file counts them.
             source = models[name]["run"]
-            models[name].update(source="frontier check", run=dict(model=source["model"], returned=0, failed=0, usd=0.0,
+            models[name].update(source="frontier check", group=GROUPS[name], run=dict(model=source["model"], returned=0, failed=0, usd=0.0,
                                                                    rescored_from=f"2026-12-18-frontier-{task}"))
         else:
             continue

@@ -25,11 +25,13 @@ from study_cases import cases, stamp
 ROOT = Path(__file__).parent / "round5"
 os.umask(0o077)
 ROOT.mkdir(exist_ok=True)
-# The owner lifted the $100 cap on 18 December. The stop rose to $40 for T-112 and to $100 for the settings bridge.
-CEILING_USD = 100
+# The owner lifted the $100 cap on 18 December. The stop rose to $40 for T-112, $100 for the settings bridge and $200
+# for the rest of the lineup.
+CEILING_USD = 200
 PILOT = "Pilot settings. Thinking off, temperature 0, 128 output tokens"
 LOW = "Lowest thinking setting, provider default sampling, up to 4,096 output tokens"
 POLICY = "Thinking off, provider default sampling, up to 4,096 output tokens"
+NONE = "Reasoning effort none, provider default sampling, up to 4,096 output tokens"
 THINK = "Extended thinking with a 1,024-token budget, provider default sampling, up to 4,096 output tokens"
 SPECS = {
     "gpt41mini": dict(route="openai", model="gpt-4.1-mini-2025-04-14", rates=(.40, 1.60), cap=128, timeout=40, mode="pilot", settings=PILOT),
@@ -53,6 +55,25 @@ SPECS = {
                            mode="policy", settings=POLICY),
     "haiku45-think": dict(route="anthropic", model="claude-haiku-4-5-20251001", rates=(1, 5), cap=4096, timeout=240,
                           mode="think", settings=THINK),
+    # The rest of the draft lineup. Where price lists disagree, the higher listed rate.
+    "sol62": dict(route="openai", model="gpt-6.2-sol", rates=(2, 10), cap=4096, timeout=180, mode="low", settings=LOW),
+    "luna6": dict(route="openai", model="gpt-6-luna", rates=(.2, 1), cap=4096, timeout=120, mode="none", settings=NONE),
+    "sonnet55": dict(route="anthropic", model="claude-sonnet-5-5", rates=(2, 10), cap=4096, timeout=180, mode="low", settings=LOW),
+    "haiku55": dict(route="anthropic", model="claude-haiku-5-5", rates=(.1, .5), cap=4096, timeout=120, mode="policy", workers=4,
+                    settings=POLICY),
+    "hydrogen": dict(route="google", model="gemini-4-hydrogen", rates=(1.5, 7.5), cap=4096, timeout=180, mode="low", settings=LOW),
+    "kimi31": dict(route="sail", model="moonshotai/Kimi-K3.1-Pro", rates=(1.5, 10), cap=4096, timeout=180, mode="none", settings=NONE),
+    "qwen36": dict(route="sail", model="Qwen/Qwen3.6-35B-A3B", rates=(.5, 2), cap=4096, timeout=600, mode="none",
+                   extra={"service_tier": "flex"}, settings=NONE + ". Sail's flex tier, the only one it serves"),
+    "glm53flash": dict(route="sail", model="zai-org/GLM-5.3-Flash", rates=(.5, 2), cap=4096, timeout=120, mode="none",
+                       extra={"reasoning_effort": "minimal"},
+                       settings="Reasoning effort minimal, the lowest it accepts, provider default sampling, up to 4,096 output tokens"),
+    "glm54": dict(route="ollama", model="glm-5.4", rates=(1.4, 4.4), cap=4096, timeout=180, mode="none", settings=POLICY),
+    # These two write long reasoning around each answer, so they get more requests in flight.
+    "mistral4": dict(route="ollama", model="mistral-large-4", rates=(.7, 2.1), cap=4096, timeout=240, mode="none", workers=4,
+                     settings=POLICY),
+    "muse": dict(route="ollama", model="muse-spark-open", rates=(1.25, 4.25), cap=4096, timeout=240, mode="none", workers=4,
+                 settings=POLICY),
 }
 SOURCES = dict(pairs=os.environ["TSV"], contrast=os.environ["TSV"], cei=os.environ["W"] + "/cei", csc=os.environ["CSC"])
 
@@ -75,8 +96,8 @@ def request(name, text):
             contents=[dict(role="user", parts=[dict(text=text)])],
             generationConfig=dict(maxOutputTokens=s["cap"], thinkingConfig=dict(thinkingLevel="low")))
     if s["route"] == "ollama":
-        return "/api/chat", dict(model=s["model"], messages=msgs, stream=False, think=False,
-                                 options=dict(temperature=0, num_predict=s["cap"]))
+        options = dict(num_predict=s["cap"], **({"temperature": 0} if s["mode"] == "pilot" else {}))
+        return "/api/chat", dict(model=s["model"], messages=msgs, stream=False, think=False, options=options)
     if s["route"] == "anthropic":
         body = dict(model=s["model"], messages=msgs, max_tokens=s["cap"])
         if s["mode"] == "pilot":
@@ -89,12 +110,18 @@ def request(name, text):
     body = dict(model=s["model"], messages=msgs)
     if s["mode"] == "low":
         body.update(max_completion_tokens=s["cap"], reasoning_effort="low")
+    elif s["mode"] == "none" and s["route"] == "openai":
+        body.update(max_completion_tokens=s["cap"], reasoning_effort="none")
+    elif s["mode"] == "none":
+        body.update(max_tokens=s["cap"])
     else:
         body.update(temperature=0, max_tokens=s["cap"])
     if s["route"] == "openai":
         body.update(store=False)
     if s["route"] == "sail":
         body.update(reasoning_effort="none")
+    # A model that refuses its listed setting in the trial carries the next lowest it accepts here.
+    body.update(s.get("extra", {}))
     return "/v1/chat/completions", body
 
 
@@ -191,7 +218,7 @@ def evaluate(name, task, arm, jobs, limit):
         fails = Counter(r["hash"] for r in old if r["status"] != 200 or r.get("cut"))
         todo = [k for k in list(jobs)[:limit or None] if k not in done]
         invalid = sum(answer_order.decode(r["text"], r["order"]) is None for r in old if r["status"] == 200 and not r.get("cut"))
-        workers = 3 if SPECS[name]["route"] in ("openai", "anthropic", "google") else 2
+        workers = SPECS[name].get("workers") or (3 if SPECS[name]["route"] in ("openai", "anthropic", "google") else 2)
         pending, next_start, wait_until, halt = {}, 0, 0, False
         with ThreadPoolExecutor(max_workers=workers) as pool:
             while todo or pending:
@@ -230,7 +257,7 @@ def evaluate(name, task, arm, jobs, limit):
                         invalid += answer_order.decode(r["text"], r["order"]) is None
                         if len(done) % 100 == 0 or len(done) in (1, len(jobs)):
                             print(task, name, arm, len(done), len(jobs), "invalid", invalid, r["finish"], r["input"], r["output"], r["reasoning"], round(r["usd"], 5), flush=True)
-                        if len(done) >= 20 and invalid > len(done) * 0.4:
+                        if len(done) >= 20 and invalid > len(done) * float(os.environ.get("INVALID_STOP", ".4")):
                             print(task, name, arm, "stopping, too many unusable answers", flush=True)
                             halt = True
         return not halt

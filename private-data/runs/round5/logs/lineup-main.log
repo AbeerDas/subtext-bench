@@ -1,0 +1,73 @@
+pairs glm54 main 4 failed 429  {"error":"too many concurrent requests"}
+
+pairs muse main 2 failed 429  {"error":"too many concurrent requests"}
+
+pairs mistral4 main 2 failed 429  {"error":"too many concurrent requests"}
+
+pairs muse main 7 failed 429  {"error":"too many concurrent requests"}
+
+pairs glm54 main 6 failed 429  {"error":"too many concurrent requests"}
+
+pairs mistral4 main 7 failed 429  {"error":"too many concurrent requests"}
+
+pairs mistral4 main 7 failed 429  {"error":"too many concurrent requests"}
+
+pairs muse main 13 failed 429  {"error":"too many concurrent requests"}
+
+pairs mistral4 main 12 failed 429  {"error":"too many concurrent requests"}
+
+pairs sonnet55 main 100 200 invalid 5 end_turn 249 19 0 0.00069
+pairs sol62 main 100 200 invalid 0 stop 161 20 0 0.00052
+pairs pairsluna6 main 100  haiku55 main 200 invalid 0 stop 100167 20 0 5e-05
+ 200 invalid 1 end_turn 249 218 0 0.00013
+pairs muse main 19 failed 429  {"error":"too many concurrent requests"}
+
+pairs mistral4 main 17 failed 429  {"error":"too many concurrent requests"}
+
+pairs muse main 23 failed 429  {"error":"too many concurrent requests"}
+
+pairs mistral4 main 22 failed 429  {"error":"too many concurrent requests"}
+
+pairs kimi31 main 100 200 invalid 8 stop 172 24 0 0.0005
+pairs hydrogen main 100 200 invalid 0 STOP 201 27 522 0.00442
+pairs muse main 28 failed 429  {"error":"too many concurrent requests"}
+
+pairs glm54 main 37 failed 429  {"error":"too many concurrent requests"}
+
+pairs sonnet55 main 200 200 invalid 14 end_turn 245 19 0 0.00068
+contrast sonnet55 main 1 200 invalid 0 end_turn 254 19 0 0.0007
+pairs haiku55 main 200 200 invalid 3 end_turn 245 356 0 0.0002
+pairs sol62 main 200 200 invalid 0 stop 165 20 0 0.00053
+pairs muse main 35 failed 429  {"error":"too many concurrent requests"}
+
+contrast sol62 main 1 200 invalid 0 stop 163 20 0 0.00053
+contrast haiku55 main 1 200 invalid 0 end_turn 247 231 0 0.00014
+pairs luna6 main 200 200 invalid 0 stop 165 20 0 5e-05
+contrast luna6 main 1 200 invalid 0 stop 163 20 0 5e-05
+pairs mistral4 main 49 failed 429  {"error":"too many concurrent requests"}
+
+pairs muse main 40 failed 429  {"error":"too many concurrent requests"}
+
+pairs mistral4 main 56 failed 429  {"error":"too many concurrent requests"}
+
+pairs muse main 44 failed 429  {"error":"too many concurrent requests"}
+
+contrast sonnet55 main 100 200 invalid 19 end_turn 253 19 0 0.0007
+pairs kimi31 main 200 200 invalid 15 stop 176 24 0 0.0005
+contrast kimi31 main 1 200 invalid 0 stop 174 24 0 0.0005
+pairs mistral4 main 62 failed 429  {"error":"too many concurrent requests"}
+
+pairs muse main 50 failed 429  {"error":"too many concurrent requests"}
+
+contrast sol62 main 100 200 invalid 0 stop 165 20 0 0.00053
+contrast haiku55 main 100 200 invalid 1 end_turn 241 287 0 0.00017
+contrast luna6 main 100 200 invalid 1 stop 159 20 0 5e-05
+pairs glm54 main 100 200 invalid 1 stop 167 39 0 0.00041
+pairs hydrogen main 200 200 invalid 0 STOP 201 21 410 0.00353
+pairs glm54 main 106 failed 429  {"error":"too many concurrent requests"}
+
+pairs mistral4 main 68 failed 429  {"error":"too many concurrent requests"}
+
+pairs muse main 56 failed 429  {"error":"too many concurrent requests"}
+
+contrast hydrogen main 1 200 invalid 0 STOP 198 26 331 0.00297

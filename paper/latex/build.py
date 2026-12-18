@@ -59,12 +59,24 @@ def axes_style(ax, zero=None):
         ax.axvline(zero, color=MUTED, linewidth=.9, zorder=1)
 
 
+def groups():
+    """Each model's group as the shuffled run files record it, pilot, older, frontier or lineup."""
+    run = load("results/runs/2026-12-18-shuffled-pairs.json")["models"]
+    return {k: m.get("group", "frontier" if k in FRONTIER_KEYS else "older") for k, m in run.items()}
+
+
 def colour(key):
-    return FRONTIER if key in FRONTIER_KEYS else OLDER
+    group = groups().get(key, "frontier" if key in FRONTIER_KEYS else "older")
+    return {"frontier": FRONTIER, "lineup": THIRD}.get(group, OLDER)
+
+
+def height(rows, extra=1.0):
+    return extra + .17 * rows
 
 
 GROUP_HANDLES = [plt.Line2D([], [], marker="o", linestyle="", color=FRONTIER, markersize=4.5, label="Frontier model, low thinking"),
                  plt.Line2D([], [], marker="o", linestyle="", color=OLDER, markersize=4.5, label="Older or pilot model, thinking off"),
+                 plt.Line2D([], [], marker="o", linestyle="", color=THIRD, markersize=4.5, label="Current lineup, before the freeze"),
                  plt.Line2D([], [], marker="o", linestyle="", color=MUTED, markerfacecolor="white", markersize=4.5,
                             label="Hollow, 95% interval reaches zero")]
 
@@ -96,12 +108,13 @@ def gap_panel(ax, run, task, title):
 
 def figure_gaps():
     """Each model's gap to the reply-only word counter on the two Circa tests, with 95% intervals."""
-    fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.7), sharey=False)
+    rows = len(load("results/runs/2026-12-18-shuffled-pairs.json")["models"])
+    fig, axes = plt.subplots(1, 2, figsize=(6.5, height(rows, 1.0)), sharey=False)
     for ax, task in zip(axes, ("pairs", "contrast")):
         run = load(f"results/runs/2026-12-18-shuffled-{task}.json")
         gap_panel(ax, run, task, f"{TESTS[task]}, against the reply-only word counter")
     fig.tight_layout(w_pad=2)
-    legend_below(fig, GROUP_HANDLES)
+    legend_below(fig, GROUP_HANDLES, ncol=2, drop=-.07)
     save(fig, "gaps-circa")
 
 
@@ -125,7 +138,8 @@ def condition_handles(first, second):
     return [plt.Line2D([], [], marker="o", linestyle="", color=MUTED, markerfacecolor="white", markersize=4.5, label=first),
                plt.Line2D([], [], marker="o", linestyle="", color=MUTED, markersize=4.5, label=second),
                plt.Line2D([], [], marker="s", linestyle="", color=FRONTIER, markersize=4.5, label="Frontier"),
-               plt.Line2D([], [], marker="s", linestyle="", color=OLDER, markersize=4.5, label="Older or pilot")]
+               plt.Line2D([], [], marker="s", linestyle="", color=OLDER, markersize=4.5, label="Older or pilot"),
+               plt.Line2D([], [], marker="s", linestyle="", color=THIRD, markersize=4.5, label="Current lineup")]
 
 
 def figure_order():
@@ -158,13 +172,13 @@ def figure_listener():
     d = load("results/diagnostics/2026-12-18-listener-same-day.json")["models"]
     refs = {r["key"]: r["loss"] for r in load("results/references.json")["tests"]["cei"]["references"]}
     rows = sorted(((m["label"], k, m["loss_speaker"], m["loss_listener"]) for k, m in d.items()), key=lambda r: r[3], reverse=True)
-    fig, ax = plt.subplots(figsize=(6.5, 2.9))
+    fig, ax = plt.subplots(figsize=(6.5, height(len(rows), 1.2)))
     dumbbell(ax, rows, "speaker", "listener", "Emotions, asking about the speaker then the listener",
              refs=[(refs["type_mix"], "within-type mix"), (refs["even_split"], "even split"),
                    (refs["readers_each_other"], "readers, each other")])
     ax.set_xlabel("Loss, lower is better")
     fig.tight_layout()
-    legend_below(fig, condition_handles("Speaker wording", "Listener wording"), ncol=4)
+    legend_below(fig, condition_handles("Speaker wording", "Listener wording"), ncol=5, drop=-.04)
     save(fig, "listener")
 
 
@@ -210,11 +224,11 @@ def figure_thinking():
 
 def figure_sarcasm():
     run = load("results/runs/2026-12-18-shuffled-csc.json")
-    fig, ax = plt.subplots(figsize=(3.4, 2.6))
+    fig, ax = plt.subplots(figsize=(3.4, height(len(run["models"]), .9)))
     gap_panel(ax, run, "csc", "Sarcasm, against the situation rate")
     ax.set_xlabel("Loss minus yardstick (left is better)")
     fig.tight_layout()
-    legend_below(fig, GROUP_HANDLES[:2], ncol=1, drop=-.16)
+    legend_below(fig, GROUP_HANDLES[:3], ncol=1, drop=-.1)
     save(fig, "sarcasm")
 
 

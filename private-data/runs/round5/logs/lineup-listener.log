@@ -1,0 +1,64 @@
+cei glm54 listener-shuffled 1 300 invalid 0 stop 196 51 0 0.0005
+cei luna6 listener-shuffled 1 300 invalid 0 stop 188 20 0 6e-05
+cei sonnet55 listener-shuffled 1 300 invalid 0 end_turn 297 19 0 0.00078
+cei kimi31 listener-shuffled 1 300 invalid 0 stop 202 24 0 0.00054
+cei muse listener-shuffled 1 300 invalid 0 stop 327 340 0 0.00185
+cei sol62 listener-shuffled 1 300 invalid 0 stop 188 20 0 0.00058
+cei haiku55 listener-shuffled 1 300 invalid 0 end_turn 297 278 0 0.00017
+cei hydrogen listener-shuffled 1 300 invalid 0 STOP 225 24 410 0.00359
+cei muse listener-shuffled 5 failed 429  {"error":"too many concurrent requests"}
+
+cei glm53flash listener-shuffled 1 300 invalid 0 stop 196 18 59 0.00025
+cei mistral4 listener-shuffled 1 300 invalid 0 stop 212 368 0 0.00092
+cei sonnet55 listener-shuffled stopping, too many unusable answers
+cei sonnet55 listener-shuffled stopping, too many unusable answers
+cei sonnet55 listener-shuffled stopping, too many unusable answers
+sonnet55 stopped at cei listener-shuffled
+cei mistral4 listener-shuffled 8 failed 429  {"error":"too many concurrent requests"}
+
+cei glm54 listener-shuffled 11 failed 429  {"error":"too many concurrent requests"}
+
+cei muse listener-shuffled 9 failed 429  {"error":"too many concurrent requests"}
+
+cei muse listener-shuffled 17 failed 429  {"error":"too many concurrent requests"}
+
+cei luna6 listener-shuffled 100 300 invalid 2 stop 183 20 0 6e-05
+cei haiku55 listener-shuffled 100 300 invalid 5 end_turn 265 296 0 0.00017
+cei sol62 listener-shuffled 100 300 invalid 0 stop 183 20 0 0.00057
+cei muse listener-shuffled 22 failed 429  {"error":"too many concurrent requests"}
+
+cei muse listener-shuffled 27 failed 429  {"error":"too many concurrent requests"}
+
+cei muse listener-shuffled 30 failed 429  {"error":"too many concurrent requests"}
+
+cei muse listener-shuffled 30 failed 429  {"error":"too many concurrent requests"}
+
+cei mistral4 listener-shuffled 43 failed 429  {"error":"too many concurrent requests"}
+
+cei kimi31 listener-shuffled 100 300 invalid 9 stop 195 24 0 0.00053
+cei luna6 listener-shuffled 200 300 invalid 3 stop 183 20 0 6e-05
+cei mistral4 listener-shuffled 49 failed 429  {"error":"too many concurrent requests"}
+
+cei muse listener-shuffled 35 failed 429  {"error":"too many concurrent requests"}
+
+cei haiku55 listener-shuffled 200 300 invalid 7 end_turn 282 311 0 0.00018
+cei hydrogen listener-shuffled 100 300 invalid 0 STOP 218 28 471 0.00407
+cei sol62 listener-shuffled 200 300 invalid 1 stop 172 20 0 0.00054
+cei mistral4 listener-shuffled 54 failed 429  {"error":"too many concurrent requests"}
+
+cei glm54 listener-shuffled 65 failed 429  {"error":"too many concurrent requests"}
+
+cei mistral4 listener-shuffled 60 failed 429  {"error":"too many concurrent requests"}
+
+cei muse listener-shuffled 67 failed 429  {"error":"too many concurrent requests"}
+
+cei luna6 listener-shuffled 300 300 invalid 3 stop 185 20 0 6e-05
+cei mistral4 listener-shuffled 65 failed 429  {"error":"too many concurrent requests"}
+
+cei haiku55 listener-shuffled 300 300 invalid 11 end_turn 285 315 0 0.00019
+cei sol62 listener-shuffled 300 300 invalid 1 stop 185 20 0 0.00057
+cei kimi31 listener-shuffled 200 300 invalid 14 stop 196 31 0 0.0006
+cei glm54 listener-shuffled 100 300 invalid 0 stop 191 19 0 0.00035
+cei muse listener-shuffled 98 failed 429  {"error":"too many concurrent requests"}
+
+cei muse listener-shuffled 100 300 invalid 0 stop 318 738 0 0.00353

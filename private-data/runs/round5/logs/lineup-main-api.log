@@ -1,0 +1,10 @@
+contrast sonnet55 main 200 200 invalid 31 end_turn 257 19 0 0.0007
+cei sonnet55 main 1 300 invalid 1 end_turn 293 77 0 0.00136
+cei sonnet55 main stopping, too many unusable answers
+sonnet55 stopped at cei main
+contrast sol62 main 200 200 invalid 0 stop 169 20 0 0.00054
+contrast haiku55 main 200 200 invalid 6 end_turn 257 244 0 0.00015
+cei sol62 main 1 300 invalid 0 stop 188 20 0 0.00058
+cei haiku55 main 1 300 invalid 0 end_turn 293 285 0 0.00017
+contrast luna6 main 200 200 invalid 1 stop 169 20 0 5e-05
+cei luna6 main 1 300 invalid 0 stop 188 20 0 6e-05
