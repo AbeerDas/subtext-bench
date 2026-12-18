@@ -103,6 +103,15 @@ The private repository was created at 21:46 (commit `741ac13`).
 
 **How we decided it was valid.** The gaps are large, with intervals far from zero. The answer orders were shuffled and undone. The yardsticks were computed on the same rows. The rule was fixed in advance. One model ran both ways as a bridge. So "weak yardstick gaps" turned out to be mostly a problem with the older, smaller models, not with the tests.
 
+## 7b. What the second audit corrected about our own timeline, 18 December 01:20
+
+An independent second audit checked our claims about rules coming before results. Two needed honest correction.
+
+- **The frontier runs began four minutes before their rule was committed.** The runs started at 00:54 and the pass rule landed at 00:58 (`fb93ad2`). No answer was scored until after the commit, so the rule was still fixed before any result was seen. The code that applied it, `answer_order.py` and `references.py`, was only committed at 01:07 (`df6fb0e`). Its fingerprint matches the copy the audit recorded at 01:06, and `answer_order.py` was last changed at 00:54, before the runs. The scorer, `frontier_aggregate.py`, had one edit after its first scoring pass, renaming a field from `view` to `views`. That edit does not touch any number. Every script that called a provider is now committed in `runners/`.
+- **The local-model rule came after GPT-2's results existed.** GPT-2's letter scores were saved at 00:37 and the older-model rule was committed at 00:46 (`0d78489`). The audit had also already looked at GPT-2. So the local-model part of that rule reads as a rule written after the fact. The hosted older models, GPT-4o mini, GPT-4o and Claude Opus 4.5, did run after the rule.
+
+**What else it found.** The frontier result stands, and a fake model that always gives the true reader split scored exactly the reader-panel numbers under shuffled orders, which shows the shuffle is undone correctly. The most urgent new item is timing. GPT-4.1 mini, GPT-4o and GPT-4o mini shut down on 14 January 2027 and Claude Opus 4.5 retires on 22 January, so anything needing them must run first. The audit also found that the lineup's ranking statistics are named but not yet defined, and that the money-spending scripts have no tests.
+
 ## 8. Realising the original question was untested
 
 **How we found out.** Three signals added up.
