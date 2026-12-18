@@ -230,6 +230,14 @@ These are the checks used throughout, in the order a new result meets them.
 
 **What changed.** The headline "frontier models follow flipped meanings and older ones don't" becomes "models that think follow flipped meanings far better". Story B of the lead, frontier against Claude Opus 4.5, can't be picked while settings differ (G8). The bridge cost $18.46.
 
+## 16. Going public, and the rest of the lineup, 18 December afternoon
+
+**What changed.** The owner chose to make the repository public, their own writer replies and the raw model answers included, under the MIT license. Before that, a scan of every commit on every branch found no keys, no link to the owner's employer and no copy of CEI's data, but it did find 19 full-text copies of other people's papers and web pages that the audit tools had saved. Those aren't ours to republish, so they were removed in `d6e27c1` first, and AGENTS.md says how to read them back from the history. The repository went public the same afternoon.
+
+**The rest of the lineup.** The owner asked for every untested model in the draft lineup to run now and left the timing to this session. A rule was committed first (`8a0fc32`), and every result from it is labelled exploratory, collected before the freeze. Ten of the eleven models ran. GPT-6.2 Sol, GPT-6 Luna, Claude Sonnet 5.5, Claude Haiku 5.5, Gemini 4 Hydrogen, Kimi K3.1 Pro, GLM-5.4 and Muse Spark open finished all four tests and the listener wording. GLM-5.3 Flash finished everything but sarcasm, and Mistral Large 4 finished the two Circa tests. Qwen3.6 35B was skipped, since Sail serves it only as background jobs. GLM-5.3 Flash refused reasoning effort none and ran at minimal, its lowest. Claude Sonnet 5.5 often wrote its working instead of a bare list on the emotion test, which the runner's safety stop caught, so those runs were finished with the unusable answers counted, as the rule for every model says. Ollama refused too many requests at once at first, and those refused attempts are kept in `round5/attempts-archive`.
+
+**Where it stopped.** The owner moved the old laptop's workspace to the Trash while Mistral Large 4 and GLM-5.3 Flash were still running, which stopped them, and took the public datasets with it. Every answer collected was saved to the repository first, and all 373 raw answer files were checked against GitHub. The new models are not scored yet. The handoff gives the three commands that finish the two models and score all ten on the new laptop. This round cost about $13.98 at the higher listed rates.
+
 ## Running ledger
 
 | When (PST) | Step | Cost | Commit |
@@ -253,5 +261,8 @@ These are the checks used throughout, in the order a new result meets them.
 | 18 Dec 10:55 | Frontier repeat and fixed-order check | $4.42 | chapter 14 |
 | 18 Dec 11:00 | Settings bridge rule fixed before running | $0 | `8b30f36` |
 | 18 Dec 11:31 | Settings bridge, and Gemini's fixed-order run | $18.97 | chapter 15 |
+| 18 Dec 12:16 | Copies of other people's papers removed before going public | $0 | `d6e27c1` |
+| 18 Dec 12:25 | Rule for the rest of the lineup fixed before running | $0 | `8a0fc32` |
+| 18 Dec 13:05 | Ten more lineup models, answers saved, not yet scored | $13.98 | chapter 16 |
 
-Spent so far, about $49.79, priced from the token counts each run file records at listed prices. That is the $9.15 the earlier run files hold after the Fable correction, $12.89 for the afternoon round, $0.92 for the reviewers, $3.44 for the same-day check, $4.93 for the frontier check with Gemini's fixed-order run, and $18.46 for the settings bridge. The owner lifted the $100 cap on 18 December. The ledgers, which also keep every failed call's reservation, run a little higher. The other session's own calls are not in these numbers.
+Spent so far, about $63.77, priced from the token counts each run file records at listed prices, adding $13.98 for the rest of the lineup to the $49.79 below. That is the $9.15 the earlier run files hold after the Fable correction, $12.89 for the afternoon round, $0.92 for the reviewers, $3.44 for the same-day check, $4.93 for the frontier check with Gemini's fixed-order run, and $18.46 for the settings bridge. The owner lifted the $100 cap on 18 December. The ledgers, which also keep every failed call's reservation, run a little higher. The other session's own calls are not in these numbers.

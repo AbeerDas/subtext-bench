@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-18",
- "stage": "Handing over to the new laptop. Shuffled reruns and outside reviews done, analysis code mid-fix",
+ "stage": "Public. Handing over to the new laptop, with ten lineup models answered and waiting to be scored",
  "budget_usd": 100,
  "findings": [
   {
@@ -102,9 +102,9 @@
   },
   {
    "step": "Full model lineup",
-   "status": "on-hold",
+   "status": "now",
    "cost": "About $60",
-   "detail": "Paused on the outside review's advice until version 3 is frozen. About 18 current models from 9 companies, reported as groups and ranges, not a sorted list."
+   "detail": "Ten more models answered on 18 December before the freeze, eight completely, as exploratory runs. Scoring them, and finishing GLM-5.3 Flash and Mistral Large 4, waits on the new laptop. Qwen3.6 35B needs a background-job client."
   },
   {
    "step": "New reader study for the original question",

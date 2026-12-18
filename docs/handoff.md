@@ -36,9 +36,9 @@ Everything under `results/` comes from real model answers scored against real re
 
 The setup guide and the test workflow on GitHub are real and finished.
 
-## If the lineup run was still going when the old laptop went
+## Finish and score the rest of the lineup
 
-On the evening of 18 December ten more models from the draft lineup were running (story chapter 16). Their raw answers are saved in `private-data/runs/round5` as they arrive, and the runner resumes from whatever is saved, never paying twice for an answer. To finish any that didn't complete, put the raw runs back in the workspace as step 9 of the setup guide says, including `round5`, copy `runners/lineup.py` and `runners/lineup_aggregate.py` into `../../work`, re-enter the keys, and run these from `../../work` with the checkout on `PYTHONPATH`. The first finishes each model's four tests, the second its listener wording, and the third scores everything into `results/`.
+On the afternoon of 18 December ten more models from the draft lineup ran (story chapter 16). Eight finished everything. GLM-5.3 Flash still needs sarcasm, Mistral Large 4 needs emotions, sarcasm and the listener wording, and none of the ten is scored yet, because the old laptop's datasets were removed first. Their raw answers are saved in `private-data/runs/round5` as they arrive, and the runner resumes from whatever is saved, never paying twice for an answer. To finish any that didn't complete, put the raw runs back in the workspace as step 9 of the setup guide says, including `round5`, copy `runners/lineup.py` and `runners/lineup_aggregate.py` into `../../work`, re-enter the keys, and run these from `../../work` with the checkout on `PYTHONPATH`. The first finishes each model's four tests, the second its listener wording, and the third scores everything into `results/`.
 
 ```sh
 python3.12 lineup.py main pairs,contrast,cei,csc 0 sol62 luna6 sonnet55 haiku55 hydrogen kimi31 glm53flash glm54 mistral4 muse
@@ -69,7 +69,7 @@ These are decisions only the owner can make. Each has a recommendation in its ti
 
 ## Money
 
-About $49.79 has been spent, priced at listed rates, after correcting Claude Fable 5.2 to its listed $8 and $40 per million tokens. That is $9.15 before 18 December's afternoon, $12.89 for the afternoon round, $0.92 for the two model reviewers, $3.44 for the same-day listener check, $4.93 for the frontier repeat and fixed-order check, and $18.46 for the settings bridge. The owner lifted the $100 cap on 18 December. Every round still keeps a ledger in `private-data/runs`, and the story's ledger has the running total.
+About $63.77 has been spent, priced at listed rates, after correcting Claude Fable 5.2 to its listed $8 and $40 per million tokens. That is $9.15 before 18 December's afternoon, $12.89 for the afternoon round, $0.92 for the two model reviewers, $3.44 for the same-day listener check, $4.93 for the frontier repeat and fixed-order check, $18.46 for the settings bridge, and $13.98 for the rest of the lineup. The owner lifted the $100 cap on 18 December. Every round still keeps a ledger in `private-data/runs`, and the story's ledger has the running total.
 
 ## Next work, in order
 

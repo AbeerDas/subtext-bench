@@ -50,7 +50,7 @@ def main(repo, methods):
     listener = json.loads((repo / "results/diagnostics/2026-12-18-listener.json").read_text())
     out.append(f"\n## Speaker or listener wording on emotions\n\n{listener['summary']} {listener['rule']}\n")
     for key, m in listener["models"].items():
-        out.append(f"- {CODES[key]}: speaker {m['loss_speaker']:.3f}, listener {m['loss_listener']:.3f}, change {f3(m['listener_minus_speaker'])} [{m['interval'][0]:.3f}, {m['interval'][1]:.3f}], unanimous matched {m['unanimous_hits_speaker']} then {m['unanimous_hits_listener']} of {m['unanimous']}. Speaker answers came from the pilot a day earlier.")
+        out.append(f"- {CODES[key]}: speaker {m['loss_speaker']:.3f}, listener {m['loss_listener']:.3f}, change {f3(m['listener_minus_speaker'])} [{m['interval'][0]:.3f}, {m['interval'][1]:.3f}], unanimous matched {m['unanimous_hits_speaker']} then {m['unanimous_hits_listener']} of {m['unanimous']}. Speaker answers came a day earlier.")
     subset = repo / "results/diagnostics/2026-12-18-order-subset.json"
     if subset.exists():
         d = json.loads(subset.read_text())
@@ -71,7 +71,8 @@ def main(repo, methods):
 5. On flipped meaning, the F models get both sides of 40 to 43 of 46 flips right, O3 gets 24, and the others get 3 to 18.
 6. The emotion test, as scored, mostly measures overconfidence. No model beats the within-type mix or the even split, so emotion is reported as a diagnostic, never a ranking.
 7. On sarcasm, F2, F4 and F1 clearly beat the best yardstick and the rest tie or lose.
-8. The listener wording does not trigger the perspective gate, so the main run keeps the speaker wording.
+8. Changing the one word 'speaker' to 'listener' in the emotion question clearly improves three of four models, two frontier models by .13 and .25, and F1's listener score beats every emotion yardstick. Under the frozen rule the gate fires, so the main run asks every model both wordings. A likely reason is that the emotion dataset's readers judged the listener, since its instructions say speaker and its example screen says listener.
+11. The four F models barely move when the answer list is reversed, while the fixed-order models move far more than their run-to-run noise, so small models lean on answer order and frontier models read past it.
 9. The results do not favour the analysing model's own family.
 10. Next, the study freezes a version 3 protocol and runs a larger lineup on the same four tests, and separately builds a human-rated set for the reluctant-yes question, starting with the owner writing and self-labelling replies in assigned stances.
 """)
