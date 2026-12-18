@@ -4,7 +4,8 @@ python3 dashboard.py                    serve at http://127.0.0.1:8765, picking 
 python3 dashboard.py --build out.html   write one offline file with today's results inside
 
 It reads results/pilot.json, every results/runs/*.json, results/status.json and, when present,
-results/references.json, the free forecasts each chart compares models with.
+results/references.json, the free forecasts each chart compares models with, and results/diagnostics/*.json,
+the order and wording checks that are not scores of their own.
 """
 import argparse
 import http.server
@@ -27,6 +28,7 @@ TASK_FIELDS = {
 }
 TASK_VIEWS = {"smoke": {"full"}, "pairs": {"answer", "qa", "full"}, "contrast": {"full"}, "cei": {"full"}, "csc": {"answer", "full"}}
 REFERENCE_FIELDS = {"key", "label", "description", "loss"}
+DIAGNOSTIC_FIELDS = {"schema", "id", "date", "title", "summary", "models", "returned", "usd"}
 # What the dashboard reads from each reference, per test, beyond its loss.
 REFERENCE_TASK_FIELDS = {"pairs": set(), "contrast": {"by_screen"}, "cei": {"favorite_vote_share"}, "csc": set()}
 
@@ -74,6 +76,16 @@ def check_references(path, references):
                 raise ValueError(f"{path.name} {task} reference {reference.get('key')} is missing {sorted(lacking)}")
 
 
+def check_diagnostic(path, diagnostic):
+    if not isinstance(diagnostic, dict):
+        raise ValueError(f"{path.name} must hold one JSON object")
+    missing = DIAGNOSTIC_FIELDS - set(diagnostic)
+    if missing:
+        raise ValueError(f"{path.name} is missing {sorted(missing)}")
+    if diagnostic["id"] != path.stem:
+        raise ValueError(f"{path.name} names a different id")
+
+
 def load():
     pilot = read(RESULTS / "pilot.json")
     runs = []
@@ -81,13 +93,18 @@ def load():
         run = read(path)
         check_run(path, run)
         runs.append(run)
+    diagnostics = []
+    for path in sorted((RESULTS / "diagnostics").glob("*.json")):
+        diagnostic = read(path)
+        check_diagnostic(path, diagnostic)
+        diagnostics.append(diagnostic)
     status = read(RESULTS / "status.json")
     references = None
     path = RESULTS / "references.json"
     if path.exists():
         references = read(path)
         check_references(path, references)
-    return {"pilot": pilot, "runs": runs, "status": status, "references": references}
+    return {"pilot": pilot, "runs": runs, "diagnostics": diagnostics, "status": status, "references": references}
 
 
 def build(data):

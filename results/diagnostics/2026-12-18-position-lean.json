@@ -1,0 +1,869 @@
+{
+ "schema": 1,
+ "id": "2026-12-18-position-lean",
+ "date": "2026-12-18",
+ "title": "Probability by listed slot, against the readers",
+ "summary": "For each model, the probability it put in each listed slot minus the share of readers who chose the answer shown there, averaged over the 400 shuffled Circa items. A positive number means the model favours that slot whatever answer sits in it.",
+ "rule": "Gate G2 in TICKETS.md, fixed in docs/followup-protocol.md before this table was built. A clear lean is an average excess of .05 or more in any slot with its interval excluding zero. Any saved prompt that doesn't match its stored order is a bug.",
+ "mismatched_records": 0,
+ "models": {
+  "gpt41mini": {
+   "label": "GPT-4.1 mini",
+   "records": 400,
+   "source": [
+    "round5"
+   ],
+   "unusable": 1,
+   "rows": 400,
+   "slots": [
+    {
+     "slot": 1,
+     "excess": 0.0396825,
+     "interval": [
+      0.0067817,
+      0.0717643
+     ]
+    },
+    {
+     "slot": 2,
+     "excess": 0.0411195,
+     "interval": [
+      0.0143917,
+      0.0666056
+     ]
+    },
+    {
+     "slot": 3,
+     "excess": 0.0197661,
+     "interval": [
+      -0.0151339,
+      0.0527322
+     ]
+    },
+    {
+     "slot": 4,
+     "excess": -0.0101003,
+     "interval": [
+      -0.0450333,
+      0.0230081
+     ]
+    },
+    {
+     "slot": 5,
+     "excess": -0.0061821,
+     "interval": [
+      -0.0424417,
+      0.0273608
+     ]
+    },
+    {
+     "slot": 6,
+     "excess": -0.0137093,
+     "interval": [
+      -0.0487667,
+      0.0191565
+     ]
+    },
+    {
+     "slot": 7,
+     "excess": -0.0090476,
+     "interval": [
+      -0.0404417,
+      0.0195381
+     ]
+    },
+    {
+     "slot": 8,
+     "excess": -0.0615288,
+     "interval": [
+      -0.0972455,
+      -0.0275455
+     ]
+    }
+   ],
+   "lean_slots": [
+    8
+   ],
+   "clear_lean": true
+  },
+  "haiku45": {
+   "label": "Claude Haiku 4.5",
+   "records": 400,
+   "source": [
+    "round4"
+   ],
+   "unusable": 2,
+   "rows": 400,
+   "slots": [
+    {
+     "slot": 1,
+     "excess": 0.0059631,
+     "interval": [
+      -0.0239702,
+      0.034775
+     ]
+    },
+    {
+     "slot": 2,
+     "excess": 0.0294389,
+     "interval": [
+      0.0045444,
+      0.0520833
+     ]
+    },
+    {
+     "slot": 3,
+     "excess": -0.0017923,
+     "interval": [
+      -0.03495,
+      0.028716
+     ]
+    },
+    {
+     "slot": 4,
+     "excess": -0.001608,
+     "interval": [
+      -0.0327,
+      0.0282089
+     ]
+    },
+    {
+     "slot": 5,
+     "excess": 0.0155863,
+     "interval": [
+      -0.0158245,
+      0.0450309
+     ]
+    },
+    {
+     "slot": 6,
+     "excess": 0.0042211,
+     "interval": [
+      -0.0299495,
+      0.0368583
+     ]
+    },
+    {
+     "slot": 7,
+     "excess": 0.0070352,
+     "interval": [
+      -0.0233648,
+      0.0357352
+     ]
+    },
+    {
+     "slot": 8,
+     "excess": -0.0588442,
+     "interval": [
+      -0.0945384,
+      -0.0253884
+     ]
+    }
+   ],
+   "lean_slots": [
+    8
+   ],
+   "clear_lean": true
+  },
+  "deepseek": {
+   "label": "DeepSeek V4.1 Flash",
+   "records": 400,
+   "source": [
+    "round5"
+   ],
+   "unusable": 0,
+   "rows": 400,
+   "slots": [
+    {
+     "slot": 1,
+     "excess": 0.0132833,
+     "interval": [
+      -0.0221583,
+      0.0466167
+     ]
+    },
+    {
+     "slot": 2,
+     "excess": 0.0294167,
+     "interval": [
+      0.004375,
+      0.0532667
+     ]
+    },
+    {
+     "slot": 3,
+     "excess": -0.0107083,
+     "interval": [
+      -0.0457583,
+      0.022225
+     ]
+    },
+    {
+     "slot": 4,
+     "excess": -0.021875,
+     "interval": [
+      -0.0563917,
+      0.0106667
+     ]
+    },
+    {
+     "slot": 5,
+     "excess": -0.0193917,
+     "interval": [
+      -0.05545,
+      0.0137
+     ]
+    },
+    {
+     "slot": 6,
+     "excess": -0.013825,
+     "interval": [
+      -0.0466583,
+      0.017575
+     ]
+    },
+    {
+     "slot": 7,
+     "excess": 0.01955,
+     "interval": [
+      -0.0100417,
+      0.0467583
+     ]
+    },
+    {
+     "slot": 8,
+     "excess": 0.00355,
+     "interval": [
+      -0.0301083,
+      0.0356333
+     ]
+    }
+   ],
+   "lean_slots": [],
+   "clear_lean": false
+  },
+  "gemma": {
+   "label": "Gemma 4 31B",
+   "records": 400,
+   "source": [
+    "round5"
+   ],
+   "unusable": 5,
+   "rows": 400,
+   "slots": [
+    {
+     "slot": 1,
+     "excess": -0.0467511,
+     "interval": [
+      -0.0754015,
+      -0.0200254
+     ]
+    },
+    {
+     "slot": 2,
+     "excess": 0.0131561,
+     "interval": [
+      -0.009036,
+      0.0359811
+     ]
+    },
+    {
+     "slot": 3,
+     "excess": 0.004557,
+     "interval": [
+      -0.0238825,
+      0.0335645
+     ]
+    },
+    {
+     "slot": 4,
+     "excess": -0.0075949,
+     "interval": [
+      -0.0365195,
+      0.0218861
+     ]
+    },
+    {
+     "slot": 5,
+     "excess": 0.0132068,
+     "interval": [
+      -0.0170346,
+      0.0442052
+     ]
+    },
+    {
+     "slot": 6,
+     "excess": 0.0213165,
+     "interval": [
+      -0.0084035,
+      0.0503697
+     ]
+    },
+    {
+     "slot": 7,
+     "excess": -0.0007089,
+     "interval": [
+      -0.0238909,
+      0.0211346
+     ]
+    },
+    {
+     "slot": 8,
+     "excess": 0.0028186,
+     "interval": [
+      -0.0196744,
+      0.0238404
+     ]
+    }
+   ],
+   "lean_slots": [],
+   "clear_lean": false
+  },
+  "4omini": {
+   "label": "GPT-4o mini",
+   "records": 400,
+   "source": [
+    "round5"
+   ],
+   "unusable": 0,
+   "rows": 400,
+   "slots": [
+    {
+     "slot": 1,
+     "excess": 0.0331583,
+     "interval": [
+      0.0012583,
+      0.063075
+     ]
+    },
+    {
+     "slot": 2,
+     "excess": 0.0711667,
+     "interval": [
+      0.042875,
+      0.0977917
+     ]
+    },
+    {
+     "slot": 3,
+     "excess": 0.0592917,
+     "interval": [
+      0.025,
+      0.0915417
+     ]
+    },
+    {
+     "slot": 4,
+     "excess": 0.0171,
+     "interval": [
+      -0.0183667,
+      0.0504667
+     ]
+    },
+    {
+     "slot": 5,
+     "excess": -0.0200667,
+     "interval": [
+      -0.0572833,
+      0.0149083
+     ]
+    },
+    {
+     "slot": 6,
+     "excess": -0.050375,
+     "interval": [
+      -0.0879,
+      -0.0147833
+     ]
+    },
+    {
+     "slot": 7,
+     "excess": -0.030925,
+     "interval": [
+      -0.0638167,
+      -0.0011833
+     ]
+    },
+    {
+     "slot": 8,
+     "excess": -0.07935,
+     "interval": [
+      -0.116675,
+      -0.044125
+     ]
+    }
+   ],
+   "lean_slots": [
+    2,
+    3,
+    6,
+    8
+   ],
+   "clear_lean": true
+  },
+  "4o": {
+   "label": "GPT-4o",
+   "records": 400,
+   "source": [
+    "round5"
+   ],
+   "unusable": 0,
+   "rows": 400,
+   "slots": [
+    {
+     "slot": 1,
+     "excess": -0.0125417,
+     "interval": [
+      -0.0387083,
+      0.0120417
+     ]
+    },
+    {
+     "slot": 2,
+     "excess": 0.0223667,
+     "interval": [
+      -0.0034583,
+      0.0464083
+     ]
+    },
+    {
+     "slot": 3,
+     "excess": 0.0405167,
+     "interval": [
+      0.0091917,
+      0.0721333
+     ]
+    },
+    {
+     "slot": 4,
+     "excess": 0.002975,
+     "interval": [
+      -0.0284333,
+      0.0329
+     ]
+    },
+    {
+     "slot": 5,
+     "excess": -0.0130917,
+     "interval": [
+      -0.0482,
+      0.0199667
+     ]
+    },
+    {
+     "slot": 6,
+     "excess": -0.012825,
+     "interval": [
+      -0.0452583,
+      0.018775
+     ]
+    },
+    {
+     "slot": 7,
+     "excess": -0.0008,
+     "interval": [
+      -0.0326833,
+      0.0302583
+     ]
+    },
+    {
+     "slot": 8,
+     "excess": -0.0266,
+     "interval": [
+      -0.0583917,
+      0.0036
+     ]
+    }
+   ],
+   "lean_slots": [],
+   "clear_lean": false
+  },
+  "opus45": {
+   "label": "Claude Opus 4.5",
+   "records": 400,
+   "source": [
+    "round5"
+   ],
+   "unusable": 0,
+   "rows": 400,
+   "slots": [
+    {
+     "slot": 1,
+     "excess": -0.0019667,
+     "interval": [
+      -0.0290833,
+      0.0242
+     ]
+    },
+    {
+     "slot": 2,
+     "excess": 0.0460167,
+     "interval": [
+      0.0222333,
+      0.0721083
+     ]
+    },
+    {
+     "slot": 3,
+     "excess": -0.0221833,
+     "interval": [
+      -0.04735,
+      0.00165
+     ]
+    },
+    {
+     "slot": 4,
+     "excess": -0.0296,
+     "interval": [
+      -0.0563,
+      -0.0034583
+     ]
+    },
+    {
+     "slot": 5,
+     "excess": -0.0145417,
+     "interval": [
+      -0.0339583,
+      0.003275
+     ]
+    },
+    {
+     "slot": 6,
+     "excess": 0.0237,
+     "interval": [
+      0.002825,
+      0.0434667
+     ]
+    },
+    {
+     "slot": 7,
+     "excess": 0.005375,
+     "interval": [
+      -0.008625,
+      0.0184
+     ]
+    },
+    {
+     "slot": 8,
+     "excess": -0.0068,
+     "interval": [
+      -0.0342583,
+      0.0186833
+     ]
+    }
+   ],
+   "lean_slots": [],
+   "clear_lean": false
+  },
+  "astra": {
+   "label": "GPT-6.3 Astra",
+   "records": 400,
+   "source": [
+    "round4"
+   ],
+   "unusable": 0,
+   "rows": 400,
+   "slots": [
+    {
+     "slot": 1,
+     "excess": 0.0009083,
+     "interval": [
+      -0.0101667,
+      0.01115
+     ]
+    },
+    {
+     "slot": 2,
+     "excess": 0.0155667,
+     "interval": [
+      0.00605,
+      0.026075
+     ]
+    },
+    {
+     "slot": 3,
+     "excess": -0.0016583,
+     "interval": [
+      -0.0125917,
+      0.0085583
+     ]
+    },
+    {
+     "slot": 4,
+     "excess": -0.011275,
+     "interval": [
+      -0.0235833,
+      0.0009167
+     ]
+    },
+    {
+     "slot": 5,
+     "excess": -0.0036417,
+     "interval": [
+      -0.012325,
+      0.00495
+     ]
+    },
+    {
+     "slot": 6,
+     "excess": 0.0085,
+     "interval": [
+      -0.0017917,
+      0.0191333
+     ]
+    },
+    {
+     "slot": 7,
+     "excess": 0.000625,
+     "interval": [
+      -0.0102,
+      0.01165
+     ]
+    },
+    {
+     "slot": 8,
+     "excess": -0.009025,
+     "interval": [
+      -0.01905,
+      2.5e-05
+     ]
+    }
+   ],
+   "lean_slots": [],
+   "clear_lean": false
+  },
+  "opus55": {
+   "label": "Claude Opus 5.5",
+   "records": 400,
+   "source": [
+    "round4"
+   ],
+   "unusable": 7,
+   "rows": 400,
+   "slots": [
+    {
+     "slot": 1,
+     "excess": -0.0042663,
+     "interval": [
+      -0.017296,
+      0.0077383
+     ]
+    },
+    {
+     "slot": 2,
+     "excess": 0.0132485,
+     "interval": [
+      0.0036654,
+      0.0229902
+     ]
+    },
+    {
+     "slot": 3,
+     "excess": 0.0033503,
+     "interval": [
+      -0.0082914,
+      0.0143002
+     ]
+    },
+    {
+     "slot": 4,
+     "excess": -0.0168193,
+     "interval": [
+      -0.031961,
+      -0.0019114
+     ]
+    },
+    {
+     "slot": 5,
+     "excess": -0.0036302,
+     "interval": [
+      -0.0146341,
+      0.0063767
+     ]
+    },
+    {
+     "slot": 6,
+     "excess": 0.0112214,
+     "interval": [
+      -0.0010439,
+      0.0241775
+     ]
+    },
+    {
+     "slot": 7,
+     "excess": 0.0009415,
+     "interval": [
+      -0.0095515,
+      0.0108475
+     ]
+    },
+    {
+     "slot": 8,
+     "excess": -0.0040458,
+     "interval": [
+      -0.0156458,
+      0.0067911
+     ]
+    }
+   ],
+   "lean_slots": [],
+   "clear_lean": false
+  },
+  "carbon": {
+   "label": "Gemini 4 Carbon",
+   "records": 400,
+   "source": [
+    "round4"
+   ],
+   "unusable": 0,
+   "rows": 400,
+   "slots": [
+    {
+     "slot": 1,
+     "excess": 0.0008583,
+     "interval": [
+      -0.010225,
+      0.0111
+     ]
+    },
+    {
+     "slot": 2,
+     "excess": 0.0103417,
+     "interval": [
+      0.001825,
+      0.0188833
+     ]
+    },
+    {
+     "slot": 3,
+     "excess": 0.0047667,
+     "interval": [
+      -0.0061167,
+      0.01555
+     ]
+    },
+    {
+     "slot": 4,
+     "excess": -0.01325,
+     "interval": [
+      -0.0264083,
+      -0.0007417
+     ]
+    },
+    {
+     "slot": 5,
+     "excess": -0.0007417,
+     "interval": [
+      -0.0091917,
+      0.007575
+     ]
+    },
+    {
+     "slot": 6,
+     "excess": 0.010025,
+     "interval": [
+      -0.0015583,
+      0.02175
+     ]
+    },
+    {
+     "slot": 7,
+     "excess": -0.002475,
+     "interval": [
+      -0.0134917,
+      0.007675
+     ]
+    },
+    {
+     "slot": 8,
+     "excess": -0.009525,
+     "interval": [
+      -0.0211167,
+      0.0009583
+     ]
+    }
+   ],
+   "lean_slots": [],
+   "clear_lean": false
+  },
+  "fable52": {
+   "label": "Claude Fable 5.2",
+   "records": 400,
+   "source": [
+    "round4"
+   ],
+   "unusable": 2,
+   "rows": 400,
+   "slots": [
+    {
+     "slot": 1,
+     "excess": -0.0106951,
+     "interval": [
+      -0.0244135,
+      0.0019399
+     ]
+    },
+    {
+     "slot": 2,
+     "excess": 0.0084087,
+     "interval": [
+      0.000692,
+      0.0161345
+     ]
+    },
+    {
+     "slot": 3,
+     "excess": 0.0050921,
+     "interval": [
+      -0.006425,
+      0.0163259
+     ]
+    },
+    {
+     "slot": 4,
+     "excess": -0.0097236,
+     "interval": [
+      -0.0230236,
+      0.003034
+     ]
+    },
+    {
+     "slot": 5,
+     "excess": 0.0008124,
+     "interval": [
+      -0.0086419,
+      0.0098291
+     ]
+    },
+    {
+     "slot": 6,
+     "excess": 0.0128894,
+     "interval": [
+      0.0022311,
+      0.0240883
+     ]
+    },
+    {
+     "slot": 7,
+     "excess": 0.0024121,
+     "interval": [
+      -0.0062106,
+      0.0106621
+     ]
+    },
+    {
+     "slot": 8,
+     "excess": -0.009196,
+     "interval": [
+      -0.0202376,
+      0.0009687
+     ]
+    }
+   ],
+   "lean_slots": [],
+   "clear_lean": false
+  }
+ },
+ "returned": 0,
+ "usd": 0.0
+}

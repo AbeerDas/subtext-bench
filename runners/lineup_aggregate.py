@@ -1,0 +1,250 @@
+"""Score today's shuffled reruns and order checks into aggregate-only files.
+
+PYTHONPATH=../outputs/subtext-bench W=... TSV=... CSC=... python3.12 lineup_aggregate.py ../outputs/subtext-bench/results
+Writes runs/2026-12-18-shuffled-<task>.json for the shuffled battery, and diagnostics/2026-12-18-order-subset.json,
+-order-bridge.json and -listener.json for the order and wording checks. Only complete model and task pairs are scored.
+"""
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+from statistics import fmean
+
+import answer_order
+import emotion_design
+import grade
+import order_subset
+from forecast_task import parse, prompt
+from frontier_aggregate import compact, gaps, yardstick_forecasts
+from frontier_aggregate import score as frontier_score
+from lineup import SPECS, SOURCES, jobs_for
+from study_cases import cases, stamp
+
+W = Path(__file__).resolve().parent
+LABELS = {"gpt41mini": ("GPT-4.1 mini", "OpenAI"), "haiku45": ("Claude Haiku 4.5", "Anthropic"),
+          "deepseek": ("DeepSeek V4.1 Flash", "Sail"), "gemma": ("Gemma 4 31B", "Ollama"),
+          "4omini": ("GPT-4o mini", "OpenAI"), "4o": ("GPT-4o", "OpenAI"), "opus45": ("Claude Opus 4.5", "Anthropic"),
+          "astra": ("GPT-6.3 Astra", "OpenAI"), "opus55": ("Claude Opus 5.5", "Anthropic"),
+          "carbon": ("Gemini 4 Carbon", "Google"), "fable52": ("Claude Fable 5.2", "Anthropic")}
+# The fixed-order answers each model gave earlier, for the noise comparison.
+ORIGINAL = {"gpt41mini": "normalized/openai", "haiku45": "normalized/anthropic", "deepseek": "normalized/sail",
+            "gemma": "normalized/ollama", "4omini": "round3/normalized-4omini", "4o": "round3/normalized-4o",
+            "opus45": "round3/normalized-opus45"}
+
+
+def records(name, task, arm):
+    """First successful, uncut answer per prompt, plus the run's cost metrics, or None when incomplete."""
+    path = W / "round5" / f"{name}-{task}-{arm}.jsonl"
+    if not path.exists():
+        return None, None
+    log = [json.loads(line) for line in path.open()]
+    first = {}
+    for r in log:
+        if r["status"] == 200 and not r.get("cut"):
+            first.setdefault(r["hash"], r)
+    if set(first) != set(jobs_for(task, arm)):
+        return None, None
+    used = list(first.values())
+    run = dict(model=Counter(r["resolved"] for r in used).most_common(1)[0][0], returned=len(used),
+               failed=len(log) - len(used), input=sum(r["input"] for r in used), output=sum(r["output"] for r in used),
+               reasoning=sum(r.get("reasoning", 0) for r in used), usd=cost(name, log),
+               stops=dict(Counter(str(r["finish"]) for r in used)))
+    return first, run
+
+
+def cost(name, log):
+    """Every answered call, cut-off ones included, priced at the current listed rates, which corrected Fable 5.2's."""
+    rate, out_rate = SPECS[name]["rates"]
+    return sum((r["input"] * rate + (r["output"] + r.get("reasoning", 0)) * out_rate) * 1e-6 for r in log if "input" in r)
+
+
+def decoded(first, text_of):
+    out = {}
+    for key, text in text_of.items():
+        r = first[stamp(text)]
+        values = answer_order.decode(r["text"], r["order"])
+        out[key] = [v / 100 for v in values] if values else None
+    return out
+
+
+def shuffled(task, out):
+    rows = cases(task, SOURCES[task])
+    assigned = answer_order.assign(task, rows)
+    texts = {r.key: answer_order.ordered_prompt(task, r, "full", assigned[r.key]) for r in rows}
+    sticks = yardstick_forecasts(task, rows) if task in ("pairs", "contrast") else None
+    keep = ("word_counter_reply", "setting_mix", "usual_mix") + (("half_yes_no",) if task == "contrast" else ())
+    models, comparison = {}, {}
+    for name in SPECS:
+        first, run = records(name, task, "main")
+        if first is not None:
+            forecasts = decoded(first, texts)
+            label, provider = LABELS[name]
+            models[name] = dict(label=label, provider=provider, settings=SPECS[name]["settings"],
+                                **grade.analyze(task, rows, {"full": forecasts}), run=run)
+        elif (W / "round4" / f"{name}-{task}.jsonl").exists():
+            # The frontier check already asked these prompts in these orders, so its answers are rescored here.
+            forecasts, models[name] = frontier_score(task, name, rows, assigned)
+            # No new calls, so this run adds no replies or cost. The frontier run file counts them.
+            source = models[name]["run"]
+            models[name].update(source="frontier check", run=dict(model=source["model"], returned=0, failed=0, usd=0.0,
+                                                                   rescored_from=f"2026-12-18-frontier-{task}"))
+        else:
+            continue
+        if sticks:
+            comparison[name] = gaps(task, rows, forecasts, {k: sticks[k] for k in keep})
+    if not models:
+        return
+    run_file = dict(
+        schema=1, id=f"2026-12-18-shuffled-{task}", date="2026-12-18", task=task, views=["full"], method="shuffled",
+        title="Shuffled reruns",
+        summary=("Every model tested so far on the full view, with each item's answer list in one of the balanced "
+                 "orders and the order undone before scoring. Models marked as from the frontier check had already "
+                 "answered these exact prompts there, so their saved answers are rescored rather than asked again."),
+        protocol="docs/followup-protocol.md, Shuffled reruns and order checks, fixed before running",
+        comparable_to_pilot=False, setting_note="shuffled order",
+        caveat=("Pilot and older models kept their pilot settings, thinking off at temperature 0. Frontier models kept "
+                "their lowest thinking setting with provider default sampling. Order now matches across all of them, "
+                "settings do not."),
+        models=models)
+    if comparison:
+        run_file.update(yardsticks=list(keep), comparison=comparison)
+    path = Path(out) / "runs" / f"{run_file['id']}.json"
+    path.write_text(json.dumps(compact(run_file), indent=1, allow_nan=False) + "\n")
+    print("Wrote", path.name, sorted(models))
+
+
+def total_variation(p, q):
+    return sum(abs(a - b) for a, b in zip(p, q)) / 2
+
+
+def original_forecasts(name, task, rows):
+    stem = ORIGINAL.get(name)
+    path = W / f"{stem}-{task}.jsonl" if stem else None
+    if not path or not path.exists():
+        return None
+    texts = {json.loads(l)["hash"]: json.loads(l)["text"] for l in path.open()}
+    out = {}
+    for row in rows:
+        values = parse(texts.get(stamp(prompt(task, row, "full"))), len(row.options))
+        out[row.key] = [v / 100 for v in values] if values else None
+    return out
+
+
+def order_subset_diagnostics(out):
+    result = {}
+    for task in ("pairs", "contrast", "cei", "csc"):
+        rows_all = cases(task, SOURCES[task])
+        rows = order_subset.subset(task, rows_all)
+        texts = {arm: {r.key: order_subset.arm_prompt(task, r, arm) for r in rows} for arm in ("repeat", "reverse")}
+        for name in SPECS:
+            rep, run_rep = records(name, task, "repeat")
+            rev, run_rev = records(name, task, "reverse")
+            if rep is None or rev is None:
+                continue
+            a, b = decoded(rep, texts["repeat"]), decoded(rev, texts["reverse"])
+            both = [r for r in rows if a[r.key] is not None and b[r.key] is not None]
+            # An unusable answer scores 2, as in every run's loss.
+            delta = {r.key: grade.primary(r, b[r.key]) - grade.primary(r, a[r.key]) for r in rows}
+            item = dict(rows=len(rows), valid_both=len(both),
+                        loss_repeat=grade.score_view(rows, a)["loss"], loss_reverse=grade.score_view(rows, b)["loss"],
+                        order_shift_tv=fmean(total_variation(a[r.key], b[r.key]) for r in both) if both else None,
+                        reverse_minus_repeat=fmean(delta.values()), interval=grade.bootstrap(rows, delta),
+                        returned=run_rep["returned"] + run_rev["returned"], usd=run_rep["usd"] + run_rev["usd"])
+            orig = original_forecasts(name, task, rows)
+            if orig:
+                same = [r for r in rows if orig[r.key] is not None and a[r.key] is not None]
+                item.update(loss_original=grade.score_view(rows, orig)["loss"],
+                            repeat_noise_tv=fmean(total_variation(a[r.key], orig[r.key]) for r in same) if same else None)
+            result.setdefault(name, dict(label=LABELS[name][0], settings=SPECS[name]["settings"], tasks={}))["tasks"][task] = item
+    write_diag(out, "2026-12-18-order-subset", dict(
+        title="Repeat and reversed answer order on the 224-item subset",
+        summary=("Each model answered the same subset twice more, once in the fixed order and once with the answer list "
+                 "reversed. Order shift is half the summed absolute change in probability between the two. For the seven "
+                 "fixed-order models, repeat noise compares the fixed-order answer with the one they gave originally."),
+        models=result, returned=sum(t["returned"] for m in result.values() for t in m["tasks"].values()),
+        usd=sum(t["usd"] for m in result.values() for t in m["tasks"].values())))
+
+
+def order_bridge_diagnostics(out):
+    """Gate G5 in TICKETS.md. Each fixed-order model's shuffled score minus its own fixed-order score on the same
+    rows, with a clustered interval. Material means a change of more than .02 with the interval clear of zero."""
+    result, pairs = {}, {}
+    for task in ("pairs", "contrast", "cei", "csc"):
+        rows = cases(task, SOURCES[task])
+        assigned = answer_order.assign(task, rows)
+        texts = {r.key: answer_order.ordered_prompt(task, r, "full", assigned[r.key]) for r in rows}
+        scores = {}
+        for name in ORIGINAL:
+            first, _ = records(name, task, "main")
+            fixed = original_forecasts(name, task, rows)
+            if fixed is None:
+                continue
+            if first is not None:
+                shuffled_ps = decoded(first, texts)
+            elif (W / "round4" / f"{name}-{task}.jsonl").exists():
+                shuffled_ps = frontier_score(task, name, rows, assigned)[0]
+            else:
+                continue
+            delta = {r.key: grade.primary(r, shuffled_ps[r.key]) - grade.primary(r, fixed[r.key]) for r in rows}
+            change, interval = fmean(delta.values()), grade.bootstrap(rows, delta)
+            scores[name] = (grade.score_view(rows, fixed)["loss"], grade.score_view(rows, shuffled_ps)["loss"])
+            result.setdefault(name, dict(label=LABELS[name][0], tasks={}))["tasks"][task] = dict(
+                loss_fixed=scores[name][0], loss_shuffled=scores[name][1], shuffled_minus_fixed=change,
+                interval=interval, material=abs(change) > .02 and (interval[0] > 0 or interval[1] < 0))
+        names = sorted(scores)
+        pairs[task] = [[a, b] for i, a in enumerate(names) for b in names[i + 1:]
+                       if (scores[a][0] - scores[b][0]) * (scores[a][1] - scores[b][1]) < 0]
+    write_diag(out, "2026-12-18-order-bridge", dict(
+        title="Fixed against shuffled answer order, the same model on the same items",
+        summary=("For each model first run with one fixed answer order, its score with balanced shuffled orders minus "
+                 "its score with the fixed order, on every item of each test. Positive means shuffling made it worse."),
+        rule=("Gate G5 in TICKETS.md. A material order effect is a change of more than .02 with its interval clear "
+              "of zero. Order becomes a headline finding if any model other than Claude Haiku 4.5 has one, or if the "
+              "order change reverses which of two fixed-order models scores better."),
+        models=result, reversed_pairs=pairs, returned=0, usd=0.0))
+
+
+def listener_diagnostics(out):
+    rows = cases("cei", SOURCES["cei"])
+    unanimous = [r for r in rows if max(r.counts) == sum(r.counts)]
+    listener_texts = {r.key: emotion_design.control_prompt(r, "listener") for r in rows}
+    result = {}
+    for name in ("gpt41mini", "haiku45"):
+        first, run = records(name, "cei", "listener")
+        speaker = original_forecasts(name, "cei", rows)
+        if first is None or speaker is None:
+            continue
+        listener = decoded(first, listener_texts)
+        delta = {r.key: grade.primary(r, listener[r.key]) - grade.primary(r, speaker[r.key]) for r in rows}
+
+        def unanimous_hits(f):
+            return sum(f[r.key] is not None and grade.top(f[r.key]) == r.counts.index(max(r.counts)) for r in unanimous)
+        result[name] = dict(label=LABELS[name][0], loss_speaker=grade.score_view(rows, speaker)["loss"],
+                            loss_listener=grade.score_view(rows, listener)["loss"],
+                            listener_minus_speaker=fmean(delta.values()), interval=grade.bootstrap(rows, delta),
+                            unanimous=len(unanimous), unanimous_hits_speaker=unanimous_hits(speaker),
+                            unanimous_hits_listener=unanimous_hits(listener), run=run)
+    write_diag(out, "2026-12-18-listener", dict(
+        title="Speaker or listener wording on emotions",
+        summary=("GPT-4.1 mini and Claude Haiku 4.5 answered all 300 emotion scenarios with 'speaker' changed to "
+                 "'listener', compared with their own pilot speaker answers on the same reader votes."),
+        rule="A shift of .02 or more with an interval excluding zero on both models triggers the perspective gate.",
+        models=result, returned=sum(m["run"]["returned"] for m in result.values()),
+        usd=sum(m["run"]["usd"] for m in result.values())))
+
+
+def write_diag(out, ident, body):
+    folder = Path(out) / "diagnostics"
+    folder.mkdir(exist_ok=True)
+    path = folder / f"{ident}.json"
+    path.write_text(json.dumps(compact(dict(schema=1, id=ident, date="2026-12-18", **body)), indent=1, allow_nan=False) + "\n")
+    print("Wrote", path.name)
+
+
+if __name__ == "__main__":
+    out = sys.argv[1]
+    for task in ("pairs", "contrast", "cei", "csc"):
+        shuffled(task, out)
+    order_subset_diagnostics(out)
+    order_bridge_diagnostics(out)
+    listener_diagnostics(out)

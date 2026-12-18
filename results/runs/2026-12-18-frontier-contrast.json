@@ -267,7 +267,7 @@
   "fable52": {
    "label": "Claude Fable 5.2",
    "provider": "Anthropic",
-   "settings": "Effort low, thinking always on, up to 4,096 output tokens, provider default sampling. Price assumed equal to Claude Fable 5.1",
+   "settings": "Effort low, thinking always on, up to 4,096 output tokens, provider default sampling",
    "views": {
     "full": {
      "n": 200,
@@ -339,11 +339,12 @@
     "input": 50156,
     "output": 6065,
     "reasoning": 0,
-    "usd": 0.80481,
+    "usd": 0.643848,
     "cut": 0,
     "stops": {
      "end_turn": 200
-    }
+    },
+    "price_note": "Corrected on 18 December 2026 to Anthropic's listed $8 and $40 per million tokens, from an assumed $10 and $50"
    }
   },
   "haiku45": {

@@ -217,6 +217,25 @@ class ResultsHistory(unittest.TestCase):
             finally:
                 dashboard.RESULTS = original
 
+    def test_load_names_a_broken_diagnostic(self):
+        with tempfile.TemporaryDirectory() as folder:
+            copy_of = Path(folder) / "results"
+            shutil.copytree(dashboard.RESULTS, copy_of)
+            (copy_of / "diagnostics").mkdir(exist_ok=True)
+            (copy_of / "diagnostics/2026-12-18-broken.json").write_text(json.dumps({"schema": 1, "id": "2026-12-18-broken"}))
+            original, dashboard.RESULTS = dashboard.RESULTS, copy_of
+            try:
+                with self.assertRaisesRegex(ValueError, "2026-12-18-broken.json is missing"):
+                    dashboard.load()
+            finally:
+                dashboard.RESULTS = original
+
+    def test_rescored_answers_add_no_cost(self):
+        for run in self.data["runs"]:
+            for model in run["models"].values():
+                if model.get("source"):
+                    self.assertEqual((model["run"]["returned"], model["run"]["usd"]), (0, 0), run["id"])
+
 
 @unittest.skipUnless(shutil.which("node"), "node is not installed")
 class PageDrawing(unittest.TestCase):
@@ -254,6 +273,7 @@ console.log(JSON.stringify(out));""")
     def test_reply_count_leaves_out_letter_scores(self):
         hosted = sum(t["returned"] for t in self.data["pilot"]["totals"].values())
         hosted += sum(m["run"]["returned"] for run in self.data["runs"] if run.get("method") != "letters" for m in run["models"].values())
+        hosted += sum(d["returned"] for d in self.data["diagnostics"])
         self.assertEqual(run_page(self.data, "console.log(JSON.stringify(replies()));"), hosted)
 
     def test_reply_only_failures_count_answers_not_scored_rows(self):
@@ -270,6 +290,13 @@ console.log(JSON.stringify(out));""")
         self.assertIn("The first pilot and the older models saw one fixed order", pages["how"])
         self.assertIn("the model, the answer order and the call settings", pages["results"])
         self.assertIn("Emotions and sarcasm were not part of", pages["results"])
+
+    def test_shuffled_reruns_come_before_the_fixed_order_history(self):
+        if not any(r.get("method") == "shuffled" for r in self.data["runs"]):
+            self.skipTest("no shuffled reruns saved")
+        page = self.chapters(self.data)["results"]
+        self.assertIn("read these as history", page)
+        self.assertLess(page.index("Every model with shuffled answer orders"), page.index("Scores by test, fixed order"))
 
     def test_walkthrough_text_stays_inside_its_charts_on_a_phone(self):
         drawn = run_page(self.data, """

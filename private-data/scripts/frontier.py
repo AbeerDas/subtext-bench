@@ -28,7 +28,7 @@ SPECS = {
                   settings="Reasoning effort low, up to 4,096 output tokens, provider default sampling"),
     "opus55": dict(route="anthropic", model="claude-opus-5-5", rates=(4, 20), cap=4096, timeout=180,
                    settings="Effort low, thinking always on, up to 4,096 output tokens, provider default sampling"),
-    "fable52": dict(route="anthropic", model="claude-fable-5-2", rates=(10, 50), cap=4096, timeout=240,
+    "fable52": dict(route="anthropic", model="claude-fable-5-2", rates=(8, 40), cap=4096, timeout=240,
                     settings="Effort low, thinking always on, up to 4,096 output tokens, provider default sampling. "
                              "Price assumed equal to Claude Fable 5.1"),
     "carbon": dict(route="google", model="gemini-4-carbon", rates=(4, 20), cap=4096, timeout=180,

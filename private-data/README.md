@@ -5,7 +5,7 @@ The owner asked on 18 December 2026 for everything that existed only on one lapt
 | Folder | What it holds |
 | --- | --- |
 | `writer/writer.jsonl` | The owner's writer-game replies and self-labels. Sync with `python3.12 writer_sync.py save` or `restore`. |
-| `runs/hosted`, `runs/round2`, `runs/round3`, `runs/round4`, `runs/normalized` | Every raw model answer from the pilot, the newer emotion models, the older models and the frontier check. Each record holds a prompt fingerprint and the model's reply, not the prompt or any dataset row. |
+| `runs/hosted`, `runs/round2`, `runs/round3`, `runs/round4`, `runs/round5`, `runs/normalized` | Every raw model answer from the pilot, the newer emotion models, the older models, the frontier check and the shuffled reruns with their order and wording checks. Each record holds a prompt fingerprint and the model's reply, not the prompt or any dataset row. |
 | `runs/local-letters` | The local MLX letter scores for Qwen3, GPT-2 and Mistral. |
 | `runs/*/ledger`, `runs/hosted/reservations` | The spending ledgers. |
 | `audit`, `validity` | The two audits' analysis scripts and verified results. |

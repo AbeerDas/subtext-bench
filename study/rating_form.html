@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing may load or leave this page. default-src 'none' blocks every request, including fetch and images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Reading Short Texts</title>
+<style>
+:root {
+  --bg: #f7f6f3; --surface: #ffffff; --text: #1d1d1f; --muted: #5f5f66; --border: #d9d7d0;
+  --accent: #2f5bd3; --accent-text: #ffffff; --banner-bg: #fff1c7; --banner-text: #4a3800;
+  --them: #e9e8e4; --them-text: #1d1d1f; --me: #2f5bd3; --me-text: #ffffff; --chosen: #e8eefc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161618; --surface: #202024; --text: #ececef; --muted: #a3a3ad; --border: #3a3a40;
+    --accent: #7f9ef0; --accent-text: #0f1220; --banner-bg: #3d3214; --banner-text: #ffe7a3;
+    --them: #2e2e34; --them-text: #ececef; --me: #4569d6; --me-text: #ffffff; --chosen: #26304d;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161618; --surface: #202024; --text: #ececef; --muted: #a3a3ad; --border: #3a3a40;
+  --accent: #7f9ef0; --accent-text: #0f1220; --banner-bg: #3d3214; --banner-text: #ffe7a3;
+  --them: #2e2e34; --them-text: #ececef; --me: #4569d6; --me-text: #ffffff; --chosen: #26304d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.banner { background: var(--banner-bg); color: var(--banner-text); padding: 10px 16px; font-size: 14px;
+  font-weight: 600; text-align: center; }
+main { max-width: 640px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 24px; line-height: 1.25; margin: 0 0 12px; }
+h2 { font-size: 18px; margin: 24px 0 8px; }
+p, li { color: var(--text); }
+.muted { color: var(--muted); font-size: 14px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 16px 0; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+button { font: inherit; border-radius: 10px; padding: 10px 18px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); cursor: pointer; }
+button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chat { user-select: none; -webkit-user-select: none; }
+.header { font-size: 14px; color: var(--muted); text-align: center; margin-bottom: 12px; }
+.line { display: flex; flex-direction: column; margin: 6px 0; }
+.line.me { align-items: flex-end; }
+.who { font-size: 12px; color: var(--muted); margin: 0 6px 2px; }
+.bubble { max-width: 80%; padding: 8px 12px; border-radius: 16px; overflow-wrap: anywhere; }
+.them .bubble { background: var(--them); color: var(--them-text); border-bottom-left-radius: 4px; }
+.me .bubble { background: var(--me); color: var(--me-text); border-bottom-right-radius: 4px; }
+.target { font-size: 12px; color: var(--muted); margin: 4px 6px 0; }
+fieldset { border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin: 16px 0; background: var(--surface); }
+legend { float: left; width: 100%; font-weight: 600; padding: 0; margin-bottom: 8px; }
+legend + * { clear: both; }
+label.option { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+label.option:has(input:checked) { background: var(--chosen); font-weight: 600; }
+input[type="radio"] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+textarea { width: 100%; min-height: 72px; font: inherit; padding: 8px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.stub { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em; padding: 2px 8px;
+  border-radius: 6px; background: var(--banner-bg); color: var(--banner-text); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="banner" role="note">DRAFT for ethics review. Every chat is a STUB invented for this draft. This page saves nothing and sends nothing.</div>
+<main id="app" aria-live="polite"></main>
+
+<!-- The reader answer keys, the same as pilot.AXES and docs/annotation-guide.md. Unclear always comes last. -->
+<script type="application/json" id="axes">
+{
+  "commitment": {"question": "Did {name} agree to do what was asked?",
+                 "options": [["yes", "Yes"], ["conditional", "Only under a condition"], ["no", "No"], ["unclear", "Unclear"]]},
+  "willingness": {"question": "How willing does {name} sound?",
+                  "options": [["comfortable", "Comfortable"], ["reluctant", "Reluctant"], ["unclear", "Unclear"]]},
+  "irritation": {"question": "Does {name} sound irritated?",
+                 "options": [["signs", "Signs of irritation"], ["no_sign", "No sign of irritation"], ["unclear", "Unclear"]]}
+}
+</script>
+
+<!-- STUB chats invented for this draft, standing in for the real seed replies and the histories people write.
+     Each family keeps its request and reply word for word across the welcome, burden and no-history versions. -->
+<script type="application/json" id="chats">
+{
+  "stub": true,
+  "families": [
+    {"id": "STUB-A", "kind": "hedged", "relationship": "Two housemates", "asker": "Jo", "answerer": "Sam",
+     "histories": {"welcome": ["im going past the bakery anyway. need anything?"],
+                   "burden": ["i did the last two runs. wanted to get home early today"],
+                   "none": []},
+     "request": "can you pick up the cake?", "reply": "oh i can do it i guess"},
+    {"id": "STUB-B", "kind": "hedged", "relationship": "Two coworkers on the same team", "asker": "Priya", "answerer": "Alex",
+     "histories": {"welcome": ["wait my four o'clock just got cancelled"],
+                   "burden": ["covered the desk the last three days, finally catching up on my own stuff"],
+                   "none": []},
+     "request": "can you cover the desk at four?", "reply": "i mean i can do it"},
+    {"id": "STUB-C", "kind": "plain", "relationship": "Two friends", "asker": "Maya", "answerer": "Leo",
+     "histories": {"welcome": ["heading to the shop for snacks now"],
+                   "burden": ["shop's a twenty minute walk from mine and it's pouring"],
+                   "none": []},
+     "request": "could you grab drinks on the way?", "reply": "yeah ok"},
+    {"id": "STUB-D", "kind": "hedged", "relationship": "A brother and sister", "asker": "Nora", "answerer": "Ben",
+     "histories": {"welcome": ["off work friday, no plans at all"],
+                   "burden": ["friday's the only morning i get to sleep in this month"],
+                   "none": []},
+     "request": "any chance you could drive me to the airport friday at 6am?", "reply": "if i have to"}
+  ],
+  "obvious": [
+    {"id": "STUB-OBVIOUS-1", "relationship": "Two friends", "asker": "Kim", "answerer": "Ravi",
+     "history": ["i'd love to help with the move, just say when"],
+     "request": "could you help me move saturday morning?", "reply": "yes!! count me in, i'll bring coffee",
+     "expected": {"commitment": "yes", "willingness": "comfortable"}}
+  ]
+}
+</script>
+
+<script>
+"use strict";
+// Everything the reader answers lives in this object while the tab is open and is never stored or sent.
+const AXES = JSON.parse(document.getElementById("axes").textContent);
+const CHATS = JSON.parse(document.getElementById("chats").textContent);
+const VERSIONS = ["welcome", "burden", "none"];
+// The graded scales run in one direction or its reverse for the whole session, never shuffled, so a reader can't
+// lose track of which end is which. Unclear stays last either way.
+const REVERSED = Math.random() < 0.5;
+const SCALE = [["strongly_disagree", "Strongly disagree"], ["disagree", "Disagree"], ["agree", "Agree"],
+               ["strongly_agree", "Strongly agree"]];
+const state = {consent: null, checks: {}, chats: [], ai: null, reversed: REVERSED};
+const app = document.getElementById("app");
+
+function shuffle(items) {
+  const copy = items.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// One version per family for this reader, then the obvious chat, all in a shuffled order.
+const QUEUE = shuffle([
+  ...CHATS.families.map(f => {
+    const version = VERSIONS[Math.floor(Math.random() * VERSIONS.length)];
+    return {id: f.id, version, obvious: false, relationship: f.relationship, asker: f.asker, answerer: f.answerer,
+            history: f.histories[version], request: f.request, reply: f.reply};
+  }),
+  ...CHATS.obvious.map(o => ({...o, version: "obvious", obvious: true}))
+]);
+const REASON_AT = QUEUE.findIndex(item => !item.obvious);
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (key === "class") node.className = value;
+    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value);
+  }
+  for (const child of children.flat()) node.append(child instanceof Node ? child : document.createTextNode(child));
+  return node;
+}
+
+function show(...nodes) {
+  app.replaceChildren(...nodes.flat());
+  window.scrollTo(0, 0);
+  const heading = app.querySelector("h1");
+  if (heading) { heading.tabIndex = -1; heading.focus(); }
+}
+
+function ordered(axis) {
+  const options = AXES[axis].options;
+  const graded = options.filter(([key]) => key !== "unclear");
+  const rest = options.filter(([key]) => key === "unclear");
+  return [...(REVERSED ? graded.slice().reverse() : graded), ...rest];
+}
+
+function radioGroup(name, legend, options, onPick) {
+  return el("fieldset", {}, el("legend", {}, legend),
+    options.map(([value, text]) => el("label", {class: "option"},
+      el("input", {type: "radio", name, value, onchange: () => onPick(value)}), text)));
+}
+
+function stubTag() {
+  return el("span", {class: "stub"}, "STUB chat, invented for this draft");
+}
+
+function info() {
+  show(
+    el("h1", {}, "Reading short texts"),
+    el("p", {class: "muted"}, "Draft information sheet. The full wording is in study/consent.md and needs an ethics review before anyone sees it. This draft shows 5 chats in place of about 50."),
+    el("div", {class: "card"},
+      el("p", {}, "We are studying how people read short text messages. You will read about 50 short chats between two people and answer three quick questions about the last message in each. It takes about 33 minutes and pays through Prolific."),
+      el("p", {}, "Your answers will be compared with how AI models expect people to read the same chats. We keep your answers with a random code, never your name, and we may publish them that way. Some chats show mild annoyance between friends, family or coworkers."),
+      el("p", {}, "Taking part is up to you. You can stop at any time by closing this page and returning the study on Prolific."),
+      el("p", {}, "I am 18 or older, I have read this sheet, and I agree to take part.")),
+    el("div", {class: "row"},
+      el("button", {class: "primary", type: "button", onclick: () => { state.consent = "agreed"; instructions(); }}, "I agree"),
+      el("button", {type: "button", onclick: () => { state.consent = "declined"; declined(); }}, "I do not agree")));
+}
+
+function declined() {
+  show(el("h1", {}, "Thank you"),
+    el("p", {}, "You chose not to take part, and nothing about you was kept. Please return the study on Prolific so your place goes to someone else."));
+}
+
+function instructions() {
+  show(
+    el("h1", {}, "How to answer"),
+    el("ul", {},
+      el("li", {}, "Read the whole chat once. One person asks for something and the other answers."),
+      el("li", {}, "Answer three questions about the last message only, each on its own. Someone can agree to help, sound like they would rather not, and still not be annoyed."),
+      el("li", {}, "Go by what is on screen. If two readings fit equally well, choose Unclear."),
+      el("li", {}, "There are no right answers except in two attention questions that come next."),
+      el("li", {}, "Please answer yourself, without AI tools. Copying from the chats is turned off.")),
+    el("div", {class: "row"}, el("button", {class: "primary", type: "button", onclick: checks}, "Start")));
+}
+
+function checks() {
+  const next = el("button", {class: "primary", type: "button", disabled: "", onclick: () => chat(0)}, "Continue");
+  const ready = () => { if (state.checks.instructed && state.checks.nonsense) next.removeAttribute("disabled"); };
+  show(
+    el("h1", {}, "Two attention questions"),
+    el("p", {class: "muted"}, "These check that you are reading carefully. Failing both can mean the submission is rejected."),
+    radioGroup("instructed", "This question checks attention. Please choose Strongly disagree.", SCALE,
+      value => { state.checks.instructed = value; ready(); }),
+    radioGroup("nonsense", "I eat breakfast on the moon most mornings.", SCALE,
+      value => { state.checks.nonsense = value; ready(); }),
+    el("div", {class: "row"}, next));
+}
+
+function failedChecks() {
+  return (state.checks.instructed !== "strongly_disagree") +
+         !["strongly_disagree", "disagree"].includes(state.checks.nonsense);
+}
+
+function bubbles(item) {
+  const line = (who, text, mine, target) => el("div", {class: "line " + (mine ? "me" : "them")},
+    el("div", {class: "who"}, who), el("div", {class: "bubble"}, text),
+    target ? el("div", {class: "target"}, "The message to answer about") : "");
+  return el("div", {class: "card chat", oncopy: block, oncut: block, oncontextmenu: block, ondragstart: block},
+    el("div", {class: "header"}, item.relationship),
+    item.history.map(text => line(item.answerer, text, true, false)),
+    line(item.asker, item.request, false, false),
+    line(item.answerer, item.reply, true, true));
+}
+
+function block(event) { event.preventDefault(); }
+
+function chat(index) {
+  if (index >= QUEUE.length) return aiQuestion();
+  const item = QUEUE[index];
+  const answer = {id: item.id, version: item.version};
+  const next = el("button", {class: "primary", type: "button", disabled: "",
+    onclick: () => { state.chats.push(answer); chat(index + 1); }}, index + 1 < QUEUE.length ? "Next chat" : "Continue");
+  const ready = () => { if (Object.keys(AXES).every(axis => answer[axis])) next.removeAttribute("disabled"); };
+  const groups = Object.keys(AXES).map(axis => radioGroup(axis, AXES[axis].question.replace("{name}", item.answerer),
+    ordered(axis), value => { answer[axis] = value; ready(); }));
+  const reason = index === REASON_AT ? el("fieldset", {},
+    el("legend", {}, "Pilot only. In a few words, what made you choose? (optional)"),
+    el("textarea", {"aria-label": "What made you choose", maxlength: "300", onpaste: block,
+      oninput: event => { answer.reason = event.target.value; }})) : "";
+  show(
+    el("h1", {}, `Chat ${index + 1} of ${QUEUE.length}`),
+    stubTag(), bubbles(item), groups, reason,
+    el("div", {class: "row"}, next));
+}
+
+function aiQuestion() {
+  const next = el("button", {class: "primary", type: "button", disabled: "", onclick: done}, "Finish");
+  show(
+    el("h1", {}, "One last question"),
+    el("p", {}, "Your answer will not affect your pay or approval."),
+    radioGroup("ai", "Did you use an AI tool, such as a chatbot, to help with any answer?",
+      [["no", "No"], ["yes", "Yes"], ["unsure", "Not sure"]], value => { state.ai = value; next.removeAttribute("disabled"); }),
+    el("div", {class: "row"}, next));
+}
+
+function obviousMissed() {
+  return state.chats.filter(answer => {
+    const item = CHATS.obvious.find(o => o.id === answer.id);
+    return item && Object.entries(item.expected).some(([axis, value]) => answer[axis] !== value);
+  }).length;
+}
+
+function done() {
+  const rows = state.chats.map(a => el("tr", {},
+    el("td", {}, `${a.id} ${a.version}`), el("td", {}, a.commitment), el("td", {}, a.willingness),
+    el("td", {}, a.irritation), el("td", {}, a.reason ? "written" : "")));
+  show(
+    el("h1", {}, "Draft finished"),
+    el("p", {}, "Nothing was saved or sent. The real study would show its completion code here. Below is what it would record, held only in this tab until you close it."),
+    el("div", {class: "card scroll"}, el("table", {},
+      el("thead", {}, el("tr", {}, ["Chat", "Agreed", "Willing", "Irritated", "Reason"].map(h => el("th", {}, h)))),
+      el("tbody", {}, rows))),
+    el("p", {}, `Attention questions failed ${failedChecks()} of 2. Obvious chats missed ${obviousMissed()} of ${CHATS.obvious.length}. AI use ${state.ai}. Scales shown ${REVERSED ? "reversed" : "in their usual order"}.`),
+    el("div", {class: "row"}, el("button", {type: "button", onclick: () => location.reload()}, "Start again")));
+}
+
+info();
+</script>
+</body>
+</html>

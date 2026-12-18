@@ -1,0 +1,28 @@
+# Runs the offline test suite on every push and pull request, with no data files and no keys.
+# The tests use small invented fixtures, and the optional Inspect checks skip since Inspect isn't installed here.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    # The suite takes seconds, so ten minutes only ever cuts off a run that hung.
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # The dashboard and writer game tests check their page scripts with Node.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: python3.12 -B -m unittest -v

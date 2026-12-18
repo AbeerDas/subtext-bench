@@ -30,6 +30,9 @@ __pycache__/
 !/results/runs/
 /results/runs/*
 !/results/runs/*.json
+!/results/diagnostics/
+/results/diagnostics/*
+!/results/diagnostics/*.json
 !/writer_scenarios.json
 subtext-report.html
 subtext-dashboard.html

@@ -1,0 +1,8 @@
+cei haiku45 listener 1 300 invalid 0 end_turn 217 27 0 0.00035
+cei gpt41mini listener 1 300 invalid 0 stop 193 17 0 0.0001
+cei haiku45 listener 100 300 invalid 1 end_turn 194 27 0 0.00033
+cei gpt41mini listener 100 300 invalid 0 stop 175 17 0 0.0001
+cei haiku45 listener 200 300 invalid 2 end_turn 213 27 0 0.00035
+cei gpt41mini listener 200 300 invalid 0 stop 191 17 0 0.0001
+cei haiku45 listener 300 300 invalid 2 end_turn 214 27 0 0.00035
+cei gpt41mini listener 300 300 invalid 0 stop 191 17 0 0.0001

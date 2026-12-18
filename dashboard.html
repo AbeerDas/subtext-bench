@@ -232,7 +232,7 @@ const BLURBS = {
  how: 'One invented exchange, step by step, and a game where you forecast readers yourself.',
  tests: 'The four tests, where their human ratings came from and their limits.',
  yardsticks: 'The simple forecasts every model has to beat.',
- results: 'The frontier check, flipped pairs across every model group and scores by test.',
+ results: 'The frontier check, every model again with shuffled answer orders, flipped pairs and the older fixed-order scores.',
  emotion: 'Why an even guess wins on emotions, and what the test can still show.',
  models: 'Every model tested, with exact names, settings, dates and costs.',
  checks: 'Every known way these results could mislead, and what happens next.',
@@ -325,6 +325,11 @@ const EXPLAIN = {
  best: 'Forecasting exactly the readers\' own split. When readers disagree even this can\'t score 0, so it is the lowest score any forecast can reach on that item.',
  order_why: 'Smaller models tend to put extra weight on whatever is listed first or last. Shuffling spreads that habit evenly, so it can\'t pass as reading the text.',
  views: 'Some tests ask the same model twice, once with part of the text hidden and once with all of it. The change shows whether the hidden part helped.',
+ shuffled_rerun: 'Every model asked every item again, each with its answer list in one of the shuffled orders and the order undone before scoring. Each model kept its own group\'s call settings, so answer order now matches across every model but thinking and randomness still differ.',
+ bridge_fixed: 'The same model on the same items, once with one fixed answer order and once with shuffled orders. The change is the shuffled score minus the fixed one, so a positive number means the fixed order had been flattering it.',
+ repeat_noise: 'The same model asked the same fixed-order question a second time. The share of its forecast that moved, from 0% for identical to 100% for completely different. Any difference worth reporting has to be bigger than this.',
+ list_shift: 'The same model asked the same question with the answer list reversed. The share of its forecast that moved, from 0% for identical to 100% for completely different.',
+ listener: 'The emotion data\'s instructions ask how the speaker felt, but its example screen asks about the listener. Here the one word speaker became listener in the question, to see whether that word changes a model\'s forecast. Neither wording is ever chosen because it fits readers better.',
 };
 const explain = k => { const v = EXPLAIN[k]; return typeof v === 'function' ? v() : v; };
 
@@ -402,15 +407,16 @@ const refRow = (r, v, text, guide) => ({label: r.label, ref: true, guide, points
 const refKey = (refs, where) => '<p class="small muted">The grey rows below the models are yardsticks, not AI models. ' + refs.map(r => esc(r.label) + ' ' + eye('ref-' + r.key, where, refText(r))).join(' · ') + '</p>';
 
 // Which family a saved run belongs to.
-const groupOf = run => run.method === 'letters' ? 'letters' : run.yardsticks ? 'frontier' : run.comparable_to_pilot ? 'older' : 'newer';
+const groupOf = run => run.method === 'letters' ? 'letters' : run.method === 'shuffled' ? 'shuffled' : run.yardsticks ? 'frontier' : run.comparable_to_pilot ? 'older' : 'newer';
 const pilotIds = () => new Set(Object.values(data.pilot.tasks.pairs.direct).map(r => r.run.model));
 const pilotKeyFor = id => Object.keys(data.pilot.tasks.pairs.direct).find(k => data.pilot.tasks.pairs.direct[k].run.model === id);
-const frontierRun = task => [...data.runs].reverse().find(r => r.task === task && r.yardsticks && r.comparison) || null;
+const frontierRun = task => [...data.runs].reverse().find(r => r.task === task && groupOf(r) === 'frontier' && r.comparison) || null;
+const shuffledRun = task => [...data.runs].reverse().find(r => r.task === task && groupOf(r) === 'shuffled') || null;
 // The bridge is the frontier-check model that also ran in the first pilot.
 const frontierModels = run => Object.entries(run.models).map(([key, m]) => ({key, m, bridge: pilotIds().has(m.run.model)}));
 const frontierNames = () => { const run = frontierRun('pairs') || frontierRun('contrast'); return run ? frontierModels(run).filter(x => !x.bridge).map(x => x.m.label) : []; };
 const bridgeModel = () => { const run = frontierRun('pairs') || frontierRun('contrast'); return run ? frontierModels(run).find(x => x.bridge) || null : null; };
-const emotionRun = () => [...data.runs].reverse().find(r => r.task === 'cei' && r.comparison && !r.yardsticks) || null;
+const emotionRun = () => [...data.runs].reverse().find(r => r.task === 'cei' && r.comparison && groupOf(r) === 'newer') || null;
 const readersPer = task => Math.round(data.pilot.tasks[task].votes / data.pilot.tasks[task].rows);
 const flipsTotal = () => Math.max(...Object.values(data.pilot.tasks.contrast.direct).map(r => r.by_screen.shift.reversals));
 const stableTotal = () => Math.max(...Object.values(data.pilot.tasks.contrast.direct).map(r => r.by_screen.stable.same_majority));
@@ -439,9 +445,12 @@ function entries(task) {
 }
 const runModels = () => data.runs.flatMap(r => Object.values(r.models));
 const pilotCost = () => sum(Object.values(data.pilot.totals).map(t => t.cost));
-const spend = () => pilotCost() + sum(runModels().map(m => m.run.usd));
+// Order and wording checks, saved apart from the runs because they are not scores of their own.
+const diags = () => data.diagnostics || [];
+const diagFile = kind => [...diags()].reverse().find(d => d.id.endsWith('-' + kind)) || null;
+const spend = () => pilotCost() + sum(runModels().map(m => m.run.usd)) + sum(diags().map(d => d.usd));
 // Letter-scored runs read next-word chances on this Mac and send no reply, so they are left out.
-const replies = () => sum(Object.values(data.pilot.totals).map(t => t.returned)) + sum(data.runs.filter(r => groupOf(r) !== 'letters').flatMap(r => Object.values(r.models)).map(m => m.run.returned));
+const replies = () => sum(Object.values(data.pilot.totals).map(t => t.returned)) + sum(data.runs.filter(r => groupOf(r) !== 'letters').flatMap(r => Object.values(r.models)).map(m => m.run.returned)) + sum(diags().map(d => d.returned));
 const modelNames = () => [...new Set([...Object.values(PILOT_LABELS), ...runModels().map(m => m.label)])];
 
 // ---------- chart helpers ----------
@@ -553,11 +562,11 @@ function gapPlot(rows, o) {
   const every = tickEvery(rng, R - L, t => tickText(t, rng.step));
   ticks(rng).forEach((t, i) => { s += '<line x1="' + x(t) + '" x2="' + x(t) + '" y1="' + top + '" y2="' + (H - 26) + '" stroke="var(--grid)" stroke-width="1"/>' + (i % every ? '' : '<text class="tick" x="' + x(t) + '" y="' + (H - 10) + '" text-anchor="middle">' + tickText(t, rng.step) + '</text>'); });
   s += '<line x1="' + zero + '" x2="' + zero + '" y1="' + (top - 6) + '" y2="' + (H - 26) + '" stroke="var(--ink2)" stroke-width="1.5"/>';
-  if (zero - L > 110) s += '<text class="reflabel" x="' + (zero - 6) + '" y="16" text-anchor="end">← Model better</text>';
-  if (R - zero > 120) s += '<text class="reflabel" x="' + (zero + 6) + '" y="16">Yardstick better →</text>';
+  if (zero - L > 110) s += '<text class="reflabel" x="' + (zero - 6) + '" y="16" text-anchor="end">' + (o.left || '← Model better') + '</text>';
+  if (R - zero > 120) s += '<text class="reflabel" x="' + (zero + 6) + '" y="16">' + (o.right || 'Yardstick better →') + '</text>';
   else s += '<text class="reflabel" x="' + (zero + 4) + '" y="16" text-anchor="' + (W - zero > 50 ? 'start' : 'end') + '">0</text>';
   rows.forEach((row, i) => {
-    const y = mids[i], clear = row.hi < 0;
+    const y = mids[i], clear = row.clear ?? row.hi < 0;
     s += rowLabel(row, L, y);
     s += markOpen(row.tip) + '<rect x="' + L + '" y="' + (y - 12) + '" width="' + (R - L) + '" height="24" fill="transparent"/>'
       + '<line x1="' + x(row.lo) + '" x2="' + x(row.hi) + '" y1="' + y + '" y2="' + y + '" stroke="var(--series)" stroke-width="2" stroke-linecap="round"/>'
@@ -1056,6 +1065,8 @@ function flipRows(view) {
     rows.push({head: true, label: 'Frontier models, shuffled order, low thinking'}, ...ms.filter(x => !x.bridge).map(x => row(x.m.label, '', x.m.by_screen[screen][field])));
     if (b) rows.push({head: true, label: b.m.label + ' again, shuffled order, thinking off'}, row(b.m.label, 'pilot settings', b.m.by_screen[screen][field]));
   }
+  const sh = shuffledRun('contrast'), again = sh ? Object.values(sh.models).filter(m => !m.source) : [];
+  if (again.length) rows.push({head: true, label: 'Pilot and older models again, shuffled order, thinking off'}, ...again.map(m => row(m.label, '', m.by_screen[screen][field])));
   const refs = references('contrast').filter(r => r.by_screen);
   if (refs.length) rows.push({head: true, label: 'Yardsticks'}, ...refs.map(r => row(r.label, '', r.by_screen[screen][field], true)));
   return {rows, n};
@@ -1083,7 +1094,86 @@ function orderCard() {
     + legend([[false, 'Fixed order, first pilot'], [true, 'Shuffled order, frontier check']], !!wc)
     + dotPlot([{label: b.m.label, sub: 'indirect answers', points: [{v: fixedLoss, filled: false, tip: b.m.label + ', fixed order. Score ' + f3(fixedLoss)}, {v: shufLoss, filled: true, tip: b.m.label + ', shuffled order. Score ' + f3(shufLoss)}]}, ...(wc ? [refRow(wc, wc.loss, 'Score ' + f3(wc.loss), true)] : [])], {title: b.m.label + ' with fixed and shuffled answer orders'})
     + '<p class="small muted">Lower is better. Its indirect-answers score went from ' + f3(fixedLoss) + ' to ' + f3(shufLoss) + (wc ? ', ' + (shufLoss > wc.loss ? 'worse' : 'better') + ' than the word counter\'s ' + f3(wc.loss) : '') + (shufFlips != null ? ', and its flipped pairs went from ' + fixedFlips + ' to ' + shufFlips + ' of ' + flipsTotal() : '') + '. '
-    + (shufLoss > fixedLoss ? 'Shuffling made ' + esc(b.m.label) + ' worse, so the fixed order may flatter the pilot and older models. The frontier models were all scored the harder, shuffled way. ' : 'Shuffling did not make ' + esc(b.m.label) + ' worse. ') + 'Until the pilot and older models are rerun with shuffled orders, read the fixed-order groups and the shuffled groups as separate tables.</p></div>';
+    + (shufLoss > fixedLoss ? 'Shuffling made ' + esc(b.m.label) + ' worse, so the fixed order may flatter the pilot and older models. The frontier models were all scored the harder, shuffled way. ' : 'Shuffling did not make ' + esc(b.m.label) + ' worse. ') + (shuffledRun('pairs') ? 'The shuffled reruns below put every model on the same footing for order.' : 'Until the pilot and older models are rerun with shuffled orders, read the fixed-order groups and the shuffled groups as separate tables.') + '</p></div>';
+}
+// Where a model in the shuffled reruns first ran, and how it was called.
+function originOf(m) {
+  const id = m.run.model, inGroup = g => data.runs.some(r => groupOf(r) === g && Object.values(r.models).some(x => x.run.model === id));
+  return (pilotIds().has(id) ? 'first pilot' : inGroup('older') ? 'older control' : 'frontier') + (m.settings.startsWith('Pilot') ? ', thinking off' : ', low thinking');
+}
+const signed = x => (x > 0 ? '+' : '') + f3(x);
+const whole = x => x == null ? 'n/a' : Math.round(100 * x) + '%';
+function shuffledTestCard(run) {
+  const task = run.task, refs = references(task).filter(r => !FROM_READERS.has(r.key) && !FAVOURITE_ONLY.has(r.key)), best = refs.length ? bestFree(refs) : null;
+  const ms = Object.entries(run.models).map(([key, m]) => ({key, m, origin: originOf(m), g: best && run.comparison && run.comparison[key] ? run.comparison[key][best.key] : null}))
+    .sort((a, b) => a.m.views.full.loss - b.m.views.full.loss);
+  const ranged = best && ms.every(x => x.g), beat = best ? ms.filter(x => ranged ? x.g.interval[1] < 0 : x.m.views.full.loss < best.loss) : [];
+  const rows = [...ms.map(x => ({label: x.m.label, sub: x.origin, points: [{v: x.m.views.full.loss, filled: true, tip: x.m.label + ', ' + x.origin + '. Score ' + f3(x.m.views.full.loss) + (x.m.views.full.invalid ? ', ' + x.m.views.full.invalid + ' unusable answers counted as 2' : '')}]})),
+    ...refs.map(r => refRow(r, r.loss, 'Score ' + f3(r.loss), r === best))];
+  const flips = task === 'contrast';
+  const heads = ['Model', 'First ran in', 'Score'].concat(best ? ['Against ' + esc(best.label) + (ranged ? ' ' + eye('interval', 'sh-t-' + task) : '')] : []).concat(flips ? ['Flipped pairs both right', 'Steady pairs both right'] : []);
+  const body = ms.map(x => [esc(x.m.label) + '<div class="small muted">' + esc(x.m.provider) + (x.m.source ? ', rescored from the ' + esc(x.m.source) : '') + '</div>', '<span class="small">' + esc(x.origin) + '</span>', f3(x.m.views.full.loss)]
+    .concat(best ? [ranged ? signed(x.g.delta) + ' <span class="small muted nowrap">(' + f3(x.g.interval[0]) + ' to ' + f3(x.g.interval[1]) + ')</span>' : signed(x.m.views.full.loss - best.loss)] : [])
+    .concat(flips ? [x.m.by_screen.shift.both_reversed + ' of ' + x.m.by_screen.shift.reversals, x.m.by_screen.stable.both_stable + ' of ' + x.m.by_screen.stable.same_majority] : []));
+  return '<div class="card"><h4>' + esc(taskName(task)) + ', every model with shuffled orders</h4>' + keyOf([['filled', 'Model'], ['ref', 'Yardstick, no AI model']])
+    + dotPlot(rows, {title: taskName(task) + ' scores with shuffled answer orders, every model, with yardsticks'})
+    + '<p class="small muted">Lower is better. Every model scored on the same ' + esc(data.pilot.tasks[task].rows) + ' items.'
+    + (best ? ' ' + howMany(beat.length, ms.length) + ' beat ' + barText(best, true) + (ranged ? ', with the whole 95% range of the gap below zero.' : '. No range was computed against it, so this compares scores alone.') : '') + '</p>'
+    + refKey(refs, 'sh-' + task) + table(heads, body, best ? [2, 3] : [2]) + '</div>';
+}
+// Gate G5 in the tickets. The same model with its fixed order and with shuffled orders, item by item.
+function bridgeCard() {
+  const d = diagFile('order-bridge');
+  if (!d || !Object.keys(d.models).length) return '';
+  const ms = Object.values(d.models), tests = TESTS.filter(t => ms.some(m => m.tasks[t[0]]));
+  const changes = ms.flatMap(m => Object.entries(m.tasks).map(([t, v]) => ({m, t, v})));
+  const worse = changes.filter(c => c.v.material && c.v.shuffled_minus_fixed > 0), better = changes.filter(c => c.v.material && c.v.shuffled_minus_fixed < 0);
+  const beyondHaiku = new Set(worse.concat(better).filter(c => c.m.label !== 'Claude Haiku 4.5').map(c => c.m.label)).size;
+  const swaps = sum(Object.values(d.reversed_pairs || {}).map(x => x.length)), headline = beyondHaiku > 0 || swaps > 0;
+  const pairsRows = ms.filter(m => m.tasks.pairs).map(m => { const v = m.tasks.pairs; return {label: m.label, sub: v.material ? 'material change' : 'not clearly material', v: v.shuffled_minus_fixed, lo: v.interval[0], hi: v.interval[1], clear: v.material, tip: m.label + '. Fixed order ' + f3(v.loss_fixed) + ', shuffled ' + f3(v.loss_shuffled) + ', change ' + signed(v.shuffled_minus_fixed) + ', 95% range ' + f3(v.interval[0]) + ' to ' + f3(v.interval[1]) + '.'}; });
+  const cell = v => v ? f3(v.loss_fixed) + ' → ' + f3(v.loss_shuffled) + '<div class="small muted">' + signed(v.shuffled_minus_fixed) + (v.material ? ', material' : '') + '</div>' : '<span class="faint">not run</span>';
+  const verdict = !headline ? 'Under the rule written beforehand, order is a robustness row, with Claude Haiku 4.5 the one large case.'
+    : worse.length > better.length ? 'Under the rule written beforehand, the order effect is a headline finding. The fixed order flattered these models, so every fixed-order table is history and the shuffled tables are the scores.'
+    : 'Under the rule written beforehand, the order effect is a headline finding.';
+  return '<div class="card"><h4>Fixed against shuffled order, the same model on the same items ' + eye('bridge_fixed', 'g5') + '</h4>'
+    + '<p>' + (worse.length ? 'Shuffling the answer list made ' + new Set(worse.map(c => c.m.label)).size + ' of ' + ms.length + ' fixed-order models clearly worse on at least one test, by ' + span(worse.map(c => c.v.shuffled_minus_fixed), f2) + '.' : 'Shuffling the answer list made no fixed-order model clearly worse.')
+    + (better.length ? ' It made ' + new Set(better.map(c => c.m.label)).size + ' clearly better on at least one test.' : '') + (swaps ? ' It changed which of two models scores better ' + (swaps === 1 ? 'once' : swaps + ' times') + '.' : '') + '</p>'
+    + '<p><b>' + verdict + '</b> ' + eye('g5', 'g5', d.rule) + '</p>'
+    + (pairsRows.length ? keyOf([['filled', 'Material, range clear of zero'], ['hollow', 'Range touches zero'], ['range', '95% range']]) + gapPlot(pairsRows, {title: 'Indirect answers, shuffled score minus fixed-order score', left: '← Better shuffled', right: 'Worse shuffled →'}) : '')
+    + table(['Model'].concat(tests.map(t => esc(t[1]))), ms.map(m => [esc(m.label)].concat(tests.map(t => cell(m.tasks[t[0]])))), tests.map((_, i) => i + 1))
+    + '<p class="small muted">Lower scores are better. Each cell shows the fixed-order score, then the shuffled one, then the change. Material means a change of more than .02 whose 95% range stays clear of zero.</p></div>';
+}
+function noiseCard() {
+  const d = diagFile('order-subset');
+  if (!d || !Object.keys(d.models).length) return '';
+  const ms = Object.values(d.models), tests = TESTS.filter(t => ms.some(m => m.tasks[t[0]])), items = sum(tests.map(t => ms.find(m => m.tasks[t[0]]).tasks[t[0]].rows));
+  const all = ms.flatMap(m => Object.values(m.tasks)), noise = all.map(v => v.repeat_noise_tv).filter(v => v != null), shift = all.map(v => v.order_shift_tv).filter(v => v != null);
+  const paired = all.filter(v => v.repeat_noise_tv != null && v.order_shift_tv != null), bigger = paired.filter(v => v.order_shift_tv > v.repeat_noise_tv).length;
+  const cell = v => v ? '<span class="nowrap">' + (v.repeat_noise_tv != null ? 'again ' + whole(v.repeat_noise_tv) + ' · ' : '') + 'reversed ' + whole(v.order_shift_tv) + '</span><div class="small muted">score ' + signed(v.reverse_minus_repeat) + '</div>' : '<span class="faint">not run</span>';
+  return '<div class="card"><h4>Asking again, and with the list reversed ' + eye('repeat_noise', 'noise') + ' ' + eye('list_shift', 'noise') + '</h4>'
+    + '<p>On a fixed set of ' + items + ' items, chosen without looking at the votes, each model answered once more in the fixed order and once with the answer list reversed. '
+    + (noise.length ? 'Asked the identical question again, the fixed-order models moved ' + span(noise, whole) + ' of their forecast. ' : '') + (shift.length ? 'Reversing the list moved ' + span(shift, whole) + '. ' : '')
+    + (paired.length ? 'Reversing moved the forecast more than asking again in ' + bigger + ' of ' + paired.length + ' model and test pairs.' : '') + '</p>'
+    + table(['Model'].concat(tests.map(t => esc(t[1]))), ms.map(m => [esc(m.label) + '<div class="small muted">' + esc(m.settings.startsWith('Pilot') ? 'thinking off' : 'low thinking') + '</div>'].concat(tests.map(t => cell(m.tasks[t[0]])))), tests.map((_, i) => i + 1))
+    + '<p class="small muted">Again is the fixed-order question asked a second time, against the answer the model gave first. Only models first run in a fixed order have one. Reversed is the same question with the list reversed. Score is the reversed score minus the fixed one on this set, where positive means reversing made it worse. No model is ranked on this set.</p></div>';
+}
+function listenerCard() {
+  const d = diagFile('listener');
+  if (!d || !Object.keys(d.models).length) return '';
+  const ms = Object.values(d.models), moved = ms.filter(m => Math.abs(m.listener_minus_speaker) >= .02 && (m.interval[0] > 0 || m.interval[1] < 0)), gate = ms.length >= 2 && moved.length === ms.length;
+  return '<div class="card"><h4>Speaker or listener, one word in the emotion question ' + eye('listener', 'lis') + '</h4>'
+    + table(['Model', 'Asked about the speaker', 'Asked about the listener', 'Change ' + eye('interval', 'lis'), 'Unanimous scenarios matched'], ms.map(m => [esc(m.label), f3(m.loss_speaker), f3(m.loss_listener), signed(m.listener_minus_speaker) + ' <span class="small muted nowrap">(' + f3(m.interval[0]) + ' to ' + f3(m.interval[1]) + ')</span>', m.unanimous_hits_speaker + ' → ' + m.unanimous_hits_listener + ' of ' + m.unanimous]), [1, 2, 3, 4])
+    + '<p class="small muted">Lower scores are better. The speaker scores are each model\'s first-pilot answers, with one fixed answer order in both. Unanimous scenarios are the ones where all ' + word(readersPer('cei')) + ' readers picked the same emotion. '
+    + (gate ? 'Both models moved by .02 or more with the range clear of zero, so under the rule written beforehand the emotion test is reported as sensitive to this one word, and the main run asks every model both wordings.'
+      : 'Under the rule written beforehand, a move of .02 or more with the range clear of zero on both models would make the wording a main-run question. ' + (moved.length ? 'Only ' + names(moved.map(m => esc(m.label))) + ' moved that much, so' : 'Neither moved that much, so') + ' the main run keeps the speaker wording and this goes in the robustness table.') + '</p></div>';
+}
+function shuffledSection() {
+  const runs = TESTS.map(t => shuffledRun(t[0])).filter(Boolean);
+  if (!runs.length && !diags().length) return '';
+  let s = '<h3 id="shuffled" tabindex="-1">Every model with shuffled answer orders ' + eye('shuffled_rerun', 'sh') + '</h3><p>Every model tested so far answered the items again with the answer list shuffled, so answer order no longer differs between groups. Each kept its own group\'s call settings ' + eye('thinking', 'sh') + ', so the first pilot and older models still ran with thinking off and the frontier models with a little thinking. The frontier models\' indirect-answer and flipped-meaning scores are their frontier-check answers, which already used these orders.</p>';
+  s += bridgeCard();
+  for (const run of runs) s += shuffledTestCard(run);
+  return s + noiseCard() + listenerCard();
 }
 function frontierSection() {
   const out = outcome();
@@ -1179,8 +1269,10 @@ function scoresByTest() {
 function viewResults() {
   let s = head('results', 'First the frontier check, which decided whether the two tests built from Circa can separate strong readers from weak ones. Then every model\'s scores test by test.');
   s += frontierSection();
-  const older = data.runs.some(r => groupOf(r) === 'older'), newer = data.runs.some(r => groupOf(r) === 'newer');
-  s += '<h3 id="by-test" tabindex="-1">Scores by test</h3><p>The first pilot\'s models' + (older ? ', with the older models beside them on exactly the same settings' : '') + (newer ? '. The newer emotion models are marked, since they ran with low thinking' : '') + '. The frontier models ran with shuffled orders, so they appear only in the frontier check above.</p><div id="scores">' + scoresByTest() + '</div>';
+  s += shuffledSection();
+  const older = data.runs.some(r => groupOf(r) === 'older'), newer = data.runs.some(r => groupOf(r) === 'newer'), shuffled = TESTS.some(t => shuffledRun(t[0]));
+  s += '<h3 id="by-test" tabindex="-1">Scores by test' + (shuffled ? ', fixed order' : '') + '</h3><p>The first pilot\'s models' + (older ? ', with the older models beside them on exactly the same settings' : '') + (newer ? '. The newer emotion models are marked, since they ran with low thinking' : '') + '. '
+    + (shuffled ? 'All of these saw one fixed answer order ' + eye('fixed', 'by-test') + '. The shuffled reruns above showed how much that order flattered some of them, so read these as history and the shuffled tables as the scores.' : 'The frontier models ran with shuffled orders, so they appear only in the frontier check above.') + '</p><div id="scores">' + scoresByTest() + '</div>';
   if (data.runs.some(r => groupOf(r) === 'letters')) s += '<p class="small muted">Old open models scored by answer letter sit in their own table in the Models chapter and are never ranked with these ' + eye('letters', 'res') + '. <button type="button" class="linkbtn" data-go="models" data-anchor="letters">See that table</button></p>';
   return s;
 }
@@ -1259,11 +1351,12 @@ const GROUPS = [
   ['newer', 'Newer models on emotions', 'Newest models on the emotion test only, with a little thinking switched on.'],
   ['older', 'Older models as controls', 'The oldest models the providers still serve, on the pilot\'s exact settings, so they can sit beside the pilot models.'],
   ['frontier', 'Frontier check', 'The newest models on indirect answers and flipped meaning with shuffled answer orders, plus one pilot model again as a bridge.'],
+  ['shuffled', 'Shuffled reruns', 'Every model again with shuffled answer orders, each at its own group\'s settings. Answers the frontier check already gave in these orders were rescored, not asked again, so they are not counted twice.'],
 ];
 const TEST_ORDER = [...TESTS.map(t => t[1]), taskName('smoke')];
 const testList = tests => [...tests].sort((a, b) => TEST_ORDER.indexOf(a) - TEST_ORDER.indexOf(b)).join(', ');
 function modelGroups() {
-  const groups = {pilot: [], newer: [], older: [], frontier: [], letters: []}, ids = pilotIds();
+  const groups = {pilot: [], newer: [], older: [], frontier: [], shuffled: [], letters: []}, ids = pilotIds();
   for (const [key, r] of Object.entries(data.pilot.tasks.pairs.direct)) {
     const t = data.pilot.totals[key];
     groups.pilot.push({label: PILOT_LABELS[key], provider: PILOT_PROVIDER[key], id: r.run.model, settings: PILOT_SETTINGS, date: PILOT_DATE, tests: [...TESTS.map(x => x[1]), taskName('smoke')], replies: t.returned, cost: t.cost, runs: []});
@@ -1271,6 +1364,7 @@ function modelGroups() {
   for (const run of data.runs) {
     const g = groupOf(run);
     for (const m of Object.values(run.models)) {
+      if (m.source) continue;
       let row = groups[g].find(x => x.id === m.run.model);
       if (!row) { row = {label: m.label, provider: m.provider, id: m.run.model, settings: m.settings, date: run.date, tests: [], replies: 0, cost: 0, bridge: g === 'frontier' && ids.has(m.run.model), runs: []}; groups[g].push(row); }
       if (!row.tests.includes(taskName(run.task))) row.tests.push(taskName(run.task));
@@ -1387,6 +1481,7 @@ function batches() {
     if (!b.tests.includes(taskName(run.task))) b.tests.push(taskName(run.task));
     for (const m of Object.values(run.models)) { if (!b.models.includes(m.label)) b.models.push(m.label); b.cost += m.run.usd; b.n += m.run.returned; }
   }
+  for (const d of diags()) if (d.usd > 0) out.push({key: d.id, date: d.date, title: d.title, summary: d.summary, tests: [...new Set(Object.values(d.models).flatMap(m => m.tasks ? Object.keys(m.tasks) : ['cei']))].map(taskName), models: Object.values(d.models).map(m => m.label), cost: d.usd, n: d.returned, group: 'checks'});
   for (const b of out) if (b.titles) { const u = [...new Set(b.titles)]; b.title = u.length === 1 ? u[0] : u[0].split(',')[0]; }
   return out.map((b, i) => ({...b, i})).sort((a, b) => a.date !== b.date ? (a.date < b.date ? -1 : 1) : a.i - b.i);
 }
