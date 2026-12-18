@@ -1,8 +1,15 @@
 # Source directory
 
-291 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
+293 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
 
 Follow a section heading for context, limitations and reuse notes. Entries are grouped by the first detailed note that cites the address. The script checks local file targets and regenerates this list offline. It does not download content or check HTTP status.
+
+## [A second test for changes in meaning](docs/next-study.md)
+
+| Source | Also cited in |
+| --- | --- |
+| [0–5 scale](https://github.com/CoPsyN/sarcasm-friends#readme) | — |
+| [pinned CSV](https://github.com/CoPsyN/sarcasm-friends/blob/1635e2da2fe7a024fb03e1250f26b34a0a684e19/data.csv) | — |
 
 ## [Can a model tell what a hesitant yes commits someone to?](docs/evidence-pragmatics.md)
 
@@ -20,7 +27,7 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [Hu et al., ACL 2023, Figs. 1, 3–4](https://aclanthology.org/2023.acl-long.230.pdf) | — |
 | [InQA+ and GenIQA](https://github.com/mainlp/Multilingual-IQA) | — |
 | [Jang & Frassinelli, IWCS 2025, §§3.1 and 4.2](https://aclanthology.org/2025.iwcs-main.23.pdf) | [public-csc](docs/public-csc.md) |
-| [Jang, Jakob & Frassinelli, FigLang 2024, Tables 1–2 and §3.2](https://aclanthology.org/2024.figlang-1.1.pdf) | — |
+| [Jang, Jakob & Frassinelli, FigLang 2024, Tables 1–2 and §3.2](https://aclanthology.org/2024.figlang-1.1.pdf) | [next-study](docs/next-study.md) |
 | [Khattri et al., WASSA 2015](https://aclanthology.org/W15-2905/) | [related-work](docs/related-work.md) |
 | [Lampert, Dale & Paris, AAAI workshop 2008, Tables 1–2](https://cdn.aaai.org/Workshops/2008/WS-08-04/WS08-04-008.pdf) | — |
 | [Li et al., PaCE, Findings of ACL 2026, Tables 1–2](https://aclanthology.org/2026.findings-acl.959.pdf) | — |
@@ -380,7 +387,7 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [CEI attribution and license](https://github.com/jon-chun/cei-tom-dataset-base/blob/ef39daebccc0012cef7fc6970c96fbaac7808050/DATASHEET.md) | [run-history](docs/run-history.md), [scope](docs/scope.md) |
 | [Circa's release](https://github.com/google-research-datasets/circa/blob/eaeeea4bcfbe38d1a66aa4028b31e06a8c366c7f/README.md) | — |
 | [Circa, Table 5](https://aclanthology.org/2020.emnlp-main.601.pdf#page=4) | [constructs](docs/constructs.md), [replication-audit](docs/replication-audit.md) |
-| [corrected analysis](https://github.com/jon-chun/cei-tom-dataset-base/blob/ef39daebccc0012cef7fc6970c96fbaac7808050/reports/v2/REPORT_ANALYSIS_V2.md) | — |
+| [corrected analysis](https://github.com/jon-chun/cei-tom-dataset-base/blob/ef39daebccc0012cef7fc6970c96fbaac7808050/reports/v2/REPORT_ANALYSIS_V2.md) | [evidence-eq](docs/evidence-eq.md) |
 | [CSC codebook](https://github.com/CoPsyN/CSC/blob/3a57046acc10ddc82d9992f7f858b72e8f266ced/README.md) | — |
 | [CSC lists MIT](https://github.com/CoPsyN/CSC/blob/3a57046acc10ddc82d9992f7f858b72e8f266ced/LICENSE) | — |
 | [custom scorer](https://github.com/UKGovernmentBEIS/inspect_ai/blob/0ee33ae393bfa23ba064ab234c87a31d7670c7ab/docs/custom-scorers.qmd) | — |

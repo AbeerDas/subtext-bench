@@ -1,5 +1,7 @@
 # What would be worth publishing?
 
+> **Pilot update.** This page records earlier planning or source-specific checks. See the [completed results](results.md), [three-source protocol](pilot-protocol.md) and [run history](run-history.md) for current evidence.
+
 **Can a model distinguish agreement from enthusiasm without inventing anger?** A text reader can reasonably answer yes, reluctantly and no sign of irritation all at once. The hard test is whether the model changes only the judgments that human readers change when earlier messages differ.
 
 This is research in **pragmatics**. That means studying what people communicate beyond the literal words. In text, punctuation, the previous turn, obligations, familiarity and old conflicts can supply evidence. Missing prosody is a real information limit. “Unclear” is a useful answer. Consistent misunderstanding, reasonable disagreement and a writer being misread are different findings.

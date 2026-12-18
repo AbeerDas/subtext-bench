@@ -1,39 +1,47 @@
 # Resume Subtext Bench here
 
-**Branch `study/circa-context` · 17 December 2026 · private.** Read this first. Update it after each meaningful change and before switching tools. Baseline `a9fc7ae` and protocol freeze `c6c4e50` are in this history. The old [handoff](HANDOFF.md) records the start. Its plan to begin testing has been superseded.
+**Completed exploratory pilot · 17 December 2026 · private branch `study/circa-context`.** Update this file at each meaningful checkpoint. Start here regardless of coding tool. The [earlier handoff](HANDOFF.md) is historical. No generation, subscription purchase, recruiting or publishing is pending. Keep credentials, prompts with source text, participant identifiers, per-item votes and raw results outside Git.
 
-## Purpose and evidence
+## What question are we answering?
 
-Can models tell when earlier information changes how people read an ordinary message, and when to leave their reading alone? The cake example and “whatever” were starting points. [Scope](docs/scope.md) covers indirect meaning, social pressure, relationship cues, sarcasm and emotion inference. [Psychological design](docs/constructs.md) separates inferred emotion, observed reader votes, writer reports and usefulness of the next reply. No overall EQ score, participant collection or claim of mind reading. The proposed willingness and reply studies still lack independent ratings.
+Does the model change its reading when people change theirs, and stay steady when the words are sufficient? “I guess” and “whatever” were starting examples. The [scope](docs/scope.md) includes refusal, pressure, credit, teasing, understatement, sarcasm and relationship cues. Current evidence covers three particular judgments. No general EQ score. New claims about willingness, irritation and the quality of the next text still need independent ratings.
 
-## Current checkpoint
+## Current state
 
-- The original five public-data commands matched archived output exactly. Python 3.12.14 and Inspect 0.3.298 ran all 52 original tests, the fictional 0.445 demonstration, a saved 100-row always-yes Circa log scoring 1.064 and the export test.
-- [Frozen protocol](docs/pilot-protocol.md) and [task manifest](study.toml) specify the samples and scores. [Controls and portability](docs/comparison.md) gives reference hashes. Three independent reviews checked methods, sample overlap and comparable benchmarks. [Source register](SOURCES.md) is generated.
-- Four hosted systems passed development with version 2. The earlier prompt failed on the first response from two systems due to Markdown fences. The local 0.6B model failed all 100 original strict forecasts. Keep these format checks separate from the two local MLX models’ forced-letter diagnostics. Do not count practice items as fresh evaluation.
-- As of this checkpoint model collection is underway. Score the existing private responses first. Never submit a batch again merely because the current checkout lacks logs. Completion requires matching every planned prompt key and keeping all malformed outputs.
+- [Results](docs/results.md) and [aggregate snapshot](results/pilot.json) cover four hosted systems, 956 scored texts and 3,524 judgments. Practice examples are separate. All systems benefited from seeing the question. Two also benefited from the extra setting. In 46 confirmed yes/no reversals, top choices got both questions right only 13–19 times. All four overestimated support for their most probable emotion on CEI. No declaration of a winner.
+- [Run history](docs/run-history.md) accounts for 7,776 successful hosted responses and nine failed transport attempts, roughly $0.81 at measured token counts and listed rates. Provider calls are finished. Two separate local MLX letter diagnostics are unsuitable for the generated-forecast table. No new human judgments were solicited.
+- [Manifest](study.toml), [protocol](docs/pilot-protocol.md) and [independent checks](docs/comparison.md) define what to reproduce. Baseline `a9fc7ae`, primary protocol `c6c4e50`, enriched challenge `7694e3a`, model scores `629309f`. The primary sample never selected on votes. The exploratory challenge selected on two votes per row and used only the other three for scores. Never pool the samples.
+- All five original public-data commands matched archived output. Python 3.12.14 with Inspect 0.3.298 verified the fictional 0.445 example, a 100-row always-yes mock log scoring 1.064 and log export. Hosted version 2 used direct API requests. A second evaluation framework can import the same outputs without recontacting providers.
+- [Psychological design](docs/constructs.md), [writing guide](docs/writing.md), [figure guidance](docs/figures.md), [decision history](docs/decisions.md) and [generated source index](SOURCES.md) hold the research context. AI agents implemented and reviewed the pilot. A human scientific review is still needed before submission.
 
-## Resume on this Mac
+## Anywhere, offline
 
-The branch is checked out at `outputs/subtext-bench` relative to the session root. Run commands below from the checkout. The adjacent `../../work` directory is private scratch space, outside Git. It contains isolated `venv` (Inspect) and `mlx` environments, `cei/` (five pinned CSVs), `repro/` (hashes and tables), `hosted/` (append-only attempt records, one file per service and task), `logs/` (local diagnostics) and `progress.txt`. Circa and CSC are in Downloads. No provider secrets belong in this tree or in conversations.
+Check out this branch from the private repository. From its root, use Python 3.11 or newer. This rebuild uses the reviewed aggregates, with no private source data, dependencies or credentials.
 
 ```sh
 git status -sb
-git log -4 --oneline
-python3.12 check_project.py
-python3.12 -B -m unittest -q
+git log -5 --oneline
+python3 check_project.py
+python3 -B -m unittest -q
+python3 report.py subtext-report.html
+```
+
+Optional Inspect tests skip without [requirements.txt](requirements.txt). To port the task, use [the exchange guide](docs/portability.md) and [synthetic fixture](conformance.toml) before generating anything. Updating linked Markdown requires `python3 check_project.py --write`. Update the source index, check the exact staged diff and commit only reviewed, non-sensitive artifacts.
+
+## Original Mac only
+
+The checkout is `outputs/subtext-bench` relative to this session. The separate `../../work` directory has isolated `venv` (Inspect) and `mlx` environments, verified model weights, `cei/` (five pinned CSVs), `repro/` (tables), `hosted/` (attempt records), `normalized/` (hash and raw text only), and `logs/` (local diagnostics). The public Circa and CSC files are in Downloads. Saved provider credentials are outside the checkout. Never display them. Scripts for collection must not be used to replay.
+
+```sh
 ../../work/venv/bin/python -B -m unittest -q
+python3.12 grade.py pairs "$HOME/Downloads/circa-data.tsv" ../../work/normalized/openai-pairs.jsonl
 PYTHONPATH=. python3.12 ../../work/check.py
 ```
 
-For another machine, obtain the exact sources in [study.toml](study.toml), check file hashes with [study_cases.py](study_cases.py), and run the [synthetic fixture](conformance.toml) through `python3 -B -m unittest test_forecast test_external`. [External exchange](external.py) writes only prompt and opaque hash. Send only the prompt field. Return one hash and raw text per distinct request. Keep source files, logs and predictions private. [Benchmark review](docs/comparison.md) distinguishes generation from multiple choice.
+The original machine's `../../work/build.py` and `../../work/extras.py` verify attempts and compute private aggregates offline. `../../work/pack.py` combines them. Review all aggregate changes before replacing the versioned snapshot. No future session should rerun a batch simply because its workspace lacks private files.
 
-## Remaining work at this checkpoint
+## Next experiment
 
-Verify coverage and costs, grade all complete runs, compare answer-only and full forecasts within each outcome, include matched uncertainty and format sensitivity, and create the visual report. Update this file, the top of README and the source index. Avoid force pushes, new user studies or visibility changes. For a new paid experiment obtain an explicit scope and limit. The current pilot uses small models and public research text only.
-
-**Collection checkpoint.** All hosted main sets returned, 6,832 unique-prompt responses across four systems plus four original format checks. Nine failed transport attempts were retried. A separate [contrast challenge](docs/pilot-protocol.md#exploratory-contrast-challenge) is frozen for 200 more full prompts per service. Its two screening votes must never enter scoring. The run records are private. Keep the original and enriched samples separate.
-
-**Scoring checkpoint.** All five hosted tasks are complete, including the challenge. Read [results](docs/results.md) before designing further work. Use `python3.12 grade.py pairs "$HOME/Downloads/circa-data.tsv" ../../work/normalized/openai-pairs.jsonl` for an offline replay. Replace the task, input and responses together. The normalized private files contain only prompt hashes and raw answers. No further generation is needed to reproduce hosted scores here. [Writing](docs/writing.md) and [figure guidance](docs/figures.md) capture reviewer decisions.
-
-**Diagnostics complete.** No model requests remain. [Run history](docs/run-history.md) accounts for 7,776 returns and nine failed attempts. The task-specific results, ancillary controls and draft text are ready for review. Keep chargeable requests off when regenerating figures or analyzing existing data. The `../../work/build.py` and `../../work/extras.py` scripts on the original machine verify private logs and regenerate local aggregates without contacting providers.
+1. Recheck the direct forecasts under counterbalanced label order on fresh groups. Ten pilot repeats indicate order effects. Freeze the design and a minimum meaningful difference first.
+2. Go beyond short yes/no answers using the [proposed independent source](docs/next-study.md). Verify study conditions and permissions before using its rows. No publication or external processing has been approved for this extra source.
+3. For the original texting hypothesis, keep agreement, willingness and irritation separate and rate replies blindly. The [draft](docs/study-design.md) is on hold. A future study or paid run needs its own decision. Keep this repository private.

@@ -30,7 +30,7 @@ Only **ten questions** are sampled. This is a check that the run works, with lit
 
 ## Optional Inspect run
 
-Use the Python environment and [provider setup](inspect-field-guide.md) described in the field guide. The [task](../circa_task.py) is version 1.0.0. Set `MODEL` to one accessible provider/model identifier. The commands below send the public exchanges to that provider and may incur charges. Check the applicable terms and price first. No original exchanges appear in this repository.
+Use the Python environment and [provider setup](inspect-field-guide.md) described in the field guide. The [task](../circa_task.py) is version 1.1.0. Set `MODEL` to one accessible provider/model identifier. The commands below send the public exchanges to that provider and may incur charges. Check the applicable terms and price first. No original exchanges appear in this repository.
 
 ```bash
 TSV="$HOME/Downloads/circa-data.tsv"
@@ -79,4 +79,4 @@ For each actual vote, divide forecast counts by 100, subtract one from the proba
 
 The CLI reports the invalid count, mean loss on valid forecasts alone and the all-row mean with invalid forecasts assigned the maximum loss of 2. Inspect displays that last number. Lower is better. A confident wrong prediction also costs 2, so examine the invalid count separately. With zero valid forecasts the valid-only mean is unavailable.
 
-**Verification.** The fixed sample, offline baselines and JSONL scoring ran against the local TSV. Four offline tests passed on synthetic fixtures. Inspect was unavailable, so its optional test, provider generation and real log reading remain unverified.
+**Verification.** The fixed sample, offline baselines and JSONL scoring ran against the local TSV. Four offline tests passed on synthetic fixtures. The optional Inspect test and an always-yes 100-row mock log replay passed. Hosted testing used [version 2 direct forecasts](portability.md).

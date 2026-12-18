@@ -1,5 +1,7 @@
 # Record a model run
 
+> **Pilot update.** This page records earlier planning or source-specific checks. See the [completed results](results.md), [three-source protocol](pilot-protocol.md) and [run history](run-history.md) for current evidence.
+
 Make one private record per run under `private/`. A second person should be able to reconstruct the run from it without being given a secret. Fill this in before testing the study split. Preserve failed records.
 
 | Record | Fill in |

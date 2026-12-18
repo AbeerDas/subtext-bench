@@ -1,5 +1,7 @@
 # Running Subtext with Inspect AI
 
+> **Pilot update.** This page records earlier planning or source-specific checks. See the [completed results](results.md), [three-source protocol](pilot-protocol.md) and [run history](run-history.md) for current evidence.
+
 **Start by reproducing 0.445.** That number checks the scoring arithmetic on three scripted answers. It says nothing about any model. Then look at the two model tasks. One asks what people would hear. The other asks what Jo would actually say next.
 
 For the public benchmark, go directly to [the 100-example Circa task](circa-inspect.md). This guide uses the fictional exchange. The first research phase uses public material, with any new reader study deferred. See [exporting logs and selecting reviewed data](inspect-export.md) for the optional file path.

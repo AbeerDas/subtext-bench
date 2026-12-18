@@ -1,5 +1,7 @@
 # Project decisions and open questions
 
+> **Pilot update.** This page records earlier planning or source-specific checks. See the [completed results](results.md), [three-source protocol](pilot-protocol.md) and [run history](run-history.md) for current evidence.
+
 Use this record when moving between conversations. It captures the project brief and rationale. The [handoff](../HANDOFF.md) gives the next executable steps.
 
 ## Brief

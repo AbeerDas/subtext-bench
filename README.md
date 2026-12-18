@@ -6,18 +6,29 @@
 
 [Current scope](docs/scope.md) · [Public pilot protocol](docs/pilot-protocol.md) · [Machine-readable tasks](study.toml) · [Continue here](HANDOFF.md)
 
-We test indirect answers, emotion attribution and sarcasm separately. The original question is one example.
+**[Results](docs/results.md) · [Run history](docs/run-history.md) · [Portable evaluation](docs/portability.md) · [Aggregate data](results/pilot.json)**
+
+Four hosted models completed the public pilot on 956 cases with 3,524 human judgments. All four gained from seeing the question, yet each got both sides right on fewer than half the 46 confirmed yes/no reversals. On the emotion task, every model put too much probability on its top choice on average. Sarcasm and indirect answers have their own scores. [See what these results can support](docs/constructs.md).
+
+Build the interactive report from the checked-in aggregates using only Python 3.11 or later. Open the resulting HTML file locally.
+
+```sh
+python3 report.py subtext-report.html
+```
+
+## The motivating example
+
 
 > jo: can you pick up the cake?\
 > sam: oh i can do it i guess
 
 Earlier, Sam might have offered to go. Or Sam might have done the last two pickups and wanted to get home early. What changed about the commitment, willingness and evidence of irritation? Would the next text make it easy for Sam to say no?
 
-**Original baseline · 17 December 2026.** We analyzed two public datasets and ran simple statistical models. No LLM result, new participant data or validated test of the three judgments is claimed. The [research plan](docs/roadmap.md) explains what remains to be tested.
+**Original baseline · 17 December 2026.** We analyzed two public datasets and ran simple statistical models. The later hosted pilot adds a third source. No new participants were recruited. The [research plan](docs/roadmap.md) explains what remains to be tested.
 
 [Continue in a new local session](HANDOFF.md) · [Project decisions](docs/decisions.md) · [Source index](SOURCES.md) · [Public data card](docs/data-card.md)
 
-## Three things we learned
+## Three findings from the original public data
 
 | Result from local analysis | Design decision |
 | --- | --- |
@@ -66,7 +77,7 @@ python subtext_demo.py --inspect
 inspect view
 ```
 
-The replay uses invented forecasts and requires no provider key. For a real comparison use [the public Circa task](docs/circa-inspect.md). Review data handling, choose exact model versions and set a spending limit first. Provider calls may incur charges. The optional Inspect installation and provider paths were unavailable during this local validation. Keep secrets and logs out of Git.
+The replay uses invented forecasts and requires no provider key. For a real comparison use [the public Circa task](docs/circa-inspect.md). Review data handling, choose exact model versions and set a spending limit first. Provider calls may incur charges. The local mock, export and log replay passed on Inspect 0.3.298. The hosted pilot used the separate version 2 prompt. Keep secrets and logs out of Git.
 
 ## Reading order
 

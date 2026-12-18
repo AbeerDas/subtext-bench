@@ -1,5 +1,7 @@
 # Data card for the public pilot
 
+> **Pilot update.** This page records earlier planning or source-specific checks. See the [completed results](results.md), [three-source protocol](pilot-protocol.md) and [run history](run-history.md) for current evidence.
+
 **Scope.** This repository contains analysis code and aggregates. It provides links to two separately hosted files. Use the indicated versions to reproduce the analyses. The two corpora represent different tasks. There is no combined training set or composite score.
 
 | Property | Circa | Conversational Sarcasm Corpus, Part 2 |

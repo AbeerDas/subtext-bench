@@ -1,5 +1,7 @@
 # Reporting and release checks
 
+> **Pilot update.** This page records earlier planning or source-specific checks. See the [completed results](results.md), [three-source protocol](pilot-protocol.md) and [run history](run-history.md) for current evidence.
+
 Review date · 17 December 2026. This is a working self-assessment. It does not represent certification by any standards body, venue or benchmark registry. The current version is a private research repository.
 
 ## What was checked

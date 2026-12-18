@@ -1,5 +1,7 @@
 # Can a model tell when a yes sounds reluctant?
 
+> **Pilot update.** This page records earlier planning or source-specific checks. See the [completed results](results.md), [three-source protocol](pilot-protocol.md) and [run history](run-history.md) for current evidence.
+
 > **Deferred design.** The [current phase](roadmap.md) uses public data only. No recruitment, private chat collection or human review is underway.
 
 **Pilot protocol.** When someone texts “oh i can do it i guess,” they may be accepting a request, wishing someone else would do it, and feeling perfectly calm. Test each inference separately. The main question is how closely a model predicts what readers hear in everyday English texts. A second task tests what the model would actually text back.
