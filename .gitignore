@@ -23,6 +23,11 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 
-# Only the reviewed aggregate snapshot is tracked.
+# Only reviewed aggregate results are tracked.
 !/results/pilot.json
+!/results/status.json
+!/results/runs/
+/results/runs/*
+!/results/runs/*.json
 subtext-report.html
+subtext-dashboard.html

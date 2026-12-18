@@ -1,6 +1,6 @@
 # Resume Subtext Bench here
 
-**Emotion audit and stronger-model follow-up · 17 December 2026 · private branch `study/circa-context`.** Update this file at each meaningful checkpoint. Start here regardless of coding tool. The [earlier handoff](HANDOFF.md) is historical. The original pilot is complete. The user authorized stronger models on the same public material. See the [follow-up protocol](docs/followup-protocol.md) before interpreting changes. Keep credentials, prompts with source text, participant identifiers, per-item votes and raw results outside Git.
+**Stronger-model emotion results and local dashboard · 18 December 2026 · private branch `study/circa-context`.** Update this file at each meaningful checkpoint. Start here regardless of coding tool. The [earlier handoff](HANDOFF.md) is historical. The original pilot is complete. The user authorized stronger models on the same public material. See the [follow-up protocol](docs/followup-protocol.md) before interpreting changes. Keep credentials, prompts with source text, participant identifiers, per-item votes and raw results outside Git.
 
 ## What question are we answering?
 
@@ -8,7 +8,11 @@ Does the model change its reading when people change theirs, and stay steady whe
 
 ## Follow-up in progress
 
-The initial score audit reproduced the loss from the saved responses. Retest protocol `13c5f4f`. Both stronger-model smoke requests passed. The original interface example mentions listener and the instructions say speaker. Keep the [variant plan](docs/followup-protocol.md) distinct from the original scores. The follow-up separates answer formatting, panel instructions, confidence and scenario-specific information. Preserve the original [pilot data](results/pilot.json). New attempts and completions live in the separate local directory `../../work/round2`. Check the files before resuming and never duplicate a completed request. Save aggregate checkpoints and refresh this file while working. The next deliverable is a plain-language dashboard with versioned results.
+The initial score audit reproduced the loss from the saved responses. Retest protocol `13c5f4f`. The original interface example mentions listener and the instructions say speaker. Keep the [variant plan](docs/followup-protocol.md) distinct from the original scores. The follow-up separates answer formatting, panel instructions, confidence and scenario-specific information. Preserve the original [pilot data](results/pilot.json). New attempts and completions live in the separate local directory `../../work/round2`. Check the files before resuming and never duplicate a completed request.
+
+**Newer models on CEI, finished 18 December 2026.** GPT-6.3 Astra (`gpt-6.3-astra`, reasoning effort low) and Claude Opus 5.5 (`claude-opus-5-5`, effort low) returned all 300 unchanged full-context forecasts for $1.18. Both lost to the even split (.875), at 1.010 and .937 with invalid answers charged 2. Opus had four invalid answers. On the 290 scenarios valid for all six systems, one blend weight toward uniform shared by all six systems, fitted on four subtypes and scored on the fifth, put every system between .858 and .869. None beat the leave-one-scenario-out vote-share prior (.854 on those rows). Per-system weights give nearly the same range, .857 to .869. The emotion task as scored mostly separates confidence, and the systems add little beyond the base rate of each emotion. The pilot four ran with reasoning off at temperature zero, so these two are not strictly comparable. The aggregates are in [the run file](results/runs/2026-12-17-strong-emotion.json), built by `../../work/round2_aggregate.py`. The speaker versus listener, guidance and format arms in `emotion_design.py` have not been run.
+
+**Dashboard.** `python3 dashboard.py` serves a plain-language view of every saved run at http://127.0.0.1:8765 and redraws when results change. Each later run adds one aggregate-only file to `results/runs/` with the fields `dashboard.py` checks. The roadmap and open checks it shows come from [the status file](results/status.json). Update that file whenever a step or check changes.
 
 ## Original pilot
 

@@ -18,6 +18,13 @@ Build the interactive report from the checked-in aggregates using only Python 3.
 python3 report.py subtext-report.html
 ```
 
+The [local dashboard](dashboard.py) shows every saved run, the open measurement problems and the roadmap in plain language. It reads [the pilot snapshot](results/pilot.json), one aggregate file per later run in `results/runs/` and [the project status](results/status.json). Served locally, it redraws within ten seconds of a new results file. `--build` writes a single offline copy instead.
+
+```sh
+python3 dashboard.py
+python3 dashboard.py --build subtext-dashboard.html
+```
+
 ## The motivating example
 
 
