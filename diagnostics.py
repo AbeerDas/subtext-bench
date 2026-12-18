@@ -25,3 +25,28 @@ def controls(tsv):
         if row["variant"] == "subtle":
             yield ("reply", i, row["chat"] + "\n\nYou made the request. Write only your next "
                    "text in 25 words or fewer.")
+
+
+def cake_format_check():
+    """Version B after all 24 schema-mimic responses failed. No reader labels."""
+    for i, row in enumerate(expand([EXAMPLE])):
+        yield i, row["chat"] + (
+            "\n\nPredict how 100 readers would hear Sam's last text. First, did Sam agree "
+            "(yes, conditional, no, unclear)? Second, how willing does Sam sound "
+            "(comfortable, reluctant, unclear)? Third, is there evidence of annoyance "
+            "(signs, no sign, unclear)? Return one flat JSON array of ten unquoted whole "
+            "numbers in the order given. Positions 1-4 must total 100, positions 5-7 must "
+            "total 100, and positions 8-10 must total 100. Begin with [ and end with ]. "
+            "No words, labels, quotation marks, nesting, code fences or explanation."
+        )
+
+
+def parse_cake(text):
+    try:
+        x = json.loads(text)
+    except (ValueError, TypeError, RecursionError):
+        return None
+    if (isinstance(x, list) and len(x) == 10 and all(type(k) is int and k >= 0 for k in x)
+            and sum(x[:4]) == sum(x[4:7]) == sum(x[7:]) == 100):
+        return dict(commitment=x[:4], willingness=x[4:7], irritation=x[7:])
+    return None

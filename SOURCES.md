@@ -1,6 +1,6 @@
 # Source directory
 
-280 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
+291 distinct linked web addresses in the research notes, guides and project instructions. Multiple links can cover the same study or different pages of a paper. This count includes code, standards and documentation. It is not a count of independent studies or a guarantee that every site is live.
 
 Follow a section heading for context, limitations and reuse notes. Entries are grouped by the first detailed note that cites the address. The script checks local file targets and regenerates this list offline. It does not download content or check HTTP status.
 
@@ -157,6 +157,22 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | Source | Also cited in |
 | --- | --- |
 | [CEI release](https://github.com/jon-chun/cei-tom-dataset-base/tree/ef39daebccc0012cef7fc6970c96fbaac7808050/data/human-gold) | — |
+
+## [Record of the public pilot](docs/run-history.md)
+
+| Source | Also cited in |
+| --- | --- |
+| [Anthropic](https://platform.claude.com/docs/en/models/haiku-4-5/overview) | — |
+| [Anthropic retention](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) | — |
+| [MLX](https://github.com/ml-explore/mlx-lm) | — |
+| [Ollama Cloud](https://ollama.com/pricing) | — |
+| [Ollama privacy](https://ollama.com/privacy) | — |
+| [OpenAI](https://developers.openai.com/api/docs/models/gpt-4.1-mini) | — |
+| [OpenAI data policy](https://developers.openai.com/api/docs/guides/your-data) | — |
+| [Qwen3 0.6B](https://huggingface.co/mlx-community/Qwen3-0.6B-4bit) | — |
+| [Qwen3 4B Instruct 2507](https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit) | — |
+| [Sail](https://www.sailresearch.com/pricing) | — |
+| [Sail policy](https://www.sailresearch.com/support) | — |
 
 ## [Reporting and release checks](docs/standards.md)
 
@@ -361,7 +377,7 @@ Follow a section heading for context, limitations and reuse notes. Entries are g
 | [`generate_until`](https://github.com/EleutherAI/lm-evaluation-harness/blob/3f99f338284b4797f9d46768fc399065da887815/docs/task_guide.md) | — |
 | [a controlled irony study, Fig. 4](https://aclanthology.org/2026.findings-acl.962.pdf#page=6) | — |
 | [An exploratory study of 72 responses](https://arxiv.org/html/2604.23942v1) | — |
-| [CEI data](https://github.com/jon-chun/cei-tom-dataset-base/blob/ef39daebccc0012cef7fc6970c96fbaac7808050/DATASHEET.md) | [scope](docs/scope.md) |
+| [CEI attribution and license](https://github.com/jon-chun/cei-tom-dataset-base/blob/ef39daebccc0012cef7fc6970c96fbaac7808050/DATASHEET.md) | [run-history](docs/run-history.md), [scope](docs/scope.md) |
 | [Circa's release](https://github.com/google-research-datasets/circa/blob/eaeeea4bcfbe38d1a66aa4028b31e06a8c366c7f/README.md) | — |
 | [Circa, Table 5](https://aclanthology.org/2020.emnlp-main.601.pdf#page=4) | [constructs](docs/constructs.md), [replication-audit](docs/replication-audit.md) |
 | [corrected analysis](https://github.com/jon-chun/cei-tom-dataset-base/blob/ef39daebccc0012cef7fc6970c96fbaac7808050/reports/v2/REPORT_ANALYSIS_V2.md) | — |

@@ -59,3 +59,18 @@ One Gemma reversal contained an invalid forecast. It counts as a failed pair abo
 | Gemma 4 31B | .587 | .471 | 23.1% | 26.8% |
 
 All forecasts were valid. The two-class uniform reference is .500. These ratings concern observers, not writers’ private intent. Relationships and situations were added together, so this comparison cannot isolate friendship. Repeated situations and shared panels constrain generalization.
+
+## The same words can need either change or restraint
+
+Compare each model’s two forecasts with assigning their average to both questions. The table shows **averaged forecast loss minus separate forecast loss**. Positive favors the distinction. This is a within-pair diagnostic that uses both forecasts and cannot serve as a deployment baseline.
+
+| Model | Primary sample | Screened shifts | Stable controls |
+| --- | ---: | ---: | ---: |
+| GPT-4.1 mini | −.011 | +.111 | −.017 |
+| Claude Haiku 4.5 | −.013 | +.167 | −.012 |
+| DeepSeek V4.1 Flash | −.014 | +.153 | −.013 |
+| Gemma 4 31B | −.025 | +.176 | −.016 |
+
+Using two separate forecasts helped on the screened shifts but hurt on stable controls and on the original collection overall. Swapping the two forecasts also increased loss on the primary set for every model. Together these results suggest some correctly directed changes plus more variation than the observed panels supported. The groups contain 100, 50 and 50 complete pairs respectively, except 49 complete Gemma shifts. Small panels, answer ordering and the question format can contribute to the pattern.
+
+See the [run history](run-history.md) for spending, model IDs, robustness checks and processing decisions. Preserve the split between forecasting readers, hearing reluctance and writing a considerate reply.
